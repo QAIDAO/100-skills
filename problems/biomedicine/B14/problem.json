@@ -16,7 +16,8 @@
         "url": "https://www.nature.com/articles/s41534-018-0102-2",
         "value": "原文四位点激子模型与高温 NMR 噪声模型（2 比特编码 4 个单激发态）"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "2018 NMR实验以2比特表示4个单激发态；不是全叶绿素电子结构或完整光合作用",
   "sources": [
@@ -52,5 +53,5 @@
     "background": "凝聚态与动力学",
     "level": "热身"
   },
-  "version": 1
+  "version": 2
 }

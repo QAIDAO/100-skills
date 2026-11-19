@@ -22,7 +22,8 @@
         "url": "https://doi.org/10.5281/zenodo.20140843",
         "value": "作者 Zenodo 档案"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "7比特=2靶自旋轨道+2连续态自旋轨道+3选择比特；五维试探空间；无噪声经典模拟",
   "sources": [
@@ -60,5 +61,5 @@
     "background": "凝聚态与动力学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

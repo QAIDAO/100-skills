@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "不重新优化几何；真空 RHF/cc-pVDZ，前沿 CAS(4e,4o)，另以 CAS6/CAS8 检查"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "最大活性空间(8电子,8轨道)；无噪声态矢模拟；70/583 CNOT为编译资源估计",
   "sources": [
@@ -67,5 +68,5 @@
     "background": "量子化学",
     "level": "热身"
   },
-  "version": 1
+  "version": 2
 }

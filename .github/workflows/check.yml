@@ -23,6 +23,8 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: python3 -I release/tools/build_problems.py --check ${BASE:+--base "$BASE"}
+      - name: 展示页与题库源同步
+        run: python3 -I release/tools/build_promo.py --out release/promo --check
       - name: 校验工具自测
         run: python3 -I release/tools/selftest.py
       - name: 校验解法提交（结构、类型与证据完整性，不代表科学正确或已复现）

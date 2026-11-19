@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "按镜面展开并取一个无序方向；中性单重态 cc-pVDZ（478 AO）；HOMO、HOMO−1、HOMO−2 的 FNO 空间"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "cc-pVDZ/cc-pVTZ完整空间956/2208比特；99% FNO代表性三体增量126/184比特，不是全问题总资源",
   "sources": [
@@ -66,5 +67,5 @@
     "background": "量子化学",
     "level": "前沿"
   },
-  "version": 1
+  "version": 2
 }

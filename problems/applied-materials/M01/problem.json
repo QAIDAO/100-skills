@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "中间体 II 的 34e26o 与过渡态 TS 的 38e29o 完整活性空间"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "分子活性空间随驻点与动态关联要求扩大；不是整个反应器的量子模拟",
   "sources": [
@@ -63,5 +64,5 @@
     "background": "量子化学",
     "level": "前沿"
   },
-  "version": 1
+  "version": 2
 }

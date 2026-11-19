@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "18e12o"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "小嵌入空间到百轨道资源模型；逻辑比特与纠错物理比特分层，未运行容错硬件",
   "sources": [
@@ -76,5 +77,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

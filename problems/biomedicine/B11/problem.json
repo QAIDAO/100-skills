@@ -23,7 +23,8 @@
         "url": "https://arxiv.org/abs/1902.00462",
         "value": "Banchi 等，arXiv:1902.00462，附录 C"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "图顶点/光学模式不是原子或门模型比特；32节点团搜索是平台基准非完整蛋白",
   "sources": [
@@ -59,5 +60,5 @@
     "background": "优化与算法",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

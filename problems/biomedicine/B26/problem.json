@@ -22,7 +22,8 @@
         "url": "https://www.nature.com/articles/s41567-024-02738-z",
         "value": "Nature Physics 2024"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "13比特编码的数值演示；物理自旋空间维数320由局域维数推导；非全电子PSII",
   "sources": [
@@ -61,5 +62,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

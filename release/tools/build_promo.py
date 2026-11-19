@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """生成宣发展示页（单文件、自包含）；版本号取自 CHANGELOG。
 
-用法：python3 -I release/tools/build_promo.py --out <dir>
-写出 <dir>/index.html。题目数据取自 problems/*/*/problem.json 与 release/stats.json；
+用法：python3 -I release/tools/build_promo.py --out <dir> [--check]
+写出 <dir>/index.html（加 --check 时只校验是否与源同步，不写文件）。题目数据取自 problems/*/*/problem.json 与 release/stats.json；
 叙述文字为固定措辞。不读时钟、不联网。难度与 starter 取自 problem.json 的 track 字段。
 
 呈现重心：每道题为什么值得做（研发决策）、要算什么（可观测量），
@@ -16,6 +16,7 @@ import argparse
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -934,14 +935,28 @@ python3 -I release/tools/check_submissions.py --root .</code></pre>
 """
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    out = Path(parser.parse_args().out).resolve()
-    out.mkdir(parents=True, exist_ok=True)
+    parser.add_argument("--check", action="store_true", help="只校验 <out>/index.html 是否与题库源同步，不写文件")
+    args = parser.parse_args()
+    out = Path(args.out).resolve()
     stats = json.loads((ROOT / "release" / "stats.json").read_text(encoding="utf-8"))
-    (out / "index.html").write_text(page(load_problems(), stats, release_version()), encoding="utf-8")
+    rendered = page(load_problems(), stats, release_version())
+    target = out / "index.html"
+    if args.check:
+        if not target.is_file() or target.read_text(encoding="utf-8") != rendered:
+            print(
+                f"{target} 与题库源不同步，请运行 python3 -I release/tools/build_promo.py --out {args.out} 并提交结果",
+                file=sys.stderr,
+            )
+            return 1
+        print("展示页与题库源一致。")
+        return 0
+    out.mkdir(parents=True, exist_ok=True)
+    target.write_text(rendered, encoding="utf-8")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

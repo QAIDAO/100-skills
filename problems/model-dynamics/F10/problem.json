@@ -23,7 +23,8 @@
         "url": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.10.021060",
         "value": "Phys. Rev. X 10, 021060"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "2020 超导双玻色模并可解析每模至 15 光子；不是 15 模分子",
   "sources": [
@@ -86,5 +87,5 @@
     "background": "凝聚态与动力学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

@@ -17,7 +17,8 @@
         "url": "https://doi.org/10.26165/JUELICH-DATA/VEHDXR",
         "value": "作者公开 CC0 数据（2025-09-10 版）：1×2×2 与 1×4×1 两个超胞，16 个 Li 与 16 个 Fe 氧化还原占据变量及全部交叉项，单位 eV/16FU"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "二进制占据变量映射为QUBO/Ising；物理退火比特随嵌入链增加，不等于电子轨道数",
   "sources": [
@@ -52,5 +53,5 @@
     "background": "优化与算法",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

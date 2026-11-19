@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "MP2 自然轨道取 HONO/LUNO 附近：乙烯 CAS(2e,2o)、环戊二烯 CAS(4e,4o)、TS CAS(6e,6o)；密度拟合积分"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "论文硬件最多8比特；仅活性电子部分，非整个溶液或聚合物网络",
   "sources": [
@@ -63,5 +64,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

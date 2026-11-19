@@ -144,6 +144,12 @@ def build_cases() -> None:
         expect("源不合规时不写任何生成物", snapshot() == frozen)
         meta.write_text(good, encoding="utf-8")
 
+        data = json.loads(good)
+        data["reference_input"].pop("kind")
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        expect("缺 reference_input.kind 被拒绝", build("--check") != 0)
+        meta.write_text(good, encoding="utf-8")
+
         bg14 = fake / "problems" / "biomedicine" / "B14" / "BACKGROUND.md"
         original = bg14.read_text(encoding="utf-8")
         bg14.write_text(original + "\n见 [原始结果](results/raw.json)。\n", encoding="utf-8")
@@ -164,10 +170,29 @@ def build_cases() -> None:
         expect("升 version 后通过", build("--check", "--base", "HEAD") == 0)
 
 
+def promo_cases() -> None:
+    print("build_promo：")
+    promo_tool = ROOT / "release" / "tools" / "build_promo.py"
+
+    def run_promo(*extra: str) -> int:
+        return subprocess.run([sys.executable, "-I", str(promo_tool), *extra],
+                              capture_output=True, cwd=ROOT).returncode
+
+    expect("已提交展示页与题库源一致", run_promo("--out", "release/promo", "--check") == 0)
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td)
+        expect("缺失展示页时 --check 失败", run_promo("--out", str(out), "--check") != 0)
+        expect("缺失时 --check 不写文件", not (out / "index.html").exists())
+        (out / "index.html").write_text("stale", encoding="utf-8")
+        expect("过期展示页时 --check 失败", run_promo("--out", str(out), "--check") != 0)
+        expect("过期时 --check 不覆写文件", (out / "index.html").read_text(encoding="utf-8") == "stale")
+
+
 def main() -> int:
     solution_cases()
     starter_cases()
     build_cases()
+    promo_cases()
     if failures:
         print(f"\n{len(failures)} 项失败：{failures}")
         return 1

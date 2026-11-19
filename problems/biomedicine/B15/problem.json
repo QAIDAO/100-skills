@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "配体电荷 +1、单重态、STO-3G，canonical HOMO−1…LUMO+1 的 CAS(4e,4o)"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "整体蛋白不在QPU；实际硬件限制4比特，完整5配体独立优化不应默认已完成",
   "sources": [
@@ -64,5 +65,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

@@ -16,7 +16,8 @@
         "url": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/ac4c3402312bfbeafcf4472d78be567d4e6b46ab/brandimarte/mk01.json",
         "value": "Brandimarte MK01–MK10；参照使用 mk01.json（SchedulingLab/fjsp-instances 固定 commit）"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "2022在线发表/2023卷期论文采用混合求解；2015直接QPU先导最高六作业六机器",
   "sources": [
@@ -51,5 +52,5 @@
     "background": "优化与算法",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

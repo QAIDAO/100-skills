@@ -17,7 +17,8 @@
         "url": "https://github.com/qctrl/notebooks-public/tree/073f0a4dfd7e8fdc5ce2d9878aaa83553e1b9a08/fire-opal/apply/resources",
         "value": "71 变量 Q 矩阵 Q_matrix_nparray_3b7eL_71_variables.pkl（qctrl/notebooks-public 固定 commit）"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "常规测试41–116变量；另含123变量实例；运行于IBM Heron设备。更大如900变量分析使用经典SA，不能算作量子执行。",
   "sources": [
@@ -77,5 +78,5 @@
     "background": "优化与算法",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

@@ -7,7 +7,9 @@
 - 移出 4 道量子机器学习题：B09（KRAS 量子生成模型）、B12（药物性质 QML）、C11（METABRIC 多组学量子核）、C12（BreastMNIST 量子卷积）。题号不再复用。
 - 新增 4 道材料与生物量子题，均为文献整理、来源已读全文，并与已有题目逐题查重：B32 血蓝蛋白 Cu₂O₂ 双铜氧桥的杂质模型（附录公开 6、8、14 比特哈密顿量）、B33 隐花色素 ErCRY4 色氨酸链电子转移速率、M29 钚氢化物与氧化物的腐蚀反应能（19 比特硬件 QPE）、F23 KCuF₃ 中子散射谱的量子模拟与实验对照。
 - 题库仍为 100 题：`biomedicine` 31 题、`applied-materials` 30 题、`model-dynamics` 23 题、`extensions` 16 题；有执行记录的由 80 题变为 76 题。
-- 难度与背景标签：100 题分为热身 5 题、进阶 60 题、前沿 35 题，背景分量子化学、凝聚态与动力学、优化与算法三类。标签手工维护在 `release/tracks.json`，写进每题 `PROBLEM.md` 开头、`problem.json` 的 `track` 字段和各领域索引。C16（量子标签校准势函数）的背景改为量子化学：它的量子部分是 VQE 求能量。
+- 难度与背景标签：100 题分为热身 5 题、进阶 60 题、前沿 35 题，背景分量子化学、凝聚态与动力学、优化与算法三类。标签维护在每题的 `problems/<领域>/<题号>/problem.json` 的 `track` 字段中，写进每题 `PROBLEM.md` 开头和各领域索引。C16（量子标签校准势函数）的背景改为量子化学：它的量子部分是 VQE 求能量。
+- 公开权威源与构建校验：`problems/` 成为公开单一权威源，由 `release/tools/build_problems.py` 确定性生成 `PROBLEM.md`、各级 `INDEX.md` 与 `release/stats.json`，改源须升 `version`；`release/tools/build_promo.py` 支持 `--check` 并接入 CI，确保 `release/promo/index.html` 与题库源同步；全部含 `reference_input` 的题目均显式声明 `kind`。
+- 小任务板与社区治理：新增 `milestones/`（首批 `B16-M01`、`B16-M02` 任务卡）、`solution.json` schema v2、`review.json` 独立复现与反自审校验、DCO 签名检查，以及 `pages` 自动部署工作流。
 - `starters/`：B16（CAS(2e,2o) 两比特 VQE）有一个笔记本可跑的 starter，一条命令下载公开输入、校验哈希，并逐项复现现有参照的数字；其余 4 道热身题的 starter 开放认领。starter 依赖去掉 scikit-learn 与 pandas。
 - `release/tools/new_solution.py`：一条命令建好解法目录，填好题号、作者与公开输入哈希。
 - 入门示例解法 `solutions/B16/qaidao-vqe-shot-budget/`：两比特 VQE 达到化学精度所需的测量次数。

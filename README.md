@@ -75,7 +75,7 @@ python starters/B16/run.py
 
 题库的权威源就在 `problems/` 里，每题目录中的 `problem.json`（题面、难度标签、基准输入、版本号）、`BACKGROUND.md`（原案例说明）、`REFERENCE.md`（现有参照）和 SVG 图可以直接修改，改动走 PR；改了源要把该题 `version` 加 1。`PROBLEM.md`、各级 `INDEX.md` 与 `release/stats.json` 由 `python3 -I release/tools/build_problems.py` 只从这些公开文件确定性生成，不能手改；CI 用 `--check` 确认生成物与源同步、改过的题升了版本。维护者的研究原件（约 207G）不入库，构建不读取；新的研究结果整理成 `REFERENCE.md` 后和其他改动一样提交。
 
-展示页 `release/promo/index.html` 由 `release/tools/build_promo.py` 从 `problems/` 生成，同样不能手改；`release/tools/verify_promo.mjs` 做三种宽度的浏览器检查。首屏截图 `release/promo/preview.png` 不是自动产物，页面首屏变化后需要重新截取。
+展示页 `release/promo/index.html` 由 `python3 -I release/tools/build_promo.py --out release/promo` 从 `problems/` 生成，同样不能手改；CI 通过 `--check` 校验它与题库源同步，`release/tools/verify_promo.mjs` 做三种宽度的浏览器检查。首屏截图 `release/promo/preview.png` 不是自动产物，页面首屏变化后需要重新截取。
 
 ## English
 

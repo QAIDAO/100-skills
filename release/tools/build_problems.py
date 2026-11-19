@@ -80,7 +80,7 @@ def reference_input(case: dict) -> list[str]:
     for item in spec["items"]:
         where = f"[{item['origin']}]({item['url']})" if item.get("url") else item["origin"]
         rows.append(f"| {cell(item['label'])} | {cell(item['value'])} | {where} |")
-    lead = INPUT_LEAD[spec.get("kind", "public")]
+    lead = INPUT_LEAD[spec["kind"]]
     lines = [lead + "「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。", "", *rows]
     if spec.get("gaps"):
         lines += ["", f"**尚未公开或需注意：**{spec['gaps']}"]
@@ -164,6 +164,10 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
     starter = track.get("starter")
     if starter and not (root / starter.get("path", "") / "run.py").is_file():
         errors.append(f"{where}/problem.json 的 track.starter.path 下没有 run.py")
+    ref_input = case.get("reference_input")
+    if ref_input is not None:
+        if not isinstance(ref_input, dict) or ref_input.get("kind") not in INPUT_LEAD:
+            errors.append(f"{where}/problem.json 的 reference_input 须显式指定合法 kind（{tuple(INPUT_LEAD)}）")
     if case.get("has_reference") != (pdir / "REFERENCE.md").is_file():
         errors.append(f"{where}：has_reference 与 REFERENCE.md 是否存在不一致")
     if not (pdir / "BACKGROUND.md").is_file():

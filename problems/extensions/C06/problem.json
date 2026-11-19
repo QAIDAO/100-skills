@@ -17,7 +17,8 @@
         "url": "https://arxiv.org/abs/2204.08571v2",
         "value": "作者公开 8×8 数值 Hamiltonian（arXiv v2）"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "少量逻辑自由度映射至离子阱；不是完整氢键网络与电子共同从头模拟",
   "sources": [
@@ -53,5 +54,5 @@
     "background": "凝聚态与动力学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

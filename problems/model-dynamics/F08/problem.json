@@ -28,7 +28,8 @@
         "origin": "参照",
         "value": "简并 fixed-λ 单模、热占据 n̄=0.2 的条件模型"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "2025 在线/2026 卷期工作为 1 个电子两能级、2 个振动模和受控储库",
   "sources": [
@@ -65,5 +66,5 @@
     "background": "凝聚态与动力学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

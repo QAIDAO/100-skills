@@ -23,7 +23,8 @@
         "url": "https://doi.org/10.1073/pnas.2203533119",
         "value": "Goings 等 2022，PNAS 119, e2203533119"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "活性中心的电子/轨道模型与完整药物分子原子数分开；本例不宣称全酶上机",
   "sources": [
@@ -68,5 +69,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

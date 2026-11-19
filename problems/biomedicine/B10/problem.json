@@ -23,7 +23,8 @@
         "url": "https://www.nature.com/articles/s41534-021-00368-4",
         "value": "Robert 等 2021，npj Quantum Information"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "2021工作7残基用9比特硬件；10残基22比特为模拟；不是真实蛋白全原子动力学",
   "sources": [
@@ -68,5 +69,5 @@
     "background": "优化与算法",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }

@@ -53,7 +53,8 @@
         "url": "https://doi.org/10.1039/d6dd00023a",
         "value": "arXiv:2510.02550v1，正式版 Digital Discovery"
       }
-    ]
+    ],
+    "kind": "public"
   },
   "scale": "已复现级：缩小空间4e4o/10e10o/14e14o（8/20/28比特，求解器测试）；下一级：论文表2中NO阈值1e-4的平衡空间CO₂(16,62)、MOF(46,151)、CO₂@MOF(62,214)，即124/302/428比特，更严阈值更大",
   "sources": [
@@ -111,5 +112,5 @@
     "background": "量子化学",
     "level": "进阶"
   },
-  "version": 1
+  "version": 2
 }
