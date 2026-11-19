@@ -2,8 +2,8 @@
 
 # C17 · 药物晶型的能量排序：kJ/mol 级能差与核量子效应
 
-> 开放题 · 交叉方向与算法 · 固态药物 / 晶型 · 题面版本 v1
-> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学
+> 开放题 · 交叉方向与算法 · 固态药物 / 晶型 · 题面版本 v2
+> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / VQE / 振幅估计/采样
 
 ## 题面
 
@@ -17,7 +17,14 @@
 
 ## 基准输入
 
-本题尚未指定基准输入。请在「模型对应」中写明所用结构、参数或数据的来源与哈希；如能找到权威的公开输入，欢迎在 issue 中提出，采纳后写入后续版本。
+原文输入没有公开，也没有可直接运行的替代输入，解法需要自建模型并写明来源与哈希。下表只列出已知的公开材料。「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。
+
+| 项目 | 内容 | 出处 |
+|---|---|---|
+| 参考文献 R1 | Reliable and Practical Computational Prediction of Molecular Crystal Polymorphs（2018） | [原文](https://arxiv.org/abs/1803.07503) |
+| 参考文献 R2 | The seventh blind test of crystal structure prediction: structure ranking methods（2024） | [原文](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11789160/) |
+
+**尚未公开或需注意：**本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。
 
 ## 什么算解
 

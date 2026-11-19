@@ -57,7 +57,10 @@
   "title": "电子—声子竞争与 Peierls 电荷序：混合求解和开放器件提案",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -67,7 +67,10 @@
   "title": "三维 Hubbard 反铁磁相变：宏观均匀格点的临界行为",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

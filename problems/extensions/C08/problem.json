@@ -58,7 +58,10 @@
   "title": "RNA 二级结构与假结：退火编码的成功与规模失效",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子退火/QAOA"
+    ]
   },
-  "version": 2
+  "version": 3
 }

@@ -58,7 +58,11 @@
   "title": "铁硫簇：SQD与生物电子传递中心",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "SQD",
+      "振幅估计/采样"
+    ]
   },
-  "version": 2
+  "version": 3
 }

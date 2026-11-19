@@ -68,7 +68,11 @@
   "title": "Ca₂CuO₂Cl₂ 真实晶体的量子 DMFT：杂质谱与 ARPES 对照",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟",
+      "量子嵌入/混合"
+    ]
   },
-  "version": 1
+  "version": 2
 }

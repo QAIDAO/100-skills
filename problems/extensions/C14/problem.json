@@ -50,7 +50,10 @@
   "title": "两区域辐射输运：为振幅估计构造可逆轨迹预言机",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "振幅估计/采样"
+    ]
   },
-  "version": 2
+  "version": 3
 }

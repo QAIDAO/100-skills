@@ -52,7 +52,11 @@
   "title": "有机锡 EUV 光刻胶：电离后断键通道与多态势能面",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -57,7 +57,10 @@
   "title": "甲醛电子谱与键长反演：可验收的光谱求解器原型",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -43,6 +43,6 @@
 
 [正式论文](https://www.nature.com/articles/s41524-025-01772-6)及[官方补充材料](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41524-025-01772-6/MediaObjects/41524_2025_1772_MOESM1_ESM.pdf)提供同固定浴参数与源线路；ordinary QSE方法依据见[McClean](https://arxiv.org/abs/1603.05681)、[Jamet](https://arxiv.org/abs/2205.00094)。本轮同态误差归因是新经典诊断，不是原GHF/Bogoliubov-qEOM或完整材料研究复现。
 
-未舍入输入、原qEOM系数、DFT/Wannier/cRPA、浴拟合、自洽DMFT、ARPES及硬件噪声/测量成本仍未闭合，无量子优势或原应用完成结论。下一必要工作转为84案逐要求证据审计，区分可执行实验缺口与真实输入阻塞，避免只围绕单个小模型持续优化。
+未舍入输入、原qEOM系数、DFT/Wannier/cRPA、浴拟合、自洽DMFT、ARPES及硬件噪声/测量成本仍未闭合，无量子优势或原应用完成结论。
 
-原始谱、权重、每块结果、代码、资源与审计由execution/LATEST.json所指manifest追溯。PNG已实际检查；PDF仅为导出附件。总Goal active，84案/64已有量子组件记录/0原应用完成。
+原应用目标尚未完成。

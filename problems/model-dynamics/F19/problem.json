@@ -69,7 +69,10 @@
   "title": "BCS 非平衡配对：腔中原子模拟淬火相图与两种能隙",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -8,7 +8,24 @@
   "observable": "局域格林函数、谱函数、自洽混成 V",
   "original_target_status": null,
   "quantum_role": "五比特 NMR 中四数据比特表示自旋轨道，一探针比特辅助测量响应。",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/html/2410.07808v1",
+        "value": "Self-Consistent Determination of Single-Impurity Anderson Model Using Hybrid Quantum-Classical Approach on a Spin Quantum Simulator（2024）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://doi.org/10.1103/PhysRevX.6.031045",
+        "value": "Hybrid Quantum-Classical Approach to Correlated Materials（2016）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "1杂质+1浴=4数据自旋轨道；加1探针共5个NMR比特",
   "sources": [
     {
@@ -42,7 +59,11 @@
   "title": "Bethe 晶格自洽 SIAM：五比特 NMR 验证 DMFT 反馈闭环",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "动力学/模拟",
+      "量子嵌入/混合"
+    ]
   },
-  "version": 1
+  "version": 2
 }

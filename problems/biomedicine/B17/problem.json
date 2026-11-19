@@ -63,7 +63,10 @@
   "title": "磺酰氟共价药：哈密顿量动力学作为反应性特征",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

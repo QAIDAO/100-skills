@@ -37,6 +37,16 @@ STATEMENT = (
 REQUIRED = ("id", "version", "title", "domain", "subdomain", *(k for k, _ in STATEMENT), "track", "area", "has_reference")
 LEVELS = ("热身", "进阶", "前沿")
 BACKGROUNDS = ("量子化学", "凝聚态与动力学", "优化与算法")
+METHODS = (
+    "QPE",
+    "VQE",
+    "SQD",
+    "动力学/模拟",
+    "量子退火/QAOA",
+    "振幅估计/采样",
+    "线性求解/QLSA",
+    "量子嵌入/混合",
+)
 SOURCE_FILES = ("problem.json", "BACKGROUND.md", "REFERENCE.md")
 STATUS_LABEL = {"incomplete": "未完成（incomplete）"}
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)[^)]*\)")
@@ -161,6 +171,9 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
     track = case.get("track") or {}
     if track.get("level") not in LEVELS or track.get("background") not in BACKGROUNDS:
         errors.append(f"{where}/problem.json 的 track 须含 level（{LEVELS}）与 background（{BACKGROUNDS}）")
+    methods = track.get("methods")
+    if not isinstance(methods, list) or not methods or any(m not in METHODS for m in methods):
+        errors.append(f"{where}/problem.json 的 track.methods 须为非空列表且元素属于 {METHODS}")
     starter = track.get("starter")
     if starter and not (root / starter.get("path", "") / "run.py").is_file():
         errors.append(f"{where}/problem.json 的 track.starter.path 下没有 run.py")
@@ -198,7 +211,7 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool) -> 
         f"# {case['id']} · {case['title']}",
         "",
         f"> 开放题 · {label} · {case.get('subdomain', '')} · 题面版本 v{case['version']}",
-        f"> 难度：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']}",
+        f"> 难度：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']} · 方法：{' / '.join(track['methods'])}",
         "",
         *start_here(case, track),
         "## 题面",
@@ -280,10 +293,12 @@ def render(root: Path) -> dict[Path, str]:
         raise SourceError("\n".join(errors))
 
     every = [c for cases in by_domain.values() for c in cases]
-    stats: dict = {"total_problems": len(every), "with_reference": 0, "levels": {}, "domains": {}}
+    stats: dict = {"total_problems": len(every), "with_reference": 0, "levels": {}, "methods": {}, "domains": {}}
     for case in every:
         level = case["track"]["level"]
         stats["levels"][level] = stats["levels"].get(level, 0) + 1
+        for method in case["track"]["methods"]:
+            stats["methods"][method] = stats["methods"].get(method, 0) + 1
     overview = [
         "# 开放题总索引",
         "",

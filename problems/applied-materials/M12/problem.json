@@ -62,7 +62,11 @@
   "title": "半 Möbius 分子：把量子子空间计算接到真实分子表征",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "SQD",
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

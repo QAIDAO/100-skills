@@ -64,7 +64,10 @@
   "title": "态到态反应散射：H＋H₂ 交换概率与碰撞能量分辨",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "热身"
+    "level": "热身",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

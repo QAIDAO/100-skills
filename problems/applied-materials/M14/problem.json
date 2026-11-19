@@ -71,7 +71,10 @@
   "title": "有机光伏单重态裂分与界面电荷转移：高维振电动力学",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

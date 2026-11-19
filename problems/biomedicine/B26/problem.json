@@ -60,7 +60,10 @@
   "title": "PSII释氧中心：低能自旋阶梯的量子模拟框架",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

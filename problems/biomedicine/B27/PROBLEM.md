@@ -2,8 +2,8 @@
 
 # B27 · 铂、钌类金属药物：水合活化与配体交换的势垒排序
 
-> 开放题 · 生物医药 · 金属药物 / 活化反应 · 题面版本 v1
-> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学
+> 开放题 · 生物医药 · 金属药物 / 活化反应 · 题面版本 v2
+> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / VQE / SQD
 
 ## 题面
 
@@ -17,7 +17,15 @@
 
 ## 基准输入
 
-本题尚未指定基准输入。请在「模型对应」中写明所用结构、参数或数据的来源与哈希；如能找到权威的公开输入，欢迎在 issue 中提出，采纳后写入后续版本。
+原文输入没有公开，也没有可直接运行的替代输入，解法需要自建模型并写明来源与哈希。下表只列出已知的公开材料。「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。
+
+| 项目 | 内容 | 出处 |
+|---|---|---|
+| 参考文献 R1 | Blue moon ensemble simulation of aquation free energy profiles applied to mono and bifunctional platinum anticancer drugs（2020） | [原文](https://arxiv.org/abs/2003.01418) |
+| 参考文献 R2 | Hydrolysis of cisplatin—a first-principles metadynamics study（2010） | [原文](https://dare.uva.nl/id/91cc4009-a213-4c93-9237-591c6ecebb50) |
+| 参考文献 Q1 | Computational analysis of chemical reactions using a variational quantum eigensolver algorithm without specifying spin multiplicity（2023） | [原文](https://arxiv.org/abs/2303.05065) |
+
+**尚未公开或需注意：**本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。
 
 ## 什么算解
 

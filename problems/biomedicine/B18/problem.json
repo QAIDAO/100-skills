@@ -67,7 +67,11 @@
   "title": "丙二醛：电子—质子动力学与NEO线路编译",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -67,7 +67,10 @@
   "title": "共价抑制剂：BTK反应势垒与磺酰氟反应性",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

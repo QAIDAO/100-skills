@@ -110,7 +110,12 @@
   "title": "MOF 碳捕集：从开放金属位结合能到吸附剂筛选",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "QPE",
+      "VQE",
+      "SQD"
+    ]
   },
-  "version": 2
+  "version": 3
 }

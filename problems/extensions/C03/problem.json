@@ -58,7 +58,11 @@
   "title": "联噻吩二聚体：堆叠与振动如何改变激子迁移",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -58,7 +58,10 @@
   "title": "分子对接：光量子采样加权团搜索",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "振幅估计/采样"
+    ]
   },
-  "version": 2
+  "version": 3
 }

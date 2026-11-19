@@ -57,7 +57,10 @@
   "title": "自由基对自旋化学：磁场方向与化学产率的模型连接",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "热身"
+    "level": "热身",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

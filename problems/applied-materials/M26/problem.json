@@ -8,7 +8,18 @@
   "observable": "S₁–T₁ 能隙 ΔE_ST、跃迁偶极与自旋轨道耦合矩阵元",
   "original_target_status": null,
   "quantum_role": "用 qEOM-VQE、VQD 等多态子空间算法求 S₁ 与 T₁，近期限于前线轨道活性空间；远期用 QPE 扩大活性空间（已有真机演示）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 Q1",
+        "origin": "原文",
+        "url": "https://doi.org/10.1038/s41524-021-00540-6",
+        "value": "Applications of quantum computing for investigations of electronic transitions in phenylsulfonyl-carbazole TADF emitters（2021）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "已有演示只用 HOMO/LUMO 双轨道活性空间（约化后 2 个量子比特）与 STO-3G、双 ζ 基组；实用筛选需要更大活性空间与环境效应",
   "sources": [
     {
@@ -32,7 +43,11 @@
   "title": "OLED 的 TADF 与磷光发光体：单三重态能隙与自旋轨道耦合",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

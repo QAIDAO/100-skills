@@ -2,8 +2,8 @@
 
 # B31 · 细胞色素 c 氧化酶：呼吸链末端的 O₂ 还原与质子泵耦合
 
-> 开放题 · 生物医药 · 生物能量 / 多金属酶 · 题面版本 v1
-> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学
+> 开放题 · 生物医药 · 生物能量 / 多金属酶 · 题面版本 v2
+> 难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / VQE / SQD
 
 ## 题面
 
@@ -17,7 +17,14 @@
 
 ## 基准输入
 
-本题尚未指定基准输入。请在「模型对应」中写明所用结构、参数或数据的来源与哈希；如能找到权威的公开输入，欢迎在 issue 中提出，采纳后写入后续版本。
+原文输入没有公开，也没有可直接运行的替代输入，解法需要自建模型并写明来源与哈希。下表只列出已知的公开材料。「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。
+
+| 项目 | 内容 | 出处 |
+|---|---|---|
+| 参考文献 R1 | O-O bond splitting mechanism in cytochrome oxidase（2000） | [原文](https://pubmed.ncbi.nlm.nih.gov/11001098/) |
+| 参考文献 Q1 | Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers（2022） | [原文](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9499570/) |
+
+**尚未公开或需注意：**本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。
 
 ## 什么算解
 

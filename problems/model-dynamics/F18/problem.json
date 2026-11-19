@@ -6,7 +6,7 @@
   "has_reference": true,
   "id": "F18",
   "observable": "三阶R(t₃,t₂,t₁)、二维谱交叉峰、等待时间依赖、谱扩散",
-  "original_target_status": null,
+  "original_target_status": "incomplete",
   "quantum_role": "量子候选电路实现多次光场作用、环境辅助演化与多时关联；经典端合并路径并生成频率谱。",
   "reference_input": {
     "gaps": "原文二维非线性谱的逐点收敛数据未公开。",
@@ -74,7 +74,10 @@
   "title": "非线性二维光谱：用多时响应区分耦合、记忆与人口转移",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -8,7 +8,24 @@
   "observable": "多激子能谱、俄歇复合速率与寿命（双激子约数十皮秒量级）、电子—空穴关联对速率的贡献",
   "original_target_status": null,
   "quantum_role": "用多态子空间或 QPE 求小量子点模型的多激子态，再用数字哈密顿量模拟估计俄歇耦合与速率（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/1808.10404",
+        "value": "Electron-hole correlations govern Auger recombination in nanostructures（2018）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://eprints.whiterose.ac.uk/75645/",
+        "value": "Pseudopotential theory of Auger processes in CdSe quantum dots（2003）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "数百到数千原子的纳米晶需有效模型或嵌入；可精确处理的是小团簇或截断的多激子子空间",
   "sources": [
     {
@@ -41,7 +58,11 @@
   "title": "量子点多激子与俄歇复合：决定发光与光伏效率的损耗通道",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

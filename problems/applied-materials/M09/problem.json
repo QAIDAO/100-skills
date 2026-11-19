@@ -57,7 +57,10 @@
   "title": "金刚石 IV 族空位中心：筛选可光学操控的强关联缺陷",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子嵌入/混合"
+    ]
   },
-  "version": 1
+  "version": 2
 }

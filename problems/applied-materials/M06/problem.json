@@ -51,7 +51,10 @@
   "title": "磷酸铁锂的电离子占据：量子退火搜索低能充电构型",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子退火/QAOA"
+    ]
   },
-  "version": 2
+  "version": 3
 }

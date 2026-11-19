@@ -58,7 +58,11 @@
   "title": "Li₂O₄ 重排：电池局部反应曲线与跨几何态跟踪",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE",
+      "振幅估计/采样"
+    ]
   },
-  "version": 2
+  "version": 3
 }

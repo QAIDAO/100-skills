@@ -63,7 +63,11 @@
   "title": "凝血酶五配体：DMET/VQE结合能分解",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE",
+      "量子嵌入/混合"
+    ]
   },
-  "version": 2
+  "version": 3
 }

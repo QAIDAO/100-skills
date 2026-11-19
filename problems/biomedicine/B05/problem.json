@@ -58,7 +58,11 @@
   "title": "碳酸酐酶：量子硬件参与真实酶反应能量曲线",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "QPE",
+      "VQE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

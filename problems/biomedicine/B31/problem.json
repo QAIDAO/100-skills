@@ -8,7 +8,24 @@
   "observable": "O–O 断键势垒、中间体自旋态序、质子耦合电子转移的驱动力",
   "original_target_status": null,
   "quantum_role": "对 Fe–Cu 双核活性空间做嵌入，用 QPE/qubitization（远期）或 VQE/SQD（近期）求中间体自旋态能差；长距离电子传输网络仍用经典模型（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11001098/",
+        "value": "O-O bond splitting mechanism in cytochrome oxidase（2000）"
+      },
+      {
+        "label": "参考文献 Q1",
+        "origin": "原文",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9499570/",
+        "value": "Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers（2022）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "Fe 卟啉加 Cu 与配位组氨酸的簇模型；多金属、多自旋态，活性空间与 P450 类模型同量级或更大",
   "sources": [
     {
@@ -41,7 +58,12 @@
   "title": "细胞色素 c 氧化酶：呼吸链末端的 O₂ 还原与质子泵耦合",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "VQE",
+      "SQD"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -58,7 +58,10 @@
   "title": "KCuF₃ 中子散射谱：用量子处理器计算动态结构因子并与实验对照",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -62,7 +62,10 @@
   "title": "Ru–Triphos 催化 CO₂ 制甲醇：把量子资源投向决定机理的驻点",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

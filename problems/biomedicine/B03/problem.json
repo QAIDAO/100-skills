@@ -58,7 +58,10 @@
   "title": "P450nor：直接估计活性中心与环境的静电相互作用",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

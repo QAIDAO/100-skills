@@ -58,7 +58,10 @@
   "title": "药物样分子：选轨基准及能量定义审计",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

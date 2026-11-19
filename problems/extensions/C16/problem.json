@@ -8,7 +8,30 @@
   "observable": "势能面误差（对精确参照）、所需量子标签数、分子动力学稳定性与分布外误差",
   "original_target_status": null,
   "quantum_role": "作为主动学习中可替换的标签求解器，只在模型不确定的构型上调用 VQE 计算能量或力（已有小分子的模拟器演示，尚无真机标签）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 Q1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2406.08554",
+        "value": "Quantum Hardware-Enabled Molecular Dynamics via Transfer Learning（2024）"
+      },
+      {
+        "label": "参考文献 Q2",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2602.02695",
+        "value": "Integration of Variational Quantum Algorithms into Atomistic Simulation Workflows（2026）"
+      },
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/1611.09346",
+        "value": "Active learning of linearly parametrized interatomic potentials（2016）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "已有演示限于 H₂、BeH₂、水单体与二聚体，且均在模拟器上完成；扩展到实际体系受量子力梯度的成本与真机噪声限制",
   "sources": [
     {
@@ -50,7 +73,10 @@
   "title": "用量子精度标签校准机器学习势函数",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

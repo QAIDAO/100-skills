@@ -59,7 +59,10 @@
   "title": "电子—分子碰撞：R矩阵内区谱与等离子体截面接口",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

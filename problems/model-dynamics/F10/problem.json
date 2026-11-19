@@ -85,7 +85,10 @@
   "title": "分子振电子光谱：玻色采样示范与经典可解边界",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "振幅估计/采样"
+    ]
   },
-  "version": 2
+  "version": 3
 }

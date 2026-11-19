@@ -51,7 +51,10 @@
   "title": "光合能量传递：色素网络与环境辅助输运",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "热身"
+    "level": "热身",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

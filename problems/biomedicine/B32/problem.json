@@ -58,7 +58,11 @@
   "title": "血蓝蛋白 Cu₂O₂：双铜氧桥的超交换与杂质模型求解",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "VQE",
+      "量子嵌入/混合"
+    ]
   },
-  "version": 1
+  "version": 2
 }

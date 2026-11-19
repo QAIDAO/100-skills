@@ -73,7 +73,11 @@
   "title": "蛋白—配体嵌入：万原子规模与凝血酶分片",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "SQD",
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -75,7 +75,10 @@
   "title": "富勒烯限域环状臭氧：分子稳定性与容错计算可行性",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "QPE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

@@ -58,11 +58,14 @@
   "track": {
     "background": "量子化学",
     "level": "热身",
+    "methods": [
+      "VQE"
+    ],
     "starter": {
       "path": "starters/B16",
       "reproduces": "H2O 与产物 5 的 CAS(2e,2o) 能量和两比特 VQE 能量",
       "runtime": "笔记本约 40 秒（--all 另需数小时）"
     }
   },
-  "version": 1
+  "version": 2
 }

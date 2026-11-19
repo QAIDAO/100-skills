@@ -64,7 +64,10 @@
   "title": "工程化耗散下的电荷与激子转移：多振动通道的非微扰效应",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 2
+  "version": 3
 }

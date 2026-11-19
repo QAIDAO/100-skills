@@ -64,7 +64,10 @@
   "title": "一二维热传导：离散拉普拉斯的量子线性求解",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "线性求解/QLSA"
+    ]
   },
-  "version": 2
+  "version": 3
 }

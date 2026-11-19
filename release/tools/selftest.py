@@ -148,6 +148,10 @@ def build_cases() -> None:
         data["reference_input"].pop("kind")
         meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         expect("缺 reference_input.kind 被拒绝", build("--check") != 0)
+        data = json.loads(good)
+        data["track"]["methods"] = ["未知方法"]
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        expect("非法 track.methods 被拒绝", build("--check") != 0)
         meta.write_text(good, encoding="utf-8")
 
         bg14 = fake / "problems" / "biomedicine" / "B14" / "BACKGROUND.md"

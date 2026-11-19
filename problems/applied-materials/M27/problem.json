@@ -8,7 +8,24 @@
   "observable": "自陷激子局域化能与发光斯托克斯位移、陷阱态能级、非辐射复合通道",
   "original_target_status": null,
   "quantum_role": "对局域的激子—晶格难核做嵌入，用多态子空间或 QPE 求局域态，必要时把电子与核坐标联合编码（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2607.14025",
+        "value": "The WEST code for large-scale excited-state materials simulations（2026）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2410.20654",
+        "value": "Quantum Interference and Optical Tuning of Self-Trapped Exciton State in Double Halide Perovskite（2024）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "自陷激子需大超胞与晶格弛豫；可交给量子求解的是嵌入后的局域难核",
   "sources": [
     {
@@ -41,7 +58,11 @@
   "title": "卤化物钙钛矿：自陷激子与缺陷的局域化和非辐射通道",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

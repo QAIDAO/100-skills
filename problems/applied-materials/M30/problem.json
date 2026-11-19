@@ -65,7 +65,11 @@
   "title": "钛基聚合催化剂 CGC：轨道分解后的量子资源与总成本",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "VQE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

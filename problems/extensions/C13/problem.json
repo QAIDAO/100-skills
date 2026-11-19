@@ -50,7 +50,10 @@
   "title": "制造柔性作业车间：混合退火排程的可行性",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子退火/QAOA"
+    ]
   },
-  "version": 2
+  "version": 3
 }

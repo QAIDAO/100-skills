@@ -66,7 +66,10 @@
   "title": "NMR 多体回波反演分子几何：把量子信号接回实验结构",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

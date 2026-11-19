@@ -8,7 +8,24 @@
   "observable": "固定电荷/几何定义的断键势能曲线及相对能，不等于水处理效率",
   "original_target_status": null,
   "quantum_role": "HPC优化VQE参数，IonQ Aria执行最终能量测量，配合对称性后选择与阈值缓解",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/html/2311.01242v1",
+        "value": "Pushing the Limits of Quantum Computing for Simulating PFAS Chemistry（2023）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12483100/",
+        "value": "Breaking down per- and polyfluoroalkyl substances (PFAS): tackling multitudes of correlated electrons（2025）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "所核查v1正文CH₃F为11比特、56纠缠门；2025经典iFCI对照扩展至PFOA150电子330轨道",
   "sources": [
     {
@@ -44,7 +61,10 @@
   "title": "PFAS 脱氟：C–F 断裂曲线与治理机理的电子结构接口",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

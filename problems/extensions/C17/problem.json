@@ -8,7 +8,24 @@
   "observable": "候选晶型的相对晶格能与自由能（需约 1 kJ/mol 精度）、零点能与核量子效应修正",
   "original_target_status": null,
   "quantum_role": "对决定排序的局部相互作用做嵌入，用 QPE 或 VQE 提供电子能修正；核量子效应可用热态制备与量子采样（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/1803.07503",
+        "value": "Reliable and Practical Computational Prediction of Molecular Crystal Polymorphs（2018）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11789160/",
+        "value": "The seventh blind test of crystal structure prediction: structure ranking methods（2024）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "晶胞含数十到数百原子；能差只有约 1 kJ/mol，电子与核量子效应的误差都可能翻转排序",
   "sources": [
     {
@@ -41,7 +58,12 @@
   "title": "药物晶型的能量排序：kJ/mol 级能差与核量子效应",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "VQE",
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

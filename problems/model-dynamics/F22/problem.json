@@ -8,7 +8,24 @@
   "observable": "交换常数 J、零场分裂 D、自旋激发谱与非弹性中子散射截面",
   "original_target_status": null,
   "quantum_role": "两条路线：在量子硬件上模拟自旋哈密顿量的动力学关联与中子散射截面（已有真机演示）；用嵌入加 QPE 或 VQE 从电子结构直接求 J 与 D（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 Q1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/1809.07974",
+        "value": "Quantum hardware simulating four-dimensional inelastic neutron scattering（2019）"
+      },
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/1306.4276",
+        "value": "Coupling single molecule magnets to quantum circuits（2013）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "自旋哈密顿量的希尔伯特空间随磁中心数指数增长；从头计算各向异性交换需要多中心多参考活性空间",
   "sources": [
     {
@@ -41,7 +58,12 @@
   "title": "分子磁体：交换耦合、磁各向异性与自旋激发",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "VQE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -56,7 +56,10 @@
   "title": "Pt/Pt–Co 燃料电池催化：氧分子解离的嵌入量子化学",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

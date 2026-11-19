@@ -43,6 +43,4 @@ R48最终Eq15是离散通道，原q=.5导致最大产率偏差.242912169；增�
 
 [原文公开模型](https://arxiv.org/abs/2211.15427)、[正式期刊版本](https://cqdmqd.yale.edu/sites/default/files/2024-03/QuantumSimulationOfTheRadicalPairDynamicsOfTheAvianCompass_0.pdf)与[官方SI](https://doi.org/10.1021/acs.jpclett.2c03617.s001)沿用R48归档。[Watrous原作者讲义](https://cs.uwaterloo.ca/~watrous/TQI-notes/TQI-notes.05.pdf)给出测量/通道表示定理；[Hu–Xia–Kais原论文](https://www.nature.com/articles/s41598-020-60321-x)支持收缩算符酉扩张方法。本案具体连续效应公式、三种读出比较为本轮派生新实验，不是原作者2097门线路复现。
 
-R48印刷A2收缩失败、原步长20个连续精度失败及旧混合核态结果完整保留；新方法通过不修改旧门。QPU、噪声、原生门编译、真实鸟类机制验证均未完成，原应用仍incomplete。报告当前来源、源码、实际输入、全部NPZ、资源与审计以execution/LATEST.json所指manifest为入口；PNG实际目视后才发布，PDF只导出。
-
-总Goal保持active：84任务、64已有量子组件模拟记录、0原应用完成。下一必要候选为F11同公开固定浴H的源态改进与完整双支响应；先核输入和投影/Gram/残差合同，不调整旧失败门或用参考真值选子空间。
+R48印刷A2收缩失败、原步长20个连续精度失败及旧混合核态结果完整保留；新方法通过不修改旧门。QPU、噪声、原生门编译、真实鸟类机制验证均未完成，原应用仍incomplete。

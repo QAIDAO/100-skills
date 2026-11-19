@@ -71,7 +71,10 @@
   "title": "NV⁻ 与 SiC 双空位：可验证的缺陷多重态和光学能级",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "VQE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

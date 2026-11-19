@@ -71,7 +71,10 @@
   "title": "治疗性肽与抗体：序列空间的多目标候选搜索",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子退火/QAOA"
+    ]
   },
-  "version": 1
+  "version": 2
 }

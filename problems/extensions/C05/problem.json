@@ -52,7 +52,11 @@
   "title": "温稠密物质阻止本领：聚变靶材的能量沉积",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE",
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

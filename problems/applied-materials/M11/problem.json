@@ -51,7 +51,11 @@
   "title": "聚变包层 FLiBe：氚结合能与分片误差的严格拆分",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "SQD",
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -24,7 +24,7 @@
 报告逻辑变量、耦合密度、embedding链、调参、CPU预处理和QPU占比；用运行预算之比不能替代可重复的time-to-solution。
 
 ## 下一步
-本阶段已停止新增数值执行；没有对应量子实验，不因总Goal仍active而改道创建替代问题。
+本阶段已停止新增数值执行；没有对应量子实验，也不改道创建替代问题。
 
 ## 来源与可复现证据
 - [原文](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0259101)

@@ -53,7 +53,12 @@
   "title": "SKQD 杂质格林函数：从基态采样子空间扩展到粒子响应",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "SQD",
+      "动力学/模拟",
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

@@ -67,7 +67,10 @@
   "title": "量子辅助 AFQMC：用小量子试探态减少大基组约束偏差",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "振幅估计/采样"
+    ]
   },
-  "version": 1
+  "version": 2
 }

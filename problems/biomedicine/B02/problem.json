@@ -67,7 +67,11 @@
   "title": "P450：药物代谢自旋态与活性空间选择",
   "track": {
     "background": "量子化学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "QPE",
+      "VQE"
+    ]
   },
-  "version": 2
+  "version": 3
 }

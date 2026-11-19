@@ -6,7 +6,7 @@
   "has_reference": true,
   "id": "F02",
   "observable": "κ=∂n/∂μ、低能谱权重、多点自旋电荷关联",
-  "original_target_status": null,
+  "original_target_status": "incomplete",
   "quantum_role": "光晶格费米子模拟，测压缩率与动量相关调制谱。",
   "reference_input": {
     "gaps": "原始图像、位串与赝能隙谱的完整测量数据未公开。",
@@ -52,7 +52,10 @@
   "title": "掺杂 Hubbard 赝能隙：热力学与谱学联合检验",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }

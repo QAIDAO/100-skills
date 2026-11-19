@@ -57,7 +57,10 @@
   "title": "Mg 水界面与 Nb 合金氧化：腐蚀机制的量子工作流成本",
   "track": {
     "background": "量子化学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "QPE"
+    ]
   },
-  "version": 1
+  "version": 2
 }

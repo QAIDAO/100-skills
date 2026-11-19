@@ -55,7 +55,10 @@
   "title": "mRNA 同义密码子：固定蛋白序列的多约束优化",
   "track": {
     "background": "优化与算法",
-    "level": "进阶"
+    "level": "进阶",
+    "methods": [
+      "量子退火/QAOA"
+    ]
   },
-  "version": 1
+  "version": 2
 }

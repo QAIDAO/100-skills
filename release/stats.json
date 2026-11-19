@@ -2,32 +2,28 @@
   "domains": {
     "applied-materials": {
       "original_target_status": {
-        "incomplete": 17,
-        "未记录": 5
+        "incomplete": 22
       },
       "problems": 30,
       "with_reference": 22
     },
     "biomedicine": {
       "original_target_status": {
-        "incomplete": 21,
-        "未记录": 3
+        "incomplete": 24
       },
       "problems": 31,
       "with_reference": 24
     },
     "extensions": {
       "original_target_status": {
-        "incomplete": 12,
-        "未记录": 1
+        "incomplete": 13
       },
       "problems": 16,
       "with_reference": 13
     },
     "model-dynamics": {
       "original_target_status": {
-        "incomplete": 13,
-        "未记录": 4
+        "incomplete": 17
       },
       "problems": 23,
       "with_reference": 17
@@ -37,6 +33,16 @@
     "前沿": 35,
     "热身": 5,
     "进阶": 60
+  },
+  "methods": {
+    "QPE": 25,
+    "SQD": 11,
+    "VQE": 37,
+    "动力学/模拟": 39,
+    "振幅估计/采样": 17,
+    "线性求解/QLSA": 4,
+    "量子嵌入/混合": 5,
+    "量子退火/QAOA": 11
   },
   "total_problems": 100,
   "with_reference": 76

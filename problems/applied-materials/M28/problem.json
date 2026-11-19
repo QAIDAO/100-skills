@@ -8,7 +8,30 @@
   "observable": "T₁ 与 T₂ 相干时间、零场分裂的声子调制、噪声谱",
   "original_target_status": null,
   "quantum_role": "把系统—浴模型编码到量子线路，用量子通道或扩张方法模拟非马尔可夫开放动力学，作为经典簇方法之外的离线求解器（提案）",
-  "reference_input": null,
+  "reference_input": {
+    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "items": [
+      {
+        "label": "参考文献 R1",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2405.18535",
+        "value": "Decoherence of solid-state spin qubits: a computational perspective（2024）"
+      },
+      {
+        "label": "参考文献 R2",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2212.11705",
+        "value": "Spin-phonon decoherence in solid-state paramagnetic defects from first principles（2022）"
+      },
+      {
+        "label": "参考文献 R3",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2402.16960",
+        "value": "Toward high-fidelity quantum information processing and quantum simulation with spin qubits and phonons（2024）"
+      }
+    ],
+    "kind": "self_build"
+  },
   "scale": "核自旋浴可达数百至数千自旋；自旋—声子需全声子谱；量子求解只针对多模浴或强关联的子问题",
   "sources": [
     {
@@ -50,7 +73,10 @@
   "title": "固态缺陷自旋量子比特：自旋—声子耦合与退相干",
   "track": {
     "background": "凝聚态与动力学",
-    "level": "前沿"
+    "level": "前沿",
+    "methods": [
+      "动力学/模拟"
+    ]
   },
-  "version": 1
+  "version": 2
 }
