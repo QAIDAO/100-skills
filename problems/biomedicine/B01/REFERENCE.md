@@ -2,7 +2,7 @@
 
 # B01 原完整Reiher输入与有界量子验证
 
-本轮取得官方保存的完整54e54o哈密顿量，并执行同源派生CAS8e8o的真实量子门数值组件。**量子精度门和缩减模型门均失败；原FeMoco低能自旋与固氮机理目标未完成。** LATEST、共享表、旧冻结成果未修改。
+本轮取得官方保存的完整54e54o哈密顿量，并执行同源派生CAS8e8o的真实量子门数值组件。**量子精度门和缩减模型门均失败；原FeMoco低能自旋与固氮机理目标未完成。** 历史冻结记录保持不变。
 
 ## 原始输入闭包
 
@@ -34,7 +34,7 @@ CAS8独立CSR H有1,768,900非零，三随机向量作用与PySCF最大误差1.1
 
 ## 技术attempt、预算与边界
 
-原协议/源码保留。attempt1为PySCF2.7与NumPy2.5 einsum路径tuple兼容失败；attempt2标准einsum默认未优化导致54⁸AO2MO，诊断后自有PID92643 SIGTERM并确认终止，70.44wall秒成本保留；attempt3恢复原optimize=True并只在进程中替换lib.einsum，原环境未修改。CAS控制首次preflight能量容差不等于本征态残差；attempt4过严PySCF精化未返回converged，未延长；attempt5独立eigsh默认LM选到高自旋、S²门失败；attempt6明确SA才完成目标singlet控制并首次开始量子训练。所有失败驱动、协议amendment和8个作业记录保留；不称与最初冻结源码完全一致。另原108wirecompose草案未执行，full JW修补有独立嵌入验证，未重跑量子优化。
+原协议/源码保留。attempt1为PySCF2.7与NumPy2.5 einsum路径tuple兼容失败；attempt2标准einsum默认未优化导致54⁸AO2MO，诊断后主动发送终止信号并确认停止，70.44wall秒成本保留；attempt3恢复原optimize=True并只在进程中替换lib.einsum，原环境未修改。CAS控制首次preflight能量容差不等于本征态残差；attempt4过严PySCF精化未返回converged，未延长；attempt5独立eigsh默认LM选到高自旋、S²门失败；attempt6明确SA才完成目标singlet控制并首次开始量子训练。所有失败驱动、协议amendment和8个作业记录保留；不称与最初冻结源码完全一致。另原108wirecompose草案未执行，full JW修补有独立嵌入验证，未重跑量子优化。
 
 科学作业均单线程，RLIMIT_CPU硬限，总预算600CPU秒。完整准备实测4.878982CPU、量子+参考4.583456CPU、Qiskit6.239039CPU；原CAS6/8/10控制0.302792CPU在先前preflight，已复用、未重复求解。原量子raw的baseline_CPU_seconds引用这笔历史控制成本，不能再加算一次。失败进程没有最终CPU计数，8个job单CPUwall合计94.642077秒，再保守计互动诊断和终审，**总数值CPU上界约100.445秒**，非声称精确失败CPU。最高RSS未实测，2GiB仅内存设计估计。466次forward模拟加解析梯度有完整经典处理成本，无加速比。finite shots=0，QPU调用=0，无硬件噪声/QPE/制备重叠成功率或容错全成本复现。
 
@@ -42,4 +42,4 @@ CAS8独立CSR H有1,768,900非零，三随机向量作用与PySCF最大误差1.1
 
 本轮可计一个真实来源派生H量子数值组件，不能称54o原应用完成。下一步优先原54o H的高质量同S0多参考经典收敛及来源一致性，再评估直接原H稀疏/selected-support量子路线；CAS8扩迭代不会修复已证明的模型门失败。不要复用无cap声称或追加任意CAS2。
 
-入口：本目录results.json/GOAL.md；证据目录 `tasks/_execution/2026-10-04/bio/b01-followup`；冻结manifest包含源、协议、全部attempt、原始数据、QPY与终审。旧17个受保护文件hash无变化，全部作业终态，无后台计算。LATEST由父级独立验收后决定。
+归档清单包含结果数据与验收协议；证据目录 本地归档目录；冻结manifest包含源、协议、全部attempt、原始数据、QPY与终审。旧17个受保护文件hash无变化，全部作业终态，最终状态经独立复核确认。

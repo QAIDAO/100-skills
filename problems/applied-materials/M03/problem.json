@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "周期DFT/NEB、同空间FCI/CASSCF、扩大空间的DMRG或选定CI",
   "decision": "判断Pt覆盖层和Co环境如何影响局部氧解离，定位值得继续实验的催化构型。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M03",
   "observable": "ΔE解离、ΔE‡、局域磁性及轨道占据",
@@ -50,16 +50,16 @@
   "system": "Pt(111)与Pt包覆Co表面的O₂→2O局部解离步骤",
   "tags": [
     "电催化与燃料电池",
-    "硬件演示",
-    "近期验证"
+    "硬件演示"
   ],
   "title": "Pt/Pt–Co 燃料电池催化：氧分子解离的嵌入量子化学",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE"
+      "VQE",
+      "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

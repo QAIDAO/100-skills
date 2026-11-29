@@ -1,23 +1,50 @@
-"""校验 solutions/ 下的解法提交：结构、类型与证据完整性。不运行任何计算。
+#!/usr/bin/env python3
+"""校验 solutions/ 下的解法提交与 skills/ 下的已沉淀 skill：结构、类型、链接与证据完整性。不运行科学计算。
 
 用法：python3 -I release/tools/check_submissions.py --root <仓库根>
 全部合规时退出码为 0；否则逐条列出错误，退出码为 1。
 
-通过只说明元数据齐全、类型正确、本地代码路径存在；不说明科学结论成立，
+通过只说明元数据齐全、类型正确、相对链接与本地代码路径存在；不说明科学结论成立，
 也不说明已经被独立复现。审核与采纳状态记在各解法的 review.json 里。
 """
 
 from __future__ import annotations
 
-import argparse
-import json
-import math
-import re
 import sys
-from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import re  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 SCHEMA_VERSION = 2
+REVIEW_SCHEMA_VERSION = 1
 SECTIONS = ("## 方法", "## 结果", "## 经典对照", "## 复现", "## 局限")
+REVIEW_SECTIONS = ("## 状态", "## 复现记录", "## 采纳范围")
+SKILL_SECTIONS = ("## 何时使用", "## 输入要求", "## 步骤", "## 验证方法", "## 失败条件", "## 来源解法")
+METHOD_FAMILIES = (
+    "vqe",
+    "qpe",
+    "sqd",
+    "dynamics",
+    "annealing",
+    "amplitude-estimation",
+    "qlsa",
+    "embedding",
+)
+METHOD_MAP = {
+    "QPE": "qpe",
+    "VQE": "vqe",
+    "SQD": "sqd",
+    "动力学/模拟": "dynamics",
+    "量子退火/QAOA": "annealing",
+    "振幅估计/采样": "amplitude-estimation",
+    "线性求解/QLSA": "qlsa",
+    "量子嵌入/混合": "embedding",
+}
 LICENSES = {"Apache-2.0", "MIT", "BSD-3-Clause"}
 CONTRIBUTIONS = {
     "reproduction", "baseline", "method-comparison", "failure-analysis",
@@ -31,11 +58,23 @@ REVIEW_STATUSES = {"unreviewed", "needs_changes", "reviewed", "independently_rep
 REVIEW_KINDS = {"format", "evidence", "reproduction", "scientific"}
 APPLICATION = {"open", "completed"}
 MAX_FILE = 5_000_000
-PLACEHOLDER_RE = re.compile(r"<[^<>\n]{1,60}>")
-DIR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*-[A-Za-z0-9_.-]+$")
+PLACEHOLDER_RE = re.compile(r"<(?![\s0-9+-=])[^<>\n]{1,58}(?<![\s=])>")
+FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)[^)]*\)")
+DIR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.]*-[A-Za-z0-9][A-Za-z0-9_.-]*$")
+SKILL_DIR_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SKIP = {"_template", "README.md", ".DS_Store"}
+
+
+def strip_code(text: str) -> str:
+    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
+
+
+def norm_identity(value: object) -> str:
+    return str(value or "").strip().lstrip("@").lower()
 
 
 def known_problems(root: Path) -> set[str]:
@@ -73,6 +112,43 @@ def typed_value(value: object) -> bool:
     if isinstance(value, list):
         return bool(value) and all(typed_value(v) for v in value)
     return False
+
+
+def check_md_links(path: Path, root: Path) -> list[str]:
+    """校验 Markdown 文件中（代码块与行内反引号之外）的相对链接指向仓库内真实存在的文件或目录。"""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    root_resolved = root.resolve()
+    errors: list[str] = []
+    for target in LINK_RE.findall(strip_code(text)):
+        if re.match(r"^(https?:|mailto:|#)", target):
+            continue
+        clean = target.partition("#")[0]
+        if not clean:
+            continue
+        resolved = (path.parent / clean).resolve()
+        if (resolved != root_resolved and root_resolved not in resolved.parents) or not resolved.exists():
+            errors.append(f"{path.name} 中相对链接 {target} 指向的文件不存在")
+    return errors
+
+
+def check_sections(text: str, required_sections: tuple[str, ...], doc_name: str) -> list[str]:
+    """检查必需二级标题存在且各节正文非空。"""
+    clean = FENCE_RE.sub("```\ncode\n```", text)
+    headings = list(re.finditer(r"^(#{1,2})\s+(.+?)\s*$", clean, re.MULTILINE))
+    section_bodies: dict[str, str] = {}
+    for idx, match in enumerate(headings):
+        full_heading = f"{match.group(1)} {match.group(2)}"
+        start = match.end()
+        end = headings[idx + 1].start() if idx + 1 < len(headings) else len(clean)
+        section_bodies[full_heading] = clean[start:end].strip()
+    missing = [s for s in required_sections if s not in section_bodies]
+    errors: list[str] = []
+    if missing:
+        errors.append(f"{doc_name} 缺少章节 {missing}")
+    empty = [s for s in required_sections if s in section_bodies and not section_bodies[s]]
+    if empty:
+        errors.append(f"{doc_name} 章节内容不能为空：{empty}")
+    return errors
 
 
 def check_values(items: object, field: str, label_key: str, need_unit: bool) -> tuple[list[str], int]:
@@ -161,6 +237,8 @@ def check_json(data: object, problem_dir: str, problems: set[str], root: Path | 
     method = data.get("method")
     if not isinstance(method, dict) or not all(non_empty_str(method.get(k)) for k in ("family", "quantum_component")):
         errors.append("method 须包含非空的 family 与 quantum_component")
+    elif method.get("family") not in METHOD_FAMILIES:
+        errors.append(f"method.family 须为受控词表 {list(METHOD_FAMILIES)} 之一（当前为 {method.get('family')!r}）")
 
     numeric_needed = kind not in NON_NUMERIC
     results = data.get("results")
@@ -176,7 +254,7 @@ def check_json(data: object, problem_dir: str, problems: set[str], root: Path | 
     if not isinstance(baseline, list) or (numeric_needed and not baseline):
         errors.append("baseline_comparison 必须是列表；除 input-curation、literature 外不能为空")
     else:
-        errors += check_values(baseline, "baseline_comparison", "method", need_unit=False)[0]
+        errors += check_values(baseline, "baseline_comparison", "method", need_unit=True)[0]
 
     repro = data.get("reproducibility")
     if not isinstance(repro, dict):
@@ -210,11 +288,13 @@ def check_json(data: object, problem_dir: str, problems: set[str], root: Path | 
     return errors
 
 
-def check_review(data: object, authors: list[str]) -> list[str]:
+def check_review(data: object, authors: list[str], review_md: str | None = None) -> list[str]:
     """review.json 由审核者写。复现/采纳状态必须能追溯到非作者的复现记录。"""
     if not isinstance(data, dict):
         return ["review.json 顶层必须是对象"]
     errors = []
+    if data.get("schema_version") != REVIEW_SCHEMA_VERSION:
+        errors.append(f"review.json schema_version 须为 {REVIEW_SCHEMA_VERSION}")
     status = data.get("status")
     if status not in REVIEW_STATUSES:
         errors.append(f"review.json status 须为 {sorted(REVIEW_STATUSES)} 之一")
@@ -228,6 +308,7 @@ def check_review(data: object, authors: list[str]) -> list[str]:
         reviews = []
     if status != "unreviewed" and not reviews:
         errors.append(f"status={status} 须至少有一条 reviews 记录")
+    author_norms = {norm_identity(a) for a in authors if non_empty_str(a)}
     reproduced = False
     for i, r in enumerate(reviews):
         where = f"reviews[{i}]"
@@ -248,13 +329,19 @@ def check_review(data: object, authors: list[str]) -> list[str]:
         )
         if not ok_rows:
             errors.append(f"{where}.results 每项须包含 observable、tolerance 与布尔值 within_tolerance")
-        elif r["reviewer"] not in authors and all(x["within_tolerance"] for x in rows):
+        elif norm_identity(r["reviewer"]) not in author_norms and all(x["within_tolerance"] for x in rows):
             reproduced = True
     if status in {"independently_reproduced", "accepted"} and not reproduced:
         errors.append(f"status={status} 须有一条非作者、全部结果在容差内的 reproduction 记录")
     claims = data.get("accepted_claims")
     if status == "accepted" and (not isinstance(claims, list) or not claims or not all(non_empty_str(c) for c in claims)):
         errors.append("status=accepted 须在 accepted_claims 写明采纳的具体命题")
+    if any(PLACEHOLDER_RE.search(s) for s in strings(data)):
+        errors.append("review.json 中仍有 <...> 占位符")
+    if status and status != "unreviewed" and review_md is not None:
+        errors += check_sections(review_md, REVIEW_SECTIONS, "REVIEW.md")
+        if PLACEHOLDER_RE.search(strip_code(review_md)):
+            errors.append("REVIEW.md 中仍有 <...> 占位符")
     return errors
 
 
@@ -270,11 +357,10 @@ def check_solution(path: Path, problems: set[str], root: Path) -> list[str]:
         errors.append("缺少 SOLUTION.md")
     else:
         text = md.read_text(encoding="utf-8", errors="replace")
-        missing = [s for s in SECTIONS if s not in text]
-        if missing:
-            errors.append(f"SOLUTION.md 缺少章节 {missing}")
-        if PLACEHOLDER_RE.search(text):
+        errors += check_sections(text, SECTIONS, "SOLUTION.md")
+        if PLACEHOLDER_RE.search(strip_code(text)):
             errors.append("SOLUTION.md 中仍有 <...> 占位符")
+        errors += check_md_links(md, root)
     meta = path / "solution.json"
     if not meta.is_file():
         errors.append("缺少 solution.json")
@@ -288,13 +374,147 @@ def check_solution(path: Path, problems: set[str], root: Path) -> list[str]:
             review = path / "review.json"
             if review.is_file():
                 authors = data.get("authors") if isinstance(data, dict) and isinstance(data.get("authors"), list) else []
+                review_md_path = path / "REVIEW.md"
+                review_md_text = None
+                if not review_md_path.is_file():
+                    errors.append("有 review.json 时须附 REVIEW.md（人读的审核记录）")
+                else:
+                    review_md_text = review_md_path.read_text(encoding="utf-8", errors="replace")
+                    errors += check_md_links(review_md_path, root)
                 try:
-                    errors += check_review(json.loads(review.read_text(encoding="utf-8")), authors)
+                    errors += check_review(json.loads(review.read_text(encoding="utf-8")), authors, review_md_text)
                 except json.JSONDecodeError as exc:
                     errors.append(f"review.json 不是合法 JSON：{exc}")
-                if not (path / "REVIEW.md").is_file():
-                    errors.append("有 review.json 时须附 REVIEW.md（人读的审核记录）")
     return errors
+
+
+def _parse_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
+    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n?(.*)$", text, re.DOTALL)
+    if not match:
+        return None, text
+    fm: dict[str, str] = {}
+    for line in match.group(1).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        val = v.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        fm[k.strip()] = val
+    return fm, match.group(2)
+
+
+def _extract_section(text: str, heading: str) -> str:
+    clean = FENCE_RE.sub("", text)
+    pattern = re.compile(rf"^{re.escape(heading)}\s*$", re.MULTILINE)
+    m = pattern.search(clean)
+    if not m:
+        return ""
+    rest = clean[m.end():]
+    nxt = re.search(r"^#{1,2}\s+", rest, re.MULTILINE)
+    return rest[: nxt.start()].strip() if nxt else rest.strip()
+
+
+def check_skill_dir(skill_dir: Path, root: Path, problems: set[str]) -> list[str]:
+    errors: list[str] = []
+    if not SKILL_DIR_RE.match(skill_dir.name):
+        errors.append("skill 目录名须使用小写字母、数字和连字符（如 vqe-shot-allocation）")
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.is_file():
+        return [*errors, "缺少 SKILL.md"]
+    raw = skill_md.read_text(encoding="utf-8", errors="replace")
+    fm, body = _parse_frontmatter(raw)
+    if fm is None:
+        errors.append("SKILL.md 顶部须包含 YAML frontmatter（--- ... ---）")
+    else:
+        if not non_empty_str(fm.get("name")):
+            errors.append("frontmatter 缺少非空 name")
+        elif fm["name"] != skill_dir.name:
+            errors.append(f"frontmatter name（{fm['name']!r}）须与目录名 {skill_dir.name!r} 一致")
+        if not non_empty_str(fm.get("description")):
+            errors.append("frontmatter 缺少非空 description")
+    if PLACEHOLDER_RE.search(strip_code(raw)):
+        errors.append("SKILL.md 中仍有 <...> 占位符")
+    errors += check_sections(body, SKILL_SECTIONS, "SKILL.md")
+    errors += check_md_links(skill_md, root)
+
+    src_section = _extract_section(body, "## 来源解法")
+    solutions_root = (root / "solutions").resolve()
+    linked_sols: list[Path] = []
+    for target in LINK_RE.findall(strip_code(src_section)):
+        if re.match(r"^(https?:|mailto:|#)", target):
+            continue
+        clean = target.partition("#")[0]
+        if not clean:
+            continue
+        resolved = (skill_md.parent / clean).resolve()
+        try:
+            rel_parts = resolved.relative_to(solutions_root).parts
+        except ValueError:
+            continue
+        if len(rel_parts) >= 2 and rel_parts[0] not in SKIP and rel_parts[1] not in SKIP:
+            sol_dir = solutions_root / rel_parts[0] / rel_parts[1]
+            if sol_dir not in linked_sols:
+                linked_sols.append(sol_dir)
+
+    if len(linked_sols) < 2:
+        errors.append("「## 来源解法」须链接至少 2 份独立解法（solutions/<题号>/<解法目录>/...）")
+        return errors
+
+    families: list[str] = []
+    source_problems: list[str] = []
+    input_fingerprints: set[tuple[str, ...]] = set()
+    for sol_dir in linked_sols:
+        rel_label = f"{sol_dir.parent.name}/{sol_dir.name}"
+        if not sol_dir.is_dir():
+            errors.append(f"来源解法 solutions/{rel_label} 不存在")
+            continue
+        sol_errors = check_solution(sol_dir, problems, root)
+        if sol_errors:
+            errors.append(f"来源解法 solutions/{rel_label} 本身未通过合规检查：{sol_errors[0]}")
+            continue
+        sol_data = json.loads((sol_dir / "solution.json").read_text(encoding="utf-8"))
+        review_path = sol_dir / "review.json"
+        if not review_path.is_file():
+            errors.append(f"来源解法 solutions/{rel_label} 缺少 review.json，尚未 accepted")
+            continue
+        review_data = json.loads(review_path.read_text(encoding="utf-8"))
+        if review_data.get("status") != "accepted":
+            errors.append(f"来源解法 solutions/{rel_label} 的审核状态须为 accepted（当前为 {review_data.get('status')!r}）")
+        fam = (sol_data.get("method") or {}).get("family", "")
+        families.append(fam)
+        source_problems.append(sol_data.get("problem", ""))
+        inps = (sol_data.get("reproducibility") or {}).get("inputs") or []
+        fp = tuple(sorted(str(i.get("sha256") or i.get("git_commit") or i.get("name", "")) for i in inps if isinstance(i, dict)))
+        input_fingerprints.add(fp)
+
+    if families and len(set(families)) > 1:
+        errors.append(f"来源解法须属于同一 method.family（当前混用了 {sorted(set(families))}）")
+    if len(source_problems) >= 2 and len(set(source_problems)) < 2 and len(input_fingerprints) < 2:
+        errors.append("来源解法须覆盖至少 2 道题，或同一道题上至少 2 组互相独立的输入")
+    return errors
+
+
+def check_skills(root: Path) -> tuple[dict[str, list[str]], int]:
+    """校验 skills/ 下所有正式 skill（排除 _template 与 README.md）。返回（错误字典, 检查的 skill 数量）。"""
+    skills_dir = root / "skills"
+    report: dict[str, list[str]] = {}
+    count = 0
+    if not skills_dir.is_dir():
+        return report, 0
+    problems = known_problems(root)
+    for entry in sorted(skills_dir.iterdir()):
+        if entry.name in SKIP:
+            continue
+        if not entry.is_dir():
+            report[entry.name] = ["skills/ 下除 README.md 外只能放 <skill-name>/ 目录"]
+            continue
+        count += 1
+        errors = check_skill_dir(entry, root, problems)
+        if errors:
+            report[entry.name] = errors
+    return report, count
 
 
 def main() -> int:
@@ -325,13 +545,19 @@ def main() -> int:
                 errors = check_solution(entry, problems, root)
                 if errors:
                     report[key] = errors
+
+    skill_report, skill_count = check_skills(root)
     for key, errors in report.items():
         for error in errors:
             print(f"solutions/{key}: {error}")
-    if report:
-        print(f"\n{len(report)} 处不合规，共检查 {count} 份解法。")
+    for key, errors in skill_report.items():
+        for error in errors:
+            print(f"skills/{key}: {error}")
+    total_bad = len(report) + len(skill_report)
+    if total_bad:
+        print(f"\n{total_bad} 处不合规，共检查 {count} 份解法、{skill_count} 个 skill。")
         return 1
-    print(f"全部合规，共检查 {count} 份解法。")
+    print(f"全部合规，共检查 {count} 份解法、{skill_count} 个 skill。")
     return 0
 
 

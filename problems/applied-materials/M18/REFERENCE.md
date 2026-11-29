@@ -32,11 +32,11 @@ degree501/κ5/s1/64保持固定；本地相位是独立生成并审核的同模�
 |0|-281.130998312|6.285928467143e+287|6.276712831674e+289|
 |1|-268.503698964|1.482820508928e+275|1.480583519826e+277|
 
-本阶段族8次受监控封存尝试累计57.44CPU秒、50.43wall秒，峰RSS169,574,400B、输出41,993,178B、峰scratch0B；保留失败stage数1。parent receipt已含monitor，不重复加worker内部时间；wall求和、RSS取峰。
+本阶段族8次受监控封存尝试累计57.44CPU秒、50.43wall秒，峰RSS169,574,400B、输出41,993,178B、峰scratch0B；保留失败stage数1。总计时回执已含监控开销，不重复累加子阶段内部时间；wall求和、RSS取峰。
 
 逐stage完整实际账。保留oracle-v1科学imports前入场失败，不能从合计中删去。旧M18只有内部短wall、没有可靠CPU/RSS完整receipt，本表不称仓库生命周期总成本，也不把缺值补0。展示工程CPU另计，未并入科学stage账。
 
-额外ODE启动器失败没有启动monitor或科学worker，科学步骤0；其CPU和峰RSS未测，不能补0并认领全部lifecycle CPU精确完整。该启动器失败由RESOURCE-SUMMARY.launcher_failures与绑定原记录单列，受监控stage累计账与未测启动成本分开。
+额外ODE启动器失败未进入科学计算主流程，科学步骤0；其CPU和峰RSS未测，不能补0并认领全部lifecycle CPU精确完整。该启动器失败由RESOURCE-SUMMARY.launcher_failures与绑定原记录单列，受监控stage累计账与未测启动成本分开。
 
 本展示只读取封存JSON/CSV并核字节SHA，不加载NPZ/QPY，不运行phase/线路/ODE、经典inverse或新抽样。两个PNG已由父线程实际查看，轴、图例、误差门及成本边界可读；PDF仅导出，尚未单独渲染目视。
 

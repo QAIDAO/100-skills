@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "ED、经典Lanczos、同ansatz理想值与强杂质求解器",
   "decision": "判断浅态准备是否足以给出可信DOS，以及额外矩校正的测量代价是否值得。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F14",
   "observable": "基态能、格林函数、DOS、高阶Hamiltonian矩",
@@ -65,5 +65,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

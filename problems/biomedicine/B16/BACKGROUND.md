@@ -16,9 +16,6 @@
 [机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
 <!-- VISUALS:END -->
 
-> 更新：2026-10-04｜近期验证｜证据：硬件演示
-> 本文为文献研究与试点建议；未执行计算复现、硬件实验或生物实验。优先级是编辑判断。
-
 **核心发现：** β-lapachone前药活化被缩减到2电子2轨道并用2比特演示，药理实验来自先前独立研究。
 
 | 维度 | 内容 |
@@ -63,10 +60,3 @@
 - **[R2]** [A Carbon-Carbon Bond Cleavage-Based Prodrug Activation Strategy Applied to β-Lapachone for Cancer-Specific Targeting](https://onlinelibrary.wiley.com/doi/10.1002/anie.202210001)，2022，期刊论文。访问：`search_excerpt`。支持：ROS响应触发、C–C释放β-lapachone与独立药理实验。
 
 `full_text`表示已访问正文并阅读相关段落，不代表补充材料已全部审计；`search_excerpt`表示仅取得原始出版方/作者来源的检索文本，不能当作全文验证。
-
-## 本地资料追溯
-
-- 量子计算在材料计算与药物研发中的具体案例库.html: 原B06
-- 量子计算问题库_飞书多维表格导入版.xlsx: 问题库原B12 共价药物形成/解离的化学势垒；原B18 溶剂化困难能量差
-
-资料中的原编号与本库案例编号属于不同命名空间，按题名及上述映射追溯。

@@ -69,8 +69,9 @@
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE"
+      "VQE",
+      "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

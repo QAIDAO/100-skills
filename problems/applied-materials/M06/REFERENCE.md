@@ -35,24 +35,24 @@ summary.csv直接复制保存计划字段；profile-summary.csv保存实际tile 
 
 ## 强经典参考、旧负结果与全部已测费用
 
-原完整经典算法已经穷尽两cell×N4/N8/N12六扇区**344523400**配置并审查**1006**历史批次。因旧全进程CPU/RSS无法恢复，父级事前批准一次必要同范围成本复测例外：原算法/原128行块/原输入，新out写入；39项检查通过；4份结果JSON除wall_seconds外逐值一致，旧结果未覆写，不算新的最优发现。新受监控完整成本见baseline seal和独立成本核。旧约20.72s枚举/历史审核与5.29s整数审计只是历史wall，旧CPU/peakRSS仍unknown，不能被新147636224bytes追认。
+原完整经典算法已经穷尽两cell×N4/N8/N12六扇区**344523400**配置并审查**1006**历史批次。因旧全进程CPU/RSS无法恢复，事前批准一次必要同范围成本复测例外：原算法/原128行块/原输入，新out写入；39项检查通过；4份结果JSON除wall_seconds外逐值一致，旧结果未覆写，不算新的最优发现。新受监控完整成本见baseline seal和独立成本核。旧约20.72s枚举/历史审核与5.29s整数审计只是历史wall，旧CPU/peakRSS仍unknown，不能被新147636224bytes追认。
 
 六扇区原能量与旧完整经典报告保持原样；独立逐行最优证书证明ground energy/简并，next-distinct gap仅为旧producer报告值，未冒称本轮独立第一激发证明。1×2×2 N8 periodic restriction损失**26.03meV/FU**仍成立。旧8q量子22.8125% versus SA43.75%（matched1280读出）与粗步长失败保持历史，是受限36态比较，**不是本原32N8的算法性能对照**。见原8q结果。
 
 作者历史2444500 reads×100μs=244.45s只是配置的anneal-duration乘积，不是实测QPU access/生命周期/paid费用；embedding、programming、readout、校准与完整费用未存，保持unknown。软约束样本的feasible-conditional成功率不能等同守sector全部读出的成功率。本轮hardware0不表示作者历史hardware0。
 
-|stage|worker completed|CPU s|wall s|peakRSS bytes|retained output bytes|
+|stage|stage completed|CPU s|wall s|peakRSS bytes|retained output bytes|
 |---|---|---:|---:|---:|---:|
 |baseline-cost|True|18.15|15.83|147636224|1101163|
 |cost-audit|True|9.29|8.41|148406272|330180|
 |cost-qualification|True|33.49|28.76|287571968|22158539|
 
-全部封存attempt合CPU **60.93s**、累计stage wall **53.0s**、peakRSS **287571968bytes**、output **23589882bytes**、scratch **0bytes**。失败attempt若有同样保留；worker+monitor已在receipt合计，内部phase计时不再次相加。wall和不是端到端历时，RSS取max。资源汇总/review与stage CSV均绑定；构包/审阅等完整工程生命周期没有监控，不填0。
+全部封存attempt合CPU **60.93s**、累计stage wall **53.0s**、peakRSS **287571968bytes**、output **23589882bytes**、scratch **0bytes**。失败attempt若有同样保留；计算与监控进程已在receipt合计，内部phase计时不再次相加。wall和不是端到端历时，RSS取max。资源汇总/review与stage CSV均绑定；构包/审阅等完整工程生命周期没有监控，不填0。
 
 静态准入的旧身份拒绝记录保留，是授权metadata编辑并发读取旧expectedhash，v2正式准入后才启动；不是生产科学失败或额外科学run。监控receipt通用new_quantum_results=0不是科学计数，实际component类别以生产进度为准。
 
 ## 关闭范围与复建
 
-本固定路线收束为资源准入停止，算法full32科学门未执行；原8q负例和完整32经典强参考不变。只有最终独立case delivery通过后，才建议R6由not_verified补为**本原32候选当前成本/误差及停止证据proven_scoped**；R1–R5/R7/R8原scoped边界保留，不把R4升级成完整32搜索成功。原应用incomplete、总84 Goal active、原有64量子任务计数不递增。本builder不晋升全局/LATEST。
+本固定路线收束为资源准入停止，算法full32科学门未执行；原8q负例和完整32经典强参考不变。只有最终独立case delivery通过后，才建议R6由not_verified补为**本原32候选当前成本/误差及停止证据proven_scoped**；R1–R5/R7/R8原scoped边界保留，不把R4升级成完整32搜索成功。原应用incomplete、总84 Goal active、原有64量子任务计数不递增。本轮结论仅限当前受控范围。
 
-GOAL、机器结果、证据SHA、原命令与版本。live LATEST/EXECUTION-STATUS不绑定，输入时指针原字节另存LATEST-at-intake.json。本路线停止后不自动改dtype/MPS/N4追成功，新的完整32方案需另冻精度、成本和停止条件。
+GOAL、机器结果、证据SHA、原命令与版本。动态运行状态指针不纳入静态哈希清单。本路线停止后不自动改dtype/MPS/N4追成功，新的完整32方案需另冻精度、成本和停止条件。

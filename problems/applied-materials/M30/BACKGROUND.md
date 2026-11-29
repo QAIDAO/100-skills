@@ -1,11 +1,10 @@
 # M30 · 钛基聚合催化剂 CGC：轨道分解后的量子资源与总成本
 
 > 已找到具体聚合催化剂的量子资源研究，但没有据此补写不存在的反应能垒结果。
-> 证据类别：资源估算；编研日期：2026-10-04。以下试点为建议，本轮未执行计算。
 
 ## 研发决策与原问题
 
-原工作表 DOC-M14 关注聚合或解聚中的起始、链转移、断键和终止能垒。要给催化剂排序，最终需要这些步骤的能差以及环境修正。本案提供的是更早一层的证据：一个明确工业催化对象，是否能通过分解形成可承受的量子电子结构子任务。它让原来的空白有了可追溯入口，但仍不足以把 DOC-M14 标为催化局部步骤已经完成。
+工业聚合与解聚催化机理研究关注链起始、链转移、断键与终止能垒。要给催化剂排序，最终需要这些步骤的能差以及环境修正。本案提供的是更早一层的证据：一个明确工业催化对象，是否能通过分解形成可承受的量子电子结构子任务。它为工业聚合催化剂提供了可追溯的量子资源分析入口，但尚未覆盖催化循环各基元步骤的反应能垒。
 
 与已有 M18 活性共聚动力学 的分工不同，M18把已给定的速率放入反应网络；本案考虑电子结构求解的资源。两者之间缺少的正是经过验证的化学能垒、速率理论与参数传递。拼接两个算法不能自动闭合这条链。
 
@@ -27,7 +26,7 @@ Verma等研究钛基受限几何配合物CGC。MI-FNO先分解占据空间，再
 
 资源报告至少列出最大与分布意义下的增量宽度、增量数量、每项精度、线路深度、测量次数、优化失败重启、经典积分变换与组合时间。若采用容错求解，还要另列逻辑门和纠错开销。并行可缩短墙钟，但不会免除总量子调用与经典调度成本。
 
-## 可执行验证步骤与停止条件（建议，未运行）
+## 可执行验证步骤与停止条件
 
 1. 获取并许可使用CGC坐标、基组、电子数和轨道构建参数；先重建作者固定结构的轨道空间计数。
 2. 选择一个明确局部化学步骤，取得独立确认的反应物和过渡态。记录溶剂、配体、温度与电荷条件，避免比较不同物种的绝对能。
@@ -43,5 +42,5 @@ Verma等研究钛基受限几何配合物CGC。MI-FNO先分解占据空间，再
 
 ## 原始来源与访问边界
 
-- [R1] [Scaling Up Electronic Structure Calculations on Quantum Computers: The Frozen Natural Orbital Based Method of Increments — 作者2021 PDF](https://1qbit.com/wp-content/uploads/2021/04/1QBit-Research-Paper.-Scaling-Up-Electronic-Structure-Calculations-on-Quantum-Computers-The-Frozen-Natural-Orbital-Based-Method-of-Increments.pdf)。读取正文，重点核对第19–21页的资源口径；未执行论文计算。
+- [R1] [Scaling Up Electronic Structure Calculations on Quantum Computers: The Frozen Natural Orbital Based Method of Increments — 作者2021 PDF](https://1qbit.com/wp-content/uploads/2021/04/1QBit-Research-Paper.-Scaling-Up-Electronic-Structure-Calculations-on-Quantum-Computers-The-Frozen-Natural-Orbital-Based-Method-of-Increments.pdf)。读取正文，重点核对第19–21页的资源口径。
 - [R2] [同一研究 arXiv:2002.07901v2](https://arxiv.org/abs/2002.07901v2)。读取摘要/版本元数据；关联期刊DOI为10.1063/5.0054647。直接DOI页面本轮未打开成功，未把它标为全文来源。

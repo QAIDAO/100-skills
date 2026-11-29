@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "稀疏矩阵指数、解析活性聚合、kMC/Gillespie、矩方法和转移矩阵",
   "decision": "比较给定反应性比和进料条件下聚合物更接近随机还是嵌段序列。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M18",
   "observable": "链长分布、指定序列/嵌段事件概率、分子量矩",
@@ -61,7 +61,6 @@
   "subdomain": "聚合物与反应动力学",
   "system": "单单体活性聚合与二单体配位共聚的序列分辨速率模型",
   "tags": [
-    "第二轮扩展",
     "聚合物",
     "非幺正动力学",
     "block encoding"
@@ -75,5 +74,5 @@
       "线性求解/QLSA"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -52,4 +52,4 @@ GitHub原arXiv编号repo检索0项；Zenodo正式DOI检索0项；Riverlane公开
 
 ## 交付与复核
 
-GOAL.md保留原五驻点目标；results.json、summary.json、版本对照、来源审计与hash清单已归档。qmmm-evidence-audit的选择文件inventory冻结8件实际源文件；通过verify-against只表示哈希/文件身份一致，不表示科学闭包。旧case、execution/LATEST与旧成果全部保护hash不变，共享索引未改。
+协议保留原五驻点目标；results.json、summary.json、版本对照、来源审计与hash清单已归档。qmmm-evidence-audit的选择文件inventory冻结8件实际源文件；通过verify-against只表示哈希/文件身份一致，不表示科学闭包。历史成果文件哈希均保持不变。

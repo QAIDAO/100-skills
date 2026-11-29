@@ -43,11 +43,11 @@ Dyson为保存的CI波函数在共享正交MO中的经典后处理，未在量�
 
 ## 验证、资源与复现
 
-来源父级155项检查通过；独立full256 H误差3.33e−15 Ha，PySCF扇区误差≤6.67e−16 Ha，FCIDUMP/MO/各态及属性已读回复核。Qiskit/独立expm误差≤2.49e−16。化学CPU6.48s、wall7.30s、峰值262MB；量子及经典控制合并阶段post-import CPU0.7144s、job wall2.21s、峰值389MB。量子全过程CPU未记录，不用wall代替。
+独立155项检查通过；独立full256 H误差3.33e−15 Ha，PySCF扇区误差≤6.67e−16 Ha，FCIDUMP/MO/各态及属性已读回复核。Qiskit/独立expm误差≤2.49e−16。化学CPU6.48s、wall7.30s、峰值262MB；量子及经典控制合并阶段post-import CPU0.7144s、job wall2.21s、峰值389MB。量子全过程CPU未记录，不用wall代替。
 
 属性协议文件02:20:13Z写入，量子作业02:21:13Z开始；hash登记02:21:45Z晚于结果02:21:15Z。首次属性脚本因登记flag失败，尚未计算属性；原版与失败记录保留。仅修正时间核对方式，科学阈值未改。这里是本地文件和工具记录，不是独立签名预登记。
 
-输入/运行入口：`tasks/_execution/2026-10-04/materials/m12-derived-cas-v1/run_chemistry.py`、`tasks/_execution/2026-10-04/materials/m12-derived-quantum-v1/run_quantum.py --input tasks/_execution/2026-10-04/materials/m12-derived-cas-v1/hamiltonian.npz`。已有terminal输出，正常审阅无需重跑。验证入口：`tasks/_execution/2026-10-04/materials/m12-derived-independent`、`tasks/_execution/2026-10-04/validation/derive_m12_attachment.py`。所有依赖于现有PySCF2.12.1/Qiskit1.4.5环境，不执行下载的作者代码。
+输入/运行入口：`run_chemistry.py`、`run_quantum.py --input hamiltonian.npz`。已有terminal输出，正常审阅无需重跑。验证入口：`m12-derived-independent`、`derive_m12_attachment.py`。所有依赖于现有PySCF2.12.1/Qiskit1.4.5环境，不执行下载的作者代码。
 
 图表：m12-derived-evidence.png。全文对应源文件与hash在manifest.json。旧public-geometry-input-v2保持不变。
 

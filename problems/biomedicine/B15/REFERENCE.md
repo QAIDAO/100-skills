@@ -50,6 +50,6 @@ SparsePauliOp.from_operator显式atol1e−12、rtol0，并独立完整矩阵读�
 
 results.json具有统一id/status/target_status/experiment_kind/metrics/limitations，status为original_coordinate_derived_quantum_executed_budget_and_solver_gates_failed，target_status=incomplete。all_completed_same_H_source_and_native_checks_pass=true；all_original_driver_checks_pass=false、all_requested_components_complete=false、all_frozen_solver_accuracy_gates_pass=false并列，不混淆组件与原目标。
 
-campaign：tasks/_execution/2026-10-04/bio/b05-b15-followup；原11组件的integrals.npz/dense-H.npy/native-state.npy/result.json可供外部独立审查。validation/delivery-independent-audit.json不导入执行driver，逐项标明独立方法、旧42文件hash和成本。初始预检失败、原协议历史、终态失败与原优化失败均保留。manifest封存campaign与本revision，LATEST/shared留给父级。
+campaign：本地归档目录；原11组件的integrals.npz/dense-H.npy/native-state.npy/result.json可供外部独立审查。validation/delivery-independent-audit.json不导入执行driver，逐项标明独立方法、旧42文件hash和成本。初始预检失败、原协议历史、终态失败与原优化失败均保留。manifest封存campaign与本revision，历史归档清单已独立封存。
 
 下一科学最小输入：作者原每环境、每片段数值h1/ERI/ecore及粒子数/spin/orbital ordering/三片段能量定义，或可完全复建的bath/投影器与收敛embedding参数。只补最后3dhk原ESP可完成派生五配对，但不关闭原DMET目标；本轮明确不续跑。

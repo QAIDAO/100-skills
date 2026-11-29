@@ -2,7 +2,7 @@
 
 ## 从原条目落实到具体对象
 
-X14不能只列HHL或微分方程算法。本案选热传导温度场：离散后明确得到拉普拉斯矩阵与边界项，目标可以是整体温度分布或区域平均温度。这是材料工程中常见的经典连续介质模型，不是电子热输运的量子多体模拟；两种物理层级必须分开。
+针对偏微分方程离散后的量子线性求解问题，本案选取具体的一维与二维热传导温度场：离散后明确得到拉普拉斯矩阵与边界项，目标可以是整体温度分布或区域平均温度。这是材料工程中常见的经典连续介质模型，不是电子热输运的量子多体模拟；两种物理层级必须分开。
 
 ## 来源与已完成证据
 
@@ -33,5 +33,3 @@ X14不能只列HHL或微分方程算法。本案选热传导温度场：离散�
 - [R1] [Application of a variational hybrid quantum-classical algorithm to heat conduction equation](https://arxiv.org/abs/2207.14630)（2022；abstract）。支持：VQLS、有限差分拉普拉斯、一维二维状态向量概念验证与启发式尺度分析
 - [R2] [Quantum vs. classical algorithms for solving the heat equation](https://arxiv.org/abs/2004.06516)（2020；abstract）。支持：同一热方程下量子与经典复杂度比较的原始理论研究；用于设计比较口径
 - [R3] [A quantum algorithm for heat conduction with symmetrization](https://pubmed.ncbi.nlm.nih.gov/36858840/)（2023；abstract）。支持：另一独立算法的核自旋一维热传导实验；仅作旁证，不并入VQLS实机成果
-
-更新：2026-10-04。本轮为文献核验与验证方案设计，未执行论文数值复现。

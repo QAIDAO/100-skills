@@ -9,15 +9,12 @@
 
 ![B02 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 容错QPE与SCDF；近期VQE用于选轨和硬件误差研究。**证据边界：** 尚无全P450药物代谢预测优势；docs所列P450-inspired dynamics标题/DOI本次未核实。
+**图 2 · 计算与验证路径。** 容错QPE与SCDF；近期VQE用于选轨和硬件误差研究。**证据边界：** 尚无全P450药物代谢预测优势；早期流传的一条 P450-inspired 动力学题名与 DOI 尚未在出版方核实。
 
 图解依据：[R1 · Reliably assessing the electronic structure of cytochrome P450 on today’s classical computers and tomorrow’s quantum computers](https://doi.org/10.1073/pnas.2203533119)；[R2 · Reducing the runtime of fault-tolerant quantum simulations in chemistry through symmetry-compressed double factorization](https://arxiv.org/abs/2403.03502)；[R3 · Benchmarking the Impact of Active Space Selection on the VQE Pipeline for Quantum Drug Discovery](https://arxiv.org/abs/2512.18203)。解释性连线与图形布局由本库整理，未复制论文原图。
 
 [机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
 <!-- VISUALS:END -->
-
-> 更新：2026-10-04｜重点储备｜证据：资源估算
-> 本文为文献研究与试点建议；未执行计算复现、硬件实验或生物实验。优先级是编辑判断。
 
 **核心发现：** P450的关键任务是平衡静态与动态关联，资源估算必须以可信经典计算为对照。
 
@@ -29,13 +26,13 @@
 | 目标量 | 自旋态能隙、相对电子能、自然轨道占据、资源误差曲线 |
 | 量子角色 | 容错QPE与SCDF；近期VQE用于选轨和硬件误差研究 |
 | 经典基线 | 同态DMRG、多参考微扰、CC方法适用性诊断、不同DFT泛函 |
-| 主要限制 | 尚无全P450药物代谢预测优势；docs所列P450-inspired dynamics标题/DOI本次未核实。 |
+| 主要限制 | 尚无全P450药物代谢预测优势；早期流传的一条 P450-inspired 动力学题名与 DOI 尚未在出版方核实。 |
 
 ## 决策与价值
 对于药物代谢，不同氧化位点与反应通道的相对能垒比基态总能量更接近研发决策。P450含金属与配体自由基相关电子结构，自旋分支的排序是切入点。建议将任务限定为一个具体中间体的双重态/四重态等候选态比较，再决定是否扩大到氢抽提或氧反弹路径。不能凭一个自旋能隙直接预测人体代谢清除率。
 
 ## 体系与来源核验
-docs原B01指向SCDF资源研究，反应综述指向2022 PNAS。二者确实讨论P450相关活性中心及量子计算资源。[R1][R2] 原B02所列“Utility-scale quantum dynamics for a cytochrome P450-inspired active site”与s41534-025-01077-5，本次精确题名检索和出版页访问未确认，故这里只保留待核线索，不将其硬件动力学结论作为证据。原B10的药物样分子选轨基准已核实。[R3]
+SCDF 资源研究与 2022 年 PNAS 工作均讨论了 P450 相关活性中心及容错量子计算资源。[R1][R2] 另有文献线索提及“Utility-scale quantum dynamics for a cytochrome P450-inspired active site”（s41534-025-01077-5），经精确题名检索和出版页核对尚未确认，此处不将其硬件动力学结论作为证据；药物样分子选轨基准已独立核实。[R3]
 
 ## 数学目标与工作流
 固定几何R下比较 ΔE_spin(R)=E_S₁(R)−E_S₂(R)，并扫描关键成断键坐标。经典部分负责QM/MM环境、轨道、积分和外围相关修正，量子部分仅求约定活性空间。若不同态用了不平衡的轨道或不同截断规则，即使各自能量收敛也可能得到错误能隙。自然轨道占据与自旋污染作为诊断量，不能自动替代实验谱。
@@ -54,7 +51,7 @@ docs原B01指向SCDF资源研究，反应综述指向2022 PNAS。二者确实讨
 5. 验收为自旋排序在模型变化下稳定、误差清晰小于需要区分的能隙；若环境或选轨造成的差异占主导，停止增加shots。
 
 ## 下一步
-本例优先级为重点储备：先补齐可用模型和经典难度，再决定量子投入。尚未核实的P450动力学线索应独立回查作者、DOI与机构仓储，不影响已核实的静态电子结构结论。
+研究推进顺序上，应先补齐可用模型和经典难度评估，再决定量子计算投入。尚未核实的P450动力学线索应独立回查作者、DOI与机构仓储，不影响已核实的静态电子结构结论。
 
 ## 已核实来源与访问层级
 
@@ -65,11 +62,3 @@ docs原B01指向SCDF资源研究，反应综述指向2022 PNAS。二者确实讨
 - **[R3]** [Benchmarking the Impact of Active Space Selection on the VQE Pipeline for Quantum Drug Discovery](https://arxiv.org/abs/2512.18203)，2025，预印本。访问：`abstract`。支持：洛伐他汀、奥司他韦、吗啡的活性空间基准；模拟与QPU。
 
 `full_text`表示已访问正文并阅读相关段落，不代表补充材料已全部审计；`search_excerpt`表示仅取得原始出版方/作者来源的检索文本，不能当作全文验证。
-
-## 本地资料追溯
-
-- 量子计算在材料计算与药物研发中的具体案例库.html: 原B01、B02、B10
-- 量子计算与量子模拟研究生物和化学反应.md: 第5节P450
-- 量子计算问题库_飞书多维表格导入版.xlsx: 问题库原B01 P450活性中心、自旋态与氧化选择性
-
-资料中的原编号与本库案例编号属于不同命名空间，按题名及上述映射追溯。

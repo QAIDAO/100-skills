@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同积分精确对角化及扩大空间多参考嵌入；光谱层另用经典振电子方法",
   "decision": "确认单重/三重态顺序及扰动下的能级分裂，支撑缺陷光学模型选择。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M08",
   "observable": "³A₂、¹E、¹A₁、³E的能隙、〈S²〉、简并子空间投影与扰动响应",
@@ -65,16 +65,16 @@
   "system": "金刚石NV⁻；4H-SiC双空位为同类扩展",
   "tags": [
     "缺陷与量子器件材料",
-    "硬件演示",
-    "近期验证"
+    "硬件演示"
   ],
   "title": "NV⁻ 与 SiC 双空位：可验证的缺陷多重态和光学能级",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE"
+      "VQE",
+      "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -4,10 +4,10 @@
 
 ## 1. 装环境（一次）
 
-需要 Python 3.12（CI 用 3.12；3.10 以上通常也能跑，但数字只在 3.12 上核对过）。推荐用 [uv](https://docs.astral.sh/uv/)：
+需要 Python 3.12（CI 用 3.12；依赖轮子如 `pyscf==2.12.1` 与 `numpy==1.26.4` 按 3.12 锁定核验）。推荐用 [uv](https://docs.astral.sh/uv/) 显式指定 Python 版本：
 
 ```bash
-uv venv .venv
+uv venv --python 3.12 .venv
 ```
 
 ```bash
@@ -18,7 +18,7 @@ source .venv/bin/activate
 uv pip install -r starters/requirements.txt
 ```
 
-不用 uv 时，`python3 -m venv .venv` 加 `pip install -r starters/requirements.txt` 也可以。依赖只有 numpy、scipy、pyscf，版本已固定，以保证数字能逐位对上。Windows 用户若装 pyscf 失败，可以用 WSL。
+不用 uv 时，`python3.12 -m venv .venv` 加 `pip install -r starters/requirements.txt` 也可以。依赖只有 numpy、scipy、pyscf，版本已固定，以保证数字能逐位对上。Windows 用户若装 pyscf 失败，可以用 WSL。
 
 ## 2. 复现一道题
 
@@ -36,11 +36,11 @@ python starters/B16/run.py
 全部必需指标落在容差内：你已经复现了现有参照。
 ```
 
-默认的 quick 模式必须算出四项（H₂O 与产物 5 的 CASCI、VQE 能量）；任何一项缺失、不是有限数或超出容差都会失败，退出码为 1。标 · 的是 `--all` 才算的项。全部必需项打 ✓，说明你的环境和参照一致，可以开始做自己的东西了。有 ✗ 时先核对依赖版本；还对不上，请开 issue 并贴出输出。
+默认的 `quick` 模式必须算出该题的核心指标；任何一项缺失、不是有限数或超出容差都会失败，退出码为 1。标 `·` 的是加 `--all`（`full` 模式）才算的扩展项；`B14`、`B22`、`C07`、`F16` 还支持 `--out <path>` 自定义结果 JSON 输出路径。全部必需项打 `✓`，说明你的环境和参照一致，可以开始做自己的东西了。有 `✗` 时先核对依赖版本；还对不上，请开 issue 并贴出输出。
 
 ## 3. 往前走一小步
 
-每个 starter 的 README 末尾都有「下一步」，列出几个半天到几天能做完的方向，例如加入测量噪声、换一种线路、扩大活性空间。挑一个做，结果不论好坏都可以提交：负结果同样被接受。
+每个 starter 的 README 末尾都有「下一步」，列出几个半天到几天能做完的方向，例如加入测量噪声、换一种线路、扩大活性空间、加密时间步或引入吸收边界；也可以在 [小任务板](../milestones/README.md) 挑一张标为 `ready` 的任务卡。挑一个做，结果不论好坏都可以提交：负结果同样被接受。
 
 ## 4. 提交
 
@@ -52,24 +52,26 @@ python3 -I release/tools/new_solution.py B16 alice-shot-budget --author "王小�
 
 ## 热身题与 starter
 
-| 题号 | 背景 | starter | 运行时间 |
+5 道热身题已全部配备可运行 starter，覆盖量子化学变分、开放量子通道、噪声轨迹线路合成与实空间反应散射：
+
+| 题号 | 背景 | starter | 运行时间（`quick`） |
 |---|---|---|---|
 | [B16 β-拉帕醌前药断键](../problems/biomedicine/B16/PROBLEM.md) | 量子化学 | [starters/B16](B16/README.md)：CAS(2e,2o) 两比特 VQE | 约 40 秒 |
-| [B14 光合能量传递](../problems/biomedicine/B14/PROBLEM.md) | 凝聚态与动力学 | 欢迎认领 | — |
-| [B22 BODIPY 光敏剂](../problems/biomedicine/B22/PROBLEM.md) | 量子化学 | 欢迎认领 | — |
-| [C07 自由基对自旋化学](../problems/extensions/C07/PROBLEM.md) | 凝聚态与动力学 | 欢迎认领 | — |
-| [F16 H＋H₂ 反应散射](../problems/model-dynamics/F16/PROBLEM.md) | 凝聚态与动力学 | 欢迎认领 | — |
+| [B14 光合能量传递](../problems/biomedicine/B14/PROBLEM.md) | 凝聚态与动力学 | [starters/B14](B14/README.md)：四位点激子噪声轨迹、Strang 门层与两比特 KAK 合成 | 约 18 秒 |
+| [B22 BODIPY 光敏剂](../problems/biomedicine/B22/PROBLEM.md) | 量子化学 | [starters/B22](B22/README.md)：CAS(4e,4o) 双态 SS-ADAPT-VQE 与 361 项 Pauli 采样 | 约 2 分钟 |
+| [C07 自由基对自旋化学](../problems/extensions/C07/PROBLEM.md) | 凝聚态与动力学 | [starters/C07](C07/README.md)：100 维连续反应通道与 3/5 比特读出方差对比 | 约 2 秒 |
+| [F16 H＋H₂ 反应散射](../problems/model-dynamics/F16/PROBLEM.md) | 凝聚态与动力学 | [starters/F16](F16/README.md)：LSTH 势能面波包关联与 15 比特受控 QFT–Strang 重叠 | 约 30 秒 |
 
-## 写一个 starter
+## 写一个新的 starter
 
-给标着「欢迎认领」的热身题写 starter，是一份很好的第一份贡献。先用「认领任务」issue 模板认领（规则见 [CONTRIBUTING.md](../CONTRIBUTING.md#认领任务)），避免撞车。一个 starter 包含：
+除 5 道热身题外，许多拥有公开输入（`reference_input.kind = "public"`）的进阶或前沿题（例如公开 `FCIDUMP` 或公开 Pauli 哈密顿量的体系）同样欢迎贡献可运行 starter。先用「认领任务」issue 模板认领（规则见 [CONTRIBUTING.md](../CONTRIBUTING.md#认领任务)），避免撞车。一个 starter 包含：
 
-- `inputs.json`：公开输入的名字、说明、固定版本的下载地址和 SHA-256；
+- `inputs.json`：公开输入的名字、说明、固定版本的下载地址和 SHA-256（大压缩包单文件提取可选配 `bytes_range: [start, end]`）；
 - `run.py`：用 `_common.fetch_inputs` 下载并校验这些输入，跑通题面列出的一种经典基线和一个最小的量子方法，结果写进 `results.json`，最后调用 `_common.check` 对照参照；
 - `expected.json`：从该题 `REFERENCE.md` 摘出的参照数字和容差，每个数字都要能在 `REFERENCE.md` 里找到；用 `profiles` 标明它在哪种运行模式下必须出现（默认模式 `quick`，慢开关 `full`），`_common.check` 会把当前模式的必需项缺失当作失败；
 - `README.md`：这道题在问什么、脚本做了什么、怎么读输出，以及三到五个「下一步」。
 
-要求：只用 `requirements.txt` 里的依赖（确需新依赖请在 PR 里说明）；默认运行在笔记本上几分钟内结束，慢的部分放在参数开关后面；不把第三方数据提交进仓库。合并后在该题 `problem.json` 的 `track.starter` 里登记 starter（path、runtime、reproduces），并升 `version`、重新生成题库。
+要求：只用 `requirements.txt` 里的依赖（确需新依赖请在 PR 里说明）；默认运行在笔记本上几分钟内结束，慢的部分放在参数开关后面；不把第三方大体积原始数据直接堆入仓库。合并后在该题 `problem.json` 的 `track.starter` 里登记 starter（path、runtime、reproduces），并升 `version`、重新生成题库。
 
 ## 难度分级
 

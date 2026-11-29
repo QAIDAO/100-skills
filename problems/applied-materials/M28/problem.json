@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "簇关联展开（PyCCE 等）处理核自旋浴；第一性原理自旋—声子弛豫；HEOM、TEMPO/过程张量、Lindblad 与随机轨道",
   "decision": "判断哪种退相干通道限制候选缺陷的相干时间，从而决定量子传感与量子网络应选哪种主体材料与工作温度。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M28",
   "observable": "T₁ 与 T₂ 相干时间、零场分裂的声子调制、噪声谱",
@@ -78,5 +78,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

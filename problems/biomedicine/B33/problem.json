@@ -46,9 +46,8 @@
     "level": "前沿",
     "methods": [
       "VQE",
-      "量子退火/QAOA",
-      "振幅估计/采样"
+      "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

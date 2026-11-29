@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "第一性原理 GW-BSE；Wannier 紧束缚加 BSE；EOM-CC、CI；ED 与 DMRG 动力学",
   "decision": "判断层间激子能否被莫尔势局域成可控的量子发光体，从而决定异质结的扭转角与材料组合。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M25",
   "observable": "层间激子能量与莫尔势调制（报告约 100 meV 量级）、振子强度与辐射寿命、带电激子结合能",
@@ -64,5 +64,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -1,4 +1,9 @@
 {
+  "backgrounds": {
+    "优化与算法": 13,
+    "凝聚态与动力学": 35,
+    "量子化学": 52
+  },
   "domains": {
     "applied-materials": {
       "original_target_status": {
@@ -35,15 +40,21 @@
     "进阶": 60
   },
   "methods": {
-    "QPE": 25,
-    "SQD": 11,
-    "VQE": 37,
+    "QPE": 24,
+    "SQD": 12,
+    "VQE": 36,
     "动力学/模拟": 39,
-    "振幅估计/采样": 17,
-    "线性求解/QLSA": 4,
-    "量子嵌入/混合": 5,
-    "量子退火/QAOA": 11
+    "振幅估计/采样": 14,
+    "线性求解/QLSA": 2,
+    "量子嵌入/混合": 16,
+    "量子退火/QAOA": 10
+  },
+  "reference_inputs": {
+    "public": 31,
+    "self_build": 40,
+    "substitute": 29
   },
   "total_problems": 100,
-  "with_reference": 76
+  "with_reference": 76,
+  "with_starter": 5
 }

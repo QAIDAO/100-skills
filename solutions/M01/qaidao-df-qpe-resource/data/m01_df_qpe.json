@@ -1,0 +1,291 @@
+{
+  "endpoint_target_eps_Ha": 0.001131370849898476,
+  "chem_acc_Ha": 0.0016,
+  "cost_model_params": {
+    "chi": 10,
+    "beta": 20,
+    "scheme": "von Burg et al. PRR 2021 DF-QPE"
+  },
+  "models": {
+    "II": {
+      "active_space": "34e,26o",
+      "norb": 26,
+      "nelec": 34,
+      "system_qubits": 52,
+      "sha256": "058aa9a069c5d2c3ceb60edddd994c1cb0f38b2b7ea2ae50b0c958842f6bd707",
+      "E_RHF_Ha": -7317.953065650328,
+      "rhf_guess": "h1",
+      "E_MP2_Ha": -7318.029686512053,
+      "E_CCSD_Ha": -7318.034280647226,
+      "E_CCSD_T_Ha": -7318.04065113774,
+      "ccsd_converged": true,
+      "t1_diagnostic": 0.008108269451221893,
+      "E_DMRG_M600_ref_Ha": -7318.041446062709,
+      "CCSD_T_minus_DMRG_mHa": 0.794924969341082,
+      "HF_weight_vs_DMRG_ref": 0.9392537253638104,
+      "expected_QPE_repeats_from_HF": 1.0646750425319422,
+      "one_body_lambda": {
+        "plain_Ha": 60.134934178023094,
+        "N_shifted_Ha": 22.625907378462948,
+        "mu_median_Ha": -2.5004666804113915,
+        "reduction_pct": 62.37476986092418
+      },
+      "df_scan": [
+        {
+          "threshold": 0.01,
+          "rank_L": 69,
+          "eigenvectors_Lxi": 788,
+          "lambda_F_Ha": 57.12211708120304,
+          "lambda_plain_Ha": 117.25705125922613,
+          "lambda_N_shifted_Ha": 79.74802445966598,
+          "dE_CCSD_T_mHa": 106.28716525479831,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 6696,
+          "walk_steps_plain": 162800,
+          "walk_steps_N_shifted": 110723,
+          "toffoli_plain": 1090108800,
+          "toffoli_N_shifted": 741401208,
+          "toffoli_reduction_pct": 31.98832923832924,
+          "logical_qubits": 722
+        },
+        {
+          "threshold": 0.005,
+          "rank_L": 87,
+          "eigenvectors_Lxi": 1150,
+          "lambda_F_Ha": 58.02034218577653,
+          "lambda_plain_Ha": 118.15527636379963,
+          "lambda_N_shifted_Ha": 80.64624956423947,
+          "dE_CCSD_T_mHa": 63.248112877772655,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 7450,
+          "walk_steps_plain": 164047,
+          "walk_steps_N_shifted": 111970,
+          "toffoli_plain": 1222150150,
+          "toffoli_N_shifted": 834176500,
+          "toffoli_reduction_pct": 31.74517059135492,
+          "logical_qubits": 1243
+        },
+        {
+          "threshold": 0.0025,
+          "rank_L": 114,
+          "eigenvectors_Lxi": 1605,
+          "lambda_F_Ha": 58.56185975564559,
+          "lambda_plain_Ha": 118.69679393366869,
+          "lambda_N_shifted_Ha": 81.18776713410854,
+          "dE_CCSD_T_mHa": 35.51087665164232,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 8124,
+          "walk_steps_plain": 164799,
+          "walk_steps_N_shifted": 112722,
+          "toffoli_plain": 1338827076,
+          "toffoli_N_shifted": 915753528,
+          "toffoli_reduction_pct": 31.600313108696042,
+          "logical_qubits": 1243
+        },
+        {
+          "threshold": 0.001,
+          "rank_L": 148,
+          "eigenvectors_Lxi": 2295,
+          "lambda_F_Ha": 58.94060655994213,
+          "lambda_plain_Ha": 119.07554073796523,
+          "lambda_N_shifted_Ha": 81.56651393840508,
+          "dE_CCSD_T_mHa": 14.86919831677369,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 9099,
+          "walk_steps_plain": 165325,
+          "walk_steps_N_shifted": 113248,
+          "toffoli_plain": 1504292175,
+          "toffoli_N_shifted": 1030443552,
+          "toffoli_reduction_pct": 31.499773174051114,
+          "logical_qubits": 1246
+        },
+        {
+          "threshold": 0.0001,
+          "rank_L": 222,
+          "eigenvectors_Lxi": 4401,
+          "lambda_F_Ha": 59.235824883539685,
+          "lambda_plain_Ha": 119.37075906156278,
+          "lambda_N_shifted_Ha": 81.86173226200263,
+          "dE_CCSD_T_mHa": 0.9043052750712377,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 11541,
+          "walk_steps_plain": 165735,
+          "walk_steps_N_shifted": 113657,
+          "toffoli_plain": 1912747635,
+          "toffoli_N_shifted": 1311715437,
+          "toffoli_reduction_pct": 31.422451503906835,
+          "logical_qubits": 2287
+        }
+      ]
+    },
+    "TS": {
+      "active_space": "38e,29o",
+      "norb": 29,
+      "nelec": 38,
+      "system_qubits": 58,
+      "sha256": "5f3684636fc3e46e0b7c377ccb6c611a8322c5d86d81c062226e98caaaa57d3f",
+      "E_RHF_Ha": -7317.928796024187,
+      "rhf_guess": "h1",
+      "E_MP2_Ha": -7317.998352162241,
+      "E_CCSD_Ha": -7318.006360127249,
+      "E_CCSD_T_Ha": -7318.008192746012,
+      "ccsd_converged": true,
+      "t1_diagnostic": 0.004569431563701226,
+      "E_DMRG_M600_ref_Ha": -7318.008515071462,
+      "CCSD_T_minus_DMRG_mHa": 0.3223254498152528,
+      "HF_weight_vs_DMRG_ref": 0.9526943827795388,
+      "expected_QPE_repeats_from_HF": 1.0496545566716207,
+      "one_body_lambda": {
+        "plain_Ha": 70.91219315017253,
+        "N_shifted_Ha": 26.25589887737097,
+        "mu_median_Ha": -2.4234351223029043,
+        "reduction_pct": 62.9740701690495
+      },
+      "df_scan": [
+        {
+          "threshold": 0.01,
+          "rank_L": 81,
+          "eigenvectors_Lxi": 1114,
+          "lambda_F_Ha": 70.38553001621057,
+          "lambda_plain_Ha": 141.2977231663831,
+          "lambda_N_shifted_Ha": 96.64142889358153,
+          "dE_CCSD_T_mHa": 104.82355325711978,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 7938,
+          "walk_steps_plain": 196178,
+          "walk_steps_N_shifted": 134178,
+          "toffoli_plain": 1557260964,
+          "toffoli_N_shifted": 1065104964,
+          "toffoli_reduction_pct": 31.603951513421478,
+          "logical_qubits": 791
+        },
+        {
+          "threshold": 0.005,
+          "rank_L": 105,
+          "eigenvectors_Lxi": 1627,
+          "lambda_F_Ha": 71.53105917709308,
+          "lambda_plain_Ha": 142.4432523272656,
+          "lambda_N_shifted_Ha": 97.78695805446405,
+          "dE_CCSD_T_mHa": 67.24782241144567,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 8701,
+          "walk_steps_plain": 197769,
+          "walk_steps_N_shifted": 135768,
+          "toffoli_plain": 1720788069,
+          "toffoli_N_shifted": 1181317368,
+          "toffoli_reduction_pct": 31.3502116105153,
+          "logical_qubits": 1371
+        },
+        {
+          "threshold": 0.0025,
+          "rank_L": 136,
+          "eigenvectors_Lxi": 2273,
+          "lambda_F_Ha": 72.30342755237601,
+          "lambda_plain_Ha": 143.21562070254853,
+          "lambda_N_shifted_Ha": 98.55932642974697,
+          "dE_CCSD_T_mHa": 33.07592448891228,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 9628,
+          "walk_steps_plain": 198841,
+          "walk_steps_N_shifted": 136840,
+          "toffoli_plain": 1914441148,
+          "toffoli_N_shifted": 1317495520,
+          "toffoli_reduction_pct": 31.18119502517086,
+          "logical_qubits": 1374
+        },
+        {
+          "threshold": 0.001,
+          "rank_L": 176,
+          "eigenvectors_Lxi": 3260,
+          "lambda_F_Ha": 72.85447398519595,
+          "lambda_plain_Ha": 143.7666671353685,
+          "lambda_N_shifted_Ha": 99.11037286256692,
+          "dE_CCSD_T_mHa": 19.153563443069288,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 10830,
+          "walk_steps_plain": 199606,
+          "walk_steps_N_shifted": 137605,
+          "toffoli_plain": 2161732980,
+          "toffoli_N_shifted": 1490262150,
+          "toffoli_reduction_pct": 31.06169153231867,
+          "logical_qubits": 1374
+        },
+        {
+          "threshold": 0.0001,
+          "rank_L": 275,
+          "eigenvectors_Lxi": 6173,
+          "lambda_F_Ha": 73.23843181546647,
+          "lambda_plain_Ha": 144.150624965639,
+          "lambda_N_shifted_Ha": 99.49433069283744,
+          "dE_CCSD_T_mHa": 1.4774881028642994,
+          "ccsd_df_converged": true,
+          "toffoli_per_step": 13593,
+          "walk_steps_plain": 200139,
+          "walk_steps_N_shifted": 138139,
+          "toffoli_plain": 2720489427,
+          "toffoli_N_shifted": 1877723427,
+          "toffoli_reduction_pct": 30.978469963375453,
+          "logical_qubits": 2537
+        }
+      ]
+    }
+  },
+  "barrier_TS_minus_II": {
+    "mHa": {
+      "RHF": 24.26962614117656,
+      "MP2": 31.334349811913853,
+      "CCSD": 27.920519977669755,
+      "CCSD_T": 32.45839172723208,
+      "DMRG_M600_ref": 32.93099124675791
+    },
+    "kcal_mol": {
+      "RHF": 15.229420335557766,
+      "MP2": 19.66260137058326,
+      "CCSD": 17.520390806755824,
+      "CCSD_T": 20.367948321689482,
+      "DMRG_M600_ref": 20.664508997629607
+    },
+    "CCSD_T_vs_DMRG_diff_mHa": 0.47259951952582924,
+    "df_truncation_error_scan": [
+      {
+        "threshold": 0.01,
+        "dE_barrier_mHa": -1.4636119976785267,
+        "within_chem_acc_1.6mHa": false
+      },
+      {
+        "threshold": 0.005,
+        "dE_barrier_mHa": 3.9997095336730126,
+        "within_chem_acc_1.6mHa": false
+      },
+      {
+        "threshold": 0.0025,
+        "dE_barrier_mHa": -2.434952162730042,
+        "within_chem_acc_1.6mHa": false
+      },
+      {
+        "threshold": 0.001,
+        "dE_barrier_mHa": 4.284365126295597,
+        "within_chem_acc_1.6mHa": false
+      },
+      {
+        "threshold": 0.0001,
+        "dE_barrier_mHa": 0.5731828277930617,
+        "within_chem_acc_1.6mHa": true
+      }
+    ]
+  },
+  "large_active_space_horizon_ref": {
+    "II_70e62o": {
+      "logical_qubits": 5253,
+      "toffoli_N_shifted": 16400000000,
+      "lambda_N_shifted_Ha": 301.3
+    },
+    "TS_74e65o": {
+      "logical_qubits": 5502,
+      "toffoli_N_shifted": 19700000000,
+      "lambda_N_shifted_Ha": 331.7
+    },
+    "classical_disagreement_note": "在 62o/65o 大档活性空间上 CCSD(T) 与受限 M=400 DMRG 的能垒分歧扩大至约 3.4–8.0 mHa（2–5 kcal/mol），构成容错 QPE 的真正目标区间。"
+  },
+  "wall_time_s": 351.69647487500333
+}

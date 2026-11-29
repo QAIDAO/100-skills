@@ -22,13 +22,36 @@ jobs:
       - name: 题库源合规且生成物同步（改过的题须升 version）
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-        run: python3 -I release/tools/build_problems.py --check ${BASE:+--base "$BASE"}
-      - name: 展示页与题库源同步
-        run: python3 -I release/tools/build_promo.py --out release/promo --check
-      - name: 校验工具自测
-        run: python3 -I release/tools/selftest.py
-      - name: 校验解法提交（结构、类型与证据完整性，不代表科学正确或已复现）
-        run: python3 -I release/tools/check_submissions.py --root .
+        run: python3 -I -B release/tools/build_problems.py --check ${BASE:+--base "$BASE"}
+      - name: 宣发展示页（promo）与题库源同步
+        run: python3 -I -B release/tools/build_promo.py --out release/promo --check
+      - name: 图文展示页（showcase）与题库源及 SVG 清单同步
+        run: python3 -I -B release/tools/build_showcase.py --out release/showcase --check
+      - name: 校验工具与全仓相对链接自测
+        run: python3 -I -B release/tools/selftest.py
+      - name: 校验解法提交与已沉淀 skills（结构、受控词表、链接与证据完整性）
+        run: python3 -I -B release/tools/check_submissions.py --root .
+
+  web:
+    # 固定 24.04：与 pages.yml 一致，在 PR 阶段拦截双展示页 JS 报错、对比度退化或响应式溢出。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安装 Playwright（固定版本）
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: 浏览器检查宣发展示页（promo）
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node release/tools/verify_promo.mjs release/promo/index.html "$RUNNER_TEMP/promo-check"
+      - name: 浏览器检查图文展示页（showcase）
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node release/tools/verify_showcase.mjs release/showcase/index.html "$RUNNER_TEMP/showcase-check"
 
   dco:
     if: github.event_name == 'pull_request'

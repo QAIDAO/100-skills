@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "生成函数/时间相关法、2024 量子启发经典算法、模式简化",
   "decision": "决定目标光谱是否真的需要完整 GBS，或可由成熟经典及简化光子模型完成。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F10",
   "observable": "Franck–Condon 权重、分辨率指定的谱形、振动态分配",
@@ -90,5 +90,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

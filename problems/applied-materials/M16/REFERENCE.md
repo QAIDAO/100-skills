@@ -35,4 +35,4 @@
 
 需要带轨道/基组/宿主屏蔽版本的有效一二体积分、常数项、电子数/自旋、三轴偶极算符、基态定义，以及表 I 偶极列的无歧义定义。已检查的 arXiv全文、公开作者论文页及 OSTI 稿未提供这些机器可读输入；此结论仅限本次检查范围。没有用表格答案反造对角哈密顿量，也没有把文献寿命当作本轮模拟。
 
-执行证据位于 tasks/_execution/2026-10-04/materials/m16-followup/；results.json 保留冻结主审计，accepted-manuscript-audit.json 保留后验常数诊断。QPU 调用为0，原 hBN 光学应用目标未完成。
+执行证据位于 本地归档目录；results.json 保留冻结主审计，accepted-manuscript-audit.json 保留后验常数诊断。QPU 调用为0，原 hBN 光学应用目标未完成。

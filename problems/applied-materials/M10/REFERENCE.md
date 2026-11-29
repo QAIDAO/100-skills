@@ -34,4 +34,4 @@ Mg目标需要原水解/析氢驻点R/TS/P、cell/电化学条件与匹配H；Mg
 
 模型误差：实际水/合金/氧结构、PP和sector未闭合；solver误差：没有原H求解，不能测；measurement误差：无shots；全局组装：无匹配端点和constants，不能报告势垒、HER/腐蚀速率或KMC。取得原completeconfiguration即可自写重建，无须强求现成FCIDUMP；但不能省略PP/electron/constant身份。
 
-最小下一步是原64Mg+water一个真实驻点对及完整PP/cell/state定义，或Nb原occupancy/oct/TS与reference配对包。之后另冻物理有据的原体系active/embedded空间、同H强经典、守粒子数实际线路、3seed、有限shot与编译资源，并保留空间/PP敏感性；预算600单线程CPU秒、设计RSS≤2GiB。当前不因小模型方便而造空间，不创建后台任务。此次source audit独立归档，旧冻结文件、LATEST与共享汇总未写。
+最小下一步是原64Mg+water一个真实驻点对及完整PP/cell/state定义，或Nb原occupancy/oct/TS与reference配对包。之后另冻物理有据的原体系active/embedded空间、同H强经典、守粒子数实际线路、3seed、有限shot与编译资源，并保留空间/PP敏感性；预算600单线程CPU秒、设计RSS≤2GiB。当前不因小模型方便而造空间，此次source audit独立归档，历史冻结记录保持不变。

@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "同模型多态CASCI+偶极矩阵元；经典网格/贝叶斯参数推断",
   "decision": "检验量子前向模拟能否给参数反演提供可信信息，再迁移至复杂分子。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C04",
   "observable": "前三个激发单重态的能隙、取向平均偶极强度、C=O键长区间",
@@ -25,7 +25,7 @@
     ],
     "kind": "substitute"
   },
-  "scale": "PDF拟定CAS(4,3)/CAS(6,5)，6/10系统比特；非已完成硬件规模",
+  "scale": "扩展基准可考察CAS(4,3)/CAS(6,5)，6/10系统比特；非已完成硬件规模",
   "sources": [
     {
       "access_level": "abstract",
@@ -51,8 +51,7 @@
   "tags": [
     "qLR",
     "光谱反演",
-    "不确定性",
-    "PDF六方向"
+    "不确定性"
   ],
   "title": "甲醛电子谱与键长反演：可验收的光谱求解器原型",
   "track": {
@@ -62,5 +61,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

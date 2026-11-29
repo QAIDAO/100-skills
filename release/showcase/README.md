@@ -1,18 +1,24 @@
-# 洽道量子 · 科学能力图文展示
+# 洽道量子 · 100-skills 科学能力与案例图谱
 
-[![100 个案例的机制图卡片](preview.png)](index.html)
+[![100 道开放题的机制图卡片](preview.png)](index.html)
 
-- [展示页](index.html)：包含 100 个案例、机制图、领域筛选、搜索和可展开详情；每张卡片标注难度，详情里给出入门轨道与提交入口。机制图放在同目录的 `visuals/`，下载时须连同该目录一起保存；除外部文献链接外可离线使用。
-- 完整离线展示包（`对外展示包.zip`）：包含单文件版网页与 100 案例清单，同时保留 2026-10-12 的原 84 案例演示版、PDF、文案和封面。它含 PDF 等数据文件且超过 1MB，不放入仓库，另行分发。
-- [文件校验值](manifest.json)：记录展示页、预览图与每张机制图的 SHA-256。
+- **在线访问**：[qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/)（与 [双栏开放题库主页](https://qaidao.github.io/100-skills/) 双向互链，支持 `#case-<题号>` 深链直达任意案例弹窗）。
+- **[展示页源码](index.html)**：包含 100 道开放题机制图卡片、4 大领域（生物医药 31 / 应用材料 30 / 材料模型与动力学 23 / 交叉方向与算法 16）与 8 类量子方法族筛选、全文搜索、深浅色主题切换及研究实证详情。机制图外置于同目录 `visuals/`（每个入库文件远小于 1 MB），离线查看时请连同 `visuals/` 目录一并保存。
+- **[文件校验值](manifest.json)**：记录 `index.html`、`preview.png` 与全部 171 张外置 SVG 机制图的 SHA-256 哈希。
 
-本页沿用“紫晶银雾”配色和原 QAIDAO 标识。图示为教学／概念示意，非实测数据。案例目录更新于 2026-10-30（100 题，其中 76 题含执行记录）；M01 实例来自 R151 报告，晓梦接入内容为规划。案例收录与组件记录均不代表原应用已完成。
+## 证据口径与构建方式
 
-维护者在本地工作目录完成改动和浏览器检查后，运行：
+本页沿用「紫晶银雾」视觉配色与 QAIDAO 标识，**100% 由本仓库公开权威源确定性生成**（`problems/*/*/problem.json`、`problems/*/*/REFERENCE.md`、`problems/*/*/mechanism.svg`、`solutions/` 与 `milestones/`），不依赖任何未公开研究目录或私有快照。
 
-```sh
-python3 -I release/tools/sync_showcase.py
-python3 -I release/tools/sync_showcase.py --check
+- 所有机制插图均为教学／概念示意，不代表实测分子结构或实验数据曲线。
+- 100 道题中 76 道附有经典计算机上的计算与模拟参照记录（例如 M01 基于公开积分的 R152 成对 UCJ 优化验证与 R153 双因子化 QPE 资源核验），原应用目标完成数为 0/100，不声称量子优势。
+
+改动题库、解法或展示模板后，运行以下命令重新生成并校验同步性：
+
+```bash
+python3 -I release/tools/build_showcase.py --out release/showcase
+python3 -I release/tools/build_showcase.py --out release/showcase --check
+PLAYWRIGHT_MODULE="<playwright/index.mjs>" node release/tools/verify_showcase.mjs release/showcase/index.html <check-out-dir>
 ```
 
-该命令仅同步明确列出的发布文件，不复制研究原始目录、内部材料或本机验证环境。源码与本机浏览器检查仍位于被 Git 忽略的 `showcase-2026-10/source/`；同步时把源页面内嵌的 SVG 机制图拆到 `visuals/`（文件名取内容哈希前 16 位），使每个入库文件不超过 1MB；其余样式、脚本和展示数据仍在 HTML 内。
+CI 的 `check` 工作流会在每次 PR 与 `main` 推送时校验 `release/showcase/` 与公开题库源同步，`pages` 工作流在通过浏览器渲染检查后自动同步部署至 `_site/showcase/`。

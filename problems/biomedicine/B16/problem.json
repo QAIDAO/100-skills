@@ -1,4 +1,9 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "同一冻结几何与 CAS(2e,2o)/6-311G(d,p) 哈密顿量下，无噪变分态相对精确 CASCI 基态绝对误差 ≤ 1e-6 Ha；有限测量实验的电子能与反应/活化电子能差 RMSE ≤ 1.6 mHa（1 kcal/mol），并报告落在化学精度内的比例与 95% 置信区间。",
+    "physical_checks": "核验电子数、自旋多重度 ⟨S²⟩=0 及化学计量守恒（4 + H₂O → 5 + 6）；对照 CAS(4e,4o) 或更大活性空间评估轨道截断敏感性，明确区分真空电子能差 ΔE 与含溶剂、零点能、过渡态唯一虚频及热校正的溶液自由能 ΔG‡。",
+    "resource_ledger": "分列映射后量子比特数（如 parity 约化 2 比特或 JW 4 比特）、双量子比特门数与线路深度、Pauli 对易分组数、总测量 shots（两阶段自适应方法须将先导方差估计 shots 计入总预算）以及变分优化迭代函数评估次数。"
+  },
   "area": "biomedicine",
   "classical_baseline": "HF、同CAS CASCI、DFT及更大活性空间；原药物化学实验",
   "decision": "选择能在目标环境释放母药、在非目标环境保持稳定的触发和连接策略。",
@@ -67,5 +72,5 @@
       "runtime": "笔记本约 40 秒（--all 另需数小时）"
     }
   },
-  "version": 2
+  "version": 3
 }

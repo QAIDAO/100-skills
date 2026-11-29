@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "MCTDH/ML-MCTDH、张量网络传播、严格小模型波包动力学及适用半经典方法",
   "decision": "判断分子堆积与界面耦合如何影响激子转化和电荷分离，筛选后续超快谱实验。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M14",
   "observable": "态布居Pα(t)、三重态对/CT形成、相关函数和100 fs内短时动力学",
@@ -65,8 +65,7 @@
   "system": "蒽二聚体激子/三重态过程；蒽–富勒烯界面电荷转移",
   "tags": [
     "光伏与光化学材料",
-    "资源估算",
-    "重点储备"
+    "资源估算"
   ],
   "title": "有机光伏单重态裂分与界面电荷转移：高维振电动力学",
   "track": {
@@ -76,5 +75,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "精确对角化、DMRG 与动力学 DMRG、变分蒙特卡罗、朗道能级映射的变分波函数",
   "decision": "判断给定扭转角与填充下哪个关联拓扑相胜出，从而指导莫尔材料的器件参数选择。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F21",
   "observable": "分数陈绝缘体的多体陈数与基态简并、Wigner 晶体与陈绝缘体等关联态的相图、拓扑响应",
@@ -78,5 +78,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

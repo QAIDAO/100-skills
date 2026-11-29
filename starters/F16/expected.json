@@ -1,0 +1,96 @@
+{
+  "source": "problems/model-dynamics/F16/REFERENCE.md（公开 LSTH 128×128 周期模型，Møller 波包关联、QFT-Strang 重叠读出与有限傅里叶谱诊断）",
+  "values": {
+    "window_diff_T1000_1200_tau0": {
+      "value": 0.099919652,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "hann_vs_rect_diff_tau0": {
+      "value": 0.60217106,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "dt4_vs_dt1_diff_tau0": {
+      "value": 3.6172401e-5,
+      "tol": 1e-7,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "pos_shell_maxF_tau0": {
+      "value": 3.72333402,
+      "tol": 1e-5,
+      "unit": "Ha^-1",
+      "profiles": ["quick", "full"]
+    },
+    "neg_shell_maxF_tau0": {
+      "value": 0.0011241461,
+      "tol": 1e-7,
+      "unit": "Ha^-1",
+      "profiles": ["quick", "full"]
+    },
+    "tau_0_to_100_max_C_diff": {
+      "value": 0.303041209,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "tau_0_to_100_rect_spec_diff": {
+      "value": 0.478038618,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "pos_shell_maxF_tau200": {
+      "value": 3.44190935,
+      "tol": 1e-5,
+      "unit": "Ha^-1",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "neg_shell_maxF_tau200": {
+      "value": 1.53835611e-6,
+      "tol": 1e-8,
+      "unit": "Ha^-1",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "pos_shell_maxF_tau400": {
+      "value": 3.15550742,
+      "tol": 1e-5,
+      "unit": "Ha^-1",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "neg_shell_maxF_tau400": {
+      "value": 4.68345476e-8,
+      "tol": 1e-9,
+      "unit": "Ha^-1",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "tau_100_to_200_max_C_diff": {
+      "value": 0.151944185,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "tau_200_to_400_max_C_diff": {
+      "value": 0.0793467576,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    },
+    "tau_200_to_400_rect_spec_diff": {
+      "value": 0.11464468,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["full"],
+      "note": "加 --all 覆盖 tau=200, 400 au 准备时间序列"
+    }
+  }
+}

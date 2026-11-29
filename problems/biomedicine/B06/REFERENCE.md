@@ -34,6 +34,6 @@ SI FigS1（TeX行414）给出50触发×4端点×6窗口×2重复=2400次线路�
 
 ## 验证与交付
 
-`audit_input_closure.py`只使用标准库静态容器/文本读取、RCSB固定列解析、哈希和组合数。全部断言通过；没有下载源码执行或pickle。B06已有13个受保护文件逐字hash未变，未改LATEST/shared。setup缺json导入的技术失败保留于technical-attempt-1.json，不是科学失败。
+`audit_input_closure.py`只使用标准库静态容器/文本读取、RCSB固定列解析、哈希和组合数。全部断言通过；没有下载源码执行或pickle。B06已有13个受保护文件逐字hash未变，历史冻结记录保持不变。setup缺json导入的技术失败保留于technical-attempt-1.json，不是科学失败。
 
-证据目录：`tasks/_execution/2026-10-04/bio/b06-followup/`。入口为`input-closure-audit.json`、`summary.json`、`validation.json`与`FINAL-MANIFEST.json`。新修订仅完成输入审计，科学门仍为blocked；原自由能目标incomplete。
+证据目录：本地输入审计归档目录。入口为`input-closure-audit.json`、`summary.json`、`validation.json`与`FINAL-MANIFEST.json`。新修订仅完成输入审计，科学门仍为blocked；原自由能目标incomplete。

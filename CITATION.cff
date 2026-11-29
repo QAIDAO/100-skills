@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "100-skills: Open Research Problems in Quantum and Scientific Computing"
+message: "If you use the problems, reference runs, starters, or solutions from 100-skills in your research, please cite this repository."
+type: dataset
+authors:
+  - name: "QAIDAO (Yangtze Delta Quantum & AI Research)"
+repository-code: "https://github.com/QAIDAO/100-skills"
+url: "https://qaidao.github.io/100-skills/"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - quantum computing
+  - scientific computing
+  - quantum chemistry
+  - condensed matter physics
+  - open quantum systems
+  - benchmarks
+  - reproducible research
+abstract: >-
+  100 open research problems drawn from real R&D scenarios across biomedicine,
+  applied materials, strongly correlated model dynamics, and cross-cutting
+  quantum algorithms, paired with classical baselines, public input
+  specifications, runnable starter benchmarks, and reproducible community
+  solutions distilled into reusable skills.

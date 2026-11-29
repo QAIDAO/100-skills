@@ -1,8 +1,13 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "每个反应驻点的块编码截断误差与相位估计统计误差合成后 ≤ 1.13 mHa，使关键能垒 ΔE‡ = E(TS) − E(II) 及竞争驻点能差的总量子算法不确定度 ≤ 1.6 mHa（1 kcal/mol），并与同活性空间收敛 DMRG（含键维外推）及 CCSD(T) 对照。",
+    "physical_checks": "严格锁定各驻点电子数、自旋多重度（S=0）与 defCD 轨道空间档位（区分经典已一致的中档 26o/29o 校准空间与经典分歧 ≥5 kcal/mol 的大档 62o/65o 目标空间）；逐阈值核验双因子化（DF）/THC 截断在 CCSD(T) 或 DMRG 上引入的绝对与相对能量偏差，不得假定松弛截断误差在反应物与过渡态间自动抵消；核查初态与基态重叠平方 |⟨Φ₀|Ψ₀⟩|²（警惕低键维变分 MPS 落入正交局部态）。",
+    "resource_ledger": "完整上报块编码 1-范数 λ（含对称性粒子数移位或 BLISS 优化前后对比）、双因子化秩与本征项总数、系统比特与辅助/QROM 逻辑比特总数、单步 walk 算符 Toffoli 门数、按初态重叠计入重复次数后的总 Toffoli 门数，以及同空间经典 DMRG/CCSD(T) 的 CPU 核时与峰值内存。"
+  },
   "area": "applied-materials",
   "classical_baseline": "DFT多泛函、CCSD(T)适用区、DMRG/选定CI及动态关联修正",
   "decision": "确定影响甲醇选择性与周转的竞争路径，再判断哪些驻点值得高精度校正。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M01",
   "observable": "相对电子能、ΔE‡、反应能与误差传播后的路径排序",
@@ -56,8 +61,7 @@
   "system": "Ru–Triphos均相CO₂加氢循环中的关键中间体和过渡态",
   "tags": [
     "催化与绿色化学",
-    "资源估算",
-    "重点储备"
+    "资源估算"
   ],
   "title": "Ru–Triphos 催化 CO₂ 制甲醇：把量子资源投向决定机理的驻点",
   "track": {
@@ -67,5 +71,5 @@
       "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

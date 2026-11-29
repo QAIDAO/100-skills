@@ -1,6 +1,6 @@
 {
   "area": "biomedicine",
-  "classical_baseline": "QM/MM自由能、经典多参考、路径积分或非绝热PCET动力学",
+  "classical_baseline": "QM/MM自由能与路径积分分子动力学；局域电子活性空间对照DMRG/选态CI/CASPT2，质子—电子耦合核量子演化对照同模型精确网格传播、MCTDH或TDVP-MPS多体动力学基线",
   "decision": "判断突变改变的是供受体距离分布、电子能面还是耦合，避免误归因酶活性变化。",
   "domain": "生物医药",
   "has_reference": true,
@@ -86,5 +86,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -71,7 +71,7 @@
 | quantum-production | 4.56 | 4.01 | 113262592 | 7622454 |
 | quantum-audit | 6.859999999999999 | 6.47 | 122224640 | 1784152 |
 
-七stage合计CPU113.27s、累计wall92.30s、峰RSS122224640bytes、输出28632855bytes、scratch0bytes。CPU/累计wall求和，RSS峰值max；累计wall不是端到端并行延时。首次input audit完整运行但margin口径错误，完整性false，其0.55CPU/0.52wall仍计一次；修正版另stage封存、未变科学势/门。见修复记录与资源总账及独立核账。monitor时间已包含，不二次相加；组件wall已包含parent stage。工程render/打包另列receipt，未冒充科学stage或记为0；完整历史生命周期未知。
+七stage合计CPU113.27s、累计wall92.30s、峰RSS122224640bytes、输出28632855bytes、scratch0bytes。CPU/累计wall求和，RSS峰值max；累计wall不是端到端并行延时。首次input audit完整运行但margin口径错误，完整性false，其0.55CPU/0.52wall仍计一次；修正版另stage封存、未变科学势/门。见修复记录与资源总账及独立核账。monitor时间已包含，不二次相加；组件wall已包含外层阶段。工程render/打包另列receipt，未冒充科学stage或记为0；完整历史生命周期未知。
 
 | gate | fine_actual_once | conditional8192_physical_plan | actual_QPU_gate_executions |
 |---|---|---|---|
@@ -83,12 +83,12 @@ GP保存但无物理门；coarse原生计划未执行，fine实际一次native r
 
 ## 验收范围与可重建入口
 
-旧结果仍`algorithm_pass`，只支持非周期empty/full编码传播；本轮不反转旧门。当前真实周期/非平凡竞争/全库结构身份/固定量子实验和全部误差成本若经独立交付核验齐备，可按事前R52范围复核限定支持R4/R6 proven_scoped；不等于算法成功、论文逐点复现或原应用完成。LATEST/global由父线程另行核验晋升，本builder不修改。
+旧结果仍`algorithm_pass`，只支持非周期empty/full编码传播；本轮不反转旧门。当前真实周期/非平凡竞争/全库结构身份/固定量子实验和全部误差成本若经独立交付核验齐备，可按事前R52范围复核限定支持R4/R6 proven_scoped；不等于算法成功、论文逐点复现或原应用完成。全局状态须经独立交付复核确认。
 
-固定source与seed/门/失败政策见方法、松弛设计、量子设计和ROOT。全部七stage结果/合同/worker/manifest/receipt与源SHA由展示manifest递归绑定。重建命令见 REPRODUCE.md，属于未来有预算的独立复建，不指示原目录免费重跑。图仅依据保存JSON/CSV；两张PNG已经父级及独立实际目视通过并绑定精确SHA；PDF仅导出未目视。
+固定source与seed/门/失败政策见方法、松弛设计、量子设计和ROOT。全部七阶段结果、协议、清单与计时回执与源SHA由展示manifest递归绑定。重建命令见 REPRODUCE.md，属于未来有预算的独立复建，不指示原目录免费重跑。图仅依据保存JSON/CSV；两张PNG已经独立实际目视通过并绑定精确SHA；PDF仅导出未目视。
 
 图中“Uniform all 256 bits”指8位占据变量的全部256个位串构型，并非256量子比特。
 
 渲染工程另列 CPU2.3400000000000003s、wall2.1799999999999997s、RSS220037120bytes、输出824428bytes、scratch0bytes，不并入七个科学stage。见工程receipt与工程seal。authoring/资料获取/打包完整生命周期未测。
 
-R1–R8按独立范围复核记限定proven_scoped；R4/R6证据包括真实非平凡周期/连续结构竞争、完整量子演化和误差/读出/付费成本，结果为科学负例，原应用仍incomplete。本固定路线closed_negative_result；晋升须最后独立delivery准入，未晋升LATEST/global。
+R1–R8按独立范围复核记限定proven_scoped；R4/R6证据包括真实非平凡周期/连续结构竞争、完整量子演化和误差/读出/付费成本，结果为科学负例，原应用仍incomplete。本固定路线closed_negative_result；结论范围以本次独立交付复核为准。

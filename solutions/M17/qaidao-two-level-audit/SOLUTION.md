@@ -40,7 +40,7 @@ D = D_HF,周期 + [E_corr(MOF) + E_corr(CO₂) − E_corr(ads)]
 
 | 方法 | D (kJ/mol) | E_ads (kJ/mol) |
 |---|---:|---:|
-| 1a 作者子块，同 H FCI（现有参照） | 43.43 | −43.43 |
+| 1a 作者子块，同 H FCI | 43.43 | −43.43 |
 | 1a 作者子块，原 QNP（现有参照） | 43.30 | −43.30 |
 | 1b 冻结芯 CAS，FCI | −32.45 | +32.45（不结合） |
 | 1b 冻结芯 CAS，CCSD(T) | −32.29 | +32.29 |
@@ -51,7 +51,7 @@ D = D_HF,周期 + [E_corr(MOF) + E_corr(CO₂) − E_corr(ads)]
 - 自洽 RHF 到 FCI 的部分是 −370.9 kJ/mol；
 - 两者相加才得到 +25.4 kJ/mol 的关联项。
 
-现有参照里 SQD 采样不收敛、S² 污染等问题，也和这个哈密顿量的病态一致。本轮从 HF 初猜出发，MOF 和 ads 的 Davidson 在 300 步内没有收敛，ads 的 S² 为 0.24，所以表中 1a 的 FCI 值沿用现有参照。
+现有参照里 SQD 采样不收敛、S² 污染等问题，也和这个哈密顿量的病态一致：若直接从非自洽固定占据行列式出发跑无自旋约束的 `direct_spin1` Davidson，MOF 与 ads（28 比特）在 300 步内无法收敛（耗时 1,555 CPU 秒且 `S² = 0.24`）；将子块旋转到其自身自洽 RHF 分子轨道基底并施加单重态对称性（`direct_spin0`）后，三体系均快速收敛（CO₂ 0.2 秒、MOF 1.6 秒、ads 87 秒，`S² < 10⁻⁹`），与作者脚本记录的 FCI 总能量逐项一致到 `< 4×10⁻⁸ Ha`，直接复现 D = 43.43 kJ/mol。
 
 **1b 是物理上规范的同比特数模型。** HF 初态与基态的重叠很高（CO₂ 0.973、MOF 0.997、ads 0.984）。CCSD(T) 与 FCI 的差距在三个体系上分别是 6.3e-5、2.5e-6 和 5.9e-6 Ha，对 D 的影响不到 0.2 kJ/mol。T1 诊断为 0.006 到 0.02。
 
@@ -155,26 +155,28 @@ D = D_HF,周期 + [E_corr(MOF) + E_corr(CO₂) − E_corr(ads)]
 
 ## 复现
 
-- 代码：`code/m17_two_level.py`（主流程）、`code/balanced_scan.py`（平衡扫描）、`code/check_l1.py`（λ 公式和子块截取的核对）。输出见 `data/results.json` 与 `data/balanced_scan.json`。
-- 环境：Python 3.12.13，PySCF 2.12.1，NumPy 1.26.4，SciPy 1.17.1，Qiskit 1.4.5（只用于 JW 核对）；`OMP_NUM_THREADS=8`。
+- 代码：[`code/m17_two_level.py`](code/m17_two_level.py)（主流程与 `--check` 快速复核）、[`code/balanced_scan.py`](code/balanced_scan.py)（平衡扫描）、[`code/check_l1.py`](code/check_l1.py)（纯 NumPy 8 比特 JW 展开核对 λ 公式和子块截取）。输出见 [`data/results.json`](data/results.json) 与 [`data/balanced_scan.json`](data/balanced_scan.json)。
+- 环境：Python 3.12.13，依赖同 [`starters/requirements.txt`](../../../starters/requirements.txt)（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）。
 - 计算是确定性的，没有随机种子，也没有用 QPU。
-- 输入是作者仓库 commit `ad3c6658f3d32167b6c0462af2451e5b0e062c2a`：
+- 输入来自作者仓库 commit `ad3c6658f3d32167b6c0462af2451e5b0e062c2a`（未提供本地目录时脚本自动拉取三份公开 `FCIDUMP` 并校验 SHA-256）：
   - `FCIDUMP.CO2` sha256 `0a831802d696978fe414271ed927c52f8bf3b98bf0f328e8eb1508b0c35b17f6`
   - `FCIDUMP.MOF` sha256 `75f518127f8493acbaa504407d01a595004f38be4557373b8ca152a96b31801c`
   - `FCIDUMP.MOFCO2` sha256 `d5f9eaba909dca8dc7d4c4920c9d98ff02a2330a4475e91b14b1efb165e11671`
-  - DFT 与 VASP MP2 取自同一 commit 下的 `Fe-MOF-74-vasp/`、`Mg-MOF-74-vasp/`、`active_space_generation_vasp/`。
-- 运行命令：
+  - DFT 与 VASP MP2 取自同一 commit 归档（`ad3c6658...tar.gz`，sha256 `f7e0246b8d446874c7e0f33c494e9cf5bfb7a282bd4fa505a33bc96e3a28ccca`）下的 `Fe-MOF-74-vasp/`、`Mg-MOF-74-vasp/`、`active_space_generation_vasp/`。
+- 运行命令（仓库根目录）：
 
   ```bash
-  git clone https://github.com/qcware/quantum_simulation_MOF && git -C quantum_simulation_MOF checkout ad3c665
-  SRC=quantum_simulation_MOF
-  python -I code/m17_two_level.py $SRC data/results.json
-  python -I code/balanced_scan.py $SRC code data/balanced_scan.json
-  python -I code/check_l1.py $SRC code
+  # 快速复核（自动轻量拉取 3 份 FCIDUMP，跑完 8/20/28q 冻结芯 CAS 与母空间对照，约 50 秒）
+  python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out "$TMPDIR/m17_results.json"
+
+  # 完整重算（含 1a 28q 自洽 RHF 基底 FCI、母空间平衡扫描与 8q JW 1-norm 核对）
+  python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py
+  python -B solutions/M17/qaidao-two-level-audit/code/balanced_scan.py
+  python -B solutions/M17/qaidao-two-level-audit/code/check_l1.py
   ```
 
-- 资源：arm64 Mac，10 核、24 GB 内存。主流程实际运行 29.8 分钟，CPU 1562 秒，内存峰值 2.9 GB；其中 1a 的 ads FCI 不收敛就占了 1555 秒。平衡扫描约 1 分钟。
-- 校验：子块截取复现了作者的 CO₂ FCI，差 1.3e-12 Ha。母空间的 h1 已含 142/148 个冻结轨道的平均场：用它重建的 Fock 对角元与 FCIDUMP 里的轨道能一致到 1e-11，占据-虚 Fock 块最大 2e-5，说明轨道是正则 HF 轨道。
+- 资源：arm64 Mac，10 核、24 GB 内存。`--check` 快速复核墙钟约 50 秒；完整主流程墙钟约 2.3 分钟（内存峰值约 2.9 GB），平衡扫描约 1 分钟。
+- 校验：子块截取复现了作者的 CO₂/MOF/MOFCO2 FCI（差 ≤ 4×10⁻⁸ Ha）。母空间的 h1 已含 142/148 个冻结轨道的平均场：用它重建的 Fock 对角元与 FCIDUMP 里的轨道能一致到 1e-11，占据-虚 Fock 块最大 2e-5，说明轨道是正则 HF 轨道。
 
 ## 局限
 

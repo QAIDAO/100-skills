@@ -1,6 +1,6 @@
 {
   "area": "biomedicine",
-  "classical_baseline": "隐式溶剂 DFT 静态势垒；第一性原理分子动力学加元动力学或 Blue Moon 热力学积分的自由能曲线；小模型上的 CC 层级与多参考方法校验",
+  "classical_baseline": "隐式溶剂DFT静态势垒与AIMD元动力学/Blue Moon热力学积分自由能曲线；在同一Pt/Ru截断活性空间哈密顿量上，必须对照CCSD(T)、收敛DMRG、选态CI（SCI）或AFQMC以及NEVPT2/CASPT2强关联基线",
   "decision": "判断电子相关校正是否改变水合与配体交换的势垒排序，从而影响对新铂、钌类候选药活化速率的预判。",
   "domain": "生物医药",
   "has_reference": false,
@@ -80,5 +80,5 @@
       "SQD"
     ]
   },
-  "version": 2
+  "version": 3
 }

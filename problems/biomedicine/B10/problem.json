@@ -1,6 +1,6 @@
 {
   "area": "biomedicine",
-  "classical_baseline": "同模型枚举、随机采样、模拟退火；结构用途另比MD/Rosetta/AlphaFold",
+  "classical_baseline": "同目标QUBO/HUBO的精确MILP、CP-SAT或分支定界求解（小实例证明全局最优，大实例报告同墙钟时间预算下的最优间隙），同预算模拟退火与随机采样；结构预测用途另对照MD/Rosetta/AlphaFold",
   "decision": "评估量子优化是否能为短肽提供高质量候选构象，而非替代成熟蛋白结构预测。",
   "domain": "生物医药",
   "has_reference": true,
@@ -73,5 +73,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

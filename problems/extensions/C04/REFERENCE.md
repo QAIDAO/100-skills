@@ -38,20 +38,20 @@ weight最大绝对编译偏差另为5.16253706451e-15bohr²（R=1.35Å，S2）�
 
 ## 真实经典计算成本与同模型对照
 
-|新增stage|父级CPU s|父级wall s|峰RSS B|output B|scratch B|
+|新增stage|阶段CPU s|阶段wall s|峰RSS B|output B|scratch B|
 |---|---:|---:|---:|---:|---:|
 |production|134.11|116.06|281,673,728|59,852,869|0|
 |audit-production|0.12|0.13|49,184,768|38,328|0|
 |audit-production-v2|44.28|38.99|226,263,040|3,966,744|0|
 
-新增producer与独立audit两个必要stage共三次尝试，合178.51CPU秒、155.18累计wall秒，峰RSS281,673,728B、输出63,857,941B、scratch0B。audit v1因input_names漏preflight在科学imports前拒绝，0.12CPU/0.13wall原失败保留；v2仅修静态allowlist并在新目录执行。父级receipt已含monitor，不能重复加monitorCPU或用worker关闭前快照替代。wall是阶段时间相加，RSS取峰值。
+新增producer与独立audit两个必要stage共三次尝试，合178.51CPU秒、155.18累计wall秒，峰RSS281,673,728B、输出63,857,941B、scratch0B。audit v1因input_names漏preflight在科学imports前拒绝，0.12CPU/0.13wall原失败保留；v2仅修静态allowlist并在新目录执行。阶段回执已含monitor，不能重复加monitorCPU或用子进程退出前快照替代。wall是阶段时间相加，RSS取峰值。
 
 历史R54–R57主stage（含旧失败）另计**138.07CPU秒 /119.35累计wall秒**、峰RSS387,383,296B、输出128,647,757B；旧工程pilot另计8.75CPU/7.59wall，非主stage。人工、静态审阅、展示工程及更早实验未有统一receipt，不称仓库生命周期总成本。见历史要求与成本核对。本展示脚本CPU也不并入科学两stage。
 
-小模型100det/50CSF可用精确CASCI；保存经典幅度驱动StatePreparation，属于classical-assisted制备。原L2 CASCI对角化及验证0.006658内部phase CPU秒，原VQD优化26.808574秒；这是旧worker分相计时，不与当前完整pipeline冒称matched端到端性能比较。未证量子优势、可扩展性或真实实验光谱准确性。
+小模型100det/50CSF可用精确CASCI；保存经典幅度驱动StatePreparation，属于classical-assisted制备。原L2 CASCI对角化及验证0.006658内部phase CPU秒，原VQD优化26.808574秒；这是前序分阶段计时，不与当前完整pipeline冒称matched端到端性能比较。未证量子优势、可扩展性或真实实验光谱准确性。
 
 R57仪器初次113,208 scalar与付费追加7,632 scalar独立计账，不混入量子attempts。R57 counts、校准、菜单、seed与隐藏真值未重跑。完整成本/误差证据可支持固定路线的限定R6结论，原应用和科学成功仍需分别判定。
 
 ## 交付资格
 
-机器展示summary。全部读取时核终态seal、父级receipt与字节SHA，不解析QPY/NPZ或执行科学内核。两个PNG已实际目视，坐标、门限、图例与边界说明清晰，无遮挡或裁切；独立检查见视觉记录。PDF是同图导出，尚未单独渲染目视。source、视觉记录与outputs SHA见presentation-manifest.json。
+机器展示summary。全部读取时核终态seal、阶段回执与字节SHA，不解析QPY/NPZ或执行科学内核。两个PNG已实际目视，坐标、门限、图例与边界说明清晰，无遮挡或裁切；独立检查见视觉记录。PDF是同图导出，尚未单独渲染目视。source、视觉记录与outputs SHA见presentation-manifest.json。

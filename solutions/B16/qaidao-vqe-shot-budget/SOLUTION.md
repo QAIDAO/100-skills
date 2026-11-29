@@ -46,16 +46,16 @@
 ## 经典对照
 
 - **真值：** 同一个 4×4 哈密顿量精确对角化，H₂O −76.045128125 Ha，5 −343.479252693 Ha，与现有参照一致（见 starter 的对照输出）。
-- **与现有参照的统计误差比较：** 参照报告给出产物 5 的「8192-shot 解析 SE」为 0.000810 Ha，与本文每个基 8192 次时的 σ = 0.000810 Ha 相符。参照给 H₂O 的值是 0.000125 Ha，本文是 0.000145 Ha。参照没有公开它的分组和 shots 分配方式，差别的原因没有核实。
+- **与现有参照的统计误差比较：** 参照报告（[`REFERENCE.md`](../../../problems/biomedicine/B16/REFERENCE.md)）给出产物 5 的「8192-shot 解析 SE」为 0.000810 Ha，与本文每个基 8192 次时的 σ = 0.000810 Ha 相符；参照给 H₂O 的值是 0.000125 Ha，而本文是 0.000145 Ha。这一差异来自测量口径不同：参照对 H₂O 的 4 个非恒等 Pauli 项（`IZ, ZI, ZZ, XX`）每项独立分配 8,192 shots（合计 32,768 shots，无跨项协方差），而本文按逐比特对易归为 `ZZ[IZ, ZI, ZZ]` 与 `XX[XX]` 两个测量基各测 8,192 shots（合计 16,384 shots，总测量次数减半且 `ZZ` 组内三次对角项存在正协方差）；产物 5 的统计涨落主要由单成员组 `XX[XX]` 主导且组内协方差近似抵消，因此两种口径在三位有效数字上一致。
 - 在 2 比特规模上，经典精确对角化只需微秒，量子测量没有任何成本优势。本文只研究测量误差怎么随 shots 变化，不比较速度。
 
 ## 复现
 
-- 代码：[`code/shot_budget.py`](code/shot_budget.py)。它直接 import `starters/B16/run.py` 里的几何下载、哈密顿量构造和线路，没有复制。
-- 环境：Python 3.12.13，依赖为 `starters/requirements.txt` 中固定的版本（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）。
+- 代码：[`code/shot_budget.py`](code/shot_budget.py)。它直接 import [`starters/B16/run.py`](../../../starters/B16/run.py) 里的几何下载、哈密顿量构造和线路，没有复制。
+- 环境：Python 3.12.13，依赖为 [`starters/requirements.txt`](../../../starters/requirements.txt) 中固定的版本（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）。
 - 输入：`c_c_bond/qc.py`，SHA-256 `2a5504d2f126378c22f9310b26e283834bfddd554798b4e71b32ec55a42769aa`。由 starter 自动下载并校验。
 - 随机种子：VQE 初值 0、1、2；测量抽样 20261028。
-- 命令（仓库根目录）：`python solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py`。加 `--check --out "$TMPDIR/shot_budget.json"` 时不覆盖已提交结果，并按脚本里事先声明的判据（`ACCEPT`）验收：CASCI 差 ≤ 1e-6 Ha、分组相同、单次测量 σ 相对差 ≤ 1e-3（σ 对 VQE 末态误差是一阶敏感，跨平台约差 4e-5）、95% 预算每个基差 ≤ 1 次；σ 实测/解析、化学精度内比例、均值偏差都在 5 个抽样标准误以内。CI 每次改动都跑这一步。
+- 命令（仓库根目录）：`python -B solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py`。加 `--check --out "$TMPDIR/shot_budget.json"` 时不覆盖已提交结果，并按脚本里事先声明的判据（`ACCEPT`）验收：CASCI 差 ≤ 1e-6 Ha、分组相同、单次测量 σ 相对差 ≤ 1e-3（σ 对 VQE 末态误差是一阶敏感，跨平台约差 4e-5）、95% 预算每个基差 ≤ 1 次；σ 实测/解析、化学精度内比例、均值偏差都在 5 个抽样标准误以内。CI 每次改动都跑这一步。
 - 资源：Apple M5 笔记本 CPU，墙钟约 32 秒，主要花在产物 5 的 RHF 上。没有用 QPU，测量是按 Born 概率的多项分布抽样模拟的。
 - 输出：[`data/shot_budget.json`](data/shot_budget.json)，含 Pauli 系数、分组、每个 M 的解析与实测 σ。
 

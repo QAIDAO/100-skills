@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "QDET+FCI、经典多参考嵌入、适用TDDFT和实验谱",
   "decision": "比较不同杂原子缺陷的单重/三重激发态排列，为光学操控候选选择提供物理依据。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M09",
   "observable": "垂直激发能、态排序、多重度、对称性与候选间趋势",
@@ -51,8 +51,7 @@
   "system": "金刚石中中性group-IV vacancy complexes",
   "tags": [
     "缺陷候选筛选",
-    "经典验证",
-    "重点储备"
+    "经典验证"
   ],
   "title": "金刚石 IV 族空位中心：筛选可光学操控的强关联缺陷",
   "track": {
@@ -62,5 +61,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -1,0 +1,90 @@
+{
+  "source": "problems/extensions/C07/REFERENCE.md（三自旋等复合率连续反应通道，100×100 Liouvillian 对照与 3/5 比特读出方案）",
+  "values": {
+    "full100_liouvillian_max_diff": {
+      "value": 1.192820569e-12,
+      "tol": 1e-10,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_3q_Pauli_hbar32": {
+      "value": 0.00030275,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_povm_Pauli_hbar32": {
+      "value": 0.00320474,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_17b_Pauli_hbar32": {
+      "value": 0.01598201,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_3q_Pauli_hbar34": {
+      "value": 0.00038475,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_povm_Pauli_hbar34": {
+      "value": 0.00374565,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_17b_Pauli_hbar34": {
+      "value": 0.01306964,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_3q_half_hbar32": {
+      "value": 0.00067074,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_povm_half_hbar32": {
+      "value": 0.00218694,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_17b_half_hbar32": {
+      "value": 0.01225437,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_3q_half_hbar34": {
+      "value": 0.00042147,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_povm_half_hbar34": {
+      "value": 0.00268862,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "err_17b_half_hbar34": {
+      "value": 0.00955832,
+      "tol": 1e-5,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "total_simulated_shots": {
+      "value": 283668480,
+      "tol": 0,
+      "unit": "shots",
+      "profiles": ["full"],
+      "note": "加 --all 补充 M=1024 采样预算组，复现全量 283,668,480 次 Born 抽样"
+    }
+  }
+}

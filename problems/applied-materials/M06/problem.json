@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "精确枚举小系统、混合整数求解、模拟退火、并行回火和局域搜索",
   "decision": "筛选不同锂含量下值得继续第一性原理计算的低能排布，解释充电曲线与相分离趋势。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M06",
   "observable": "最低模型能量、有效低能样本、充电曲线与成功概率/成本",
@@ -45,8 +45,7 @@
   "system": "LiₓFePO₄中的Li离子与redox电子占据配置",
   "tags": [
     "电池构型优化",
-    "硬件演示",
-    "近期验证"
+    "硬件演示"
   ],
   "title": "磷酸铁锂的电离子占据：量子退火搜索低能充电构型",
   "track": {
@@ -56,5 +55,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

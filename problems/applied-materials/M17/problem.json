@@ -1,8 +1,13 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "同一截断哈密顿量下的吸附电子能差相对同空间精确 FCI/收敛 DMRG 偏差 ≤ 2.0 kJ/mol（约 0.76 mHa），且 CO₂、MOF、CO₂@MOF 单体系绝对能量误差亦须单独受控（≤ 1.6 mHa），不得将三体系各数 kJ/mol 截断误差的偶然相消报告为高精度吸附能。",
+    "physical_checks": "强制核查三体系活性空间的占据与虚轨道数可加性（平衡性）及冻结芯平均场势是否一致包含（区分无冻结芯子块直接截取 1a 与含冻结芯 1b）；采样对角化（SQD/SCI）须验证子空间收敛残差与单重态自旋污染 |⟨S²⟩| ≤ 1e-3，并声明高自旋 Fe(II) 磁序与零点能/热校正边界。",
+    "resource_ledger": "分列三体系量子比特数（如缩小空间 8/20/28 比特或平衡空间 124/302/428 比特）、变分/采样电路双比特门数与深度、独立量子采样 shots 与对角化子空间行列式维数（或容错 QPE 的 Pauli/DF 1-范数 λ、初态重叠与逻辑门预算）及经典 SCI/FCI 后处理 CPU 时间与内存。"
+  },
   "area": "applied-materials",
   "classical_baseline": "缩小空间同H FCI；平衡空间HF+MP2（作者VASP阈值阶梯，约28 kJ/mol）及CCSD(T)、DMRG或SHCI；Fe-MOF-74与Mg-MOF-74六种泛函的周期DFT吸附能；实验估计Fe 36.8、Mg 47.3 kJ/mol（已扣除零点能与热校正）",
   "decision": "识别值得进入湿气选择性和再生能耗验证的金属位点与配体方案。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M17",
   "observable": "平衡活性空间中的吸附能及其关联能贡献随NO阈值的收敛，对照实验估计36.8 kJ/mol；误差向等温线和选择性的传播",
@@ -102,7 +107,6 @@
   "subdomain": "吸附分离与碳捕集",
   "system": "Fe-MOF-74开放Fe(II)位点上的CO₂吸附（周期晶胞，每晶胞一分子CO₂）",
   "tags": [
-    "第二轮扩展",
     "MOF",
     "碳捕集",
     "SQD"
@@ -117,5 +121,5 @@
       "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

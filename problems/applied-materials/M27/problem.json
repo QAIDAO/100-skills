@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "含激发态几何弛豫的杂化 TDDFT；GW/BSE 加密度泛函微扰的激子极化子方法；量子缺陷嵌入；非绝热分子动力学",
   "decision": "判断自陷激子的发光与损耗由哪些局域结构决定，从而指导宽谱白光发射体与低损耗光伏材料的组分设计。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M27",
   "observable": "自陷激子局域化能与发光斯托克斯位移、陷阱态能级、非辐射复合通道",
@@ -64,5 +64,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

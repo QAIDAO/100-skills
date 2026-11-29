@@ -1,8 +1,13 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "小活性空间显式 QPE 电路验证须使单端点能量众数/估计值相对同空间精确 FCI 偏差 ≤ 1.0 mHa、派生反应电子能差偏差 ≤ 1.0 kcal/mol；全电子或扩基组容错资源估算须将块编码近似与相位量化合成误差控制在 ≤ 1.6 mHa。",
+    "physical_checks": "核验化学反应式两端原子、总电子数与总电荷严格守恒，检查波函数粒子数与 ⟨S²⟩ 扇区无泄漏；检查活性空间边界是否切开简并分子轨道组（如 PF₆⁻ 简并前线轨道），并对照 STO-3G→cc-pVDZ/cc-pVTZ 基组与溶剂化修正量级，避免将小基组气相离子解离能当作溶液还原电势。",
+    "resource_ledger": "显式电路模拟须上报系统比特与相位寄存器位数（如 8/11/14 位对照）、受控演化门数（CX/单比特旋转）、电路深度、初态重叠成功率与总 shots；容错规划须上报全电子空间轨道数、块编码 λ、逻辑量子比特总数、Toffoli/T 门数及魔法态工厂假设。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "DFT溶剂化/反应网络、耦合簇或多参考能量校正、经典基组收敛",
+  "classical_baseline": "DFT溶剂化/反应网络与基组收敛阶梯；在同一活性空间或全电子截断哈密顿量上，必须对照CCSD(T)以及DMRG、选态CI（SCI/SHCI）或AFQMC强关联基线",
   "decision": "判断溶剂/添加剂的竞争电子反应是否值得高层校正，以及未来硬件的实际吞吐能否承担筛选。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M15",
   "observable": "还原/电离相关能差、候选断键势垒；最终SEI与循环性能须另建模型",
@@ -51,8 +56,7 @@
   "system": "EC、FEC、PF₆⁻及其含Li变体LEC、LFEC、LiPF₆、LREC",
   "tags": [
     "电解液与界面反应",
-    "资源估算",
-    "重点储备"
+    "资源估算"
   ],
   "title": "锂电电解液分子：还原稳定性与 SEI 初始反应的容错规划",
   "track": {
@@ -62,5 +66,5 @@
       "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

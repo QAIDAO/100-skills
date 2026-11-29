@@ -1,8 +1,8 @@
 {
   "area": "extensions",
-  "classical_baseline": "同势的模拟退火、basin hopping、遗传/随机搜索及连续弛豫",
+  "classical_baseline": "离散QUBO/HUBO子问题的精确MILP、CP-SAT或分支定界下界与最优性证书，以及同势函数、同墙钟时间预算下的模拟退火、盆地跳跃（basin hopping）、遗传搜索与连续局部弛豫",
   "decision": "寻找预设势函数下低能结构与粒子密度，为结构搜索提出候选。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C09",
   "observable": "低能结构命中率、势函数能、密度、连续弛豫后结构身份",
@@ -68,5 +68,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 2
+  "version": 3
 }

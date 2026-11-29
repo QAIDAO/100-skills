@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "同空间 CASCI；扩大空间的多参考方法；经典 selected-CI",
   "decision": "判断求解器能否稳定分辨局部重排的反应物、过渡态和产物能差。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C01",
   "observable": "相对电子能、电子势垒、反应能、自旋与自然占据",
@@ -26,7 +26,7 @@
     ],
     "kind": "public"
   },
-  "scale": "论文为受限活性空间；PDF 拟定 CAS(6,6)/CAS(8,8) 与12/16系统比特，非原论文参数",
+  "scale": "论文为受限活性空间；扩展基准可考察 CAS(6,6)/CAS(8,8) 与12/16系统比特，非原论文参数",
   "sources": [
     {
       "access_level": "abstract",
@@ -52,8 +52,7 @@
   "tags": [
     "VQE",
     "电池",
-    "反应势垒",
-    "PDF六方向"
+    "反应势垒"
   ],
   "title": "Li₂O₄ 重排：电池局部反应曲线与跨几何态跟踪",
   "track": {
@@ -61,8 +60,9 @@
     "level": "进阶",
     "methods": [
       "VQE",
+      "SQD",
       "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

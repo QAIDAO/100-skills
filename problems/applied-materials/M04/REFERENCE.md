@@ -26,4 +26,4 @@ v2 PDF 与本轮取得的 TeX 摘要/正文统一写 Toffoli 成本；arXiv 摘�
 
 材料数据库两个公开页均返回 403，2024/EELS PDF 和部分 arXiv 源请求返回 406，AIP 正式 EELS 文本返回 403，均记录后停止，不绕过。EELS 正式发表为 JCP 163, 244110 (2025)，DOI 10.1063/5.0300557；Crossref 元数据可得，但正式正文、数据可用性声明和 SI 未核实。可读预印本文本未给可直接执行的原积分/偶极矩阵下载入口。
 
-完整请求见 source-index.json，哈希见 post-run-provenance.json，参数复算见 m05-time-step-consistency.json。静态源内容和逐项检查见共享 followup 目录。未修改任何 LATEST 或共享汇总。
+完整请求见 source-index.json，哈希见 post-run-provenance.json，参数复算见 m05-time-step-consistency.json。静态源内容和逐项检查见共享 followup 目录。历史冻结记录保持不变。

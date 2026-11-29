@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "同 Hamiltonian ED/CT-QMC/DMRG 杂质求解、DFT+DMFT、ARPES",
   "decision": "判断局域电子关联能否解释 CCOC 低能谱，并量化替换经典杂质求解器的误差。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F11",
   "observable": "杂质格林函数、自能、单粒子谱 A(k,ω)",
@@ -74,5 +74,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

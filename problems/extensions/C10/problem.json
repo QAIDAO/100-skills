@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "Gurobi/HiGHS/SCIP的原生MILP、CP-SAT及相同QUBO的SA",
   "decision": "在固定反应库与可购原料中，选择满足目标产量的低成本反应组合。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C10",
   "observable": "计量守恒、路线可行率、相对最优成本差距和包含调参的时间",
@@ -45,17 +45,17 @@
   "system": "从USPTO反应库提取的多目标合成子网络；成本与部分采购可得性为构造的基准参数",
   "tags": [
     "合成路线组合优化",
-    "直接案例补缺",
-    "2026-10-04"
+    "USPTO",
+    "量子退火",
+    "反应网络"
   ],
   "title": "USPTO反应网络：采购与反应组合的最低成本路线",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
     "methods": [
-      "量子退火/QAOA",
-      "振幅估计/采样"
+      "量子退火/QAOA"
     ]
   },
-  "version": 2
+  "version": 3
 }

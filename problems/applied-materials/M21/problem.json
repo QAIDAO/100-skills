@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同模型FCI/pair-CI、iFCI、SHCI/DMRG及多参考方法；溶液自由能和实验脱氟另层验证",
   "decision": "判断PFAS降解候选通道的电子相关校正是否改变断键顺序或路径优先级。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M21",
   "observable": "固定电荷/几何定义的断键势能曲线及相对能，不等于水处理效率",
@@ -52,7 +52,6 @@
   "subdomain": "环境材料与污染物转化",
   "system": "TFA等PFAS模拟，以及正文明确标注的CH₃F C–F断裂代理硬件模型",
   "tags": [
-    "第二轮扩展",
     "PFAS",
     "脱氟",
     "VQE",
@@ -66,5 +65,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

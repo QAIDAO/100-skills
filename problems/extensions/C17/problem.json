@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "周期 DFT-D 加多体色散与振动自由能；周期 CC 与 QMC；PIMD 与 SSCHA 处理核量子效应；机器学习势排序",
   "decision": "判断最稳定晶型是否已被发现、是否存在更稳定的未知晶型，从而影响药物固态形式选择与专利风险评估。",
-  "domain": "生物医药",
+  "domain": "交叉方向与算法",
   "has_reference": false,
   "id": "C17",
   "observable": "候选晶型的相对晶格能与自由能（需约 1 kJ/mol 精度）、零点能与核量子效应修正",
@@ -65,5 +65,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 2
+  "version": 3
 }

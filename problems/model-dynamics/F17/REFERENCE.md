@@ -39,7 +39,7 @@ SO(5) Givens sequential-subspace VQE and controlled boundary-amplitude measureme
 - [Electron–molecule scattering via R-matrix variational algorithms on a quantum computer](https://arxiv.org/html/2507.05514v2)
 - [Complete Solution of Electronic Excitation and Ionization in Electron-Hydrogen Molecule Scattering](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.233201)
 
-本轮source快照见 `tasks/_execution/2026-10-04/frontier/sources/F17-primary.txt`（其HTML/补充截取若存在一并保留）。本地实验结论在results.json，不能倒写成文献结论。
+本轮source快照见 `F17-primary.txt`（其HTML/补充截取若存在一并保留）。本地实验结论在results.json，不能倒写成文献结论。
 
 执行后证据审查
 
@@ -48,7 +48,7 @@ SO(5) Givens sequential-subspace VQE and controlled boundary-amplitude measureme
 原作者公开Zenodo代码/积分已经取得，冻结v1缺口为当时状态；新的实际输入结果见public-input-v3，两个optimizer均未过门。当前发布次序与归档NPZ不一致，不声称原论文实验复现。
 完整数值与cost边界见 RESULTS.md。
 
-## 主代理新增：门序与后选的独立诊断（v4）
+## 补充诊断：门序与后选的独立核验（v4）
 
 此前v3归档复现失败保留。新协议与原门序在同一公开积分/同一五态子空间、相同SLSQP预算和两个初始化下比较。先用Qiskit的基本CX/Ry构造NC矩阵，再独立传播完整12比特线路，与五维表示比较40组随机态；最大差5.63e-16。
 
@@ -56,7 +56,7 @@ SO(5) Givens sequential-subspace VQE and controlled boundary-amplitude measureme
 
 原“ancilla求和”必须有物理解释：五个ancilla在Hadamard基测量并全后选，成功概率1/32。当前完整12比特态核验确认这一概率；每个被接受的能量样本期望约32次制备，尚需乘以能量测量分组、训练评估和有限shot预算。不存在免费trace-out得到相干和。
 
-证据：v4 manifest、results、raw。源码为tasks/_execution/2026-10-04/frontier/f17_order_diagnostic.py。原任务仍缺连续谱边界振幅与外区匹配，尚无分子散射截面。
+证据：v4 manifest、results、raw。源码为`f17_order_diagnostic.py`。原任务仍缺连续谱边界振幅与外区匹配，尚无分子散射截面。
 
 ### 独立复核补充
 

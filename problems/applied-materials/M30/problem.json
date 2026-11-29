@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "相同MI/FNO下的CCSD或可行的精确求解；跨几何再比较局部耦合簇和多参考方法",
   "decision": "判断聚合催化剂的相关能求解是否值得建立量子与经典可替换接口。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M30",
   "observable": "增量相关能、空间截断误差及求解资源；局部催化反应势垒未报告",
@@ -57,7 +57,6 @@
   "subdomain": "聚合催化电子结构",
   "system": "用于α-烯烃聚合的钛基constrained geometry complex；资源研究针对固定催化剂电子结构",
   "tags": [
-    "缺口补充",
     "CGC",
     "聚合催化",
     "MI-FNO"
@@ -71,5 +70,5 @@
       "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

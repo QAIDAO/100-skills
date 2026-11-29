@@ -17,6 +17,8 @@ import json
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -145,7 +147,7 @@ def acceptance(report: dict, committed: dict) -> list[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=COMMITTED, help="结果写到哪里（缺省覆盖 data/shot_budget.json）")
+    parser.add_argument("--out", type=Path, default=None, help="结果写到哪里（非 --check 模式缺省覆盖 data/shot_budget.json）")
     parser.add_argument("--check", action="store_true", help="按 ACCEPT 与已提交结果比较，不满足时退出码为 1")
     args = parser.parse_args()
     geoms = starter.load_geometries()
@@ -183,11 +185,13 @@ def main() -> None:
                         "pauli_terms": terms, "bases": grp, "sigma_single_shot": sigma1,
                         "shots_per_basis_for_95pct_chem_acc": need, "total_shots_for_95pct_chem_acc": need * len(grp),
                         "scan": rows}
-    out = args.out.resolve()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"seed": SEED, "repeats": REPEATS, "chem_acc_Ha": CHEM_ACC, "species": report},
-                              indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\n结果已写入 {out}")
+    out_target = args.out if args.out is not None else (None if args.check else COMMITTED)
+    if out_target is not None:
+        out = out_target.resolve()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({"seed": SEED, "repeats": REPEATS, "chem_acc_Ha": CHEM_ACC, "species": report},
+                                  indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"\n结果已写入 {out}")
     if args.check:
         fails = acceptance(report, json.loads(COMMITTED.read_text(encoding="utf-8")))
         for f in fails:

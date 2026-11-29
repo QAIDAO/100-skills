@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同截断QED-FCI；增大体系需比较QED-DMRG、多参考与收敛光子基组",
   "decision": "在进入真实腔催化模型前，判断电子—光子联合求解和编码选择是否值得进一步投入。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M22",
   "observable": "极化激元低能态、断键曲线、光诱导避免交叉及态组成",
@@ -70,7 +70,6 @@
   "subdomain": "强光—物质耦合",
   "system": "腔耦合H2及矩形形变H4；单光子模与最小电子基组",
   "tags": [
-    "直接缺口补充",
     "极化激元",
     "CQE",
     "SA-VQE",
@@ -81,9 +80,8 @@
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE",
-      "线性求解/QLSA"
+      "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

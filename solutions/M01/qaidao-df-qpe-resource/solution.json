@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "problem": "M01",
+  "problem_revision": "fb614215",
+  "title": "Ru–Triphos 催化驻点的双因子化截断审计与粒子数对称移位 QPE 逻辑资源账本",
+  "authors": [
+    "QAIDAO 维护者"
+  ],
+  "license": "Apache-2.0",
+  "contribution_type": "baseline",
+  "scope": "在作者公开的 Ru–Triphos 均相催化 CO₂ 加氢驻点 II（34e,26o）与过渡态 TS（38e,29o）完整活性空间积分上，对照 RHF/MP2/CCSD/CCSD(T) 与 DMRG 基线，量化双因子化（DF）阈值对反应能垒 ΔE‡ 的截断误差，实施固定电子数对称移位降低 31% Toffoli 门数并给出精确逻辑比特与 Toffoli 账本；不含溶剂、零点能与热熵校正，亦未在 62o/65o 大档上完成 THC/BLISS 降本",
+  "method": {
+    "family": "qpe",
+    "quantum_component": "基于 von Burg 等（2021）双因子化（DF）QROM 块编码与量子比特化相位估计（qubitization QPE，χ=10, β=20, 每端点目标精度 ε=1.131 mHa），引入固定粒子数扇区单体中位数对称移位降低块编码 1-范数 λ 与总 Toffoli 成本"
+  },
+  "results": [
+    {
+      "observable": "DF 阈值 1e-4 下粒子数对称移位后的总逻辑量子比特数（II 34e26o / TS 38e29o）",
+      "value": [
+        2287,
+        2537
+      ],
+      "unit": "qubits"
+    },
+    {
+      "observable": "DF 阈值 1e-4 下粒子数对称移位后的总 Toffoli 门数（II / TS，相对未移位 1.913e9 / 2.720e9 降低约 31%）",
+      "value": [
+        1311715437,
+        1877723427
+      ],
+      "unit": "gates"
+    },
+    {
+      "observable": "DF 阈值 1e-4 下的块编码 1-范数 λ_shift（II / TS；未移位为 119.37 / 144.15 Ha）",
+      "value": [
+        81.86,
+        99.49
+      ],
+      "unit": "Ha"
+    },
+    {
+      "observable": "五个 DF 阈值（1e-2, 5e-3, 2.5e-3, 1e-3, 1e-4）引入的 CCSD(T) 能垒 ΔE‡(TS−II) 截断误差",
+      "value": [
+        -1.464,
+        4.000,
+        -2.435,
+        4.284,
+        0.573
+      ],
+      "unit": "mHa"
+    },
+    {
+      "observable": "同活性空间 CCSD(T) 活化电子能垒 ΔE‡(TS−II)",
+      "value": 32.458,
+      "unit": "mHa"
+    },
+    {
+      "observable": "HF 初态与 DMRG M=600 基态的重叠平方 |⟨HF|Ψ_0⟩|²（II / TS，决定 QPE 期望重复次数 1.06 / 1.05）",
+      "value": [
+        0.939,
+        0.953
+      ],
+      "unit": "无量纲"
+    }
+  ],
+  "baseline_comparison": [
+    {
+      "method": "同一 34e26o / 38e29o 活性空间 DMRG（M=600）能垒 ΔE‡(TS−II)，与 CCSD(T) 仅差 0.47 mHa（0.30 kcal/mol）",
+      "value": 32.931,
+      "unit": "mHa"
+    },
+    {
+      "method": "同一活性空间 RHF 能垒 ΔE‡(TS−II)",
+      "value": 24.270,
+      "unit": "mHa"
+    },
+    {
+      "method": "同一活性空间 CCSD 能垒 ΔE‡(TS−II)",
+      "value": 27.921,
+      "unit": "mHa"
+    },
+    {
+      "method": "大档活性空间（II 70e62o / TS 74e65o）粒子数移位后 DF-QPE（1e-4）总 Toffoli 门数参考（真正需要容错 QPE 裁决的区间）",
+      "value": [
+        16400000000,
+        19700000000
+      ],
+      "unit": "gates"
+    }
+  ],
+  "reproducibility": {
+    "code": [
+      "solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py"
+    ],
+    "command": "python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py --check --out \"$TMPDIR/m01_check.json\"",
+    "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
+    "seeds": [],
+    "seeds_note": "RHF（含稳定性分析）、MP2、CCSD(T)、两级对称本征双因子化与 QROM QPE 资源公式均为确定性计算，无随机种子。",
+    "uncertainty_note": "电子结构能量在固定公开 FCIDUMP 上收敛至 ≤1e-9 Ha；QPE 门数与逻辑比特数为 von Burg 等（2021）解析电路编译成本精确整数解，DF 截断系统偏差已在表内按阈值显式列出。",
+    "inputs": [
+      {
+        "name": "Zenodo 4769113 integrals.zip 成员 leitnerCatalyst/defCD/II-cas6-fb-34e26o.txt（HTTP Range bytes=11179503-11917785 解压后 FCIDUMP）",
+        "url": "https://zenodo.org/api/records/4769113/files/integrals.zip/content",
+        "sha256": "058aa9a069c5d2c3ceb60edddd994c1cb0f38b2b7ea2ae50b0c958842f6bd707"
+      },
+      {
+        "name": "Zenodo 4769113 integrals.zip 成员 leitnerCatalyst/defCD/II-III-cas6-fb-38e29o.txt（HTTP Range bytes=72723258-73844549 解压后 FCIDUMP）",
+        "url": "https://zenodo.org/api/records/4769113/files/integrals.zip/content",
+        "sha256": "5f3684636fc3e46e0b7c377ccb6c611a8322c5d86d81c062226e98caaaa57d3f"
+      }
+    ]
+  },
+  "compute": {
+    "hardware": "Apple Silicon 笔记本 CPU",
+    "qpu": false,
+    "wall_time": "快速复核（--check）缓存命中约 25 秒；完整五档 DF 阈值扫描约 45 秒（首次按 HTTP Range 下载约增加 10–20 秒）"
+  },
+  "claims": {
+    "conclusion": "inconclusive",
+    "milestone_status": "completed"
+  }
+}

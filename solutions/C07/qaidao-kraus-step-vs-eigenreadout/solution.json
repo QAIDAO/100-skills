@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "problem": "C07",
+  "problem_revision": "fb614215",
+  "title": "三自旋自由基对开放动力学：离散 Kraus 步长的 0.2429 系统偏差下限与 3 比特本征基加权测量优势",
+  "authors": [
+    "QAIDAO 维护者"
+  ],
+  "license": "Apache-2.0",
+  "contribution_type": "method-comparison",
+  "scope": "在公开三自旋等复合率自由基对罗盘模型（20 组自旋/ħ/磁场极角设置 × 15 时间点）上完成正反双向基准：定量证明一步离散 Kraus/酉扩张存在加 shots 不可消除的 0.2429 产率偏差，并证明直接连续效应算符下 3 比特本征基加权测量在同总采样预算下方差严格不高于 5 比特 POVM 且显著优于 17 分支酉扩张；不含多核自旋张量网络、非等复合率 k_S≠k_T 及真机硬件门噪声",
+  "method": {
+    "family": "dynamics",
+    "quantum_component": "对比两类量子开放动力学方案：（1）步长 Δt=50 μs、q=0.5 的一步 Kraus 32 维（5 比特）Sz.-Nagy 收缩酉扩张路径采样；（2）直接连续效应算符 Q_c(t) 下的 17 分支 5 比特酉扩张、5 比特三结果等距 POVM 与 3 比特 Q_S 本征基旋转加权测量"
+  },
+  "results": [
+    {
+      "observable": "一步离散 Kraus（Δt=50 μs, q=0.5）相对连续 Liouvillian 的全模型最大 S/T 产率偏差",
+      "value": 0.242912169,
+      "unit": "无量纲"
+    },
+    {
+      "observable": "连续效应算符重构 100×100 通道对精确 Liouvillian expm(tL) 的最大矩阵元差（300 个通道实例）",
+      "value": 9.593e-13,
+      "unit": "无量纲"
+    },
+    {
+      "observable": "3 比特 Q_S 本征基加权测量中位最大产率误差（M=8192，4 组物理约定：Pauli/ħ32、Pauli/ħ34、half/ħ32、half/ħ34）",
+      "value": [
+        0.00030275,
+        0.00038475,
+        0.00067074,
+        0.00042147
+      ],
+      "unit": "无量纲"
+    },
+    {
+      "observable": "5 比特三结果等距 POVM 中位最大产率误差（同总 Born 采样预算 B=(8n+1)M，M=8192）",
+      "value": [
+        0.00320474,
+        0.00374565,
+        0.00218694,
+        0.00268862
+      ],
+      "unit": "无量纲"
+    },
+    {
+      "observable": "17 分支 5 比特 Sz.-Nagy 酉扩张中位最大产率误差（同总 Born 采样预算 B=(8n+1)M，M=8192）",
+      "value": [
+        0.01598201,
+        0.01306964,
+        0.01225437,
+        0.00955832
+      ],
+      "unit": "无量纲"
+    },
+    {
+      "observable": "t=750 μs 单重态反应产率角向各向异性跨度 ΔΦ_S（Pauli/标准 ħ 与 half/标准 ħ）",
+      "value": [
+        0.068089,
+        0.104558
+      ],
+      "unit": "无量纲"
+    }
+  ],
+  "baseline_comparison": [
+    {
+      "method": "100×100 Liouvillian 超算符精确矩阵指数传播 expm(tL)，t=750 μs 存活概率 exp(-k_d t)",
+      "value": 0.000553084,
+      "unit": "无量纲"
+    },
+    {
+      "method": "100×100 Liouvillian 精确传播，half/标准 ħ/θ=π 在 t=100 μs 的三重态产率真值（对照离散 Kraus 的 0.622355）",
+      "value": 0.379443057,
+      "unit": "无量纲"
+    }
+  ],
+  "reproducibility": {
+    "code": [
+      "solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py"
+    ],
+    "command": "python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --check --out \"$TMPDIR/c07_check.json\"",
+    "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
+    "seeds": [
+      2026104801,
+      2026104901,
+      2026104902,
+      2026104903
+    ],
+    "uncertainty_note": "有限采样误差按 3 个预冻结独立 SeedSequence 在 5 个磁场极角 × 3 个采样时刻上的最大绝对误差中位数报告（与 REFERENCE.md 口径一致），并逐点核验单次测量解析方差不等式；经典 Liouvillian 矩阵指数传播与连续效应谱积分为确定性数值基准，双方法互差 ≤ 1e-12。",
+    "inputs": [
+      {
+        "name": "C07-arxiv-2211.15427v1.tar.gz",
+        "url": "https://arxiv.org/e-print/2211.15427v1",
+        "sha256": "6a1f2bef7a0f07b51219ae9ab475e7a3b6c081383af9419d8fe789b562241d24"
+      }
+    ]
+  },
+  "compute": {
+    "hardware": "Apple Silicon 笔记本 CPU（单线程数值核）",
+    "qpu": false,
+    "wall_time": "缓存命中约 25–35 秒（含 300 个通道全矩阵核验、2.83 亿次多项式 Born 抽样与步长加密扫描）"
+  },
+  "claims": {
+    "conclusion": "supported",
+    "milestone_status": "completed"
+  }
+}

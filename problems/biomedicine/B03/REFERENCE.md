@@ -6,7 +6,7 @@
 
 ## 官方原输入与新增检查
 
-已重读case、README、LATEST指向的v4及原来源。原论文为[arXiv2312.14739v1](https://arxiv.org/abs/2312.14739v1)，关联[ACS DOI10.1021/acscentsci.4c00058](https://doi.org/10.1021/acscentsci.4c00058)。本轮保存官方HTML，SHA256 `9936621e5d80d9313ae7f731512430f844dadf0e1cb85a180e4a8d54a2b887e4`。标准src和e-print入口均HTTP406，日志保留；未得到源包，不能宣称检查过其附件。ACS直接正文403、PMC浏览器挑战均未绕过，未联系作者。
+已核对前序 v4 记录及原始文献来源。原论文为[arXiv2312.14739v1](https://arxiv.org/abs/2312.14739v1)，关联[ACS DOI10.1021/acscentsci.4c00058](https://doi.org/10.1021/acscentsci.4c00058)。本轮保存官方HTML，SHA256 `9936621e5d80d9313ae7f731512430f844dadf0e1cb85a180e4a8d54a2b887e4`。标准src和e-print入口均HTTP406，日志保留；未得到源包，不能宣称检查过其附件。ACS直接正文403、PMC浏览器挑战均未绕过，未联系作者。
 
 [ACS Figshare25483061](https://acs.figshare.com/articles/journal_contribution/25483061)当前与version API仍只有version1、单个SI文件45286631。名称、大小和md5均与既有下载相同；复用3,751,590字节12页原PDF，SHA256 `ac65241398b0a7b47db423326da85642a0fe7993d1e7a523c0163b6d930eb56c`，没有重新下载或重复表格审计。SI提供算法/建模/图与汇总结果，已读的机器可执行H/J或原counts缺口未被新版本补上。原文仍将实测数据置于合理请求范围，当前授权不包括联系作者。
 
@@ -36,4 +36,4 @@ Promethium有公开FSAPT文件，因此额外静态读取该示例输入/坐标�
 
 若只提供原counts和测量本征值/core项，可重放有限shot静电估计、后选保留率与协方差，但无法据此独立核验原基态制备/H。完整重放需raw counts、每运行shots/seed或运行标识、端序/αβ位顺序、bitflip/缓解数据和后选规则。原v4发现随机参考也能通过单一1kcal差值门，因此新组件不能只用该宽门；需态/密度判别及H与observable误差分离。不得从静电正确升格为整体相互作用、自由能或量子优势。
 
-本次没有新科学失败或模型重试。全部31个旧受保护文件hash不变；新设置仅静态来源获取与标准库审计。证据入口：`tasks/_execution/2026-10-04/bio/b03-followup/revision-5/input-closure-audit.json`、`validation.json`、`fetch-log.json`及`FINAL-MANIFEST.json`。未改LATEST/shared，无B03科学job在运行。
+本次没有新科学失败或模型重试。全部31个旧受保护文件hash不变；新设置仅静态来源获取与标准库审计。证据入口：`input-closure-audit.json`、`validation.json`、`fetch-log.json`及`FINAL-MANIFEST.json`。历史冻结记录保持不变，当前无运行中B03计算作业。

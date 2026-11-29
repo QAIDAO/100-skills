@@ -1,8 +1,7 @@
 {
-  "source": "showcase-2026-10",
   "files": {
-    "index.html": "7668187df83da6b0b0b3d78df8a0009c31cc9c1bb18e8dde72c3f64eeb601ad4",
-    "preview.png": "037bbbe9cc9e5b3c4346b6e9e34dbd4d1f32090bcc95e5a5c42a1ea7947ffc8d",
+    "index.html": "e61e3c3fbc5927f41157cfcf6c1883dc5af87091f9594556c629cf829b09c274",
+    "preview.png": "72df9bd14da752913e9ff57a79a47fa8c60181eaf87d8684dd1084b4fdb5cb54",
     "visuals/019b60d2f7e5f159.svg": "019b60d2f7e5f159de77132458f91c54acf0080baa6508863f22691efd8652ee",
     "visuals/0250739d64307a11.svg": "0250739d64307a11ba10687dcad145b8751eef438005c71cd4410c5f37e5bf5e",
     "visuals/027b7e904532aa30.svg": "027b7e904532aa309e39571c24c54ca859eff4b3f97f915a96541307c2771986",
@@ -174,5 +173,6 @@
     "visuals/fa2e153121daf24d.svg": "fa2e153121daf24d2d3678d2ec270100f6cfe2b26ae3dd2db89cb13805a3e09b",
     "visuals/fc2f3e47f48542ea.svg": "fc2f3e47f48542eaa45dd5de9edb36e6ba9c44df8cc3f6a67031bfbb2f38e479",
     "visuals/fec08c3d76c31e7e.svg": "fec08c3d76c31e7ea8a7a7f7e1bfc24bae49b65fe8fc49d91cc02c56b8c1d53a"
-  }
+  },
+  "generator": "release/tools/build_showcase.py"
 }

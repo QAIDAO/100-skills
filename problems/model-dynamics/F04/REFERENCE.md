@@ -60,7 +60,7 @@ PNG已真实目视；PDF仅导出，未目视。绘图仅读sealed JSON，不新
 
 资格生产 171/171、资格独审 480/480；动态 189/193、读出 2366/2376、独立动态审计 19070/19074。审计从独立Pauli/Strang重建动力学、核完整IR与小原生全列、全部幅度/参考/CI/原draw/费用；没有再逐235156个18q scalar门重跑，也不把只重算数组称独立完整native重演。audit integrity=False与joint science=False是不同结论。
 
-|stage|worker complete|CPU s|wall s|peakRSS bytes|output bytes|
+|stage|stage complete|CPU s|wall s|peakRSS bytes|output bytes|
 |---|---|---:|---:|---:|---:|
 |qualification-production|True|2.02|2.03|165363712|21183000|
 |qualification-audit|True|1.75|1.74|141639680|96144|
@@ -74,10 +74,10 @@ PNG已真实目视；PDF仅导出，未目视。绘图仅读sealed JSON，不新
 
 最终负审计收束说明四zero combined失败不能归因于纯制备错误，也不能证实仅有全局相位误差；未保存逆回arrays/overlap，不能声称相位对齐后会通过。保持原1e−12门，不phase-align、不重跑。
 
-所有受监控科学attempt CPU **917.08s**、累计stage wall **803.56s**、peakRSS **274923520bytes**、output **411126676bytes**、scratch **0bytes**。worker+monitor只计一次，phase/call计时不再相加；wall求和不是端到端历时，RSS取max。图/构包/审阅等工程生命周期不在科学总账，不填0。资源汇总、资源review、stage CSV与完整per-draw exposure见readout result。不同workload本地CPU不可相除称量子speedup；硬件连接/路由、门时长、纠错、噪声和价格unknown。
+所有受监控科学attempt CPU **917.08s**、累计stage wall **803.56s**、peakRSS **274923520bytes**、output **411126676bytes**、scratch **0bytes**。计算与监控进程只计一次，phase/call计时不再相加；wall求和不是端到端历时，RSS取max。图/构包/审阅等工程生命周期不在科学总账，不填0。资源汇总、资源review、stage CSV与完整per-draw exposure见readout result。不同workload本地CPU不可相除称量子speedup；硬件连接/路由、门时长、纠错、噪声和价格unknown。
 
 旧6自旋结果finest string error门passed原样保留，只验证单hexagon守恒弦代数；原旧scoped pass没有反转，本轮补充真正动态观测与对照。限定推荐见路线比较：当前完整spin参考可用，Majorana路线仍未资格且未被排除；未做Floquet/Chern协议，不声称数字路线全球最优或实验优势。
 
-原R52 R6=incomplete（全进程/完整测量成本缺口）、R8=not_verified（独立科学重建缺口）。根据R6/R8独立范围决定，本轮只提出这两项在**该18q有限模型**的成本/误差、独立重建与有效负证据范围proven_scoped，须最终case review与父级晋升；这不把audit/native false升级为true；不把原应用完成等同八项scoped证据。材料有效交换、作者二维阵列反馈数据和拓扑完整观测仍缺，original_application_completed=false、总84 Goal active。live LATEST/EXECUTION-STATUS不绑定，输入时指针另存LATEST-at-intake.json。
+原R52 R6=incomplete（全进程/完整测量成本缺口）、R8=not_verified（独立科学重建缺口）。根据R6/R8独立范围决定，本轮只提出这两项在**该18q有限模型**的成本/误差、独立重建与有效负证据范围proven_scoped，须最终case review与独立准入；这不把audit/native false升级为true；不把原应用完成等同八项scoped证据。材料有效交换、作者二维阵列反馈数据和拓扑完整观测仍缺，original_application_completed=false、总84 Goal active。动态运行状态指针不纳入静态哈希清单。
 
 GOAL、机器结果、全部SHA、封存命令。固定负门之后不调J/时间/路径/steps/shots追pass；下一科学问题需另冻输入与门。

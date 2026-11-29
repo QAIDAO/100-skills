@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "截断声子 ED、DMRG、DQMC、主方程求解",
   "decision": "判断电子排斥与晶格介导吸引何时改变电荷序和磁序，确定是否必须增加声子自由度。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F06",
   "observable": "电荷/自旋结构因子、有效跃迁、稳态电流",
@@ -62,5 +62,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
 """校验工具自身的回归测试：坏样例必须被拒绝，好样例必须通过。只用标准库，不跑科学计算。
 
-用法：python3 -I release/tools/selftest.py
-覆盖 check_submissions（证据完整性与审核状态）、starters/_common.check（必需指标）、
-build_problems（只用公开文件重建、确定性、只改动相关文件、版本号）。全部通过时退出码为 0。
+用法：python3 -I release/tools/selftest.py [--root <仓库根>]
+覆盖：
+  - check_submissions（证据完整性、受控方法族、基线单位、审核状态、相对链接与 check_skills）
+  - new_solution（脚手架生成与填充后通过 check_submissions 闭环）
+  - starters/_common.check（必需指标与异常数值）
+  - build_problems（公开源重建、确定性、acceptance_gates、相对链接与版本号）
+  - build_promo / build_showcase（--check 与确定性）
+  - 仓库规范文档与模板 Markdown 相对链接完整性
+全部通过时退出码为 0。
 """
 
 from __future__ import annotations
 
-import copy
-import io
-import json
-import shutil
-import subprocess
 import sys
-import tempfile
-from contextlib import redirect_stdout
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "release" / "tools"))
-sys.path.insert(0, str(ROOT / "starters"))
+sys.dont_write_bytecode = True
+
+import argparse  # noqa: E402
+import copy  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+from contextlib import redirect_stdout  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+TOOLS_DIR = Path(__file__).resolve().parent
+DEFAULT_ROOT = TOOLS_DIR.parents[1]
+sys.path.insert(0, str(TOOLS_DIR))
+sys.path.insert(0, str(DEFAULT_ROOT / "starters"))
 import check_submissions as cs  # noqa: E402
 from _common import check  # noqa: E402
 
-GOOD = ROOT / "solutions" / "B16" / "qaidao-vqe-shot-budget"
 failures: list[str] = []
 
 
@@ -34,17 +44,21 @@ def expect(name: str, ok: bool) -> None:
         failures.append(name)
 
 
-def solution_cases() -> None:
+def solution_cases(root: Path) -> None:
     print("check_submissions：")
-    base = json.loads((GOOD / "solution.json").read_text(encoding="utf-8"))
-    problems = cs.known_problems(ROOT)
+    good = root / "solutions" / "B16" / "qaidao-vqe-shot-budget"
+    base = json.loads((good / "solution.json").read_text(encoding="utf-8"))
+    problems = cs.known_problems(root)
 
     def errors(mutate) -> list[str]:
         data = copy.deepcopy(base)
         mutate(data)
-        return cs.check_json(data, "B16", problems, ROOT)
+        return cs.check_json(data, "B16", problems, root)
 
     expect("现有 B16 示例通过", errors(lambda d: None) == [])
+    expect("非受控 method.family 被拒绝", bool(errors(lambda d: d["method"].update(family="vqe-custom"))))
+    expect("8 类受控 method.family 全部可接受", all(errors(lambda d, f=fam: d["method"].update(family=f)) == [] for fam in cs.METHOD_FAMILIES))
+    expect("baseline_comparison 缺 unit 被拒绝", bool(errors(lambda d: d["baseline_comparison"][0].pop("unit"))))
     expect("缺 inputs 被拒绝", bool(errors(lambda d: d["reproducibility"].pop("inputs"))))
     expect("输入哈希格式错被拒绝", bool(errors(lambda d: d["reproducibility"]["inputs"][0].update(sha256="abc"))))
     expect("缺 wall_time 被拒绝", bool(errors(lambda d: d["compute"].pop("wall_time"))))
@@ -53,11 +67,20 @@ def solution_cases() -> None:
     expect("无种子且无说明被拒绝", bool(errors(lambda d: d["reproducibility"].update(seeds=[]))))
     expect("无误差且无说明被拒绝", bool(errors(lambda d: d["reproducibility"].pop("uncertainty_note"))))
     expect("results.value 为 null 且无原因被拒绝", bool(errors(lambda d: d["results"][0].update(value=None))))
-    expect("null 带 status 与 reason 可通过", errors(
-        lambda d: d["results"].append({"observable": "x", "value": None, "unit": "Ha", "status": "not_evaluable", "reason": "大体系未运行"})
-    ) == [])
+    expect(
+        "null 带 status 与 reason 可通过",
+        errors(
+            lambda d: d["results"].append(
+                {"observable": "x", "value": None, "unit": "Ha", "status": "not_evaluable", "reason": "大体系未运行"}
+            )
+        )
+        == [],
+    )
     expect("基线 value 为对象被拒绝", bool(errors(lambda d: d["baseline_comparison"][0].update(value={"a": 1}))))
-    expect("复数与向量可通过", errors(lambda d: d["results"].append({"observable": "z", "value": [{"re": 1.0, "im": -0.5}], "unit": "a.u."})) == [])
+    expect(
+        "复数与向量可通过",
+        errors(lambda d: d["results"].append({"observable": "z", "value": [{"re": 1.0, "im": -0.5}], "unit": "a.u."})) == [],
+    )
     expect("NaN 被拒绝", bool(errors(lambda d: d["results"][0].update(value=float("nan")))))
     expect("solution.json 自填审核状态被拒绝", bool(errors(lambda d: d.update(review_status="accepted"))))
     expect("旧 self_assessment 被拒绝", bool(errors(lambda d: d.update(self_assessment="pass"))))
@@ -66,24 +89,164 @@ def solution_cases() -> None:
 
     authors = base["authors"]
     repro = {
-        "reviewer": "bob", "kind": "reproduction", "date": "2026-11-03", "solution_commit": "d0540d2",
-        "environment": "Python 3.12.13; numpy 1.26.4", "command": "python run.py",
+        "reviewer": "bob",
+        "kind": "reproduction",
+        "date": "2026-11-03",
+        "solution_commit": "d0540d2",
+        "environment": "Python 3.12.13; numpy 1.26.4",
+        "command": "python run.py",
         "results": [{"observable": "E", "tolerance": "1e-6 Ha", "within_tolerance": True}],
     }
     review = {"schema_version": 1, "status": "unreviewed", "application_status": "open", "accepted_claims": [], "reviews": []}
+    good_review_md = "# 审核记录\n\n## 状态\n\n- 审核状态：accepted\n\n## 复现记录\n\n已独立复现。\n\n## 采纳范围\n\n- 采纳命题一。\n"
     expect("unreviewed 记录通过", cs.check_review(review, authors) == [])
+    expect("review.json 缺 schema_version 被拒绝", bool(cs.check_review({"status": "unreviewed", "application_status": "open", "reviews": []}, authors)))
     expect("无复现记录却标 independently_reproduced 被拒绝", bool(cs.check_review({**review, "status": "independently_reproduced"}, authors)))
-    self_rep = {**repro, "reviewer": authors[0]}
-    expect("作者自己复现不能升级状态", bool(cs.check_review({**review, "status": "independently_reproduced", "reviews": [self_rep]}, authors)))
-    expect("非作者复现可升级为 independently_reproduced", cs.check_review({**review, "status": "independently_reproduced", "reviews": [repro]}, authors) == [])
+    self_rep = {**repro, "reviewer": f"@{authors[0].upper()}"}
+    expect("作者自己（忽略大小写与 @）复现不能升级状态", bool(cs.check_review({**review, "status": "independently_reproduced", "reviews": [self_rep]}, authors)))
+    expect("非作者复现可升级为 independently_reproduced", cs.check_review({**review, "status": "independently_reproduced", "reviews": [repro]}, authors, good_review_md) == [])
+    expect("非 unreviewed 时 REVIEW.md 残留 <...> 被拒绝", bool(cs.check_review({**review, "status": "reviewed", "reviews": [{**repro, "kind": "format"}]}, authors, good_review_md + "\n<未填占位>\n")))
+    expect("非 unreviewed 时 REVIEW.md 缺章节被拒绝", bool(cs.check_review({**review, "status": "reviewed", "reviews": [{**repro, "kind": "format"}]}, authors, "# 审核\n\n## 状态\n\n仅一节\n")))
     expect("accepted 缺 accepted_claims 被拒绝", bool(cs.check_review({**review, "status": "accepted", "reviews": [repro]}, authors)))
-    expect("未采纳时不能标原题完成", bool(cs.check_review({**review, "status": "reviewed", "application_status": "completed",
-                                                    "reviews": [{**repro, "kind": "format"}]}, authors)))
+    expect(
+        "未采纳时不能标原题完成",
+        bool(cs.check_review({**review, "status": "reviewed", "application_status": "completed", "reviews": [{**repro, "kind": "format"}]}, authors)),
+    )
 
 
-def starter_cases() -> None:
+def skill_and_scaffold_cases(root: Path) -> None:
+    print("new_solution 与 check_skills：")
+    with tempfile.TemporaryDirectory() as tmp:
+        fake = Path(tmp)
+        for sub in ("biomedicine/B16", "biomedicine/B22", "applied-materials/M01"):
+            src = root / "problems" / sub
+            dst = fake / "problems" / sub
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(src, dst)
+        shutil.copytree(root / "solutions" / "_template", fake / "solutions" / "_template")
+        shutil.copytree(root / "skills", fake / "skills")
+        shutil.copytree(root / "starters" / "B16", fake / "starters" / "B16", ignore=shutil.ignore_patterns("results.json"))
+
+        new_sol = TOOLS_DIR / "new_solution.py"
+        r1 = subprocess.run(
+            [sys.executable, "-I", "-B", str(new_sol), "M01", "alice-qpe-bench", "--author", "Alice", "--title", "M01 资源基准", "--root", str(fake)],
+            capture_output=True,
+            text=True,
+        )
+        expect("new_solution 支持无 starter 题目并自动映射 family", r1.returncode == 0)
+        scaf = fake / "solutions" / "M01" / "alice-qpe-bench"
+        scaf_json = json.loads((scaf / "solution.json").read_text(encoding="utf-8"))
+        expect("new_solution 生成 code/、review.json、REVIEW.md 并映射 qpe", (scaf / "code").is_dir() and (scaf / "review.json").is_file() and (scaf / "REVIEW.md").is_file() and scaf_json["method"]["family"] == "qpe")
+        expect("未填完占位符的新解法被 check_solution 拒绝", bool(cs.check_solution(scaf, cs.known_problems(fake), fake)))
+
+        # 填充完整后可通过 check_solution，同时验证 SOLUTION.md 断链拦截
+        (scaf / "code" / "run.py").write_text("print('ok')\n", encoding="utf-8")
+        scaf_json.update(
+            {
+                "problem_revision": "fb614215",
+                "contribution_type": "baseline",
+                "scope": "仅覆盖 II 驻点 DF 截断验证",
+                "method": {"family": "qpe", "quantum_component": "DF-QPE 逻辑成本估算"},
+                "results": [{"observable": "lambda", "value": 120.5, "unit": "Ha"}],
+                "baseline_comparison": [{"method": "RHF", "value": -7317.95, "unit": "Ha"}],
+                "reproducibility": {
+                    "code": ["solutions/M01/alice-qpe-bench/code/run.py"],
+                    "command": "python solutions/M01/alice-qpe-bench/code/run.py",
+                    "environment": "Python 3.12",
+                    "seeds": [],
+                    "seeds_note": "确定性张量分解",
+                    "uncertainty_note": "解析上界无抽样方差",
+                    "inputs": [{"name": "FCIDUMP.II", "url": "https://zenodo.org/records/4769113", "sha256": "a" * 64}],
+                },
+                "compute": {"hardware": "CPU", "qpu": False, "wall_time": "5s"},
+                "claims": {"conclusion": "inconclusive", "milestone_status": "partial"},
+            }
+        )
+        (scaf / "solution.json").write_text(json.dumps(scaf_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        clean_sol_md = (
+            "# M01 · M01 资源基准\n\n## 方法\n\n使用 [run.py](code/run.py) 计算。\n\n"
+            "## 结果\n\nλ = 120.5 Ha。\n\n## 经典对照\n\n与同空间 RHF 对照。\n\n"
+            "## 复现\n\n运行 `python solutions/M01/alice-qpe-bench/code/run.py`。\n\n## 局限\n\n不含溶剂校正。\n"
+        )
+        (scaf / "SOLUTION.md").write_text(clean_sol_md, encoding="utf-8")
+        expect("填完占位符且链接有效的新解法通过 check_solution", cs.check_solution(scaf, cs.known_problems(fake), fake) == [])
+        (scaf / "SOLUTION.md").write_text(clean_sol_md + "\n断链 [不存在](code/missing.py)\n", encoding="utf-8")
+        expect("SOLUTION.md 含无效相对链接时被拒绝", bool(cs.check_solution(scaf, cs.known_problems(fake), fake)))
+        (scaf / "SOLUTION.md").write_text(clean_sol_md, encoding="utf-8")
+
+        # 构造两份 accepted 同 family 解法测试 check_skills
+        sol2 = fake / "solutions" / "B16" / "bob-qpe-test"
+        shutil.copytree(scaf, sol2)
+        s2 = copy.deepcopy(scaf_json)
+        s2["problem"] = "B16"
+        s2["authors"] = ["Bob"]
+        s2["reproducibility"]["code"] = ["solutions/B16/bob-qpe-test/code/run.py"]
+        s2["reproducibility"]["inputs"] = [{"name": "B16-in", "url": "https://example.com/in", "sha256": "b" * 64}]
+        (sol2 / "solution.json").write_text(json.dumps(s2, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        acc_review = {
+            "schema_version": 1,
+            "status": "accepted",
+            "application_status": "open",
+            "accepted_claims": ["DF 截断阈值验证通过"],
+            "reviews": [
+                {
+                    "reviewer": "charlie",
+                    "kind": "reproduction",
+                    "date": "2026-11-29",
+                    "solution_commit": "fb614215",
+                    "environment": "Python 3.12",
+                    "command": "python run.py",
+                    "results": [{"observable": "lambda", "tolerance": "1e-6 Ha", "within_tolerance": True}],
+                }
+            ],
+        }
+        acc_md = "# 审核\n\n## 状态\n\naccepted\n\n## 复现记录\n\nCharlie 独立复现通过。\n\n## 采纳范围\n\n- DF 截断阈值验证通过。\n"
+        for d in (scaf, sol2):
+            (d / "review.json").write_text(json.dumps(acc_review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            (d / "REVIEW.md").write_text(acc_md, encoding="utf-8")
+
+        skill_dir = fake / "skills" / "qpe-df-resource"
+        skill_dir.mkdir(parents=True)
+        good_skill = (
+            "---\nname: qpe-df-resource\ndescription: 双因子化 QPE 逻辑比特与 Toffoli 资源账本估算\n---\n\n"
+            "# 双因子化 QPE 资源估算\n\n## 何时使用\n\n适用于活性空间积分已公开的分子电子结构问题。\n\n"
+            "## 输入要求\n\n固定 FCIDUMP 与 SHA-256。\n\n## 步骤\n\n1. 对照 RHF/CCSD(T)；2. 扫描 DF 阈值。\n\n"
+            "## 验证方法\n\n在留出驻点积分上核验能差偏差 ≤ 1.6 mHa。\n\n## 失败条件\n\n初态重叠过低或母空间不平衡时失效。\n\n"
+            "## 来源解法\n\n"
+            "- [M01/alice-qpe-bench](../../solutions/M01/alice-qpe-bench/SOLUTION.md)\n"
+            "- [B16/bob-qpe-test](../../solutions/B16/bob-qpe-test/SOLUTION.md)\n"
+        )
+        (skill_dir / "SKILL.md").write_text(good_skill, encoding="utf-8")
+        rep, cnt = cs.check_skills(fake)
+        expect("满足沉淀条件的合法 SKILL.md 通过 check_skills", cnt == 1 and rep == {})
+
+        # 破坏性负例
+        (skill_dir / "SKILL.md").write_text(good_skill.replace("name: qpe-df-resource", "name: wrong-name"), encoding="utf-8")
+        expect("skill frontmatter name 与目录不一致被拒绝", bool(cs.check_skills(fake)[0]))
+
+        (skill_dir / "SKILL.md").write_text(good_skill + "\n残留 <未填占位符>\n", encoding="utf-8")
+        expect("SKILL.md 含 <...> 占位符被拒绝", bool(cs.check_skills(fake)[0]))
+
+        only_one = good_skill.splitlines()
+        (skill_dir / "SKILL.md").write_text("\n".join(only_one[:-1]) + "\n", encoding="utf-8")
+        expect("来源解法不足 2 份被拒绝", bool(cs.check_skills(fake)[0]))
+        (skill_dir / "SKILL.md").write_text(good_skill, encoding="utf-8")
+
+        s2["method"]["family"] = "vqe"
+        (sol2 / "solution.json").write_text(json.dumps(s2, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        expect("来源解法 method.family 不一致被拒绝", bool(cs.check_skills(fake)[0]))
+        s2["method"]["family"] = "qpe"
+        (sol2 / "solution.json").write_text(json.dumps(s2, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        unrev = {**acc_review, "status": "unreviewed", "accepted_claims": [], "reviews": []}
+        (sol2 / "review.json").write_text(json.dumps(unrev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        expect("来源解法未 accepted 时被 check_skills 拒绝", bool(cs.check_skills(fake)[0]))
+
+
+def starter_cases(root: Path) -> None:
     print("starters/_common.check：")
-    path = ROOT / "starters" / "B16" / "expected.json"
+    path = root / "starters" / "B16" / "expected.json"
     values = {k: v["value"] for k, v in json.loads(path.read_text(encoding="utf-8"))["values"].items()}
     quick = {k: values[k] for k in ("E_CAS2[H2O]", "E_CAS2[5]", "E_VQE[H2O]", "E_VQE[5]")}
 
@@ -101,21 +264,19 @@ def starter_cases() -> None:
     expect("full 模式齐全通过", run(values, "full"))
 
 
-def build_cases() -> None:
+def build_cases(root: Path) -> None:
     print("build_problems：")
     with tempfile.TemporaryDirectory() as tmp:
-        # 只复制公开仓库里的东西：题库、生成器与 starter；没有任何私有目录
         fake = Path(tmp)
-        shutil.copytree(ROOT / "problems", fake / "problems")
-        shutil.copytree(ROOT / "starters", fake / "starters", ignore=shutil.ignore_patterns(".cache"))
+        shutil.copytree(root / "problems", fake / "problems")
+        shutil.copytree(root / "starters", fake / "starters", ignore=shutil.ignore_patterns(".cache", "__pycache__", "results.json"))
         (fake / "release" / "tools").mkdir(parents=True)
-        shutil.copy(ROOT / "release" / "stats.json", fake / "release")
+        shutil.copy(root / "release" / "stats.json", fake / "release")
         tool = fake / "release" / "tools" / "build_problems.py"
-        shutil.copy(ROOT / "release" / "tools" / "build_problems.py", tool)
+        shutil.copy(TOOLS_DIR / "build_problems.py", tool)
 
         def build(*extra: str) -> int:
-            return subprocess.run([sys.executable, "-I", str(tool), "--root", str(fake), *extra],
-                                  capture_output=True, cwd=fake).returncode
+            return subprocess.run([sys.executable, "-I", "-B", str(tool), "--root", str(fake), *extra], capture_output=True, cwd=fake).returncode
 
         def snapshot() -> dict[str, bytes]:
             return {p.relative_to(fake).as_posix(): p.read_bytes() for p in fake.rglob("*") if p.is_file() and ".git" not in p.parts}
@@ -131,11 +292,28 @@ def build_cases() -> None:
         build()
         after = snapshot()
         changed = sorted(k for k in after if after[k] != before.get(k))
-        expect("改一道题只改该题源与它的 PROBLEM.md",
-               changed == ["problems/biomedicine/B16/BACKGROUND.md", "problems/biomedicine/B16/PROBLEM.md"])
+        expect(
+            "改一道题只改该题源与它的 PROBLEM.md",
+            changed == ["problems/biomedicine/B16/BACKGROUND.md", "problems/biomedicine/B16/PROBLEM.md"],
+        )
 
+        # acceptance_gates 校验与渲染测试
         meta = fake / "problems" / "biomedicine" / "B14" / "problem.json"
         good = meta.read_text(encoding="utf-8")
+        data = json.loads(good)
+        data["acceptance_gates"] = {"accuracy_target": "≤ 0.002"}
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        expect("缺键的 acceptance_gates 被拒绝", build("--check") != 0)
+        data["acceptance_gates"] = {
+            "accuracy_target": "布居误差 ≤ 0.002",
+            "physical_checks": "迹守恒与半正定性",
+            "resource_ledger": "门深与轨迹数分开计账",
+        }
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        expect("合法 acceptance_gates 构建通过并写入 PROBLEM.md", build() == 0 and "定量验收与资源门限" in (fake / "problems" / "biomedicine" / "B14" / "PROBLEM.md").read_text(encoding="utf-8"))
+        meta.write_text(good, encoding="utf-8")
+        build()
+
         data = json.loads(good)
         data.pop("system")
         meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -174,29 +352,68 @@ def build_cases() -> None:
         expect("升 version 后通过", build("--check", "--base", "HEAD") == 0)
 
 
-def promo_cases() -> None:
-    print("build_promo：")
-    promo_tool = ROOT / "release" / "tools" / "build_promo.py"
+def promo_and_showcase_cases(root: Path) -> None:
+    print("build_promo 与 build_showcase：")
+    promo_tool = TOOLS_DIR / "build_promo.py"
+    showcase_tool = TOOLS_DIR / "build_showcase.py"
 
     def run_promo(*extra: str) -> int:
-        return subprocess.run([sys.executable, "-I", str(promo_tool), *extra],
-                              capture_output=True, cwd=ROOT).returncode
+        return subprocess.run([sys.executable, "-I", "-B", str(promo_tool), "--root", str(root), *extra], capture_output=True, cwd=root).returncode
 
-    expect("已提交展示页与题库源一致", run_promo("--out", "release/promo", "--check") == 0)
+    def run_showcase(*extra: str) -> int:
+        return subprocess.run([sys.executable, "-I", "-B", str(showcase_tool), "--root", str(root), *extra], capture_output=True, cwd=root).returncode
+
+    expect("已提交 promo 展示页与题库源一致", run_promo("--out", str(root / "release" / "promo"), "--check") == 0)
+    expect("已提交 showcase 展示页与题库源一致", run_showcase("--out", str(root / "release" / "showcase"), "--check") == 0)
     with tempfile.TemporaryDirectory() as td:
-        out = Path(td)
-        expect("缺失展示页时 --check 失败", run_promo("--out", str(out), "--check") != 0)
+        out = Path(td) / "promo"
+        out.mkdir()
+        expect("缺失 promo 时 --check 失败", run_promo("--out", str(out), "--check") != 0)
         expect("缺失时 --check 不写文件", not (out / "index.html").exists())
         (out / "index.html").write_text("stale", encoding="utf-8")
-        expect("过期展示页时 --check 失败", run_promo("--out", str(out), "--check") != 0)
+        expect("过期 promo 时 --check 失败", run_promo("--out", str(out), "--check") != 0)
         expect("过期时 --check 不覆写文件", (out / "index.html").read_text(encoding="utf-8") == "stale")
+
+        sout = Path(td) / "showcase"
+        expect("showcase 可向空目录完整生成并紧接通过 --check", run_showcase("--out", str(sout)) == 0 and run_showcase("--out", str(sout), "--check") == 0)
+        (sout / "index.html").write_text("stale", encoding="utf-8")
+        expect("过期 showcase 时 --check 失败", run_showcase("--out", str(sout), "--check") != 0)
+
+
+def repo_markdown_links(root: Path) -> None:
+    print("规范文档与模板相对链接：")
+    targets: list[Path] = [
+        root / "README.md",
+        root / "CHANGELOG.md",
+        root / "CONTRIBUTING.md",
+        root / "CONTRIBUTING.en.md",
+    ]
+    for folder in ("skills", "solutions/_template", "starters", "milestones", "release"):
+        base = root / folder
+        if base.is_dir():
+            targets.extend(sorted(p for p in base.rglob("*.md") if ".cache" not in p.parts))
+    link_errors: list[str] = []
+    for md in targets:
+        if md.is_file():
+            errs = cs.check_md_links(md, root)
+            link_errors.extend(f"{md.relative_to(root)}: {e}" for e in errs)
+    if link_errors:
+        for err in link_errors:
+            print(f"    ! {err}")
+    expect(f"全仓 {len(targets)} 份社区规范与模板 Markdown 零断链", link_errors == [])
 
 
 def main() -> int:
-    solution_cases()
-    starter_cases()
-    build_cases()
-    promo_cases()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", default=str(DEFAULT_ROOT), help="仓库根目录（测试用）")
+    root = Path(parser.parse_args().root).resolve()
+
+    solution_cases(root)
+    skill_and_scaffold_cases(root)
+    starter_cases(root)
+    build_cases(root)
+    promo_and_showcase_cases(root)
+    repo_markdown_links(root)
     if failures:
         print(f"\n{len(failures)} 项失败：{failures}")
         return 1

@@ -1,0 +1,56 @@
+[env]
+PYTHONDONTWRITEBYTECODE = "1"
+
+[tasks.build]
+description = "从 problems/ 公开源生成 PROBLEM.md、各级 INDEX.md、release/stats.json 与双展示页"
+run = [
+  "python3 -I -B release/tools/build_problems.py",
+  "python3 -I -B release/tools/build_promo.py --out release/promo",
+  "python3 -I -B release/tools/build_showcase.py --out release/showcase",
+]
+
+[tasks.selftest]
+description = "运行构建工具链、校验器与全仓相对链接回归自测"
+run = "python3 -I -B release/tools/selftest.py"
+
+[tasks.solutions-check]
+description = "校验全部解法提交与已沉淀 skills 的格式、类型与证据完整性"
+run = "python3 -I -B release/tools/check_submissions.py --root ."
+
+[tasks.check]
+description = "只读校验题库生成物同步、双展示页同步、解法/skill 合规与工具链自测"
+run = [
+  "python3 -I -B release/tools/build_problems.py --check",
+  "python3 -I -B release/tools/build_promo.py --out release/promo --check",
+  "python3 -I -B release/tools/build_showcase.py --out release/showcase --check",
+  "python3 -I -B release/tools/check_submissions.py --root .",
+  "python3 -I -B release/tools/selftest.py",
+]
+
+[tasks.verify-web]
+description = "使用 Playwright 对 promo 与 showcase 双展示页执行多视口与深浅主题检查"
+run = """
+set -euo pipefail
+: "${PLAYWRIGHT_MODULE:?请先设置 PLAYWRIGHT_MODULE 指向 playwright/index.mjs}"
+OUT="${TMPDIR:-/tmp}/100-skills-web-check"
+rm -rf "$OUT"
+node release/tools/verify_promo.mjs release/promo/index.html "$OUT/promo"
+node release/tools/verify_showcase.mjs release/showcase/index.html "$OUT/showcase"
+"""
+
+[tasks.starters]
+description = "运行全部热身题 starter（quick 必需指标核验）"
+run = """
+set -euo pipefail
+for script in starters/*/run.py; do
+  echo "=== $script ==="
+  python -B "$script"
+done
+"""
+
+[tasks.tidy]
+description = "只读检查公开白名单目录内是否存在误提交超大文件、字节码或断链"
+run = [
+  "python3 -I -B release/tools/check_submissions.py --root .",
+  "python3 -I -B release/tools/selftest.py",
+]

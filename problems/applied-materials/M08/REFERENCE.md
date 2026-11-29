@@ -31,4 +31,4 @@
 
 R1/R2/R4/R5/R7/R8保持原proven_scoped边界，R3/R6仍incomplete；全672要求计数550/91/31/0不增。四目标实际联合读出/量子gap、完整14power/measurement成本、物理irrep闭包、E轴/SiC/光学与量子优势均未资格。19轨道两洞FCI仍优先。独立交付通过后本固定路线可closed_negative_result，原应用incomplete、总84Goalactive；不自动启动编译器改写、参数搜索或新shots。
 
-来源与复核入口：执行scope、量子替代路线与选择依据、官方网页保存、逐轨道来源身份、独立设计与来源、要求收束建议。所有实际科学原始数据由本包manifest哈希绑定，打包没有重算科学或更新LATEST。
+来源与复核入口：执行scope、量子替代路线与选择依据、官方网页保存、逐轨道来源身份、独立设计与来源、要求收束建议。所有实际科学原始数据由本包manifest哈希绑定，打包过程未重跑科学计算。

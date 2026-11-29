@@ -38,11 +38,13 @@
   "baseline_comparison": [
     {
       "method": "同一 4×4 哈密顿量精确对角化（CASCI），H₂O",
-      "value": -76.045128125
+      "value": -76.045128125,
+      "unit": "Ha"
     },
     {
       "method": "同一 4×4 哈密顿量精确对角化（CASCI），产物 5",
-      "value": -343.479252693
+      "value": -343.479252693,
+      "unit": "Ha"
     }
   ],
   "reproducibility": {
@@ -50,7 +52,7 @@
       "solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py",
       "starters/B16/run.py"
     ],
-    "command": "python solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py",
+    "command": "python -B solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [
       0,

@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同基组同冻结核FCI、RHF和CCSD；扩展至自由基时需SCI/DMRG与溶剂化基线",
   "decision": "先验证局部断键和电荷分布接口，再判断真实多硫开壳层物种是否存在值得量子求解的困难。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M23",
   "observable": "单键断裂曲线、偶极矩、电荷与静电性质",
@@ -11,6 +11,12 @@
   "reference_input": {
     "gaps": "原 LiSH、Li₂S、H₂S 的几何、活性空间与积分未取得；LiH 只是方法接口验证，不能代替含硫体系。",
     "items": [
+      {
+        "label": "论文",
+        "origin": "原文",
+        "url": "https://arxiv.org/abs/2001.01120",
+        "value": "Rice 等 2021（arXiv:2001.01120，J. Chem. Phys. 154, 134115）：LiH、H₂S、LiSH、Li₂S 单键伸长与偶极矩设定"
+      },
       {
         "label": "参照所用替代模型",
         "origin": "参照",
@@ -45,7 +51,6 @@
   "subdomain": "电池活性物种电子结构",
   "system": "孤立LiH、H2S、LiSH、Li2S的单键伸长模型",
   "tags": [
-    "直接缺口补充",
     "锂硫",
     "VQE",
     "断键",
@@ -59,5 +64,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

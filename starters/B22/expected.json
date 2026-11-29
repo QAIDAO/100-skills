@@ -1,0 +1,61 @@
+{
+  "source": "problems/biomedicine/B22/REFERENCE.md（母体 BODIPY-1，真空 RHF/cc-pVDZ，前沿 CAS(4e,4o) 双态 SS-ADAPT-VQE 与 361 项 Pauli 采样）",
+  "values": {
+    "E_RHF": {
+      "value": -677.5536943419,
+      "tol": 1e-6,
+      "unit": "Ha",
+      "profiles": ["quick", "full"]
+    },
+    "gap_CAS4": {
+      "value": 4.5721456771,
+      "tol": 1e-5,
+      "unit": "eV",
+      "profiles": ["quick", "full"]
+    },
+    "gap_SSADAPT": {
+      "value": 4.5721503447,
+      "tol": 5e-5,
+      "unit": "eV",
+      "profiles": ["quick", "full"]
+    },
+    "oscillator_strength_CAS4": {
+      "value": 1.1275183564,
+      "tol": 1e-4,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "oscillator_strength_SSADAPT": {
+      "value": 1.1275164601,
+      "tol": 1e-4,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "nonidentity_paulis": {
+      "value": 360,
+      "tol": 0,
+      "unit": "项",
+      "profiles": ["quick", "full"]
+    },
+    "shot_gap_rmse_16384": {
+      "value": 0.0691092290,
+      "tol": 0.005,
+      "unit": "eV",
+      "profiles": ["quick", "full"]
+    },
+    "gap_CAS6": {
+      "value": 4.2694404539,
+      "tol": 1e-5,
+      "unit": "eV",
+      "profiles": ["full"],
+      "note": "加 --all 计算 CAS(6e,6o) 与 CAS(8e,8o)"
+    },
+    "gap_CAS8": {
+      "value": 4.1745600574,
+      "tol": 1e-5,
+      "unit": "eV",
+      "profiles": ["full"],
+      "note": "加 --all 计算 CAS(6e,6o) 与 CAS(8e,8o)"
+    }
+  }
+}

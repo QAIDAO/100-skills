@@ -46,6 +46,6 @@ D48修补后bond8/16/32能量分别−116.2058410513/−116.2121643306/−116.20
 
 ## 可执行交付与结束边界
 
-`results.json` 含统一id/status/target_status/experiment_kind/metrics/limitations及正负分支；`GOAL.md` 冻结完成与未完成条件，`NEXT.md` 禁止重复运行与无量子优势边界。完整manifest覆盖campaign原source、QPY/H、协议、drivers、原和修补counts/SCI、v1缓存、失败jobs、正负审查、旋转证书、独立勘误、图表和本revision；只排除非证据pyc缓存及manifest自身。没有修改LATEST/shared。
+`results.json` 含统一id/status/target_status/experiment_kind/metrics/limitations及正负分支；协议文件事前冻结了完成判据、禁止重复运行规则与无量子优势边界。完整manifest覆盖campaign原source、QPY/H、协议、drivers、原和修补counts/SCI、v1缓存、失败jobs、正负审查、旋转证书、独立勘误、图表和本revision；只排除非证据pyc缓存及manifest自身。历史冻结记录保持不变。
 
 要推进原决策，需要另冻能控制bond逼近误差、singlet和全H低能准确度的原空间方案，复现论文configuration recovery并提供预算匹配强经典提案。本轮不自动重试、更大bond/shot、改门槛或重优化。基态能组件不等于电子转移速率或完整蛋白应用。

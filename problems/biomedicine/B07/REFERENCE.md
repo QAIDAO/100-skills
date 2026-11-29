@@ -44,4 +44,4 @@ Tangelo本轮main固定commit `4b478a101cba28a58cc0ba17ad5ef110a737fce3`，468�
 
 自写 audit_inputs.py 97项通过：源包完整目录、静态TeX一致性、SI大小/MD5、五个真实输入逐行与B15一致、粒子计量、PDB有限坐标、正确commit→treeAPI绑定、实际raw blob身份及旧文件未改。未执行作者源码、pickle、SCF或量子线路。部分网页工具返回PMC挑战页，未交互挑战；普通未认证公开获取取得完整PMC正文。旧ACS拒绝没有绕过，官方SI从独立公开Figshare API取得。
 
-最小可量子执行单元是作者实际单fragment的 h1/ERI/ecore、Nα/Nβ、orbital order、fragment/bath/frozen projector与同H经典参考。原CAS4e4o为8q、Ms0维36，取得这些后可另冻守粒子数线路、3seed、有限shot和资源协议，分别验收solver误差与分区RDM误差。完整binding还要配对原结构的全部分区能量张量、HF/常数及电荷修正；单片段通过不证明蛋白结合能准确。此处不发起后续后台任务，不改LATEST或共享汇总。
+最小可量子执行单元是作者实际单fragment的 h1/ERI/ecore、Nα/Nβ、orbital order、fragment/bath/frozen projector与同H经典参考。原CAS4e4o为8q、Ms0维36，取得这些后可另冻守粒子数线路、3seed、有限shot和资源协议，分别验收solver误差与分区RDM误差。完整binding还要配对原结构的全部分区能量张量、HF/常数及电荷修正；单片段通过不证明蛋白结合能准确。历史冻结记录保持不变。

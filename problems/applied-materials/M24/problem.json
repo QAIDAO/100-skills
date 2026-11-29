@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "原子赝势加组态相互作用；GW/BSE、EOM-CC、TDDFT；含时 DFT 加非绝热分子动力学；TD-DMRG、Krylov 方法",
   "decision": "判断电子—空穴关联是否主导俄歇速率，从而决定抑制俄歇损耗应优先调控核壳结构、尺寸还是表面。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M24",
   "observable": "多激子能谱、俄歇复合速率与寿命（双激子约数十皮秒量级）、电子—空穴关联对速率的贡献",
@@ -64,5 +64,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -66,7 +66,7 @@ S16c/S16f取相同表示与算法、.02/.01fs步长及预设压缩日程；各�
 
 ## 全部尝试、时钟与停止
 
-|stage|worker完成|资源通过|CPU/s|收据wall/s|RSS/B|out/B|
+|stage|阶段完成|资源通过|CPU/s|收据wall/s|RSS/B|out/B|
 |---|---|---|---|---|---|---|
 |full246-s16c-production|通过|通过|17.52|15.93|117473280|28510461|
 |full246-s16f-production|通过|通过|36.12|32.64|121094144|56226688|
@@ -80,7 +80,7 @@ S16c/S16f取相同表示与算法、.02/.01fs步长及预设压缩日程；各�
 |full246-s16f-production|32.5786|32.63|32.6436|32.64|
 |independent-saved-physics-verification|41.8304|41.88|41.8964|41.89|
 
-本轮worker/monitor使用绑定CLOCK_MONOTONIC_RAW sleep-inclusive接口，保存API、clockid、分辨率、基点和最后good样本；实际系统休眠实验未执行。≥3s本机preflight和注入测试不等于休眠验证或普遍完成保证。UPTIME/UTC仅诊断，不是rate或UTC jump门；无uptime回退，raw clock读取失败/倒退sticky失败和终态无法测量保持失败优先。三时间口径与收据原max规则分别报告；采样与休眠可能延迟实际终止。R80 T4时间分歧和资源失败只是历史，不据新时钟追认旧门。
+本轮计时与资源监控使用绑定CLOCK_MONOTONIC_RAW sleep-inclusive接口，保存API、clockid、分辨率、基点和最后good样本；实际系统休眠实验未执行。≥3s本机preflight和注入测试不等于休眠验证或普遍完成保证。UPTIME/UTC仅诊断，不是rate或UTC jump门；无uptime回退，raw clock读取失败/倒退sticky失败和终态无法测量保持失败优先。三时间口径与收据原max规则分别报告；采样与休眠可能延迟实际终止。R80 T4时间分歧和资源失败只是历史，不据新时钟追认旧门。
 
 |stage|退出码|端点至/fs|残差至/fs|exception|finalization failure|monitor failures|
 |---|---|---|---|---|---|---|

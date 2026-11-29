@@ -50,4 +50,4 @@ v2于23:30:40Z冻结，作业总298.305s、未超过300s硬预算；原H/FCI已�
 
 来源静态审查22checks、独立数值/线路/shot审查138checks全pass。arXiv源码端点HTTP406已记录并停止，官方HTML/GitHub API/raw成功下载；没有绕过访问限制，没有执行作者下载代码。源码DPW最低0.5Ry文件是64个spinless modes，不能容纳中性384e；其他原文件1–20Ry与论文40Ry/10Å假设不同。PEST单位常数Julia .529117 vs Python .529177、padding文档与代码加单次7.5Å等差异原样归档，不据此作原DPW物理求解。M30备用分支因M20真输入闭合而未新增运行。
 
-最小后续输入是同笼内bent/TS驻点坐标、共同电子态与原AVAS/积分定义，才可形成任务所需相对能量。当前停止：有限shots门和paired-full模型门均失败，进一步优化当前paired参数不能修复后者。旧LATEST/shared/旧冻结文件未修改。
+最小后续输入是同笼内bent/TS驻点坐标、共同电子态与原AVAS/积分定义，才可形成任务所需相对能量。当前停止：有限shots门和paired-full模型门均失败，进一步优化当前paired参数不能修复后者。历史冻结文件保持不变。

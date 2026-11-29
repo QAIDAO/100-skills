@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "收敛DFT+U/混合泛函、NEB、适用周期耦合簇或QMC、相图凸包",
   "decision": "判断未来高精度周期电子能是否能解决电压、扩散或分解稳定性的关键误差。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M07",
   "observable": "平均插锂电压、迁移电子势垒、分解反应能；温度性质另加自由能",
@@ -60,8 +60,7 @@
   "system": "硅酸亚铁锂Li₂FeSiO₄及不同锂含量/迁移路径构型",
   "tags": [
     "电池电子结构",
-    "资源估算",
-    "重点储备"
+    "资源估算"
   ],
   "title": "Li₂FeSiO₄ 正极：电压、离子迁移与热稳定性的容错成本",
   "track": {
@@ -71,5 +70,5 @@
       "QPE"
     ]
   },
-  "version": 2
+  "version": 3
 }

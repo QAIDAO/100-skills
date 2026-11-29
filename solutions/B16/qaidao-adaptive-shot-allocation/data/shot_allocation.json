@@ -1,0 +1,830 @@
+{
+  "base_seed": 20261129,
+  "bootstrap_seed": 20261130,
+  "repeats": 2000,
+  "n_bootstrap": 2000,
+  "pilot_shots_per_group": 128,
+  "chem_acc_Ha": 0.0016,
+  "budgets": [
+    1024,
+    4096,
+    16384,
+    32768,
+    65536
+  ],
+  "seed_tuples_count": 30,
+  "species": {
+    "H2O": {
+      "E_CASCI": -76.04512812504382,
+      "vqe_minus_casci": 3.126388037344441e-13,
+      "bases": {
+        "ZZ": [
+          "IZ",
+          "ZI",
+          "ZZ"
+        ],
+        "XX": [
+          "XX"
+        ]
+      },
+      "group_coeff_sum_Ha": {
+        "ZZ": 0.6307749067530466,
+        "XX": 0.009259594932441571
+      },
+      "group_single_shot_sigma_Ha": {
+        "ZZ": 0.009257649376077811,
+        "XX": 0.009258195185384633
+      },
+      "asymptotic_sigma_sqrtB": {
+        "equal": 0.018515844569507115,
+        "coeff_weighted": 0.07753470690083505,
+        "ney_oracle": 0.018515844561462443
+      },
+      "analytic_pilot_breakeven_budget": null,
+      "shots_for_95pct_chem_acc_asymptotic": {
+        "equal": 515,
+        "coeff_weighted": 9022,
+        "ney_oracle": 515
+      },
+      "budgets": [
+        {
+          "total_shots": 1024,
+          "pilot_shots_total": 256,
+          "pilot_fraction": 0.25,
+          "neyman_oracle_sigma_Ha": 0.0005786201425457013,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0005346153015229136,
+              "sd_Ha": 0.0005344307655357343,
+              "bias_Ha": -1.844140973191344e-05,
+              "fraction_within_chem_acc": 0.9765,
+              "fraction_within_chem_acc_se": 0.0033873108803297025,
+              "analytic_ref_sigma_Ha": 0.0005786201427970973,
+              "mean_shots_per_group": [
+                512.0,
+                512.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0023031159522284186,
+              "sd_Ha": 0.00230251902346779,
+              "bias_Ha": 7.348491617104714e-05,
+              "fraction_within_chem_acc": 0.553,
+              "fraction_within_chem_acc_se": 0.011117351303255646,
+              "analytic_ref_sigma_Ha": 0.002332843760647176,
+              "mean_shots_per_group": [
+                1008.0,
+                16.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0009509476306300625,
+              "sd_Ha": 0.0009511806708485681,
+              "bias_Ha": -3.016610564145594e-06,
+              "fraction_within_chem_acc": 0.908,
+              "fraction_within_chem_acc_se": 0.006462816723379983,
+              "analytic_ref_sigma_Ha": 0.0006681329901146007,
+              "mean_shots_per_group": [
+                786.027,
+                237.973
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 4.3079873428009385,
+              "ci95": [
+                4.002964062376024,
+                4.6130813510584465
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.7787512402304575,
+              "ci95": [
+                1.6589841437310027,
+                1.9185327376082588
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.4128961156775268,
+              "ci95": [
+                0.3942782915758626,
+                0.43110264038935403
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 4096,
+          "pilot_shots_total": 256,
+          "pilot_fraction": 0.0625,
+          "neyman_oracle_sigma_Ha": 0.00028931007127285067,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0002859967574722534,
+              "sd_Ha": 0.0002860660106511544,
+              "bias_Ha": -1.1400508766996609e-06,
+              "fraction_within_chem_acc": 0.9995,
+              "fraction_within_chem_acc_se": 0.000499874984371065,
+              "analytic_ref_sigma_Ha": 0.0002893100713985487,
+              "mean_shots_per_group": [
+                2048.0,
+                2048.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0012042603360953128,
+              "sd_Ha": 0.001203258316034814,
+              "bias_Ha": -5.6002654160430154e-05,
+              "fraction_within_chem_acc": 0.807,
+              "fraction_within_chem_acc_se": 0.008824709626950906,
+              "analytic_ref_sigma_Ha": 0.0012040782942576993,
+              "mean_shots_per_group": [
+                4036.0,
+                60.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.00043058247911169855,
+              "sd_Ha": 0.0004305470958392698,
+              "bias_Ha": 1.1097521489716655e-05,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.0002987981567812884,
+              "mean_shots_per_group": [
+                3420.455,
+                675.545
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 4.210748215256066,
+              "ci95": [
+                3.994979082556623,
+                4.453625044197026
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.5055502129371956,
+              "ci95": [
+                1.4290491839129484,
+                1.5895313289424051
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.35754933232112984,
+              "ci95": [
+                0.3416891291546208,
+                0.37301120208876365
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 16384,
+          "pilot_shots_total": 256,
+          "pilot_fraction": 0.015625,
+          "neyman_oracle_sigma_Ha": 0.00014465503563642533,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.00014126265416165756,
+              "sd_Ha": 0.00014128283955659052,
+              "bias_Ha": -2.0681218531208857e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.00014465503569927434,
+              "mean_shots_per_group": [
+                8192.0,
+                8192.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0006235741192133411,
+              "sd_Ha": 0.0006236424330855376,
+              "bias_Ha": 1.0452882378437779e-05,
+              "fraction_within_chem_acc": 0.9905,
+              "fraction_within_chem_acc_se": 0.0021690723823791537,
+              "analytic_ref_sigma_Ha": 0.0006045259910022534,
+              "mean_shots_per_group": [
+                16146.0,
+                238.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0002077373017706583,
+              "sd_Ha": 0.00020764306071384628,
+              "bias_Ha": 7.791258221288899e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.0001457985714998733,
+              "mean_shots_per_group": [
+                13961.9705,
+                2422.0295
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 4.414288567024502,
+              "ci95": [
+                4.217200618798996,
+                4.612669387293533
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.4705748168438681,
+              "ci95": [
+                1.4050485163381325,
+                1.5437788248513342
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.33313971085382055,
+              "ci95": [
+                0.3184640509240809,
+                0.3481044924662175
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 32768,
+          "pilot_shots_total": 256,
+          "pilot_fraction": 0.007812,
+          "neyman_oracle_sigma_Ha": 0.00010228655663129804,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.00010154617670605728,
+              "sd_Ha": 0.0001015691766986258,
+              "bias_Ha": -6.97493518792669e-07,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.00010228655667573901,
+              "mean_shots_per_group": [
+                16384.0,
+                16384.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0004180067386274821,
+              "sd_Ha": 0.0004176909200818406,
+              "bias_Ha": 1.8739308192380123e-05,
+              "fraction_within_chem_acc": 0.9995,
+              "fraction_within_chem_acc_se": 0.000499874984371065,
+              "analytic_ref_sigma_Ha": 0.0004279075288477643,
+              "mean_shots_per_group": [
+                32293.0,
+                475.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0001512242120040191,
+              "sd_Ha": 0.00015124171370344786,
+              "bias_Ha": 2.4785802917790535e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.00010268846999344155,
+              "mean_shots_per_group": [
+                28018.8815,
+                4749.1185
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 4.1164202551660205,
+              "ci95": [
+                3.9371350607542692,
+                4.307040689143808
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.4892162059607952,
+              "ci95": [
+                1.425744533337132,
+                1.5585387498928314
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.3617745792820498,
+              "ci95": [
+                0.3452772509794629,
+                0.3781569420256674
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 65536,
+          "pilot_shots_total": 256,
+          "pilot_fraction": 0.003906,
+          "neyman_oracle_sigma_Ha": 7.232751781821267e-05,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 7.177529460170066e-05,
+              "sd_Ha": 7.169334110834095e-05,
+              "bias_Ha": -3.7851979424630146e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 7.232751784963717e-05,
+              "mean_shots_per_group": [
+                32768.0,
+                32768.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0003060797300385031,
+              "sd_Ha": 0.00030610847192293577,
+              "bias_Ha": 5.408859005342492e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 0.0003027333485320613,
+              "mean_shots_per_group": [
+                64587.0,
+                949.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.00010281770262279636,
+              "sd_Ha": 0.00010283131617527337,
+              "bias_Ha": 1.5771892986933266e-06,
+              "fraction_within_chem_acc": 1.0,
+              "fraction_within_chem_acc_se": 0.0,
+              "analytic_ref_sigma_Ha": 7.246919771465399e-05,
+              "mean_shots_per_group": [
+                56121.884,
+                9414.116
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 4.26441621364311,
+              "ci95": [
+                4.091373030346381,
+                4.448372905987153
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.4324943310000735,
+              "ci95": [
+                1.374314340320552,
+                1.4961667850701277
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.33591803877330423,
+              "ci95": [
+                0.3224578988354591,
+                0.3507261735017499
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        }
+      ]
+    },
+    "5": {
+      "E_CASCI": -343.47925269251414,
+      "vqe_minus_casci": 1.6484591469634324e-12,
+      "bases": {
+        "ZX": [
+          "IX",
+          "ZI",
+          "ZX"
+        ],
+        "ZZ": [
+          "IZ",
+          "ZZ"
+        ],
+        "XZ": [
+          "XI",
+          "XZ"
+        ],
+        "XX": [
+          "XX"
+        ]
+      },
+      "group_coeff_sum_Ha": {
+        "ZX": 0.09360800179164819,
+        "ZZ": 0.09491984049591906,
+        "XZ": 0.002302352138625071,
+        "XX": 0.06336636241877083
+      },
+      "group_single_shot_sigma_Ha": {
+        "ZX": 0.029931940185120492,
+        "ZZ": 0.02993637153273735,
+        "XZ": 0.0003827619484459178,
+        "XX": 0.05986404949248131
+      },
+      "asymptotic_sigma_sqrtB": {
+        "equal": 0.14664185367266944,
+        "coeff_weighted": 0.13865515431041991,
+        "ney_oracle": 0.12011512315878506
+      },
+      "analytic_pilot_breakeven_budget": 1555.9166646401104,
+      "shots_for_95pct_chem_acc_asymptotic": {
+        "equal": 32270,
+        "coeff_weighted": 28850,
+        "ney_oracle": 21651
+      },
+      "budgets": [
+        {
+          "total_shots": 1024,
+          "pilot_shots_total": 512,
+          "pilot_fraction": 0.5,
+          "neyman_oracle_sigma_Ha": 0.003753597598712033,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.004606530418900069,
+              "sd_Ha": 0.0046076444933287755,
+              "bias_Ha": 1.870607487171583e-05,
+              "fraction_within_chem_acc": 0.276,
+              "fraction_within_chem_acc_se": 0.009995599031573845,
+              "analytic_ref_sigma_Ha": 0.00458255792727092,
+              "mean_shots_per_group": [
+                256.0,
+                256.0,
+                256.0,
+                256.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.004220177217668959,
+              "sd_Ha": 0.004221228696484933,
+              "bias_Ha": 5.7815532729250664e-06,
+              "fraction_within_chem_acc": 0.2935,
+              "fraction_within_chem_acc_se": 0.010182282406219148,
+              "analytic_ref_sigma_Ha": 0.0043348447990833846,
+              "mean_shots_per_group": [
+                377.0,
+                382.0,
+                10.0,
+                255.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.005422327368263074,
+              "sd_Ha": 0.005419286126870767,
+              "bias_Ha": -0.000218303217528387,
+              "fraction_within_chem_acc": 0.24,
+              "fraction_within_chem_acc_se": 0.009549869109050658,
+              "analytic_ref_sigma_Ha": 0.0053083886317896395,
+              "mean_shots_per_group": [
+                255.7085,
+                253.109,
+                130.818,
+                384.3645
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 0.9161292412949349,
+              "ci95": [
+                0.8753400770160789,
+                0.9573566117695534
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 1.1770957478139912,
+              "ci95": [
+                1.1253445962743591,
+                1.2303256787442034
+              ],
+              "verdict_vs_denominator": "worse"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 1.2848577414145017,
+              "ci95": [
+                1.2296557443834284,
+                1.3426544800167572
+              ],
+              "verdict_vs_denominator": "worse"
+            }
+          }
+        },
+        {
+          "total_shots": 4096,
+          "pilot_shots_total": 512,
+          "pilot_fraction": 0.125,
+          "neyman_oracle_sigma_Ha": 0.0018767987993560165,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0022444756722561575,
+              "sd_Ha": 0.002244247901869771,
+              "bias_Ha": 5.95039715093435e-05,
+              "fraction_within_chem_acc": 0.53,
+              "fraction_within_chem_acc_se": 0.011160197130875422,
+              "analytic_ref_sigma_Ha": 0.00229127896363546,
+              "mean_shots_per_group": [
+                1024.0,
+                1024.0,
+                1024.0,
+                1024.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.002105117155079774,
+              "sd_Ha": 0.0021056088144625084,
+              "bias_Ha": 1.2105837795104435e-05,
+              "fraction_within_chem_acc": 0.5415,
+              "fraction_within_chem_acc_se": 0.011141762652291602,
+              "analytic_ref_sigma_Ha": 0.0021665843783999655,
+              "mean_shots_per_group": [
+                1508.0,
+                1529.0,
+                38.0,
+                1021.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.002019925985764637,
+              "sd_Ha": 0.002020428241702477,
+              "bias_Ha": 3.431215267681864e-06,
+              "fraction_within_chem_acc": 0.5725,
+              "fraction_within_chem_acc_se": 0.011062182198824967,
+              "analytic_ref_sigma_Ha": 0.002006382311742544,
+              "mean_shots_per_group": [
+                1009.3915,
+                1014.222,
+                141.625,
+                1930.7615
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 0.9379104354308729,
+              "ci95": [
+                0.8981202425788763,
+                0.9800915446294877
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 0.8999545019502029,
+              "ci95": [
+                0.8607274977125537,
+                0.9414307264597518
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.9595313880229585,
+              "ci95": [
+                0.9186805949632229,
+                1.0014293046820029
+              ],
+              "verdict_vs_denominator": "indistinguishable"
+            }
+          }
+        },
+        {
+          "total_shots": 16384,
+          "pilot_shots_total": 512,
+          "pilot_fraction": 0.03125,
+          "neyman_oracle_sigma_Ha": 0.0009383993996780083,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0011678700347172535,
+              "sd_Ha": 0.001168117274993867,
+              "bias_Ha": -1.0232244888129572e-05,
+              "fraction_within_chem_acc": 0.8265,
+              "fraction_within_chem_acc_se": 0.008467518821945422,
+              "analytic_ref_sigma_Ha": 0.00114563948181773,
+              "mean_shots_per_group": [
+                4096.0,
+                4096.0,
+                4096.0,
+                4096.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0010729889974723903,
+              "sd_Ha": 0.0010732530655416463,
+              "bias_Ha": 3.0301936590433344e-06,
+              "fraction_within_chem_acc": 0.8655,
+              "fraction_within_chem_acc_se": 0.0076292119514403305,
+              "analytic_ref_sigma_Ha": 0.001083267673635714,
+              "mean_shots_per_group": [
+                6033.0,
+                6118.0,
+                149.0,
+                4084.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0009758424731710907,
+              "sd_Ha": 0.0009760729941038611,
+              "bias_Ha": 5.138275070919463e-06,
+              "fraction_within_chem_acc": 0.898,
+              "fraction_within_chem_acc_se": 0.006767421961131136,
+              "analytic_ref_sigma_Ha": 0.0009534147434880766,
+              "mean_shots_per_group": [
+                4061.0355,
+                4054.4065,
+                184.883,
+                8083.675
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 0.918757195214933,
+              "ci95": [
+                0.8808914580198135,
+                0.9582611581604582
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 0.835574545250959,
+              "ci95": [
+                0.800414846646782,
+                0.8721066675042141
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.9094617703162429,
+              "ci95": [
+                0.8703318000259921,
+                0.9511124053035857
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 32768,
+          "pilot_shots_total": 512,
+          "pilot_fraction": 0.015625,
+          "neyman_oracle_sigma_Ha": 0.0006635485789737049,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0008169012420486984,
+              "sd_Ha": 0.0008168821713803958,
+              "bias_Ha": -1.9099884358695362e-05,
+              "fraction_within_chem_acc": 0.9495,
+              "fraction_within_chem_acc_se": 0.0048964145045124596,
+              "analytic_ref_sigma_Ha": 0.0008100894463883593,
+              "mean_shots_per_group": [
+                8192.0,
+                8192.0,
+                8192.0,
+                8192.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0007754390393696271,
+              "sd_Ha": 0.0007756056922525885,
+              "bias_Ha": 6.5035389443153236e-06,
+              "fraction_within_chem_acc": 0.9585,
+              "fraction_within_chem_acc_se": 0.004459694496263168,
+              "analytic_ref_sigma_Ha": 0.0007659859178679891,
+              "mean_shots_per_group": [
+                12066.0,
+                12236.0,
+                298.0,
+                8168.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0006930787210332433,
+              "sd_Ha": 0.0006931790515505115,
+              "bias_Ha": -1.0058063400265382e-05,
+              "fraction_within_chem_acc": 0.976,
+              "fraction_within_chem_acc_se": 0.0034222799417931915,
+              "analytic_ref_sigma_Ha": 0.0006687941039141813,
+              "mean_shots_per_group": [
+                8100.4635,
+                8073.2025,
+                245.0,
+                16349.334
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 0.9492445346574713,
+              "ci95": [
+                0.9081890520538907,
+                0.9890079522846638
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 0.8484241244328116,
+              "ci95": [
+                0.8138680231936862,
+                0.88583984527684
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.8937887904079005,
+              "ci95": [
+                0.8553491039706763,
+                0.9340100048073502
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        },
+        {
+          "total_shots": 65536,
+          "pilot_shots_total": 512,
+          "pilot_fraction": 0.007812,
+          "neyman_oracle_sigma_Ha": 0.00046919969983900414,
+          "methods": {
+            "equal": {
+              "rmse_Ha": 0.0005870258677835982,
+              "sd_Ha": 0.0005870051991653049,
+              "bias_Ha": 1.4019741506558602e-05,
+              "fraction_within_chem_acc": 0.995,
+              "fraction_within_chem_acc_se": 0.0015771810295587513,
+              "analytic_ref_sigma_Ha": 0.000572819740908865,
+              "mean_shots_per_group": [
+                16384.0,
+                16384.0,
+                16384.0,
+                16384.0
+              ]
+            },
+            "coeff_weighted": {
+              "rmse_Ha": 0.0005285445674389121,
+              "sd_Ha": 0.000528624888515369,
+              "bias_Ha": 7.40332004437505e-06,
+              "fraction_within_chem_acc": 0.9975,
+              "fraction_within_chem_acc_se": 0.001116635571706353,
+              "analytic_ref_sigma_Ha": 0.0005416217834913349,
+              "mean_shots_per_group": [
+                24133.0,
+                24471.0,
+                595.0,
+                16337.0
+              ]
+            },
+            "two_stage_adaptive": {
+              "rmse_Ha": 0.0004600158794103141,
+              "sd_Ha": 0.0004601244330933063,
+              "bias_Ha": 2.4438959005692595e-06,
+              "fraction_within_chem_acc": 0.999,
+              "fraction_within_chem_acc_se": 0.0007067531393633852,
+              "analytic_ref_sigma_Ha": 0.0004710433206929035,
+              "mean_shots_per_group": [
+                16068.3435,
+                16224.0895,
+                359.176,
+                32884.391
+              ]
+            }
+          },
+          "comparisons": {
+            "coeff_weighted_vs_equal": {
+              "ratio": 0.9003769619804137,
+              "ci95": [
+                0.8632611672886761,
+                0.9419215829723723
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_equal": {
+              "ratio": 0.7836381744933509,
+              "ci95": [
+                0.7495604271574747,
+                0.8194972872715137
+              ],
+              "verdict_vs_denominator": "better"
+            },
+            "two_stage_vs_coeff": {
+              "ratio": 0.8703445418791133,
+              "ci95": [
+                0.8319319291706841,
+                0.909025394116583
+              ],
+              "verdict_vs_denominator": "better"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

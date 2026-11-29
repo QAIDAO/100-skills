@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "精确自旋动力学、既有 NMR 谱法、经典分子动力学/力场",
   "decision": "判断新增多体 NMR 信号能否区分候选构象并改进结构参数置信区间。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F09",
   "observable": "核自旋 OTOC 曲线、平均 H–H 距离、平均二面角",
@@ -71,5 +71,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

@@ -13,7 +13,10 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 import zipfile
+
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'showcase-2026-10'

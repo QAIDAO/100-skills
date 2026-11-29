@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "网格传播、MCTDH、截断 Fock 基精确传播",
   "decision": "检验分子光激发后的布居转移是否受关键振动和相位干涉控制。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F07",
   "observable": "波包密度、电子态布居 Pα(t)、几何相位干涉",
@@ -66,5 +66,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

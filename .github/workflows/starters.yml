@@ -1,17 +1,17 @@
 name: starters
 
-# 入门轨道的 starter 必须始终能复现参照数字；改动 starter、入门示例解法或本工作流时重跑，合并后在 main 上再跑一次。
+# 入门轨道的 5 道热身题 starter 与带 --check 的可复现解法必须始终通过对照核验。
 on:
   pull_request:
     paths:
       - "starters/**"
-      - "solutions/B16/qaidao-vqe-shot-budget/**"
+      - "solutions/**"
       - ".github/workflows/starters.yml"
   push:
     branches: [main]
     paths:
       - "starters/**"
-      - "solutions/B16/qaidao-vqe-shot-budget/**"
+      - "solutions/**"
       - ".github/workflows/starters.yml"
   workflow_dispatch:
 
@@ -21,17 +21,58 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 安装依赖
-        run: pip install -r starters/requirements.txt
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          cache-dependency-glob: "starters/requirements.txt"
+      - name: 安装固定版本科学计算依赖（uv 缓存）
+        run: uv pip install --system -r starters/requirements.txt
       - name: 记录环境
-        run: python -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
-      - name: B16（quick 模式，四项必需指标）
-        run: python starters/B16/run.py
-      - name: B16 入门示例解法（按事先声明的判据验收）
-        run: python solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py --check --out "$RUNNER_TEMP/shot_budget.json"
+        run: python -B -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
+      - name: 逐题运行全部热身题 starter（quick 模式必需指标验收）
+        run: |
+          set -euo pipefail
+          count=0
+          for script in starters/*/run.py; do
+            echo "::group::Starter $script"
+            python -B "$script"
+            rm -f "$(dirname "$script")/results.json"
+            echo "::endgroup::"
+            count=$((count + 1))
+          done
+          echo "已完成 $count 个 starter 基准核验。"
+      - name: 自动运行全部支持 --check 的解法快速复核脚本
+        run: |
+          python -B - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          root = pathlib.Path(".").resolve()
+          tmp = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+          checked = 0
+          for meta in sorted((root / "solutions").glob("*/*/solution.json")):
+              data = json.loads(meta.read_text(encoding="utf-8"))
+              codes = (data.get("reproducibility") or {}).get("code") or []
+              if not codes or not isinstance(codes[0], str) or not codes[0].endswith(".py"):
+                  continue
+              entry = root / codes[0]
+              if not entry.is_file():
+                  continue
+              src = entry.read_text(encoding="utf-8", errors="replace")
+              if "--check" not in src:
+                  continue
+              cmd = [sys.executable, "-B", str(entry), "--check"]
+              if "--out" in src:
+                  cmd += ["--out", str(tmp / f"{meta.parent.parent.name}-{meta.parent.name}.json")]
+              print(f"::group::Solution check {meta.parent.parent.name}/{meta.parent.name}", flush=True)
+              rc = subprocess.run(cmd, cwd=root).returncode
+              print("::endgroup::", flush=True)
+              if rc != 0:
+                  sys.exit(rc)
+              checked += 1
+          print(f"已完成 {checked} 份解法的 --check 快速复核。")
+          PY

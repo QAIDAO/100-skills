@@ -93,8 +93,8 @@ PNG已由父线程实际目视通过，精确SHA绑定PLOT-PROVENANCE；PDF导�
 
 ## 复核、来源与停止范围
 
-summary.csv直接抄录生产保存field，无新fit/propagation；results.json保留producer+audit完整字段、读出raw links和门成本；manifest.json以绝对path→SHA绑定全部原始科学证据及新交付。原作者public source commit为acd92bae93287bacefcb0e2b3175885b892d644b，见源清单；原公开TDDFT轨迹仅为R64经典来源参考，没有用于本轮制态/phase/答案。旧Gaussian algorithm_pass保持历史，不能替代coupled stopping。输入时的指针原字节另存LATEST-at-intake.json，live LATEST与会更新的EXECUTIONSTATUS不进入本case hash清单。
+summary.csv直接抄录生产保存field，无新fit/propagation；results.json保留producer+audit完整字段、读出raw links和门成本；manifest.json以绝对path→SHA绑定全部原始科学证据及新交付。原作者public source commit为acd92bae93287bacefcb0e2b3175885b892d644b，见源清单；原公开TDDFT轨迹仅为R64经典来源参考，没有用于本轮制态/phase/答案。旧Gaussian algorithm_pass保持历史，不能替代coupled stopping。动态运行状态指针不纳入本案例静态哈希清单。
 
-若独立科学审计、资源和本case最终delivery准入均实际通过，依限定充分性建议R2/R4/R6/R8补为**有限模型proven_scoped**；本builder不晋升全局或LATEST。它们对应同模型强经典比较、真实任务映射的coupled量子负例、分层误差/完整已测成本、独立数值核验与可用交付；**不意味着continuous门通过或原应用完成**。本固定路线closed_negative_result，总84 Goal仍active。
+若独立科学审计、资源和本case最终delivery准入均实际通过，依限定充分性建议R2/R4/R6/R8补为**有限模型proven_scoped**；本轮结论仅限当前受控范围。它们对应同模型强经典比较、真实任务映射的coupled量子负例、分层误差/完整已测成本、独立数值核验与可用交付；**不意味着continuous门通过或原应用完成**。本固定路线closed_negative_result，总84 Goal仍active。
 
 原应用还缺391电子KS/赝势身份、多电子热态/交换、真实材料速度/温度/密度、近碰撞/局域化/连续基组和尺寸时间收敛，以及目标fault-tolerant硬件资格。下一动作由父线程NEXT确定；本报告不自动启用扩大basis或替代算法扫描。复建方式见REPRODUCE。

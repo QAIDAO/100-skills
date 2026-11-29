@@ -16,9 +16,6 @@
 [机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
 <!-- VISUALS:END -->
 
-> 更新：2026-10-04｜探索观察｜证据：硬件演示
-> 本文为文献研究与试点建议；未执行计算复现、硬件实验或生物实验。优先级是编辑判断。
-
 **核心发现：** 降低线路深度使8比特动力学子线路可执行，但ML预测收益与线路压缩收益是两项独立结论。
 
 | 维度 | 内容 |
@@ -35,7 +32,7 @@
 磺酰氟warhead的反应性影响共价标记或抑制剂应用。与B08直接求反应路径不同，本例把量子哈密顿量演化得到的信号用作下游预测特征。价值判断应针对“相同数据与预算下能否更好预测实验反应性”，不能只看线路压缩幅度。
 
 ## 来源版本与对象
-原docs采用早期题名“Efficient Hamiltonian Simulation: A Utility Scale Perspective for Covalent Inhibitor Reactivity Prediction”。截至2026-10-04，arXiv同编号最新v4于8月28日改为现列题名，明确为磺酰氟相关化合物。保留同编号便于追溯，但方法和数字应按v4解释。[R1]
+早期预印本采用题名“Efficient Hamiltonian Simulation: A Utility Scale Perspective for Covalent Inhibitor Reactivity Prediction”。截至2026-10-04，arXiv同编号最新v4于8月28日改为现列题名，明确为磺酰氟相关化合物。保留同编号便于追溯，但方法和数字应按v4解释。[R1]
 
 ## 数学与算法目标
 从电子哈密顿量H生成 U(t)=exp(−iHt)，提取某些观测量的时间序列，再训练经典回归器。这里的时间演化是所选哈密顿量及初态的动力学特征；若没有真实反应核自由度和环境，它不是实验成键反应的直接轨迹。截断H的项可以减少深度，但必须同时控制所需观测量误差。
@@ -63,10 +60,3 @@ v4在全连接与Heron连接条件下分别报告最多28.5和15.5倍深度降�
 - **[R2]** [CovAngelo: A hybrid quantum-classical computing platform for accurate and scalable drug discovery](https://arxiv.org/html/2604.10487v1)，2026，预印本。访问：`full_text`。支持：BTK工作流、简化过渡态8比特演示、20倍T门估算边界。
 
 `full_text`表示已访问正文并阅读相关段落，不代表补充材料已全部审计；`search_excerpt`表示仅取得原始出版方/作者来源的检索文本，不能当作全文验证。
-
-## 本地资料追溯
-
-- 量子计算在材料计算与药物研发中的具体案例库.html: 原B05
-- 量子计算问题库_飞书多维表格导入版.xlsx: 问题库原B12 共价药物形成/解离的化学势垒
-
-资料中的原编号与本库案例编号属于不同命名空间，按题名及上述映射追溯。

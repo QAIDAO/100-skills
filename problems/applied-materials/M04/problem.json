@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "TDDFT/ΔSCF作低成本参照；RAS/多参考响应和适当张量网络作强参照",
   "decision": "判断充电后的谱变化来自氧空穴、O–O成键还是过渡金属电子重排，选择后续原位实验。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M04",
   "observable": "XAS截面σ(ω)、峰位、相对强度、谱权重和机理判别置信度",
@@ -51,8 +51,7 @@
   "system": "富锂锰氧化物中的Li₄Mn₂O局域团簇与氧K边",
   "tags": [
     "电池谱学与退化",
-    "资源估算",
-    "重点储备"
+    "资源估算"
   ],
   "title": "富锂正极 XAS：用氧 K 边指纹区分氧化还原与结构退化",
   "track": {
@@ -62,5 +61,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

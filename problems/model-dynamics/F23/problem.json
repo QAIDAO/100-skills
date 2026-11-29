@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "Bethe ansatz 与两自旋子解析结果、t-DMRG/MPS 时间演化、精确对角化、线性自旋波；实验侧为 ISIS MAPS 谱仪的 KCuF₃ 非弹性中子散射数据",
   "decision": "判断量子处理器算出的动态结构因子能否在峰位、线宽与谱权重上达到与中子实验对照的精度，从而决定把量子模拟用于中子谱解析时，应先投向哪些经典张量网络难以处理的模型（长程、梯子、二维）。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F23",
   "observable": "动态结构因子 S(q,ω)、q=π 与 q=π/2 处的峰位与线宽、谱权重、量子 Fisher 信息",
@@ -63,5 +63,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

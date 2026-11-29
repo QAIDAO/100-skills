@@ -54,16 +54,16 @@
   "tags": [
     "氢化酶",
     "VQE",
-    "嵌入",
-    "直接案例补充"
+    "嵌入"
   ],
   "title": "单铁氢化酶：氢活化路径的嵌入式VQE",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE"
+      "VQE",
+      "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

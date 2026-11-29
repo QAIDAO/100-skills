@@ -1,8 +1,8 @@
 {
   "area": "extensions",
-  "classical_baseline": "同BQM的REMC/模拟退火；专门RNA结构预测软件与实验结构",
+  "classical_baseline": "同目标BQM/QUBO的精确MILP、CP-SAT或分支定界求解，以及同墙钟时间预算下的副本交换蒙特卡洛（REMC）/模拟退火；应用层另对照RNA二级结构/假结专用预测软件与实验结构",
   "decision": "判断量子退火是否能为RNA构象候选提供有效增量，避免投资错误的能量模型。",
-  "domain": "生物医药",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C08",
   "observable": "碱基配对F1、假结正确率、物理可行率、达到指定质量的总时间",
@@ -63,5 +63,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

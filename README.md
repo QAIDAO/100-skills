@@ -1,20 +1,32 @@
 # 100-skills：量子计算与科学计算开放题
 
-100 道来自真实研发场景的开放题，覆盖生物医药、应用材料、强关联模型与动力学，以及优化、振幅估计和线性求解等交叉方向。我们把这些题目开放给量子开源社区：欢迎提交解法，也欢迎提交负结果。被采纳的解法会逐步沉淀为可复用的 skills。
+100 道来自真实研发场景的开放题，覆盖生物医药、应用材料、强关联模型与动力学，以及开放系统、优化、振幅估计和线性求解等交叉方向。我们把这些题目开放给量子开源社区：欢迎提交解法，也欢迎提交负结果。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
 
-## 展示页
+## 双展示页（在线预览与检索）
 
-[![100 道开放题展示页首屏：左侧标题与统计，右侧 10×10 题板，一格一道题](release/promo/preview.png)](release/promo/index.html)
+[![100 道开放题展示页首屏：左侧标题与研究漏斗统计，右侧 10×10 题板](release/promo/preview.png)](release/promo/index.html)
 
-[`release/promo/index.html`](release/promo/index.html) 是一页可以单独打开的展示页：100 道题按领域排成题板，点任意一格直接打开这道题。题库是「左列表 + 右详情」双栏：详情里有五段题面、验收标准和现有参照摘要，可按领域、难度筛选或搜索，用 ↑ ↓ 键逐题浏览，每题可用 `#p-<题号>` 直接链接。题板上带绿点的是热身题，「从热身题开始」一节给出 starter 的运行方式。在线版本见 [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)：main 上的展示页一变，[pages 工作流](.github/workflows/pages.yml) 先跑浏览器检查，通过后自动发布；线上 `version.txt` 记着对应的提交。
+1. **双栏开放题库主页（[`release/promo/index.html`](release/promo/index.html) · 在线：[qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）**：
+   - 100 道题按领域排成 10×10 题板（绿点标出 5 道热身题，白方点标出已有示例解法的题目），首屏展示「开放题 → 参照记录 → 可运行 Starters → 示例解法 → 就绪小任务 → 已沉淀 Skills」完整研究漏斗。
+   - 题库支持按 **4 大领域**、**8 类量子方法族**（QPE / VQE / SQD / 动力学与模拟 / 量子退火与 QAOA / 振幅估计与采样 / 线性求解 QLSA / 量子嵌入与混合）、**3 类学科背景**、**难度**以及快捷条件（`有 starter` / `有示例解法` / `公开输入` / `只看有参照`）组合检索，支持亮/暗主题切换与 `#p-<题号>` 深链直达。
+   - 自包含单文件 HTML，下载到本地也可直接用浏览器打开；配套文字版见 [release/promo/发布稿.md](release/promo/发布稿.md)。
+2. **科学能力与机制图谱展示页（[`release/showcase/index.html`](release/showcase/index.html) · 在线：[qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/)）**：
+   - 提供 100 道题的教学/概念机制图卡片（171 张外置 SVG 位于 `release/showcase/visuals/`）、三条核心科学能力路线、四大领域入口、M01 实证边界图表及深浅色切换，支持 `#case-<题号>` 深链打开案例弹窗；说明见 [release/showcase/README.md](release/showcase/README.md)。
 
-- **怎么打开**：直接访问 [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)。GitHub 不渲染仓库里的 HTML，点开看到的是源码；也可以下载这个文件用浏览器打开，它是自包含的单文件。
-- **页面里的链接**：「在 GitHub 查看完整题面」「开 issue 讨论这道题」「提交解法」都指向本仓库，需要有仓库访问权限。
-- **发布稿**：配套的文字版见 [release/promo/发布稿.md](release/promo/发布稿.md)。
+`main` 分支上的展示页更新时，[pages 工作流](.github/workflows/pages.yml) 会对两个展示页先执行多视口 Playwright 浏览器检查，全部通过后同步部署至 GitHub Pages。
 
-### 图文能力展示
+## 仓库目录导览
 
-[科学能力与 100 案例图文展示](release/showcase/index.html) 提供机制图卡片、场景入口、搜索与证据详情，适合演示与交流。含原版演示册的离线展示包不放入仓库，另行分发；版本与证据范围见 [展示说明](release/showcase/README.md)。
+| 目录 / 文件 | 内容与职责 |
+|---|---|
+| [`problems/`](problems/INDEX.md) | 公开单一权威题库源（`problem.json`、`BACKGROUND.md`、`REFERENCE.md`、`*.svg`）及自动生成的 `PROBLEM.md` 与各级 `INDEX.md` |
+| [`starters/`](starters/README.md) | 入门轨道：5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）全部配有笔记本 CPU 可一键复现参照数字的 `run.py` |
+| [`milestones/`](milestones/README.md) | 可单独认领、独立验收的研究小任务卡（现有 8 张 `ready` 任务卡：`B16-M01/M02`、`B14-M01`、`B22-M01`、`C07-M01`、`B32-M01`、`M01-M01`、`M17-M01`） |
+| [`solutions/`](solutions/README.md) | 社区与维护者提交的可复现解法（含正面基准与严谨负结果审计，共 6 份标杆示例解法）及标准模板 `_template/` |
+| [`skills/`](skills/README.md) | 从至少 2 份同方法族已采纳（`accepted`）解法中提炼的可复用科学计算 Skill 与标准模板 [`_template/SKILL.md`](skills/_template/SKILL.md) |
+| [`release/`](release/showcase/README.md) | 确定性构建与校验工具链（`release/tools/`）、统计汇总 `release/stats.json`、宣发页 `release/promo/` 与图文页 `release/showcase/` |
+| [`mise.toml`](mise.toml) | 标准任务入口（`mise run check`、`mise run build`、`mise run selftest`、`mise run starters`、`mise run verify-web`） |
+| [`CITATION.cff`](CITATION.cff) | 学术引用元数据 |
 
 ## 每道题都拆解清楚
 
@@ -22,22 +34,22 @@
 |---|---|
 | 研究体系 | 要算的到底是哪个分子、材料、模型或数据集 |
 | 可观测量 | 用什么数值回答问题：能垒、谱峰、S 矩阵、转移速率…… |
-| 经典基线 | 同一问题上 DFT、CCSD(T)、DMRG、AFQMC 等经典方法能做到哪里 |
-| 量子方法的角色 | QPE、VQE、SQD、退火、振幅估计等方法放在哪一步 |
+| 经典基线 | 同一问题上 DFT、CCSD(T)、DMRG、AFQMC、精确 Liouvillian、MILP 等经典方法能做到哪里 |
+| 量子方法的角色 | QPE、VQE、SQD、动力学/模拟、退火、振幅估计、QLSA、量子嵌入放在哪一步 |
 | 研发决策 | 结果最终支撑哪一个判断 |
 
-每题还有「什么算解」的五条验收标准，以及「现有参照」：100 题中有 76 题附有我们在经典计算机上完成的计算与模拟记录，包括没通过的检验。参照只用于对照和复用，不代表最优解。
+每题给出五条「什么算解」验收标准（标杆题还声明了结构化的 `acceptance_gates`：目标精度、物理守恒检验与资源账本门限）以及「基准输入」就绪度（公开 / 替代 / 自建）。100 题中有 76 题附有我们在经典计算机上完成的计算与模拟记录，包括未通过的检验。参照只用于对照和复用，不代表最优解。
 
-举几个例子：
+代表案例：
 
-- [M01 Ru–Triphos 催化 CO₂ 制甲醇](problems/applied-materials/M01/PROBLEM.md)：关键中间体与过渡态的相对电子能和能垒，经典端为 DFT、CCSD(T) 与 DMRG，量子端为双因子化哈密顿量加 QPE。
-- [B32 血蓝蛋白 Cu₂O₂](problems/biomedicine/B32/PROBLEM.md)：双铜氧桥的 Anderson 杂质模型，论文附录公开了 6、8、14 比特哈密顿量；先以精确对角化为基准，再看 VQE 的能量与杂质自旋关联对噪声和比特排布有多敏感。
-- [F16 态到态反应散射](problems/model-dynamics/F16/PROBLEM.md)：H + H₂ 的复数 S 矩阵和分支概率，判断哪些产物通道被打开、是否存在共振。
+- [M01 Ru–Triphos 催化 CO₂ 制甲醇](problems/applied-materials/M01/PROBLEM.md)：关键中间体与过渡态的相对电子能和能垒，经典端为 DFT、CCSD(T) 与 DMRG，量子端为双因子化哈密顿量结合 qubitization/QPE 逻辑资源估算。
+- [B32 血蓝蛋白 Cu₂O₂](problems/biomedicine/B32/PROBLEM.md)：双铜氧桥的 Anderson 杂质模型，论文附录公开了 6、8、14 比特哈密顿量；以精确对角化为真值检验 VQE 总能与杂质自旋关联对噪声和排布的差异敏感度。
+- [F16 态到态反应散射](problems/model-dynamics/F16/PROBLEM.md)：H + H₂ 在 LSTH 势能面上的波包关联、复数 S 矩阵与通道分支，区分时间步离散误差与有限时间窗截断。
 
-## 题库
+## 题库分布
 
 | 领域 | 目录 | 题数 | 有执行记录 |
-|---|---|---|---|
+|---|---|---:|---:|
 | 生物医药 | [problems/biomedicine](problems/biomedicine/INDEX.md) | 31 | 24 |
 | 应用材料 | [problems/applied-materials](problems/applied-materials/INDEX.md) | 30 | 22 |
 | 材料模型与动力学 | [problems/model-dynamics](problems/model-dynamics/INDEX.md) | 23 | 17 |
@@ -45,38 +57,43 @@
 
 ## 怎么参与
 
-第一次参与，从 [入门轨道](starters/README.md) 开始：每道题都标了难度（热身 / 进阶 / 前沿）和背景，热身题输入公开、笔记本能跑。比如：
+第一次参与，建议从 [入门轨道](starters/README.md) 的 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）开始，每道都已配齐一键复现脚本。例如在 Python 3.12 环境中：
 
 ```bash
-python starters/B16/run.py
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -r starters/requirements.txt
+python -B starters/B16/run.py
 ```
 
-大约 40 秒，就能复现 B16 现有参照里的数字：CAS(2e,2o) 能量与两比特 VQE 能量。之后：
+几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题）。之后：
 
-1. 从 starter 的「下一步」里挑一个方向，或者另选一道题读它的 `PROBLEM.md`；
-2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名>` 建好解法目录，按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
-3. 运行 `python3 -I release/tools/check_submissions.py --root .`，然后开 PR。
+1. 从 starter 的「下一步」或 [milestones/](milestones/README.md) 的 `ready` 小任务卡中挑一个方向，或任选一道开放题阅读 `PROBLEM.md`；
+2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名> --author "署名"` 建好解法目录（自动映射受控量子方法族并预填公开输入信息），按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
+3. 运行 `python3 -I release/tools/check_submissions.py --root .`（或 `mise run check`），附 DCO 签名开 PR。
 
-[B16 入门示例解法](solutions/B16/qaidao-vqe-shot-budget/SOLUTION.md) 演示了一份小解法怎么写。
+参考标杆解法见 [solutions/README.md](solutions/README.md)（共 6 份：[B16 测量预算](solutions/B16/qaidao-vqe-shot-budget/SOLUTION.md)、[B16 自适应分配](solutions/B16/qaidao-adaptive-shot-allocation/SOLUTION.md)、[M01 双因子化 QPE 资源账本](solutions/M01/qaidao-df-qpe-resource/SOLUTION.md)、[M17 两级活性空间负结果审计](solutions/M17/qaidao-two-level-audit/SOLUTION.md)、[B32 双铜氧桥自旋关联基准](solutions/B32/qaidao-cu2o2-ed-vqe-spin/SOLUTION.md) 与 [C07 开放通道读出对照](solutions/C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md)）。
 
-解法经过审核、独立复现、采纳三步。同一类方法积累到足够多的采纳解法后，会按 [skills/README.md](skills/README.md) 提炼为 skill，并署名所有来源作者。
+解法经过格式校验、非作者独立复现、采纳三步。同一方法族积累至少 2 份已采纳解法后，按 [skills/README.md](skills/README.md) 提炼为可复用的 skill，并由 `check_submissions.py` 自动核验沉淀资格，署名全部来源作者。
 
-## 证据口径
+## 证据口径与许可
 
-- 现有参照全部来自经典计算机上的计算与模拟，不包含真机结果，也不声称量子优势。
-- 按项目当前记录，原应用目标完成数为 0：这些题目都还开放着。
-- 原始数据、大型数组和第三方数据集不随题库发布。参照报告正文里提到的结果文件与路径只作说明，题库本身不链接、也不依赖任何未公开的文件。
+- 现有参照全部来自经典计算机上的计算与模拟，不包含真机结果，也不声称量子优势；按项目当前记录，原应用目标完成数为 0。
+- 原始大型数组和第三方数据集不随题库发布；仓库只链接和依赖公开文件，任何人都能从公开源确定性重建全部生成物。
+- 题面、图示和文档采用 CC BY 4.0（[LICENSE-CONTENT](LICENSE-CONTENT)）；代码采用 Apache-2.0（[LICENSE](LICENSE)）。引用方式见 [CITATION.cff](CITATION.cff)，贡献须附 DCO 签名。
 
-## 许可
+## 维护者常用命令
 
-题面、图示和文档采用 CC BY 4.0（[LICENSE-CONTENT](LICENSE-CONTENT)）；代码采用 Apache-2.0（[LICENSE](LICENSE)）。贡献需要 DCO 签名。
+仓库提供 [`mise.toml`](mise.toml) 统一封装构建与检查入口（无 `mise` 时也可直接运行其中的 Python / Node 命令）：
 
-## 维护者说明
+```bash
+mise run build       # 从公开源重新生成 PROBLEM.md、INDEX.md、stats.json、promo 与 showcase
+mise run check       # 只读校验全部生成物同步、解法/skill 合规与工具链自测
+mise run verify-web  # Playwright 多视口与亮/暗主题渲染检查
+mise run starters    # 运行全部 5 道热身题 starter
+```
 
-题库的权威源就在 `problems/` 里，每题目录中的 `problem.json`（题面、难度标签、基准输入、版本号）、`BACKGROUND.md`（原案例说明）、`REFERENCE.md`（现有参照）和 SVG 图可以直接修改，改动走 PR；改了源要把该题 `version` 加 1。`PROBLEM.md`、各级 `INDEX.md` 与 `release/stats.json` 由 `python3 -I release/tools/build_problems.py` 只从这些公开文件确定性生成，不能手改；CI 用 `--check` 确认生成物与源同步、改过的题升了版本。维护者的研究原件（约 207G）不入库，构建不读取；新的研究结果整理成 `REFERENCE.md` 后和其他改动一样提交。
-
-展示页 `release/promo/index.html` 由 `python3 -I release/tools/build_promo.py --out release/promo` 从 `problems/` 生成，同样不能手改；CI 通过 `--check` 校验它与题库源同步，`release/tools/verify_promo.mjs` 做三种宽度的浏览器检查。首屏截图 `release/promo/preview.png` 不是自动产物，页面首屏变化后需要重新截取。
+首屏预览图 `release/promo/preview.png` 与 `release/showcase/preview.png` 在视觉版式变化后重新截取，再运行 `build_showcase.py --out release/showcase` 更新 `manifest.json` 哈希。
 
 ## English
 
-**100-skills** publishes 100 open research problems in quantum and scientific computing, drawn from real R&D settings across drug discovery, applied materials, strongly correlated models and dynamics, and cross-cutting algorithms (optimization, linear solvers, sampling). Each problem states the physical system, the target observable, the classical baselines, the intended role of quantum methods, and the decision the result should support. It also gives five acceptance criteria and our existing reference runs (76 of 100, all classical computation or simulation, failures included; none of the original application goals is solved yet). Contributions, including negative results, are welcome: see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) (or [CONTRIBUTING.md](CONTRIBUTING.md) in Chinese). Accepted solutions will be distilled into reusable skills under `skills/`. Problem statements are currently in Chinese; English versions are planned for the next release. Content is CC BY 4.0; code is Apache-2.0.
+**100-skills** publishes 100 open research problems in quantum and scientific computing across biomedicine (31), applied materials (30), strongly correlated models & dynamics (23), and cross-cutting algorithms (16), tagged across 8 controlled quantum method families (`qpe`, `vqe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, `embedding`). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) ship with laptop-runnable CPU starters under [`starters/`](starters/README.md), alongside scoped [`milestones/`](milestones/README.md) and 6 reproducible reference [`solutions/`](solutions/README.md) (including rigorous negative results). Browse online at [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/) and [qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/). Contributions are welcome—see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and [CITATION.cff](CITATION.cff). Content is CC BY 4.0; code is Apache-2.0.

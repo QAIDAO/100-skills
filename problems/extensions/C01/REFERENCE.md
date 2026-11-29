@@ -6,7 +6,7 @@ R/P 端点电子子实验已完成。使用官方 SI 原坐标、6-311++G(d,p) �
 
 ## 输入与边界
 
-[出版论文](https://doi.org/10.1021/acs.jpca.0c09530)与[官方 SI 元数据](https://api.figshare.com/v2/articles/14128697)已取得；原 PDF、提取文本及下载hash在 `tasks/_execution/2026-10-04/cross/c01-followup/`。SI PDF SHA-256为 `6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4`。坐标由 SI “Cartesian coordinates of the stationary points”逐行提取至 `geometries.json`，没有重新优化几何。TS重复的两个氧核在原PDF已视觉核对；原样保留为invalid source。
+[出版论文](https://doi.org/10.1021/acs.jpca.0c09530)与[官方 SI 元数据](https://api.figshare.com/v2/articles/14128697)已取得；原 PDF、提取文本及下载hash在 本地归档目录。SI PDF SHA-256为 `6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4`。坐标由 SI “Cartesian coordinates of the stationary points”逐行提取至 `geometries.json`，没有重新优化几何。TS重复的两个氧核在原PDF已视觉核对；原样保留为invalid source。
 
 模型为气相中性 Li₂O₄，38电子，单重态canonical RHF，132 AO。R/P RHF分别约5.3/4.6秒收敛，日志、checkpoint和MO文件保留。没有几何优化、溶剂、热自由能、振动或速率计算。
 
@@ -51,9 +51,9 @@ VQE采用实际spin-adapted UCCSD：同自旋成对求和的singles，以及α/�
 从仓库根目录复算（会更新此revision输出，审计时先保留原文件）：
 
 ```sh
-<本机路径> tasks/_execution/2026-10-04/cross/c01-followup/freeze_inputs.py
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 <本机路径> tasks/_execution/2026-10-04/cross/c01-followup/run_endpoints.py
-<本机路径> tasks/_execution/2026-10-04/cross/c01-followup/verify_delivery.py
+python freeze_inputs.py
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python run_endpoints.py
+python verify_delivery.py
 ```
 
-下一步的最小缺口是作者更正或可靠补充的TS坐标，并核验它确为连接R/P的驻点；取得后才可做同空间势垒与跨几何轨道跟踪。未经授权发送作者消息，本轮没有对外联系。全部旧执行和原SI文件保留，没有修改共享汇总。
+下一步的最小缺口是作者更正或可靠补充的TS坐标，并核验它确为连接R/P的驻点；取得后才可做同空间势垒与跨几何轨道跟踪。未经授权发送作者消息，本轮没有对外联系。全部历史执行记录和原 SI 文件均完整保留。

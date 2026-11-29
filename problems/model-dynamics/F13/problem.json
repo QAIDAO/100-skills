@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "相同二站杂质 ED、经典二站DMFT与增加浴数的求解",
   "decision": "验证带噪声的杂质响应能否稳定驱动自洽，而不是只求解固定 Hamiltonian。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F13",
   "observable": "局域格林函数、谱函数、自洽混成 V",
@@ -65,5 +65,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

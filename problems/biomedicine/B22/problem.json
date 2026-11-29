@@ -1,4 +1,9 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "同一 RHF/cc-pVDZ 冻结几何与活性空间哈密顿量下，S₀→S₁ 垂直激发能相对同空间精确 CASCI/FCI 能隙的无噪偏差 ≤ 1e-3 eV，有限测量采样下的能隙 RMSE ≤ 0.05 eV，同时报告跃迁振子强度相对偏差。",
+    "physical_checks": "逐态检验粒子数守恒、单重态自旋纯度 |⟨S²⟩| ≤ 1e-6 及基态—激发态正交性 |⟨Ψ₀|Ψ₁⟩| ≤ 1e-6；Pauli 分解须控制截断残差（atol ≤ 1e-12，避免默认 1e-5 阈值丢失百余项小系数算符造成系统偏移），并对照 CAS(4,4)→CAS(6,6)→CAS(8,8) 能隙漂移。",
+    "resource_ledger": "上报编码量子比特数、算符池规模与 ADAPT/VQE 选入步数、S₀/S₁ 原生双比特门（CX）数与深度、非恒等 Pauli 项或对易测量组数、总测量 shots（区分最终定态读出 shots 与池梯度估计开销）及经典 SCF/积分耗时。"
+  },
   "area": "biomedicine",
   "classical_baseline": "ΔCCSD、TDDFT、EOM-CCSD、CASPT2；保持几何、溶剂和实验参照口径",
   "decision": "判断候选光敏剂的电子激发能计算是否足以支持吸收窗口筛选。",
@@ -60,8 +65,7 @@
     "BODIPY",
     "光动力治疗",
     "ΔADAPT",
-    "激发态",
-    "第二轮扩展"
+    "激发态"
   ],
   "title": "BODIPY 光敏剂：用态特异激发能辅助光谱筛选",
   "track": {
@@ -69,7 +73,12 @@
     "level": "热身",
     "methods": [
       "VQE"
-    ]
+    ],
+    "starter": {
+      "path": "starters/B22",
+      "reproduces": "母体 BODIPY-1 的 RHF/cc-pVDZ 与 CAS(4e,4o) 激发能、8 比特双态 SS-ADAPT-VQE 能隙与振子强度，以及 361 项 Pauli 等分采样 RMSE",
+      "runtime": "笔记本约 45 秒（--all 含 CAS6/CAS8 约 1.5 分钟）"
+    }
   },
-  "version": 3
+  "version": 4
 }

@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同活性空间 CASCI/CASSCF/SA-CASSCF；含自旋轨道耦合的 DFT（PBE-D3、非共线）；相对论多参考方法（CASPT2、DMRG 加自旋轨道耦合）",
   "decision": "判断钚氢化物催化氧化中关键步骤的反应能是否需要多参考与自旋轨道处理，从而决定核材料储存的安全评估能否继续只依赖 DFT。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M29",
   "observable": "各物种总能、O₂ 解离反应能、与 CASCI/CASSCF 的偏差（mHa）",
@@ -50,5 +50,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

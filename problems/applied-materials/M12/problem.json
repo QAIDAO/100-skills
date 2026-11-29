@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同积分DMRG/选定CI、匹配规模经典构型生成、实验STM/AFM表征",
   "decision": "判断测得的分子结构/电子特征是否支持半Möbius拓扑解释，并检查活性空间扩大后结论稳定性。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M12",
   "observable": "相对能、电子附着态/轨道特征、相关描述及空间收敛",
@@ -56,8 +56,7 @@
   "system": "2026报道的半Möbius碳环分子；需固定实验构象与电子态",
   "tags": [
     "新型分子材料与拓扑",
-    "实验关联",
-    "近期验证"
+    "实验关联"
   ],
   "title": "半 Möbius 分子：把量子子空间计算接到真实分子表征",
   "track": {
@@ -68,5 +67,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 2
+  "version": 3
 }

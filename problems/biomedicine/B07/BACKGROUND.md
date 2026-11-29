@@ -16,9 +16,6 @@
 [机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
 <!-- VISUALS:END -->
 
-> 更新：2026-10-04｜近期验证｜证据：硬件演示
-> 本文为文献研究与试点建议；未执行计算复现、硬件实验或生物实验。优先级是编辑判断。
-
 **核心发现：** 万原子工作流把大环境与小量子片段相接；片段精度不能替代可靠结合能。
 
 | 维度 | 内容 |
@@ -65,11 +62,3 @@
 - **[R3]** [Chemistry Beyond the Scale of Exact Diagonalization on a Quantum-Centric Supercomputer](https://arxiv.org/abs/2405.05068)，2025，期刊论文。访问：`abstract`。支持：SQD流程；氮分子及铁硫簇硬件实验；77比特上限。
 
 `full_text`表示已访问正文并阅读相关段落，不代表补充材料已全部审计；`search_excerpt`表示仅取得原始出版方/作者来源的检索文本，不能当作全文验证。
-
-## 本地资料追溯
-
-- 量子计算在材料计算与药物研发中的具体案例库.html: 原B03、B04
-- quantum_applications_roadmap_2021-2026.md: 12000原子
-- 量子计算问题库_飞书多维表格导入版.xlsx: 问题库原B16 蛋白-配体局部极化/电荷转移
-
-资料中的原编号与本库案例编号属于不同命名空间，按题名及上述映射追溯。

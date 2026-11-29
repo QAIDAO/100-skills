@@ -1,4 +1,9 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "在公开的 6、8、14 比特双铜氧桥 Anderson 杂质模型 Pauli 哈密顿量上，基态能量相对精确对角化（ED/Lanczos）绝对误差 ≤ 1.0 mHa（相对误差 ≤ 0.2%），且双铜杂质间自旋关联 ⟨S_z^(1) S_z^(2)⟩ 绝对误差 ≤ 0.01（如 6 比特基准真值约 −0.307），正确复现随 U 变化的单重—三重态交叉点。",
+    "physical_checks": "同时核验总能量与非局域自旋关联算符 ⟨S_z·S_z⟩、总粒子数及总自旋量子数（禁止在总能量相对误差 <1% 但自旋关联误差 >50% 时宣称物理收敛）；对比不同量子比特轨道排布与噪声强度下的平台效应；若采用 Trotter 时间演化/相位估计，须对照换位子范数误差界与实测谱误差。",
+    "resource_ledger": "上报量子比特数（6/8/14 比特）、Pauli 项数与 1-范数、拟设参数个数、路由后双比特门（CX/ZZ）数量与深度、优化迭代总函数评估次数、能量与自旋关联读出的总 shots（或 Trotter 步数与 Clifford+T 合成门数）及同矩阵 ED/Lanczos 耗时。"
+  },
   "area": "biomedicine",
   "classical_baseline": "同一哈密顿量的精确对角化与 Lanczos 杂质求解器（原文 DMFT 所用）、DMRG 或选态 CI；化学侧对照 NEVPT2/CASPT2 QM/MM 与 broken-symmetry DFT",
   "decision": "判断双铜—氧桥超交换中的多体关联是否改变氧合血蓝蛋白的磁结构与单重/三重态排序，从而决定含双铜氧桥的金属蛋白何时必须用多位点杂质求解器，而不能只靠 DFT(+U) 或单位点 DMFT。",
@@ -64,5 +69,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 2
+  "version": 3
 }

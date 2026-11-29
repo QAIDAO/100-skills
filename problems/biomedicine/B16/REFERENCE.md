@@ -2,7 +2,7 @@
 
 # B16五物种真实量子电子子问题终审
 
-可晋升为已完成的真输入量子组件，原溶液自由能应用保持incomplete/blocked。原作业20261003T190536Z-bio-b16-source-cas-v3-9fc85e88于2026-10-03 22:54:12.377309 UTC结束、exit 0，worker 68455和runner 68454均已不在。H₂O、5、6、4、TS全部5/5齐全；未重启、未重复SCF或优化。原冻manifest/results、partial输出、早期running快照和revision-2序列化失败均保留。本报告是追加终审入口。
+可晋升为已完成的真输入量子组件，原溶液自由能应用保持incomplete/blocked。原作业20261003T190536Z-bio-b16-source-cas-v3-9fc85e88于2026-10-03 22:54:12.377309 UTC结束、exit 0。H₂O、5、6、4、TS全部5/5齐全；未重启、未重复SCF或优化。原冻manifest/results、partial输出、早期running快照和revision-2序列化失败均保留。本报告是追加终审入口。
 
 ## 同模型量子验证与门
 
@@ -28,14 +28,14 @@
 
 本批CAS2/VQE真空电子势垒ΔE‡=0.004374407100385724 Ha，计量4→5+6+H₂O的反应ΔE=−0.06657316106930011 Ha；CAS4分别0.003922368403891596与−0.09552288900795247 Ha。CAS4−CAS2势垒差−0.0004520386964941281 Ha=−0.2836585647 kcal/mol，反应差−0.02894972793865236 Ha=−18.1662285531 kcal/mol。这是已记录的模型敏感性，**不是新增事后pass/fail门**；反应变化很大，不能宣称平衡活性空间、动态相关或化学精度收敛。CAS4求解器flag/残差未保存，此终审不重算其CAS，也不认证未记录的残差。
 
-原冻结四项数值门failed=0，但原科学应用仍被溶剂/热修正/原频率和正常模/TS虚频/标准态闭包缺口阻断。真空ΔE不可当溶液ΔG/ΔG‡，不计算速率/体内选择性/药效，不与原文Gibbs表逐数值硬比。精确同CAS线路验证不消除模型截断误差。原文数字审计与同CAS基线见保留的上级RESEARCH.md和paper-audit/。
+原冻结四项数值门failed=0，但原科学应用仍被溶剂/热修正/原频率和正常模/TS虚频/标准态闭包缺口阻断。真空ΔE不可当溶液ΔG/ΔG‡，不计算速率/体内选择性/药效，不与原文Gibbs表逐数值硬比。精确同CAS线路验证不消除模型截断误差。原文数字审计与同CAS基线见前序论文数值审计记录。
 
 ## 成本与可用入口
 
 原job墙钟13715.21988582611 s（228.587 min，约3.81 h），逐物种记录合计13715.14041519165 s；大AO SCF/积分为主要长任务阶段，但各阶段CPU时间未分开保存，不能给人为分项。固定单线程，OpenMP不可用警告保留，peak RSS未记录。优化器nfev共198；包括参数位移梯度的保存态期望求值共1782（每次4RY+1CX）。所有模拟测量预算合计28,901,376 projective shots；每物种只取一个8192-shot重复时共294,912 shots。这里由binomial计数等效模拟理想独立projective样本，不能将预算当真实QPU调用或实际逐shot执行墙钟；QPU调用0。经典CASCI为实用默认，无本机VQE相对CASCI加速证据。
 
-建议LATEST入口：revision-3-frontier/final-audit/results.json、RESEARCH.md、GOAL.md。原manifest.json仍是计算前冻结协议；FINAL-MANIFEST.json为**计算后**全部原输出与终审证据的hash封存，不得称其预注册。旧AUDIT/QUANTUM-AUDIT/NEXT是早期部分快照，保留历史身份，终态以本入口和5/5 raw/checkpoint为准。本代理未改LATEST/共享汇总/原case。
+归档主入口为终审结果与冻结协议清单。原manifest.json仍是计算前冻结协议；FINAL-MANIFEST.json为**计算后**全部原输出与终审证据的hash封存，不得称其预注册。旧AUDIT/QUANTUM-AUDIT/NEXT是早期部分快照，保留历史身份，终态以本入口和5/5 raw/checkpoint为准。历史基准与原案例记录保持不变。
 
 来源：作者论文 https://arxiv.org/html/2401.03759v3 与作者公开仓库commit 1f9e4253f8166872e42d242aeb410f9d672d183a；静态读取下载源码，实际计算由已冻结本地driver实现。原几何为B3LYP-D3/6-31+G(d)、SMD优化；本批电子模型采用作者脚本最后覆盖后的6-311G(d,p)，真空RHF，不补造环境。
 
-父级另以独立费米产生/湮灭算符重建5个H，并由Qiskit重建全部15个保存参数态：validation/b16-parent-independent-numerical.json共333项全通过；终审重新核对其10个输入hash及审计脚本hash。该审计附有未来独立测量预算SE和执行配对MC诊断，均为事后范围明确的附录，不是新增门，也不将4/TS实际配对样本称独立。FINAL-MANIFEST将其一并封存。
+独立复核另以独立费米产生/湮灭算符重建5个H，并由Qiskit重建全部15个保存参数态：validation/`b16-independent-numerical.json`共333项全通过；终审重新核对其10个输入hash及审计脚本hash。该审计附有未来独立测量预算SE和执行配对MC诊断，均为事后范围明确的附录，不是新增门，也不将4/TS实际配对样本称独立。FINAL-MANIFEST将其一并封存。

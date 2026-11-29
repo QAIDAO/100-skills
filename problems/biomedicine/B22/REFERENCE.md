@@ -59,7 +59,7 @@
 
 ## 独立核验与可复现交付
 
-父审计audit_b22_parent.py共4391检查通过：保存积分与独立PySCF算符缩并、九经典根能量/自旋/范数、两态原生QASM重载、完整Pauli矩阵重构、物理期望、原/新增随机流每个计数与误差统计。初次错误诊断和失败脚本保存在technical-attempt-1，未覆盖。
+独立复算审计`audit_b22.py`共4391检查通过：保存积分与独立PySCF算符缩并、九经典根能量/自旋/范数、两态原生QASM重载、完整Pauli矩阵重构、物理期望、原/新增随机流每个计数与误差统计。初次错误诊断和失败脚本保存在technical-attempt-1，未覆盖。
 
 运行环境为PySCF2.12.1、Qiskit1.4.5、NumPy1.26；主run_original_geometry.py与修复repair_measurement.py分别对应冻结协议。不可直接重复主job当作验证；独立审计只读已完成检查点。
 

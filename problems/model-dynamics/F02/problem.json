@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "DQMC、METTS、有限温簇方法",
   "decision": "检验赝能隙是否能由最小 Hubbard 模型产生，并约束温度—掺杂区域。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F02",
   "observable": "κ=∂n/∂μ、低能谱权重、多点自旋电荷关联",
@@ -57,5 +57,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

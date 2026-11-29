@@ -31,4 +31,4 @@
 - 冻结输入与环境
 - 原始数字与复算
 - 结果
-- 脚本：tasks/_execution/2026-10-04/bio/audit_statistical_claims.py
+- 脚本：`audit_statistical_claims.py`

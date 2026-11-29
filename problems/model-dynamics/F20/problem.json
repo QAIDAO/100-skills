@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "密度泛函微扰的电子—声子计算与 Eliashberg 理论；SSCHA 与 PIMD 处理非谐量子核；QMC",
   "decision": "判断电子关联与非谐量子核效应是否改变耦合强度的估计，从而影响高 Tc 氢化物候选的筛选。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F20",
   "observable": "电子—声子耦合常数 λ 及其模式分解、同位素效应指数、量子核分布与相对自由能",
@@ -78,5 +78,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

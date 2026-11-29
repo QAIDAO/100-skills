@@ -43,6 +43,6 @@
 
 输入及来源哈希、协议在运行前冻结。`audit.json`用独立矩阵乘积、201个QPY重载、所有计数归一验证结果。首个实现受到Qiskit共享NumPy数组的全局相位修改影响，布居/显式算符结论未改变，但原始态比较因此失败；完整首次输出与driver保存在`attempt-1-global-phase-alias/`。修复为每次传入初态副本，未改变数据、模型、阈值或种子；修复后复算通过。不是依据结果调参重试。
 
-代码：`tasks/_execution/2026-10-04/cross/c03-static-v2/{freeze,run,audit}.py`。运行环境为已有auto-vqe环境：Python3.12、NumPy1.26.4、SciPy1.17.1、Qiskit1.4.5；输入、原始npz、线路qpy、逐时点门数和结果均在本目录。
+代码：`{freeze,run,audit}.py`。运行环境为已有auto-vqe环境：Python3.12、NumPy1.26.4、SciPy1.17.1、Qiskit1.4.5；输入、原始npz、线路qpy、逐时点门数和结果均在本目录。
 
 下一步仍需真实同版本E_i(t)/J_ij(t)、振动及损失通道。没有这些输入就不能评价真实堆叠排序、振动敏感性、累计捕获或光伏效率；不以静态演示替代原科学目标。

@@ -1,8 +1,8 @@
 {
   "area": "extensions",
-  "classical_baseline": "FOMO-CASCI+surface hopping；多态CASCI/CASSCF并检查动态关联",
+  "classical_baseline": "多态CASCI/CASSCF+NEVPT2/CASPT2及同活性空间DMRG/选态CI电子势能面；电离后非绝热核波包演化对照FOMO-CASCI最少开关面跳跃（FSSH）及同维模型上的MCTDH或TDVP-MPS基准",
   "decision": "比较 Sn–C 与 Sn–O 激活倾向，为光刻胶局部化学模型选择提供依据。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C02",
   "observable": "垂直电离能、指定键的多态势能切片、自旋和占据",
@@ -20,7 +20,7 @@
     ],
     "kind": "self_build"
   },
-  "scale": "PDF拟定11原子，中性CAS(6,6)/阳离子CAS(5,6)，12系统比特",
+  "scale": "扩展基准可考察11原子，中性CAS(6,6)/阳离子CAS(5,6)，12系统比特",
   "sources": [
     {
       "access_level": "publisher_summary",
@@ -46,8 +46,7 @@
   "tags": [
     "EUV",
     "有机锡",
-    "非绝热",
-    "PDF六方向"
+    "非绝热"
   ],
   "title": "有机锡 EUV 光刻胶：电离后断键通道与多态势能面",
   "track": {
@@ -58,5 +57,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

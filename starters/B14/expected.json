@@ -1,0 +1,36 @@
+{
+  "source": "problems/biomedicine/B14/REFERENCE.md（四位点高温 NMR 噪声模型，500 轨迹，dt=10 μs / 5 μs，两比特全局短线路合成）",
+  "values": {
+    "classical_dt_refinement_diff": {
+      "value": 0.015053096,
+      "tol": 1e-6,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "max_circuit_operator_diff": {
+      "value": 8.316717028e-13,
+      "tol": 1e-10,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "max_circuit_population_diff": {
+      "value": 1.388666959e-12,
+      "tol": 1e-10,
+      "unit": "无量纲",
+      "profiles": ["quick", "full"]
+    },
+    "max_cx_per_circuit": {
+      "value": 3,
+      "tol": 0,
+      "unit": "门",
+      "profiles": ["quick", "full"]
+    },
+    "max_svd_projection_spectral_diff": {
+      "value": 8.378534851e-13,
+      "tol": 1e-11,
+      "unit": "无量纲",
+      "profiles": ["full"],
+      "note": "加 --all 合成全部 120,000 个非零前缀"
+    }
+  }
+}

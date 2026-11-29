@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "SHCI、CASSCF/MRCI与多层嵌入及经典核动力学；环境结构误差独立评估",
   "decision": "判断限域分子稳定性问题是否值得高层电子结构校正，以及容错成本是否可承受。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M20",
   "observable": "固定模型相对电子能、模型偏差与计算成本；材料稳定性仍需额外动力学证据",
@@ -67,7 +67,6 @@
   "subdomain": "限域分子与亚稳材料",
   "system": "富勒烯环境中的环状/开链臭氧及局域嵌入模型",
   "tags": [
-    "第二轮扩展",
     "限域稳定性",
     "亚稳分子",
     "QPE"
@@ -80,5 +79,5 @@
       "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

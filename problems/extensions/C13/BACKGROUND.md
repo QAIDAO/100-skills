@@ -2,7 +2,7 @@
 
 ## 决策与原始条目的关系
 
-X12同时列实验设计、制造与临床/放疗排程。本案只补制造的柔性作业车间，属于材料生产流程的邻接运筹问题，不能替代材料电子结构计算。它也不证明放疗预约或剂量计划可用；临床时间窗、机器校准和患者优先级需要另建模型。
+在离散制造与排程优化问题中，本案聚焦制造端的柔性作业车间调度（FJSP），属于材料生产流程的邻接运筹问题，不能替代材料电子结构计算。它也不证明放疗预约或剂量计划可用；临床时间窗、机器校准和患者优先级需要另建模型。
 
 ## 对象、工作流与实际规模
 
@@ -32,5 +32,3 @@ X12同时列实验设计、制造与临床/放疗排程。本案只补制造的�
 
 - [R1] [Solving flexible job shop scheduling problems in manufacturing with Quantum Annealing](https://link.springer.com/article/10.1007/s11740-022-01145-8)（2023；full_text）。支持：2022在线/2023卷期，混合求解器、MK基准、静态约束及工业限制
 - [R2] [Quantum Annealing Implementation of Job-Shop Scheduling](https://arxiv.org/abs/1506.08479)（2015；abstract）。支持：直接D-Wave Vesuvius的六作业六机器先导、时间索引QUBO与经典全局求解对照
-
-更新：2026-10-04。本轮为文献核验与验证方案设计，未执行论文数值复现。

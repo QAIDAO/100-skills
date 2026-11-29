@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "problem": "B32",
+  "problem_revision": "fb614215",
+  "title": "血蓝蛋白 Cu₂O₂ 双铜氧桥 6/8/14 比特杂质模型：ED 真值、VQE 自旋关联噪声脆弱性与二阶 Trotter 误差界",
+  "authors": [
+    "QAIDAO 维护者"
+  ],
+  "license": "Apache-2.0",
+  "contribution_type": "method-comparison",
+  "scope": "从 arXiv:2410.12733v2 附录提取校验公开的 6/8/14 比特 oxyHc Cu₂O₂ Anderson 杂质模型 Pauli 哈密顿量，给出分扇区 ED/Lanczos 基态能、单/三重态能隙、U 扫描交叉与杂质自旋关联真值，定量对比守自旋费米拟设与硬件高效拟设在不同比特拓扑排布及去极化/散粒噪声下的表现，并附 6/8 比特二阶 Trotter 换位子误差界对比；不闭合外层 DFT+DMFT 自洽循环，亦不含完整 58 原子 QM/MM 环境",
+  "method": {
+    "family": "vqe",
+    "quantum_component": "对比 6 比特守粒子数与总自旋 S²=0 的费米激发拟设 vs 硬件高效 EfficientSU2（线性 CX 拓扑 Config-A/B/C），结合线性链 SWAP 两比特去极化密度矩阵模拟、对称扇区后选择缓解与二阶 Suzuki–Trotter 对易分组演化分析"
+  },
+  "results": [
+    {
+      "observable": "6 / 8 / 14 比特公开杂质哈密顿量的精确单重态基态能 E_S（U=0.29340 Ha，对应 N=4, 4, 10 扇区）",
+      "value": [
+        -0.75149708,
+        -0.74332526,
+        -1.69859451
+      ],
+      "unit": "Ha"
+    },
+    {
+      "observable": "6 / 8 / 14 比特精确基态的双铜杂质间自旋关联 ⟨S_1z S_2z⟩（反铁磁超交换，4⟨S_1z S_2z⟩ 为 -0.4726, -0.4747, -0.5756）",
+      "value": [
+        -0.11815,
+        -0.118671,
+        -0.1439
+      ],
+      "unit": "无量纲"
+    },
+    {
+      "observable": "6 / 8 / 14 比特固定粒子数下的单重—三重态超交换能隙 ΔE_ST = E_T − E_S",
+      "value": [
+        25.322,
+        17.215,
+        2.593
+      ],
+      "unit": "mHa"
+    },
+    {
+      "observable": "6 比特三重态混入 ε=0.22 时的总能量相对误差 vs 杂质自旋关联相对误差（验证总能误差 <1% 时关联误差 >50%）",
+      "value": [
+        0.741,
+        55.271
+      ],
+      "unit": "%"
+    },
+    {
+      "observable": "6 比特硬件高效 EfficientSU2 在 Config-B 下落入 S=1 三重态时的能量相对误差 vs 自旋关联相对误差（符号反转为 +0.1786）",
+      "value": [
+        3.373,
+        251.137
+      ],
+      "unit": "%"
+    },
+    {
+      "observable": "6 / 8 比特二阶 Trotter（t=1 Ha⁻¹，目标谱误差 ≤1.6 mHa）所需步数：紧嵌套换位子界 vs 松 1-范数界（[1, 9] 与 [2, 12]）",
+      "value": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "unit": "steps"
+    }
+  ],
+  "baseline_comparison": [
+    {
+      "method": "6 比特同哈密顿量精确对角化（ED）基态能 E_S（与守自旋费米拟设 VQE 差 7.8e-16 Ha）",
+      "value": -0.75149708,
+      "unit": "Ha"
+    },
+    {
+      "method": "14 比特分扇区稀疏 Lanczos（eigsh）基态能 E_S",
+      "value": -1.69859451,
+      "unit": "Ha"
+    },
+    {
+      "method": "6 比特精确各向同性双铜自旋内积 ⟨S_1·S_2⟩ = 3⟨S_1z S_2z⟩",
+      "value": -0.354449,
+      "unit": "无量纲"
+    }
+  ],
+  "reproducibility": {
+    "code": [
+      "solutions/B32/qaidao-cu2o2-ed-vqe-spin/code/cu2o2_benchmark.py"
+    ],
+    "command": "python -B solutions/B32/qaidao-cu2o2-ed-vqe-spin/code/cu2o2_benchmark.py --check --out \"$TMPDIR/b32_check.json\"",
+    "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
+    "seeds": [
+      20261132,
+      20261133
+    ],
+    "uncertainty_note": "ED/Lanczos、守自旋 VQE、SWAP 去极化密度矩阵通道与二阶 Trotter 换位子谱范数均为确定性精确计算；Z 基自旋关联有限散粒噪声按 1000 次独立多项抽样报告 RMSE。",
+    "inputs": [
+      {
+        "name": "B32-arxiv-2410.12733v2.tar.gz（内含 supp.tex 公开 6/8/14 比特 Cu2O2 Pauli 哈密顿量）",
+        "url": "https://arxiv.org/e-print/2410.12733v2",
+        "sha256": "c3c9df18fddeccce399c1026bcddfd48d49946806733add7de796856163f9ff8"
+      }
+    ]
+  },
+  "compute": {
+    "hardware": "Apple Silicon 笔记本 CPU（单线程 BLAS）",
+    "qpu": false,
+    "wall_time": "缓存命中约 8–10 秒（含 6/8/14 比特 ED/Lanczos、三种拓扑 VQE、密度矩阵去极化扫描与二阶 Trotter 谱界）"
+  },
+  "claims": {
+    "conclusion": "supported",
+    "milestone_status": "completed"
+  }
+}

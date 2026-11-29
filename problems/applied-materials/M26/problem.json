@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "TDDFT、EOM-CC、ADC、多参考方法；与发光谱和延迟荧光动力学实验比较",
   "decision": "判断候选分子的单三重态能隙与自旋轨道耦合是否足以支撑高效反向系间窜越，从而筛选 TADF 与磷光发光体。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": false,
   "id": "M26",
   "observable": "S₁–T₁ 能隙 ΔE_ST、跃迁偶极与自旋轨道耦合矩阵元",
@@ -49,5 +49,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

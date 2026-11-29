@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "problem": "B16",
+  "problem_revision": "fb614215",
+  "title": "同总测量预算下的 VQE 测量分配：|c_P| 加权陷阱与两阶段先导方差分配的临界预算",
+  "authors": [
+    "QAIDAO 维护者"
+  ],
+  "license": "Apache-2.0",
+  "contribution_type": "method-comparison",
+  "scope": "响应就绪小任务 B16-M02：在严格相同总测量预算（1024–65536 shots，两阶段先导测量计入总预算）下对比 H₂O 与产物 5 在 CAS(2e,2o) 固定最优参数下的等分、|c_P| 加权与两阶段先导方差自适应分配；不含门噪声、读出误差、噪声下变分优化及溶剂热校正",
+  "method": {
+    "family": "vqe",
+    "quantum_component": "复用 starters/B16 两比特 VQE 最优态与逐比特对易分组，在相同总 shots 预算下对比等分、组内 |c_P| 绝对值和加权、以及含 Laplace 先验平滑的两阶段样本分割自适应方差分配"
+  },
+  "results": [
+    {
+      "observable": "产物 5 在 B=1024 shots 下两阶段自适应相对等分的 RMSE 比值（先导 512 shots 挤占总预算失效点，95% 自助法区间 [1.125, 1.230]）",
+      "value": 1.177,
+      "unit": "无量纲",
+      "uncertainty": 0.027
+    },
+    {
+      "observable": "产物 5 在 B=16384 shots 下三种方案的实测能量 RMSE（等分 / |c_P| 加权 / 两阶段自适应）",
+      "value": [
+        0.001168,
+        0.001073,
+        0.000976
+      ],
+      "unit": "Ha"
+    },
+    {
+      "observable": "产物 5 在 B=32768 shots 下三种方案的实测能量 RMSE（等分 / |c_P| 加权 / 两阶段自适应）",
+      "value": [
+        0.000817,
+        0.000775,
+        0.000693
+      ],
+      "unit": "Ha"
+    },
+    {
+      "observable": "产物 5 在 B=65536 shots 下两阶段自适应相对等分的 RMSE 比值（95% 自助法区间 [0.750, 0.819]）",
+      "value": 0.784,
+      "unit": "无量纲",
+      "uncertainty": 0.018
+    },
+    {
+      "observable": "H₂O 在 B=16384 shots 下 |c_P| 加权相对等分的 RMSE 比值（闭壳层双组等方差恒等式下的系数加权反例，95% 区间 [4.217, 4.613]）",
+      "value": 4.414,
+      "unit": "无量纲",
+      "uncertainty": 0.101
+    },
+    {
+      "observable": "产物 5 的理论先导收支平衡总预算 B_crit（m_pilot=128/组，共 512 先导 shots）",
+      "value": 1556,
+      "unit": "shots"
+    }
+  ],
+  "baseline_comparison": [
+    {
+      "method": "同一 4×4 哈密顿量精确对角化（CASCI），H₂O",
+      "value": -76.045128125,
+      "unit": "Ha"
+    },
+    {
+      "method": "同一 4×4 哈密顿量精确对角化（CASCI），产物 5",
+      "value": -343.479252693,
+      "unit": "Ha"
+    },
+    {
+      "method": "已知真实态方差的理想 Neyman 下界（不可实现先知基线），产物 5 在 95% 化学精度所需总 shots（对照等分的 32272 shots）",
+      "value": 21634,
+      "unit": "shots"
+    }
+  ],
+  "reproducibility": {
+    "code": [
+      "solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py",
+      "solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py",
+      "starters/B16/run.py"
+    ],
+    "command": "python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py --check --out \"$TMPDIR/b16_alloc_check.json\"",
+    "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
+    "seeds": [
+      0,
+      1,
+      2,
+      20261129,
+      20261130
+    ],
+    "uncertainty_note": "每档总预算每种方案独立运行 2000 次无重叠 SeedSequence 多项分布抽样；方法优劣按 2000 次非参数百分位自助法（Bootstrap）给出的 RMSE 比值 95% 置信区间判定（区间整体 <1 判为更优，整体 >1 判为更劣）。",
+    "inputs": [
+      {
+        "name": "B16-qc.py",
+        "url": "https://raw.githubusercontent.com/AceMapAI/qc-drug-design/1f9e4253f8166872e42d242aeb410f9d672d183a/c_c_bond/qc.py",
+        "sha256": "2a5504d2f126378c22f9310b26e283834bfddd554798b4e71b32ec55a42769aa"
+      }
+    ]
+  },
+  "compute": {
+    "hardware": "Apple Silicon 笔记本 CPU",
+    "qpu": false,
+    "wall_time": "约 35 秒（含产物 5 的 180 AO RHF 积分、30 组抽样实验与自助法置信区间）"
+  },
+  "claims": {
+    "conclusion": "supported",
+    "milestone_status": "completed"
+  }
+}

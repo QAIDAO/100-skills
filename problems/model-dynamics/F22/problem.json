@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "CASSCF/NEVPT2 提取各向异性交换；DMRG、选定 CI；巨自旋近似与精确对角化",
   "decision": "判断哪些配体与金属组合能给出大磁各向异性与可控交换，从而指导高温分子磁存储与分子量子比特设计。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F22",
   "observable": "交换常数 J、零场分裂 D、自旋激发谱与非弹性中子散射截面",
@@ -65,5 +65,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

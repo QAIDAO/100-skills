@@ -5,30 +5,130 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import ssl
+import tempfile
+import urllib.error
 import urllib.request
+from collections.abc import Sequence
 from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / ".cache"
+USER_AGENT = "100-skills-starter/1.0"
+SYSTEM_CA_BUNDLES = (
+    "/opt/homebrew/etc/openssl@3/cert.pem",
+    "/usr/local/etc/openssl@3/cert.pem",
+    "/etc/ssl/certs/ca-certificates.crt",
+    "/etc/ssl/cert.pem",
+)
 
 
 def fetch_inputs(starter_dir: Path) -> dict[str, Path]:
     """按 <starter>/inputs.json 下载全部公开输入，返回 名字 → 本地路径。"""
     specs = json.loads((starter_dir / "inputs.json").read_text(encoding="utf-8"))
-    return {s["name"]: fetch(s["url"], s["sha256"], s["name"]) for s in specs}
+    return {
+        s["name"]: fetch(
+            s["url"],
+            s["sha256"],
+            s["name"],
+            bytes_range=s.get("bytes_range"),
+        )
+        for s in specs
+    }
 
 
-def fetch(url: str, sha256: str, name: str) -> Path:
-    """下载公开输入到 starters/.cache/，校验 SHA-256；已下载且哈希一致时直接复用。"""
-    CACHE.mkdir(exist_ok=True)
-    path = CACHE / name
-    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
-        print(f"下载 {url}")
-        with urllib.request.urlopen(url, timeout=120) as resp:
-            data = resp.read()
-        digest = hashlib.sha256(data).hexdigest()
-        if digest != sha256:
-            raise SystemExit(f"{name} 的 SHA-256 不符：期望 {sha256}，实际 {digest}。上游文件可能变了，请开 issue。")
-        path.write_bytes(data)
+def _is_cert_verify_error(exc: BaseException) -> bool:
+    reason = getattr(exc, "reason", exc)
+    return isinstance(reason, ssl.SSLCertVerificationError) or "CERTIFICATE_VERIFY_FAILED" in str(exc)
+
+
+def _download_bytes(
+    url: str,
+    bytes_range: tuple[int, int] | None = None,
+    timeout: int = 120,
+) -> bytes:
+    headers = {"User-Agent": USER_AGENT}
+    if bytes_range is not None:
+        start, end = bytes_range
+        headers["Range"] = f"bytes={start}-{end}"
+    req = urllib.request.Request(url, headers=headers)
+
+    def _read_from(context: ssl.SSLContext | None) -> bytes:
+        with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
+            status = getattr(resp, "status", None) or resp.getcode()
+            if bytes_range is None or status == 206:
+                return resp.read()
+            start, end = bytes_range
+            prefix = resp.read(end + 1)
+            return prefix[start : end + 1]
+
+    try:
+        return _read_from(None)
+    except (urllib.error.URLError, ssl.SSLError) as exc:
+        if not _is_cert_verify_error(exc):
+            raise
+        for cafile in SYSTEM_CA_BUNDLES:
+            if not Path(cafile).is_file():
+                continue
+            ctx = ssl.create_default_context(cafile=cafile)
+            ctx.check_hostname = True
+            ctx.verify_mode = ssl.CERT_REQUIRED
+            try:
+                return _read_from(ctx)
+            except (urllib.error.URLError, ssl.SSLError) as retry_exc:
+                if not _is_cert_verify_error(retry_exc):
+                    raise
+        raise
+
+
+def fetch(
+    url: str,
+    sha256: str,
+    name: str,
+    *,
+    bytes_range: Sequence[int] | None = None,
+    cache_dir: Path | None = None,
+) -> Path:
+    """下载公开输入到 starters/.cache/，校验 SHA-256；已下载且哈希一致时直接复用。
+
+    可选 bytes_range=(start, end)（闭区间字节偏移）优先发送 HTTP Range 请求，
+    若服务器忽略 Range 返回 200 则流式截取对应区间，落盘前统一强制校验切片 SHA-256。
+    """
+    parsed_range: tuple[int, int] | None = None
+    if bytes_range is not None:
+        if len(bytes_range) != 2:
+            raise ValueError(f"bytes_range 必须为长度为 2 的 [start, end]，实际收到：{bytes_range!r}")
+        start, end = int(bytes_range[0]), int(bytes_range[1])
+        if start < 0 or end < start:
+            raise ValueError(f"bytes_range 必须满足 0 <= start <= end，实际收到：[{start}, {end}]")
+        parsed_range = (start, end)
+
+    target_dir = CACHE if cache_dir is None else Path(cache_dir)
+    path = target_dir / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    expected_sha = sha256.lower()
+
+    if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected_sha:
+        return path
+
+    range_note = f" (bytes={parsed_range[0]}-{parsed_range[1]})" if parsed_range is not None else ""
+    print(f"下载 {url}{range_note}")
+    data = _download_bytes(url, bytes_range=parsed_range)
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != expected_sha:
+        raise SystemExit(
+            f"{name} 的 SHA-256 不符：期望 {expected_sha}，实际 {digest}。上游文件可能变了，请开 issue。"
+        )
+
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        os.replace(tmp_path, path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
     return path
 
 

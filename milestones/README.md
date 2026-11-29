@@ -21,15 +21,18 @@
 |---|---|---|---|---|
 | [B16-M01](B16-M01.md) 独立复现 quick 基准 | [B16](../problems/biomedicine/B16/PROBLEM.md) | reproduction | ready | — |
 | [B16-M02](B16-M02.md) 同总 shots 下的测量分配比较 | [B16](../problems/biomedicine/B16/PROBLEM.md) | method-comparison | ready | — |
-| B14 时间步收敛 starter | [B14](../problems/biomedicine/B14/PROBLEM.md) | baseline | draft | 发布最小参数与轨迹种子；维护者试跑 |
-| C07 连续反应产率 starter | [C07](../problems/extensions/C07/PROBLEM.md) | baseline | draft | 选定一种自旋与 ħ 约定，公开最小输入 |
-| B22 结构映射与单分子基线 | [B22](../problems/biomedicine/B22/PROBLEM.md) | input-curation | draft | 领域导师核对结构编号映射 |
-| B32 6 比特输入与 ED 基准 | [B32](../problems/biomedicine/B32/PROBLEM.md) | input-curation | draft | 从论文系数建立机读 Pauli 输入包，两人核对 |
-| M17 冻结芯与截断审计复现 | [M17](../problems/applied-materials/M17/PROBLEM.md) | reproduction | draft | 固定作者仓库下载与环境；平衡空间 FCIDUMP 另列前置任务 |
+| [B14-M01](B14-M01.md) 四位点激子网络时间步细化收敛与 Trotter 离散误差验证 | [B14](../problems/biomedicine/B14/PROBLEM.md) | baseline | ready | — |
+| [B22-M01](B22-M01.md) 母体 BODIPY 双态 SS-ADAPT-VQE 复现与同测量预算分配优化 | [B22](../problems/biomedicine/B22/PROBLEM.md) | method-comparison | ready | — |
+| [C07-M01](C07-M01.md) 自由基对连续反应通道复现与原生双比特门成本对照 | [C07](../problems/extensions/C07/PROBLEM.md) | method-comparison | ready | — |
+| [B32-M01](B32-M01.md) 双铜氧桥 6/8/14 比特公开 Pauli 哈密顿量 ED vs VQE 自旋关联与 Trotter 误差界 | [B32](../problems/biomedicine/B32/PROBLEM.md) | baseline | ready | — |
+| [M01-M01](M01-M01.md) Ru–Triphos 公开 FCIDUMP 双因子化 QPE 资源账本与对称移位复核 | [M01](../problems/applied-materials/M01/PROBLEM.md) | reproduction | ready | — |
+| [M17-M01](M17-M01.md) Fe-MOF-74 公开积分两级截断、冻结芯与自旋污染独立复核 | [M17](../problems/applied-materials/M17/PROBLEM.md) | reproduction | ready | — |
+| F16 入射通量归一化与无量纲散射概率提取 | [F16](../problems/model-dynamics/F16/PROBLEM.md) | baseline | draft | 基于已冻结的 128×128 LSTH starter 补充入射能量分布通量归一化约定 |
+| M17 平衡活性空间（表 2）FCIDUMP 导出与关联能阶梯 | [M17](../problems/applied-materials/M17/PROBLEM.md) | input-curation | draft | 依据公开 VASP MP2 自然轨道输入导出 124/302/428 比特平衡空间积分并双人核验哈希 |
 | F11 双支响应基准 | [F11](../problems/model-dynamics/F11/PROBLEM.md) | baseline | draft | 公开参考态或重建路径 |
 | F15 响应子空间公平比较 | [F15](../problems/model-dynamics/F15/PROBLEM.md) | method-comparison | draft | 固定参数、输入子空间与 seed |
 
-draft 任务转为 ready 时会补一张和 B16-M01 同样结构的任务卡。F16 暂不拆任务：先要补相关函数数据与散射归一化约定。
+draft 任务转为 ready 时会补一张和 [B16-M01](B16-M01.md) 同样结构的任务卡。
 
 ## 任务卡写什么
 

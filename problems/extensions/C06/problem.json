@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "DVR、split-operator/FFT、Krylov、MCTDH；热效应用路径积分",
   "decision": "识别何时必须显式处理核量子运动，为氢键材料与质子转移模型提供校验。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C06",
   "observable": "质子空间概率、时间相关函数、非谐振动峰",
@@ -57,5 +57,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

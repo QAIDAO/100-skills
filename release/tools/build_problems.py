@@ -14,12 +14,15 @@
 
 from __future__ import annotations
 
-import argparse
-import json
-import re
-import subprocess
 import sys
-from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+import subprocess  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 DOMAINS = {
     "biomedicine": ("B", "生物医药"),
@@ -34,6 +37,12 @@ STATEMENT = (
     ("quantum_role", "量子方法的角色"),
     ("decision", "研发决策"),
 )
+ACCEPTANCE_GATES = (
+    ("accuracy_target", "目标精度"),
+    ("physical_checks", "物理与收敛检验"),
+    ("resource_ledger", "资源账本"),
+)
+GATE_KEYS = {k for k, _ in ACCEPTANCE_GATES}
 REQUIRED = ("id", "version", "title", "domain", "subdomain", *(k for k, _ in STATEMENT), "track", "area", "has_reference")
 LEVELS = ("热身", "进阶", "前沿")
 BACKGROUNDS = ("量子化学", "凝聚态与动力学", "优化与算法")
@@ -49,6 +58,9 @@ METHODS = (
 )
 SOURCE_FILES = ("problem.json", "BACKGROUND.md", "REFERENCE.md")
 STATUS_LABEL = {"incomplete": "未完成（incomplete）"}
+INPUT_KIND_LABEL = {"public": "公开", "substitute": "替代", "self_build": "自建"}
+FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)[^)]*\)")
 HEADING_RE = re.compile(r"^(#{1,4}) ", re.MULTILINE)
 FORBIDDEN = ("本地证据，未随题库发布",)
@@ -72,6 +84,10 @@ def cell(text: object) -> str:
 
 def dump_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def strip_code(text: str) -> str:
+    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
 
 
 def demote(text: str) -> str:
@@ -98,7 +114,17 @@ def reference_input(case: dict) -> list[str]:
 
 
 def acceptance(case: dict) -> list[str]:
+    gate_lines: list[str] = []
+    gates = case.get("acceptance_gates")
+    if isinstance(gates, dict) and gates:
+        gate_lines = [
+            "**定量验收与资源门限：**",
+            "",
+            *[f"- **{label}**：{gates[key].strip()}" for key, label in ACCEPTANCE_GATES],
+            "",
+        ]
     return [
+        *gate_lines,
         "一份解法满足以下五点即可提交审核。负结果同样接受，只要过程可复现、结论有依据。",
         "",
         f"1. **模型对应**：说明所用模型或数据如何对应「{case['system']}」，列出简化与近似。",
@@ -143,11 +169,15 @@ def check_links(path: Path, root: Path) -> list[str]:
     """源 Markdown 里的相对链接必须指向仓库中存在的文件，不能指向未公开的东西。"""
     text = path.read_text(encoding="utf-8")
     errors = [f"{path.relative_to(root)}：含「{word}」，未公开的内容请直接删去或改写" for word in FORBIDDEN if word in text]
-    for target in LINK_RE.findall(text):
+    root_resolved = root.resolve()
+    for target in LINK_RE.findall(strip_code(text)):
         if re.match(r"^(https?:|mailto:|#)", target):
             continue
-        resolved = (path.parent / target.partition("#")[0]).resolve()
-        if root.resolve() not in resolved.parents or not resolved.exists():
+        clean = target.partition("#")[0]
+        if not clean:
+            continue
+        resolved = (path.parent / clean).resolve()
+        if (resolved != root_resolved and root_resolved not in resolved.parents) or not resolved.exists():
             errors.append(f"{path.relative_to(root)}：链接 {target} 指向的文件不存在")
     return errors
 
@@ -181,6 +211,16 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
     if ref_input is not None:
         if not isinstance(ref_input, dict) or ref_input.get("kind") not in INPUT_LEAD:
             errors.append(f"{where}/problem.json 的 reference_input 须显式指定合法 kind（{tuple(INPUT_LEAD)}）")
+    gates = case.get("acceptance_gates")
+    if gates is not None:
+        if (
+            not isinstance(gates, dict)
+            or set(gates.keys()) != GATE_KEYS
+            or any(not isinstance(gates.get(k), str) or not gates[k].strip() for k, _ in ACCEPTANCE_GATES)
+        ):
+            errors.append(
+                f"{where}/problem.json 的 acceptance_gates 须为包含非空字符串键 {tuple(k for k, _ in ACCEPTANCE_GATES)} 的对象"
+            )
     if case.get("has_reference") != (pdir / "REFERENCE.md").is_file():
         errors.append(f"{where}：has_reference 与 REFERENCE.md 是否存在不一致")
     if not (pdir / "BACKGROUND.md").is_file():
@@ -250,8 +290,8 @@ def domain_index(label: str, cases: list[dict]) -> str:
         f"共 {len(cases)} 题。每题有题面、验收标准和现有参照；提交方式见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。"
         "第一次参与建议从「热身」题开始，见 [入门轨道](../../starters/README.md)。",
         "",
-        "| 题号 | 题目 | 难度 | 背景 | 子领域 | 现有参照 |",
-        "|---|---|---|---|---|---|",
+        "| 题号 | 题目 | 难度 | 背景 | 量子方法 | 输入类型 | 子领域 | 现有参照 |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for case in cases:
         if case["has_reference"]:
@@ -260,9 +300,11 @@ def domain_index(label: str, cases: list[dict]) -> str:
         else:
             ref = "仅文献整理"
         track = case["track"]
+        methods = " / ".join(track["methods"])
+        kind = INPUT_KIND_LABEL.get((case.get("reference_input") or {}).get("kind", ""), "未指定")
         out.append(
             f"| [{case['id']}]({case['id']}/PROBLEM.md) | {cell(case['title'])} | {track['level']} | {track['background']} "
-            f"| {cell(case.get('subdomain'))} | {ref} |"
+            f"| {cell(methods)} | {kind} | {cell(case.get('subdomain'))} | {ref} |"
         )
     return "\n".join(out) + "\n"
 
@@ -293,12 +335,30 @@ def render(root: Path) -> dict[Path, str]:
         raise SourceError("\n".join(errors))
 
     every = [c for cases in by_domain.values() for c in cases]
-    stats: dict = {"total_problems": len(every), "with_reference": 0, "levels": {}, "methods": {}, "domains": {}}
+    stats: dict = {
+        "total_problems": len(every),
+        "with_reference": 0,
+        "with_starter": 0,
+        "levels": {},
+        "backgrounds": {},
+        "methods": {},
+        "reference_inputs": {},
+        "domains": {},
+    }
     for case in every:
-        level = case["track"]["level"]
+        track = case["track"]
+        level = track["level"]
+        bg = track["background"]
         stats["levels"][level] = stats["levels"].get(level, 0) + 1
-        for method in case["track"]["methods"]:
+        stats["backgrounds"][bg] = stats["backgrounds"].get(bg, 0) + 1
+        if track.get("starter"):
+            stats["with_starter"] += 1
+        for method in track["methods"]:
             stats["methods"][method] = stats["methods"].get(method, 0) + 1
+        kind = (case.get("reference_input") or {}).get("kind")
+        if kind:
+            stats["reference_inputs"][kind] = stats["reference_inputs"].get(kind, 0) + 1
+
     overview = [
         "# 开放题总索引",
         "",
@@ -319,20 +379,36 @@ def render(root: Path) -> dict[Path, str]:
         stats["domains"][domain] = {"problems": len(cases), "with_reference": with_ref, "original_target_status": statuses}
         stats["with_reference"] += with_ref
         overview.append(f"| {label} | [{domain}]({domain}/INDEX.md) | {len(cases)} | {with_ref} |")
+
+    method_parts = [f"{m} {stats['methods'].get(m, 0)} 题" for m in METHODS if stats["methods"].get(m, 0)]
+    bg_parts = [f"{b} {stats['backgrounds'].get(b, 0)} 题" for b in BACKGROUNDS]
+    in_parts = [
+        f"{label}（`{kind}`）{stats['reference_inputs'].get(kind, 0)} 题"
+        for kind, label in INPUT_KIND_LABEL.items()
+    ]
     overview += [
+        "",
+        "## 统计概览",
+        "",
+        f"- **量子方法族（可多标）**：{' · '.join(method_parts)}。",
+        f"- **学科背景**：{' · '.join(bg_parts)}。",
+        f"- **基准输入就绪度**：{' · '.join(in_parts)}。",
         "",
         "## 第一次参与：热身题",
         "",
         "难度分三级：热身、进阶、前沿（[分级说明](../starters/README.md#难度分级)）。"
-        f"现有 {stats['levels'].get('热身', 0)} 道热身题，输入公开、笔记本能跑；带 starter 的题一条命令就能复现参照数字。",
+        f"现有 {stats['levels'].get('热身', 0)} 道热身题（其中 {stats['with_starter']} 道已配 starter），输入公开、笔记本能跑；带 starter 的题一条命令就能复现参照数字。",
         "",
-        "| 题号 | 题目 | 背景 | starter |",
-        "|---|---|---|---|",
+        "| 题号 | 题目 | 背景 | 量子方法 | starter |",
+        "|---|---|---|---|---|",
     ]
     for case in sorted((c for c in every if c["track"]["level"] == "热身"), key=lambda c: c["id"]):
         t = case["track"]
         starter = f"[{t['starter']['path']}](../{t['starter']['path']}/README.md)" if "starter" in t else "欢迎认领"
-        overview.append(f"| [{case['id']}]({case['area']}/{case['id']}/PROBLEM.md) | {cell(case['title'])} | {t['background']} | {starter} |")
+        methods = " / ".join(t["methods"])
+        overview.append(
+            f"| [{case['id']}]({case['area']}/{case['id']}/PROBLEM.md) | {cell(case['title'])} | {t['background']} | {cell(methods)} | {starter} |"
+        )
     outputs[problems / "INDEX.md"] = "\n".join(overview) + "\n"
     outputs[root / "release" / "stats.json"] = dump_json(stats)
     return outputs
@@ -347,8 +423,12 @@ def stale_outputs(root: Path, outputs: dict[Path, str]) -> tuple[list[Path], lis
 
 def version_errors(root: Path, base: str) -> list[str]:
     """与基线提交相比，源有改动的题 version 必须变大；新题从 1 开始。"""
-    out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", base, "--", "problems"],
-                         capture_output=True, text=True, check=True).stdout.split()
+    out = subprocess.run(
+        ["git", "-C", str(root), "diff", "--name-only", base, "--", "problems"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
     touched = sorted({Path(p).parent for p in out if Path(p).name in SOURCE_FILES or p.endswith(".svg")})
     errors = []
     for pdir in touched:
@@ -356,8 +436,11 @@ def version_errors(root: Path, base: str) -> list[str]:
         if not meta.is_file():
             continue
         now = json.loads(meta.read_text(encoding="utf-8")).get("version")
-        old = subprocess.run(["git", "-C", str(root), "show", f"{base}:{pdir.as_posix()}/problem.json"],
-                             capture_output=True, text=True)
+        old = subprocess.run(
+            ["git", "-C", str(root), "show", f"{base}:{pdir.as_posix()}/problem.json"],
+            capture_output=True,
+            text=True,
+        )
         before = json.loads(old.stdout).get("version") if old.returncode == 0 else 0
         if not isinstance(now, int) or now <= (before or 0):
             errors.append(f"{pdir.as_posix()} 的源有改动，problem.json 的 version 应从 {before} 加 1（现为 {now}）")

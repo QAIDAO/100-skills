@@ -1,14 +1,16 @@
 name: pages
 
-# 展示页 release/promo/ 发布到 https://qaidao.github.io/100-skills/。
-# 只在 main 上展示页变化时触发；浏览器检查不过就不部署，线上保持上一版。PR 不触发，不接触发布权限。
+# 双展示页发布：release/promo/ 发布至 https://qaidao.github.io/100-skills/，
+# release/showcase/（含 visuals/）同步发布至 https://qaidao.github.io/100-skills/showcase/。
+# 只在 main 上展示页变化时触发；浏览器检查不过就不部署，线上保持上一版。
 on:
   push:
     branches: [main]
     paths:
-      - "release/promo/index.html"
-      - "release/promo/preview.png"
+      - "release/promo/**"
+      - "release/showcase/**"
       - "release/tools/verify_promo.mjs"
+      - "release/tools/verify_showcase.mjs"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    # 固定 24.04：ubuntu-latest 已是 26.04，Playwright 1.57 不支持；升级 Playwright 时一并调整。
+    # 固定 24.04：Playwright 1.57 官方支持 Ubuntu 24.04；升级 Playwright 时一并调整。
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -36,12 +38,16 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.57.0
           npx playwright install --with-deps chromium
-      - name: 浏览器检查
+      - name: 浏览器检查宣发展示页（promo）
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node release/tools/verify_promo.mjs release/promo/index.html "$RUNNER_TEMP/promo-check"
-      - name: 组装站点（只发布页面与截图，并记录来源提交）
+      - name: 浏览器检查图文展示页（showcase）
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node release/tools/verify_showcase.mjs release/showcase/index.html "$RUNNER_TEMP/showcase-check"
+      - name: 组装站点（发布 promo 与 showcase 含 visuals/，并记录来源提交）
         run: |
-          mkdir _site
+          mkdir -p _site/showcase
           cp release/promo/index.html release/promo/preview.png _site/
+          cp release/showcase/index.html release/showcase/preview.png release/showcase/manifest.json _site/showcase/
+          cp -R release/showcase/visuals _site/showcase/visuals
           echo "${GITHUB_SHA}" > _site/version.txt
       - uses: actions/upload-pages-artifact@v3
         with:

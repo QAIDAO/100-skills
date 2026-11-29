@@ -6,7 +6,7 @@
 
 ## 已闭合的部分
 
-论文 R1 数据可用性入口 nanobody_MOQA 正式重定向至 [WS-MOQA](https://github.com/tucs7/WS-MOQA)。锁定 commit `ed013d4b5b61589178bc7dd62c40f9effbcaf0f3`。下载 35 个非 pycache 原文件；逐文件 SHA256 及 Git blob SHA1 校验记录于 `tasks/_execution/2026-10-04/bio/b23-followup/input-audit.json`，全部身份一致。
+论文 R1 数据可用性入口 nanobody_MOQA 正式重定向至 [WS-MOQA](https://github.com/tucs7/WS-MOQA)。锁定 commit `ed013d4b5b61589178bc7dd62c40f9effbcaf0f3`。下载 35 个非 pycache 原文件；逐文件 SHA256 及 Git blob SHA1 校验记录于 `input-audit.json`，全部身份一致。
 
 五个已训练 PARROT 分类器 `.pt` 每个 11964 bytes；五个 classifier dataset 每个2462行；原始已发表CSV及bVAE训练文本均冻结。二元自动编码器 TensorFlow checkpoint data/index/meta 已冻结；配置 latent_size=64，已有 vectors.txt 为2000行×64位，全部为二进制。模型只按原始字节存储，不 import、反序列化、pickle load。
 
@@ -42,18 +42,18 @@ R1 SI PMC下载响应为HTML（21318 bytes）而非PDF；Springer CDN DNS失败�
 
 ## 下一步
 
-仅申请上述“一轮匿名64位QUBO+既有采样record”即可开启原H能源复核；未取得前停止数值采样，不重复1/5统计审计。旧文件与LATEST不修改。
+仅申请上述“一轮匿名64位QUBO+既有采样record”即可开启原H能源复核；未取得前停止数值采样，不重复1/5统计审计。历史冻结文件保持不变。
 
 # B23 identity-v2：commit→tree 独立绑定
 
-保留REPORT.md、manifest.json及全部旧冻结文件。上一版直接取递归trees/main响应sha作为commit，证据链不充分。本次通过`/repos/tucs7/WS-MOQA/commits/main`独立确认commit确为`ed013d4b5b61589178bc7dd62c40f9effbcaf0f3`；commit对象明确root tree为`0c0103e3492c4bbacf9638d4ca7a1742e44cdb21`。
+保留前序报告、`manifest.json` 及全部历史冻结文件。上一版直接取递归trees/main响应sha作为commit，证据链不充分。本次通过`/repos/tucs7/WS-MOQA/commits/main`独立确认commit确为`ed013d4b5b61589178bc7dd62c40f9effbcaf0f3`；commit对象明确root tree为`0c0103e3492c4bbacf9638d4ca7a1742e44cdb21`。
 
 随后以真实root tree身份读取非递归tree，按Git排序与二进制格式重建：`mode SP filename NUL raw-20-byte-SHA1`，拼接后加`tree SP payload-length NUL`头计算SHA1。得到`0c0103e3492c4bbacf9638d4ca7a1742e44cdb21`，与commit绑定和root-tree API身份三方一致。旧递归响应的全部root直系条目与新root条目一致。
 
 因此原commit标签值正确，原推导方法不足，已补齐；旧递归响应sha本身不是root-tree身份，不能据其字段名独立推定对象类型。公开35文件blob校验仍有效。原目标incomplete，量子/经典采样/模型预测0；科学结论未改变。
 
-证据：campaign sources/commit-main.json、sources/root-tree.json、audit_git_binding_v2.py与git-binding-v2.json。新版完整性清单为manifest.identity-v2.json，包含旧manifest与新增证据。未覆盖冻结旧版，也未晋升LATEST。
+证据：campaign sources/commit-main.json、sources/root-tree.json、audit_git_binding_v2.py与git-binding-v2.json。新版完整性清单为manifest.identity-v2.json，包含旧manifest与新增证据。未覆盖历史冻结版本。
 
-## 父级独立检查
+## 独立交叉核验
 
-105项文件/对象/路径检查通过。另用不含生物输入的两行三目标匿名数组验证了索引风险：两行共享一个目标值时，逐元素回查会把第二行指向第一行。该验证仅证明代码机制，原论文目标矩阵缺失，不能断言其发表结果已受影响。基于此，后续获得原H/采样记录前还需先验证目标行与样本ID的对应关系。完整检查见campaign validation/b23-parent-audit.json与b23-indexing-counterexample.json。
+105项文件/对象/路径检查通过。另用不含生物输入的两行三目标匿名数组验证了索引风险：两行共享一个目标值时，逐元素回查会把第二行指向第一行。该验证仅证明代码机制，原论文目标矩阵缺失，不能断言其发表结果已受影响。基于此，后续获得原H/采样记录前还需先验证目标行与样本ID的对应关系。完整检查见campaign validation/`b23-independent-audit.json`与b23-indexing-counterexample.json。

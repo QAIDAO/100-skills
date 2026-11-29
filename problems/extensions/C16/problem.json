@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "高精度经典标签（CCSD(T)、多参考方法）、Δ-learning、委员会主动学习与 D-最优主动学习",
   "decision": "判断少量量子标签能否以更低成本把势函数修正到目标精度，从而决定难反应区的标签预算该花在经典高精度方法还是量子求解器上。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": false,
   "id": "C16",
   "observable": "势能面误差（对精确参照）、所需量子标签数、分子动力学稳定性与分布外误差",
@@ -78,5 +78,5 @@
       "VQE"
     ]
   },
-  "version": 2
+  "version": 3
 }

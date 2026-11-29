@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "tDMRG、TEBD、精确对角化、流体力学标度",
   "decision": "建立关联磁体自旋传输机制的判据，避免仅靠一个指数拟合判相。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F05",
   "observable": "畴壁松弛、自旋密度、极化转移全计数统计",
@@ -72,5 +72,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

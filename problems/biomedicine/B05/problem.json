@@ -60,9 +60,9 @@
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "QPE",
-      "VQE"
+      "VQE",
+      "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "同Hamiltonian主方程/HEOM；有结构振电模型的MCTDH；编译一致的无噪声线路",
   "decision": "判断二维谱交叉峰和线形变化源于直接耦合、共同环境还是人口转移，以选择有效材料动力学模型。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F18",
   "observable": "三阶R(t₃,t₂,t₁)、二维谱交叉峰、等待时间依赖、谱扩散",
@@ -68,8 +68,7 @@
   "tags": [
     "二维光谱",
     "非线性响应",
-    "环境记忆",
-    "第二轮扩展"
+    "环境记忆"
   ],
   "title": "非线性二维光谱：用多时响应区分耦合、记忆与人口转移",
   "track": {
@@ -79,5 +78,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

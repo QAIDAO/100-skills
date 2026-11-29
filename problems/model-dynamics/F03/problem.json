@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "半填充 QMC、临界标度拟合、不同均匀性模型",
   "decision": "检验温度、相互作用和掺杂对反铁磁有序的临界约束。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F03",
   "observable": "自旋结构因子、临界温度/掺杂趋势",
@@ -72,5 +72,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

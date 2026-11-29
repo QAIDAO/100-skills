@@ -10,7 +10,7 @@
   "contribution_type": "failure-analysis",
   "scope": "在作者公开的 Fe-MOF-74 FCIDUMP 与 VASP 输出上审计缩小空间与母空间两级任务的截断、冻结芯与平衡性；不给出 Fe 位点的定量吸附排序，平衡活性空间的导出与关联修正仍开放",
   "method": {
-    "family": "qpe-resource-estimate + vqe-reference",
+    "family": "qpe",
     "quantum_component": "引用作者固定参数 QNP 线路在 8/20/28 比特缩小空间上的能量；对冻结芯 CAS 与 52/80/84 比特母空间估算相位估计资源（Pauli 1-范数 λ、qubitization 步数、HF 初态重叠）"
   },
   "results": [
@@ -68,32 +68,37 @@
   "baseline_comparison": [
     {
       "method": "1a 原固定参数 QNP（现有参照）",
-      "value": -43.3
+      "value": -43.3,
+      "unit": "kJ/mol"
     },
     {
       "method": "1b CCSD(T)，与 FCI 相差 <0.2 kJ/mol",
-      "value": 32.29
+      "value": 32.29,
+      "unit": "kJ/mol"
     },
     {
       "method": "Fe-MOF-74 周期 DFT 六泛函 E_ads 范围（与论文表 1 逐项一致）",
       "value": [
         -50.8,
         -31.0
-      ]
+      ],
+      "unit": "kJ/mol"
     },
     {
       "method": "Mg-MOF-74 周期 DFT 六泛函 E_ads 范围",
       "value": [
         -60.0,
         -40.5
-      ]
+      ],
+      "unit": "kJ/mol"
     },
     {
       "method": "实验估计（论文表 1，取自 Queen 等 2014，已扣除零点能与热校正）：Fe / Mg",
       "value": [
         -36.8,
         -47.3
-      ]
+      ],
+      "unit": "kJ/mol"
     }
   ],
   "reproducibility": {
@@ -102,25 +107,30 @@
       "solutions/M17/qaidao-two-level-audit/code/balanced_scan.py",
       "solutions/M17/qaidao-two-level-audit/code/check_l1.py"
     ],
-    "command": "SRC=quantum_simulation_MOF（qcware/quantum_simulation_MOF@ad3c665 的克隆）；python -I code/m17_two_level.py $SRC data/results.json；python -I code/balanced_scan.py $SRC code data/balanced_scan.json；python -I code/check_l1.py $SRC code",
-    "environment": "Python 3.12.13，PySCF 2.12.1，NumPy 1.26.4，SciPy 1.17.1，Qiskit 1.4.5；OMP_NUM_THREADS=8",
+    "command": "python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out \"$TMPDIR/m17_results.json\"；完整重算：python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py && python -B solutions/M17/qaidao-two-level-audit/code/balanced_scan.py && python -B solutions/M17/qaidao-two-level-audit/code/check_l1.py",
+    "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [],
     "seeds_note": "FCI、CCSD(T)、MP2 与 λ 计算均为确定性的，没有随机初值或抽样。",
     "inputs": [
       {
         "name": "qcware/quantum_simulation_MOF@ad3c6658 fullci_reference_pyscf/singlet/FCIDUMP.CO2",
+        "url": "https://raw.githubusercontent.com/qcware/quantum_simulation_MOF/ad3c6658f3d32167b6c0462af2451e5b0e062c2a/fullci_reference_pyscf/singlet/FCIDUMP.CO2",
         "sha256": "0a831802d696978fe414271ed927c52f8bf3b98bf0f328e8eb1508b0c35b17f6"
       },
       {
         "name": "qcware/quantum_simulation_MOF@ad3c6658 fullci_reference_pyscf/singlet/FCIDUMP.MOF",
+        "url": "https://raw.githubusercontent.com/qcware/quantum_simulation_MOF/ad3c6658f3d32167b6c0462af2451e5b0e062c2a/fullci_reference_pyscf/singlet/FCIDUMP.MOF",
         "sha256": "75f518127f8493acbaa504407d01a595004f38be4557373b8ca152a96b31801c"
       },
       {
         "name": "qcware/quantum_simulation_MOF@ad3c6658 fullci_reference_pyscf/singlet/FCIDUMP.MOFCO2",
+        "url": "https://raw.githubusercontent.com/qcware/quantum_simulation_MOF/ad3c6658f3d32167b6c0462af2451e5b0e062c2a/fullci_reference_pyscf/singlet/FCIDUMP.MOFCO2",
         "sha256": "d5f9eaba909dca8dc7d4c4920c9d98ff02a2330a4475e91b14b1efb165e11671"
       },
       {
-        "name": "qcware/quantum_simulation_MOF@ad3c6658 active_space_generation_vasp/、Fe-MOF-74-vasp/、Mg-MOF-74-vasp/ 的 OUTCAR",
+        "name": "qcware/quantum_simulation_MOF@ad3c6658 完整归档（含 active_space_generation_vasp/ 与 Fe/Mg-MOF-74-vasp/ OUTCAR）",
+        "url": "https://github.com/qcware/quantum_simulation_MOF/archive/ad3c6658f3d32167b6c0462af2451e5b0e062c2a.tar.gz",
+        "sha256": "f7e0246b8d446874c7e0f33c494e9cf5bfb7a282bd4fa505a33bc96e3a28ccca",
         "git_commit": "ad3c6658f3d32167b6c0462af2451e5b0e062c2a"
       }
     ]
@@ -128,7 +138,7 @@
   "compute": {
     "hardware": "arm64 Mac，10 核 CPU，24 GB 内存",
     "qpu": false,
-    "wall_time": "主流程 29.8 分钟（CPU 1562 秒，峰值 2.9 GB），平衡扫描约 1 分钟"
+    "wall_time": "快速复核（--check）约 50 秒；完整主流程约 2.3 分钟，平衡扫描约 1 分钟"
   },
   "claims": {
     "conclusion": "inconclusive",

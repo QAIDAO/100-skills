@@ -2,7 +2,7 @@
   "area": "extensions",
   "classical_baseline": "精确矩阵指数、Krylov、HEOM/张量网络，按环境模型选基线",
   "decision": "比较分子堆叠的能量迁移和捕获表现，筛选值得进一步计算的构型。",
-  "domain": "材料计算",
+  "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C03",
   "observable": "受体布居、累计捕获概率、相干与振动敏感性",
@@ -52,17 +52,15 @@
   "tags": [
     "激子",
     "Trotter",
-    "有机光伏",
-    "PDF六方向"
+    "有机光伏"
   ],
   "title": "联噻吩二聚体：堆叠与振动如何改变激子迁移",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
     "methods": [
-      "VQE",
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

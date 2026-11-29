@@ -30,4 +30,4 @@
 
 ## 可复核产物
 
-当前数值：revision-2/results.json，协议与输入哈希：manifest.json，全部数据：raw.json。历史初稿保留在 initial-RESEARCH.md 和 initial-GOAL.md；原 execution 根目录 manifest/results 未覆盖。共享来源和独立驱动位于 `tasks/_execution/2026-10-04/bio/subset-B09-B13/`。所有来源读取失败日志亦保留。
+当前数值：revision-2/results.json，协议与输入哈希：manifest.json，全部数据：raw.json。历史初稿与前序结果清单均未覆盖。共享来源和独立驱动位于 本地共享基准归档目录。所有来源读取失败日志亦保留。

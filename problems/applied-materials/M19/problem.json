@@ -2,7 +2,7 @@
   "area": "applied-materials",
   "classical_baseline": "同空间DMRG、收敛多参考计算；独立DFT溶剂热校正及实验反应机制",
   "decision": "判断钼钳形配体及还原步骤的电子结构校正是否改变C–N成键和产物释放通道排序。",
-  "domain": "材料计算",
+  "domain": "应用材料",
   "has_reference": true,
   "id": "M19",
   "observable": "反应物、过渡态、产物的相对能和不同自旋态能差",
@@ -57,7 +57,6 @@
   "subdomain": "工业均相催化",
   "system": "PNP钳形配体钼配合物生成氰酸根的两个关键步骤",
   "tags": [
-    "第二轮扩展",
     "固氮",
     "均相催化",
     "QPE"
@@ -70,5 +69,5 @@
       "QPE"
     ]
   },
-  "version": 2
+  "version": 3
 }

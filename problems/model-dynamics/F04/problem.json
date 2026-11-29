@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "ED、DMRG、张量网络、可解 Kitaev 极限",
   "decision": "排除普通无序态，辨识候选磁体模型是否具备分数量子激发和拓扑结构。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F04",
   "observable": "非局域弦算符、局域序、拓扑不变量",
@@ -71,5 +71,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

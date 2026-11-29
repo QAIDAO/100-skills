@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "HF/CASSCF/selected-CI/DMRG试探态AFQMC、FCI及耦合簇",
   "decision": "判断复杂关联体系的 AFQMC 偏差是否值得引入量子试探态而非改进经典试探态。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F12",
   "observable": "基态/原子化能、试探态约束偏差、重叠估计成本",
@@ -72,5 +72,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 2
+  "version": 3
 }

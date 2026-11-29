@@ -37,7 +37,7 @@ PF保留核排斥、total signed dipole、−√(ω/2)λD(b+b†)、.5λ²D²，
 
 两固定seed 2026100401/2026100402各点独立uniform[-.2,.2]起点，等权Trace(W†HW)/3、SLSQP、ftol1e−10、bounds±π。总目标调用**60638**，每seed 3783–3794，均低于硬6000上限；实际限制来自maxiter150。选择按最低均能再seed固定，所选值仍有完整失败身份。两seed均能spread最大2.7102803982215207e-05Ha（R=.9Å，约.0271028mHa）；这里只比较两个均能，不能证明统计稳健性、单态误差或全局最优。
 
-生产入口记录总42.07CPU秒、37.02wall秒、采样RSS119046144bytes（113.53125MiB）、输出3169480bytes，低于300CPU/600wall/1GiB/128MiB。固定monitor本身终态为42.045268CPU秒、36.9504975wall秒、3031597bytes；入口总量包含外围与后续metadata，输出口径不同需保留。monitor采样间隔.05s，有采样及终止延迟边界。源码hash通过，worker exit0是正常交付终态，不代表科学accepted。
+生产入口记录总42.07CPU秒、37.02wall秒、采样RSS119046144bytes（113.53125MiB）、输出3169480bytes，低于300CPU/600wall/1GiB/128MiB。固定monitor本身终态为42.045268CPU秒、36.9504975wall秒、3031597bytes；入口总量包含外围与后续metadata，输出口径不同需保留。monitor采样间隔.05s，有采样及终止延迟边界。源码hash通过，计算脚本退出码 0是正常交付终态，不代表科学accepted。
 
 每态一次U为H816/RZ588/CX624；60638目标调用对应181914次native-equivalent U，最终16候选×3参考共48次full256重放。记录8次3×3Ritz解和24次12/18/24维reference解。全部实际经典积分、优化、原生重放、cutoff/FCI、Ritz、I/O/monitor时间都在资源止损内。这个账不包括硬件Pauli能量shots、噪声重复、Ritz测量或容错；QPU调用0，finite shots0。
 

@@ -2,7 +2,7 @@
   "area": "model-dynamics",
   "classical_baseline": "同Hamiltonian ED/Lanczos、HF与bare轨道基、精确幅度oracle",
   "decision": "判断量子样本筛出的紧凑基是否保留谱权重，避免把基态能量收敛当作响应完整。",
-  "domain": "材料计算",
+  "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F15",
   "observable": "添加/移除GF、DOS极点与残量、子空间采样收敛",
@@ -60,5 +60,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 2
+  "version": 3
 }
