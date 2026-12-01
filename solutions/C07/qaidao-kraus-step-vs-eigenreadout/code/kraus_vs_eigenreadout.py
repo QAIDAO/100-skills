@@ -34,6 +34,13 @@ from scipy.linalg import expm, qr
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 COMMITTED = HERE.parent / "data" / "c07_benchmark.json"
+# 由独立的 expm(tL) 效应与逐支二项计数给出；归档的 32 类样本仍在 COMMITTED。
+FULL17_BRANCH_MEDIANS = {
+    ("Pauli", 1.05457e-32): 0.0109954253753,
+    ("Pauli", 1.054571817e-34): 0.0114919216032,
+    ("half", 1.05457e-32): 0.0138410992842,
+    ("half", 1.054571817e-34): 0.0163023430658,
+}
 DEFAULT_CACHE = ROOT / "starters" / ".cache"
 
 INPUT_SPEC = {
@@ -244,7 +251,26 @@ def discrete_dt_refinement_scan(common: dict) -> list[dict]:
     return rows
 
 
-def run_benchmark(cache_dir: Path) -> dict:
+def sample_full17(
+    probs: list[np.ndarray], budget: int, rng: np.random.Generator, historical: bool
+) -> tuple[float, float, int]:
+    base, rem = divmod(budget, len(probs))
+    shots = [base + (j < rem) for j in range(len(probs))]
+    if historical:
+        counts = [rng.multinomial(b, p) for b, p in zip(shots, probs)]
+        shelves = [c[8:10] for c in counts]
+    else:
+        # 对 S/T 计数求边缘分布，不让 30 类非产物的浮点尾数影响下一支的随机流。
+        counts = [
+            child.multinomial(b, [p[8], p[9], 1 - p[8] - p[9]])
+            for child, b, p in zip(rng.spawn(len(probs)), shots, probs)
+        ]
+        shelves = [c[:2] for c in counts]
+    est_s, est_t = (math.fsum(int(c[i]) / b for c, b in zip(shelves, shots)) for i in (0, 1))
+    return est_s, est_t, int(np.sum(counts))
+
+
+def run_benchmark(cache_dir: Path, historical: bool = False) -> dict:
     t0 = time.monotonic()
     _, sha_in, _ = ensure_arxiv_source(cache_dir)
     common = build_common()
@@ -260,6 +286,7 @@ def run_benchmark(cache_dir: Path) -> dict:
     worst_discrete_case = {}
     variance_ineq_violations = 0
     total_points = 0
+    shots_drawn = dict.fromkeys([*SETTINGS["arms"], "discrete"], 0)
 
     # 保存采样行以汇总 4 组 (spin, hbar) × 3 种连续读出方案的中位最大误差
     cont_sampling_rows = []
@@ -342,6 +369,7 @@ def run_benchmark(cache_dir: Path) -> dict:
                         for n_step in (1, 2, 5, 15):
                             ids = [n_step - 1] + list(range(15, 15 + 8 * n_step))
                             cnts = np.asarray([rng_d.multinomial(n_shots, path_probs[k]) for k in ids])
+                            shots_drawn["discrete"] += int(cnts.sum())
                             est_st = np.array([cnts[:, 8].sum() / n_shots, cnts[:, 9].sum() / n_shots])
                             max_err_to_disc = max(max_err_to_disc, float(np.max(np.abs(est_st - disc_yields_arr[n_step, :2]))))
                             max_err_to_cont = max(max_err_to_cont, float(np.max(np.abs(est_st - cont_yields_arr[n_step, :2]))))
@@ -425,7 +453,6 @@ def run_benchmark(cache_dir: Path) -> dict:
                             br_probs.append(pr)
                         full_probs[n] = br_probs
 
-                # 执行与 REFERENCE.md 逐种子一致的有限 Born 抽样
                 for arm_tag, arm in enumerate(SETTINGS["arms"]):
                     for m_unit in SETTINGS["shots_per_budget_unit"]:
                         for seed in SETTINGS["seeds_r49"]:
@@ -435,20 +462,19 @@ def run_benchmark(cache_dir: Path) -> dict:
                                     np.random.SeedSequence([seed, si, hi, ai, m_unit, n_step, arm_tag])
                                 )
                                 if arm == "full17":
-                                    base, rem = divmod(b_tot, 17)
-                                    alloc = [base + int(j < rem) for j in range(17)]
-                                    cnt = [rng.multinomial(alloc[j], full_probs[n_step][j]) for j in range(17)]
-                                    est_s = math.fsum(float(cnt[j][8]) / alloc[j] for j in range(17))
-                                    est_t = math.fsum(float(cnt[j][9]) / alloc[j] for j in range(17))
+                                    est_s, est_t, draws = sample_full17(full_probs[n_step], b_tot, rng, historical)
                                 elif arm == "povm":
                                     cnt = rng.multinomial(b_tot, povm_probs[n_step])
+                                    draws = int(cnt.sum())
                                     est_s = float(cnt[:8].sum()) / b_tot
                                     est_t = float(cnt[8:16].sum()) / b_tot
                                 else:
                                     cnt = rng.multinomial(b_tot, spec_probs[n_step])
+                                    draws = int(cnt.sum())
                                     lam_s = spec_lams[n_step]
                                     est_s = math.fsum(float(lam_s[j]) * int(cnt[j]) / b_tot for j in range(8))
                                     est_t = (1.0 - surv_map[n_step]) - est_s
+                                shots_drawn[arm] += draws
                                 err = max(abs(est_s - cont_yields_arr[n_step, 0]), abs(est_t - cont_yields_arr[n_step, 1]))
                                 cont_sampling_rows.append({
                                     "arm": arm,
@@ -468,7 +494,7 @@ def run_benchmark(cache_dir: Path) -> dict:
                 "anisotropy_span_t750us": float(max(s_yields_t15) - min(s_yields_t15)),
             })
 
-    # 汇总 M = 8192 下 4 种物理约定 × 3 种方案的 3-seed 中位全网格最大误差（对齐 REFERENCE.md 表格）
+    # 先在每个种子内取全网格最大误差，再在种子之间取中位数。
     readout_summary = []
     for spin_conv in SETTINGS["spin_conventions"]:
         for hi, hbar in enumerate(SETTINGS["hbar_J_s"]):
@@ -493,6 +519,8 @@ def run_benchmark(cache_dir: Path) -> dict:
     wall_s = time.monotonic() - t0
     return {
         "input": {**INPUT_SPEC, "verified_sha256": sha_in},
+        "full17_sampling": "historical-32" if historical else "branch-ST-other",
+        "shots_drawn": shots_drawn,
         "total_channel_instances_verified": total_points,
         "full100_liouvillian_max_element_diff": max_full100_diff,
         "max_unitary_dilation_error": max_dilation_unit_err,
@@ -510,35 +538,56 @@ def run_benchmark(cache_dir: Path) -> dict:
     }
 
 
-def acceptance(got: dict, ref: dict) -> list[str]:
+def acceptance(got: dict, ref: dict, historical: bool) -> list[str]:
     fails = []
+    if got["total_channel_instances_verified"] != 300:
+        fails.append("未完成 20 组设置 × 15 时刻的通道核验")
+    # 预算来自冻结实验，不从本轮实际执行的循环次数反推。
+    per_arm = 20 * 3 * (9 + 41 + 121) * (1024 + 8192)
+    expected_shots = dict.fromkeys(("full17", "povm", "spectral"), per_arm)
+    expected_shots["discrete"] = (9 + 17 + 41 + 121) * (1024 + 8192 + 65536)
+    if got["shots_drawn"] != expected_shots:
+        fails.append(f"实际采样数与完整预算不符：{got['shots_drawn']}")
     if got["input"]["verified_sha256"] != INPUT_SPEC["sha256"]:
         fails.append("输入源包 SHA-256 不匹配")
-    if got["full100_liouvillian_max_element_diff"] > 1e-10:
+    if not got["full100_liouvillian_max_element_diff"] <= 1e-10:
         fails.append(f"100×100 连续通道误差 {got['full100_liouvillian_max_element_diff']:.2e} > 1e-10")
-    if got["max_unitary_dilation_error"] > 1e-10:
+    if not got["max_unitary_dilation_error"] <= 1e-10:
         fails.append(f"32 维酉扩张幺正误差 {got['max_unitary_dilation_error']:.2e} > 1e-10")
     if got["variance_inequality_violations"] != 0:
         fails.append(f"发现 {got['variance_inequality_violations']} 处 3q 方差不等式违背")
     bias = got["discrete_kraus_negative_result"]["max_yield_bias_across_all_20_cases"]
-    if abs(bias - 0.242912169) > 1e-6:
+    if not math.isclose(bias, 0.242912169, abs_tol=1e-6, rel_tol=0):
         fails.append(f"离散 Kraus 最大产率偏差 {bias:.9f} 与 0.242912169 不符")
-    for row_g, row_r in zip(got["continuous_readout_comparison_M8192"], ref["continuous_readout_comparison_M8192"]):
+    samples = {(r["spin_convention"], r["hbar_J_s"]): r for r in got["continuous_readout_comparison_M8192"]}
+    for row_r in ref["continuous_readout_comparison_M8192"]:
+        case = row_r["spin_convention"], row_r["hbar_J_s"]
+        if case not in samples:
+            fails.append(f"缺少读出结果：{case}")
+            continue
+        row_g = samples[case]
         for key in ("full17_median_max_error", "povm_median_max_error", "spectral_median_max_error"):
-            if abs(row_g[key] - row_r[key]) > 1e-7:
-                fails.append(f"{row_g['spin_convention']} {row_g['hbar_J_s']} {key} 偏差 {row_g[key] - row_r[key]:.2e}")
+            expected = FULL17_BRANCH_MEDIANS[case] if key == "full17_median_max_error" and not historical else row_r[key]
+            if not math.isclose(row_g[key], expected, abs_tol=1e-7, rel_tol=0):
+                fails.append(f"{case} {key} 偏差 {row_g[key] - expected:.2e}")
     return fails
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=None, help="输出 JSON 路径（非 --check 模式缺省写入 data/c07_benchmark.json）")
+    parser.add_argument("--out", type=Path, default=None, help="另存本次运行的 JSON（缺省只打印）")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE, help="下载缓存目录")
-    parser.add_argument("--check", action="store_true", help="与已提交结果逐项核对（不覆盖仓库存档）")
+    parser.add_argument("--check", action="store_true", help="核对采样预算、物理门限与所选抽样协议的冻结参照")
+    parser.add_argument("--historical", action="store_true", help="重跑历史 32 类抽样；其固定种子结果依赖数值环境")
     args = parser.parse_args()
+    if args.out is not None and args.out.resolve() == COMMITTED:
+        parser.error("历史归档只读，请另选 --out 路径")
 
-    report = run_benchmark(args.cache_dir)
-    print(f"100×100 Liouvillian 连续通道最大元素差：{report['full100_liouvillian_max_element_diff']:.3e}")
+    report = run_benchmark(args.cache_dir, args.historical)
+    print(f"17 分支抽样：{report['full17_sampling']}；各方案实际采样数：{report['shots_drawn']}")
+    print(f"{report['total_channel_instances_verified']} 个 100×100 连续通道对 Liouvillian 最大元素差："
+          f"{report['full100_liouvillian_max_element_diff']:.3e}；酉扩张最大误差："
+          f"{report['max_unitary_dilation_error']:.3e}；方差不等式违背：{report['variance_inequality_violations']}")
     print(
         f"离散步长 Kraus（Δt=50 μs, q=0.5）全模型最大产率偏差："
         f"{report['discrete_kraus_negative_result']['max_yield_bias_across_all_20_cases']:.9f} "
@@ -561,14 +610,13 @@ def main() -> None:
         )
     print(f"墙钟耗时：{report['wall_time_s']:.2f} s")
 
-    out_target = args.out if args.out is not None else (None if args.check else COMMITTED)
-    if out_target is not None:
-        out_path = out_target.resolve()
+    if args.out is not None:
+        out_path = args.out.resolve()
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if args.check:
-        fails = acceptance(report, json.loads(COMMITTED.read_text(encoding="utf-8")))
+        fails = acceptance(report, json.loads(COMMITTED.read_text(encoding="utf-8")), args.historical)
         for f in fails:
             print(f"  ✗ {f}")
         print("C07 验收判据全部满足。" if not fails else f"{len(fails)} 项验收判据未满足。")
