@@ -8,7 +8,7 @@
    （a）17 分支 5 比特 Sz.-Nagy 收缩酉扩张（完整 10 态物理通道重构）；
    （b）5 比特三结果等距扩张 POVM（QR 酉补全 V = [√Q_S; √Q_T; √s U; 0]）；
    （c）3 比特 Q_S 本征基旋转加权测量（利用等复合率 Q_T = (1 − s) I − Q_S 压缩比特数与单次测量方差）；
-4. 逐项验证方差不等式 Var(Ŷ_3q) ≤ Var(Ŷ_POVM) 并对照 REFERENCE.md 的全部 12 组采样中位误差。
+4. 逐项验证方差不等式 Var(Ŷ_3q) ≤ Var(Ŷ_POVM)，并对照 12 组冻结的采样中位误差。
 
 运行：python starters/C07/run.py [--all] [--out results.json]
 """
@@ -58,7 +58,7 @@ ARM_SHORT = {"full17": "17b", "povm": "povm", "spectral": "3q"}
 
 
 def phase_fix(v: np.ndarray) -> np.ndarray:
-    """固定本征矢/正交补各列的最大模分量相位为正实数，确保跨平台采样概率逐位一致。"""
+    """选定列相位约定；简并子空间内的基仍不唯一。"""
     out = v.copy()
     for j in range(out.shape[1]):
         pivot = int(np.argmax(np.abs(out[:, j])))
@@ -260,12 +260,14 @@ def main() -> None:
                                 if arm == "full17":
                                     base, rem = divmod(budget_b, 17)
                                     alloc = [base + int(j < rem) for j in range(17)]
-                                    cnt = np.asarray(
-                                        [rng.multinomial(alloc[j], full17_probs_by_n[ix][j]) for j in range(17)],
-                                        dtype=np.uint32,
-                                    )
-                                    est_s = math.fsum(float(cnt[j, 8]) / alloc[j] for j in range(17))
-                                    est_t = math.fsum(float(cnt[j, 9]) / alloc[j] for j in range(17))
+                                    # 合并非产物结果保留 S/T 计数的联合分布；各分支独立用种，
+                                    # 使一个分支的浮点尾数不能改变下一支使用的随机数。
+                                    counts = []
+                                    for shots, p, child in zip(alloc, full17_probs_by_n[ix], rng.spawn(17)):
+                                        ps, pt = p[8:10]
+                                        counts.append(child.multinomial(shots, [ps, pt, 1 - ps - pt]))
+                                    est_s = math.fsum(cnt[0] / shots for cnt, shots in zip(counts, alloc))
+                                    est_t = math.fsum(cnt[1] / shots for cnt, shots in zip(counts, alloc))
                                 elif arm == "povm":
                                     cnt = rng.multinomial(budget_b, povm_probs_by_n[ix]).astype(np.uint32)
                                     est_s = int(cnt[:8].sum(dtype=np.uint64)) / budget_b
