@@ -243,13 +243,13 @@ def scene_svg(kind: str) -> str:
         for t in range(0, 245, 15):
             x = 260 + 75 * math.sin(t / 14)
             q = 260 - 75 * math.sin(t / 14)
-            s += f'<path d="M{x} {28+t}H{q}" stroke="#877299" stroke-width="3" opacity=".5"/>'
+            s += f'<path d="M{x:.3f} {28+t}H{q:.3f}" stroke="#877299" stroke-width="3" opacity=".5"/>'
         for i in range(22):
             a = i * 2.4
             r = 95 + (i % 4) * 12
             x = 260 + r * math.cos(a)
             y = 155 + r * 0.8 * math.sin(a)
-            s += f'<circle cx="{x}" cy="{y}" r="{3+i%3}" fill="#cba268" opacity=".6"/>'
+            s += f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{3+i%3}" fill="#cba268" opacity=".6"/>'
     elif kind == "materials":
         for j in range(5):
             for i in range(8):
