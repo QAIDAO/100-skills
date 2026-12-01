@@ -18,7 +18,7 @@ source .venv/bin/activate
 uv pip install -r starters/requirements.txt
 ```
 
-不用 uv 时，`python3.12 -m venv .venv` 加 `pip install -r starters/requirements.txt` 也可以。依赖只有 numpy、scipy、pyscf，版本已固定，以保证数字能逐位对上。Windows 用户若装 pyscf 失败，可以用 WSL。
+不用 uv 时，`python3.12 -m venv .venv` 加 `pip install -r starters/requirements.txt` 也可以。依赖只有 numpy、scipy、pyscf，版本已固定；不同平台的浮点运算仍可能有差异，请以各指标的验收容差为准。Windows 用户若装 pyscf 失败，可以用 WSL。
 
 ## 2. 复现一道题
 
