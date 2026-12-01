@@ -1,5 +1,5 @@
 {
-  "source": "problems/extensions/C07/REFERENCE.md（三自旋等复合率连续反应通道，100×100 Liouvillian 对照与 3/5 比特读出方案）",
+  "source": "problems/extensions/C07/REFERENCE.md（三自旋等复合率连续反应通道，100×100 Liouvillian 对照与 3/5 比特读出方案；17 分支取附记中的边际计数参照）",
   "values": {
     "full100_liouvillian_max_diff": {
       "value": 1.192820569e-12,
@@ -20,7 +20,7 @@
       "profiles": ["quick", "full"]
     },
     "err_17b_Pauli_hbar32": {
-      "value": 0.01598201,
+      "value": 0.01099543,
       "tol": 1e-5,
       "unit": "无量纲",
       "profiles": ["quick", "full"]
@@ -38,7 +38,7 @@
       "profiles": ["quick", "full"]
     },
     "err_17b_Pauli_hbar34": {
-      "value": 0.01306964,
+      "value": 0.01149192,
       "tol": 1e-5,
       "unit": "无量纲",
       "profiles": ["quick", "full"]
@@ -56,7 +56,7 @@
       "profiles": ["quick", "full"]
     },
     "err_17b_half_hbar32": {
-      "value": 0.01225437,
+      "value": 0.01384110,
       "tol": 1e-5,
       "unit": "无量纲",
       "profiles": ["quick", "full"]
@@ -74,7 +74,7 @@
       "profiles": ["quick", "full"]
     },
     "err_17b_half_hbar34": {
-      "value": 0.00955832,
+      "value": 0.01630234,
       "tol": 1e-5,
       "unit": "无量纲",
       "profiles": ["quick", "full"]

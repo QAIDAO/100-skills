@@ -34,6 +34,7 @@ jobs:
       - name: 安装固定版本科学计算依赖（uv 缓存）
         run: uv pip install --system -r starters/requirements.txt
       - name: 记录环境
+        id: environment
         run: python -B -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
       - name: 逐题运行全部热身题 starter（quick 模式必需指标验收）
         run: |
@@ -44,7 +45,7 @@ jobs:
             problem=$(basename "$(dirname "$script")")
             echo "::group::Starter $script"
             if python -B "$script"; then
-              echo "$problem：通过"
+              echo "${problem}：通过"
             else
               echo "::error file=$script::$problem 默认热身题失败（退出码 $?）"
               failed+=("$problem")
@@ -59,6 +60,8 @@ jobs:
             exit 1
           fi
       - name: 自动运行全部支持 --check 的解法快速复核脚本
+        # 解法有独立的输入和参照；热身题失败不应遮蔽其结果。
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
         run: |
           python -B - <<'PY'
           import json, os, pathlib, subprocess, sys
