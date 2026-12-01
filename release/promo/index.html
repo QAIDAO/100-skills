@@ -439,21 +439,24 @@ pre code{background:none;padding:0;color:inherit}
 </div></section>
 
 <section id="start"><div class="wrap">
-<div class="section-head"><div><p class="kicker">First steps</p><h2>第一次参与，从一道热身题开始</h2></div>
-<p>5 道热身题输入公开、笔记本就能跑。带 starter 的题，一条命令就能复现现有参照的数字；复现之后，再往前走一小步。其余题按难度分为进阶 60 道、前沿 35 道，在题库里可以组合筛选。</p></div>
+<div class="section-head"><div><p class="kicker">First steps</p><h2>第一次参与：用 B16 核对两比特能量</h2></div>
+<p>不用量子计算机。你将在笔记本上模拟两比特线路，再用经典计算的答案检验它。</p></div>
 <div class="start">
 <div>
 <ol class="steps">
-<li><span class="num">01</span><b>装环境</b><span>Python 3.12，依赖固定版本，只用 CPU。</span></li>
-<li><span class="num">02</span><b>复现参照</b><span>脚本下载公开输入、校验哈希，跑完后逐项对照参照数字；必需项缺失或超差都会失败。</span></li>
-<li><span class="num">03</span><b>往前一步，提交</b><span>从 starter 的「下一步」或就绪小任务挑一个方向；结果不论好坏，用脚手架建目录提交。</span></li>
+<li><span class="num">01</span><b>运行 B16</b><span>准备好 Git 和 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>，在终端依次运行（Windows 请用 WSL）。已有项目则在根目录从第三行开始。</span></li>
 </ol>
-<pre><code>uv venv --python 3.12 .venv &amp;&amp; uv pip install -r starters/requirements.txt
-python starters/B16/run.py
-<span class="dim">…</span>
-<span class="ok">✓</span> E_CAS2[5] = -343.4792527（参照 -343.4792527）
-<span class="ok">✓</span> E_VQE[5] = -343.4792527（参照 -343.4792527）
-全部必需指标落在容差内：你已经复现了现有参照。</code></pre>
+<pre><code>git clone https://github.com/QAIDAO/100-skills.git
+cd 100-skills
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r starters/requirements.txt
+python starters/B16/run.py</code></pre>
+<ol class="steps" start="2">
+<li><span class="num">02</span><b>核对四项必需指标</b><span>H2O（水）和 5（产物）各有两个能量：E_CAS2 是经典精确解，E_VQE 是模拟量子线路的结果。每项与各自参照相差不超过 0.000001 Ha（哈特里）就打 ✓。扩展项跳过不算失败。</span></li>
+<li><span class="num">03</span><b>交回结果，没跑完也可以</b><span><a href="https://github.com/QAIDAO/100-skills/issues/new?template=b16-run.md">填写 B16 运行反馈</a>：写操作系统、Python 版本，再贴四项核对行，或第一条失败命令和报错。</span></li>
+</ol>
+<p class="warm-foot">四项通过只验证这两个小模型的能量，不代表算出了反应自由能或验证了测量预算。留言不改变审核状态；愿意补正式记录，请看 <a href="https://github.com/QAIDAO/100-skills/blob/main/milestones/B16-M01.md">B16 独立复现任务</a>。</p>
 </div>
 <div>
 <ul class="warmlist"><li><button type="button" class="warm-item d-bio" data-open="B14"><span class="num">B14</span><span class="wt">光合能量传递：色素网络与环境辅助输运</span><span class="wbg">凝聚态与动力学 · 动力学/模拟</span><span class="wst ready">starter 可运行</span></button></li><li><button type="button" class="warm-item d-bio" data-open="B16"><span class="num">B16</span><span class="wt">β-拉帕醌前药：碳碳断键与溶剂化自由能</span><span class="wbg">量子化学 · VQE</span><span class="wst ready">starter 可运行</span></button></li><li><button type="button" class="warm-item d-bio" data-open="B22"><span class="num">B22</span><span class="wt">BODIPY 光敏剂：用态特异激发能辅助光谱筛选</span><span class="wbg">量子化学 · VQE</span><span class="wst ready">starter 可运行</span></button></li><li><button type="button" class="warm-item d-dyn" data-open="F16"><span class="num">F16</span><span class="wt">态到态反应散射：H＋H₂ 交换概率与碰撞能量分辨</span><span class="wbg">凝聚态与动力学 · 动力学/模拟</span><span class="wst ready">starter 可运行</span></button></li><li><button type="button" class="warm-item d-ext" data-open="C07"><span class="num">C07</span><span class="wt">自由基对自旋化学：磁场方向与化学产率的模型连接</span><span class="wbg">凝聚态与动力学 · 动力学/模拟</span><span class="wst ready">starter 可运行</span></button></li></ul>

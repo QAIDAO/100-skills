@@ -57,15 +57,9 @@
 
 ## 怎么参与
 
-第一次参与，建议从 [入门轨道](starters/README.md) 的 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）开始，每道都已配齐一键复现脚本。例如在 Python 3.12 环境中：
+第一次参与，从 [B16 新人入口](https://qaidao.github.io/100-skills/#start) 开始：在笔记本上运行两比特模拟，核对四项能量，交回结果或第一处报错。也可以在[入门轨道](starters/README.md)选择其他热身题。
 
-```bash
-uv venv --python 3.12 .venv && source .venv/bin/activate
-uv pip install -r starters/requirements.txt
-python -B starters/B16/run.py
-```
-
-几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题）。之后：
+想继续研究：
 
 1. 从 starter 的「下一步」或 [milestones/](milestones/README.md) 的 `ready` 小任务卡中挑一个方向，或任选一道开放题阅读 `PROBLEM.md`；
 2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名> --author "署名"` 建好解法目录（自动映射受控量子方法族并预填公开输入信息），按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
