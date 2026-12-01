@@ -40,14 +40,25 @@ jobs:
         run: |
           set -euo pipefail
           count=0
+          failed=()
           for script in starters/*/run.py; do
+            problem=$(basename "$(dirname "$script")")
             echo "::group::Starter $script"
-            python -B "$script"
+            if python -B "$script"; then
+              echo "${problem}：通过"
+            else
+              echo "::error file=$script::$problem 默认热身题失败（退出码 $?）"
+              failed+=("$problem")
+            fi
             rm -f "$(dirname "$script")/results.json"
             echo "::endgroup::"
             count=$((count + 1))
           done
           echo "已完成 $count 个 starter 基准核验。"
+          if (( ${#failed[@]} )); then
+            echo "失败题号：${failed[*]}"
+            exit 1
+          fi
       - name: 自动运行全部支持 --check 的解法快速复核脚本
         # 解法有独立的输入和参照；热身题失败不应遮蔽其结果。
         if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
