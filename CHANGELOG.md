@@ -4,6 +4,7 @@
 
 全面打通「开放题 → 5/5 热身 Starters → 就绪小任务 → 6 份可复现标杆解法 → Skill 校验器 → 双展示页与 CI 门禁」闭环；题库不再收量子机器学习题。
 
+- **降低新人入门门槛**：README 顶部新增「第一个 30 分钟」入口（[`starters/FIRST-30-MIN.md`](starters/FIRST-30-MIN.md)）；新增 [`.devcontainer/`](.devcontainer/devcontainer.json)，可在 GitHub Codespaces 一键打开与 CI 同版本的 Python 3.12 环境；把「独立复现示例解法」立为新人首选贡献：[`solutions/REPRODUCE.md`](solutions/REPRODUCE.md) 指南、`release/tools/record_reproduction.py`（运行解法 `--check`，自动记录环境、耗时与内存，向 `review.json`/`REVIEW.md` 追加非作者复现记录，拒绝作者自复现，不改审核状态）与「复现报告」issue 模板。
 - **替换 QML 题目并对齐四领域**：移出 4 道量子机器学习题（B09、B12、C11、C12，题号不再复用），新增 4 道全文核对的材料与生物量子题（B32 血蓝蛋白 Cu₂O₂ 双铜氧桥、B33 隐花色素色氨酸链电子转移、M29 钚氢化物与氧化物腐蚀反应能、F23 KCuF₃ 中子散射谱）。题库保持 100 题（`biomedicine` 31、`applied-materials` 30、`model-dynamics` 23、`extensions` 16），含执行记录参照为 76 题。
 - **8 类量子方法族、定量验收门限与题库科学清洗**：
   - 100 题全覆盖三级难度（热身 5 / 进阶 60 / 前沿 35）、三类背景（量子化学 52 / 凝聚态与动力学 35 / 优化与算法 13）、8 类标准量子方法族（动力学/模拟 39、VQE 36、QPE 24、量子嵌入/混合 16、振幅估计/采样 14、SQD 12、量子退火/QAOA 10、线性求解/QLSA 2）与基准输入分类（`public` 31 / `substitute` 29 / `self_build` 40），逐题修正方法误标漏标并写入领域索引。

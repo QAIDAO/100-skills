@@ -33,6 +33,7 @@ DEFAULT_ROOT = TOOLS_DIR.parents[1]
 sys.path.insert(0, str(TOOLS_DIR))
 sys.path.insert(0, str(DEFAULT_ROOT / "starters"))
 import check_submissions as cs  # noqa: E402
+import record_reproduction as rr  # noqa: E402
 from _common import check  # noqa: E402
 
 failures: list[str] = []
@@ -244,6 +245,29 @@ def skill_and_scaffold_cases(root: Path) -> None:
         expect("来源解法未 accepted 时被 check_skills 拒绝", bool(cs.check_skills(fake)[0]))
 
 
+def reproduction_record_cases(root: Path) -> None:
+    print("record_reproduction：")
+    sol = root / "solutions" / "B16" / "qaidao-vqe-shot-budget"
+    authors = json.loads((sol / "solution.json").read_text(encoding="utf-8"))["authors"]
+    review = json.loads((sol / "review.json").read_text(encoding="utf-8"))
+    kw = dict(commit="abc1234", environment="macOS；Python 3.12.13", command="python -B x.py --check",
+              script_rel="solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py", seconds=30.0, rss_mb=512.0, date="2026-12-05")
+    ok_rec = rr.build_record(reviewer="Alice", returncode=0, **kw)
+    bad_rec = rr.build_record(reviewer="Alice", returncode=1, **kw)
+    expect("脚本主文件可从 reproducibility.code 找到", rr.main_script(root, json.loads((sol / "solution.json").read_text(encoding="utf-8"))).name == "shot_budget.py")
+    passing = {**review, "status": "independently_reproduced", "reviews": [ok_rec]}
+    expect("通过的非作者复现记录满足 independently_reproduced 校验", not cs.check_review(passing, authors))
+    failing = {**review, "status": "independently_reproduced", "reviews": [bad_rec]}
+    expect("未通过的复现记录不能支撑 independently_reproduced", bool(cs.check_review(failing, authors)))
+    expect("unreviewed 状态下追加失败记录仍是合法 review.json", not cs.check_review({**review, "reviews": [bad_rec]}, authors))
+    md = (sol / "REVIEW.md").read_text(encoding="utf-8")
+    new_md = rr.append_review_md(md, rr.review_md_entry(ok_rec, "line <x>\n验收判据全部满足。"))
+    expect("REVIEW.md 追加后保留三节、去掉「暂无」占位并写入记录",
+           not cs.check_sections(new_md, cs.REVIEW_SECTIONS, "REVIEW.md") and "### 2026-12-05 · Alice" in new_md
+           and "暂无。欢迎认领" not in new_md and new_md.index("### 2026-12-05") < new_md.index("## 采纳范围"))
+    expect("日志尾部放进代码块，不触发占位符检查", not cs.PLACEHOLDER_RE.search(cs.strip_code(new_md)))
+
+
 def starter_cases(root: Path) -> None:
     print("starters/_common.check：")
     path = root / "starters" / "B16" / "expected.json"
@@ -410,6 +434,7 @@ def main() -> int:
 
     solution_cases(root)
     skill_and_scaffold_cases(root)
+    reproduction_record_cases(root)
     starter_cases(root)
     build_cases(root)
     promo_and_showcase_cases(root)

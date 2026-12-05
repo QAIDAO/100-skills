@@ -4,7 +4,7 @@ We welcome solutions to any of the 100 open problems, discussions on problem sta
 
 ## Quick Start (First Contribution)
 
-Start from the entry track ([starters/README.md](starters/README.md)). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) use public inputs and run on a laptop CPU with Python 3.12:
+The easiest first contribution is an **independent reproduction** of one of the reference solutions: one command runs its `--check` mode and appends a reproduction record to `review.json` (see [solutions/REPRODUCE.md](solutions/REPRODUCE.md); no domain background needed, and a zero-install [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1) is available). Beyond that, start from the entry track ([starters/README.md](starters/README.md)). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) use public inputs and run on a laptop CPU with Python 3.12:
 
 ```bash
 uv venv --python 3.12 .venv && source .venv/bin/activate

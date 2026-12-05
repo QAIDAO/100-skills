@@ -1,0 +1,14 @@
+{
+  // 一键云端环境：GitHub Codespaces 或本地 VS Code「Reopen in Container」。
+  // 与 CI（.github/workflows/starters.yml）同为 Python 3.12 + starters/requirements.txt 固定版本。
+  "name": "100-skills starters (Python 3.12, CPU)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "postCreateCommand": "pip install --no-cache-dir -r starters/requirements.txt && python -B -c \"import sys, numpy, scipy, pyscf; print('环境就绪：', sys.version.split()[0], numpy.__version__, scipy.__version__, pyscf.__version__)\"",
+  "postAttachCommand": "echo '第一步：python -B starters/C07/run.py（约 2 秒），指引见 starters/FIRST-30-MIN.md'",
+  "containerEnv": { "PYTHONDONTWRITEBYTECODE": "1" },
+  "customizations": {
+    "codespaces": { "openFiles": ["starters/FIRST-30-MIN.md"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

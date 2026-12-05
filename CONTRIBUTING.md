@@ -4,7 +4,7 @@
 
 ## 提交流程
 
-1. 在 [problems/INDEX.md](problems/INDEX.md)（或在线展示页 [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）按领域、8 类量子方法族或学科背景找到题目，阅读该题 `PROBLEM.md` 的「基准输入」「什么算解」和「现有参照」。第一次参与建议先走 [入门轨道](starters/README.md)：全部 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）都已提供笔记本 CPU 可直接运行的 starter。
+1. 在 [problems/INDEX.md](problems/INDEX.md)（或在线展示页 [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）按领域、8 类量子方法族或学科背景找到题目，阅读该题 `PROBLEM.md` 的「基准输入」「什么算解」和「现有参照」。第一次参与建议先看 [第一个 30 分钟](starters/FIRST-30-MIN.md)，最容易上手的贡献是 [独立复现一份示例解法](solutions/REPRODUCE.md)（一条命令生成复现记录，不需要领域背景）；之后再走 [入门轨道](starters/README.md)：全部 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）都已提供笔记本 CPU 可直接运行的 starter。
 2. 想先讨论思路或细化标准，开一个 issue 选「解法提案」或「题目讨论」模板；想做一个已经拆好范围、冻结验收判据的小任务，查看 [milestones/](milestones/README.md) 并用「认领任务」模板。
 3. 使用脚手架创建解法目录：
 

@@ -1,0 +1,57 @@
+name: 复现报告
+description: 重跑了一份解法或热身题 starter，不想开 PR 或跑不起来？在这里贴结果，维护者代为录入并署你的名字
+title: "[复现] <解法目录或 starter>: "
+labels: ["reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        步骤见 solutions/REPRODUCE.md。成功、失败、装不上环境都请提交：失败的复现同样是有效结果。
+  - type: input
+    id: target
+    attributes:
+      label: 复现对象
+      description: 解法目录或 starter
+      placeholder: solutions/B32/qaidao-cu2o2-ed-vqe-spin
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: 署名
+      description: 录入 review.json 时使用的名字或 GitHub 用户名（须不是该解法作者）
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 结果
+      options:
+        - 全部判据通过
+        - 有判据未通过
+        - 运行报错或环境装不上
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统与 CPU；在仓库根目录运行下面这行并贴出输出
+      value: |
+        python -c "import platform,sys,numpy,scipy,pyscf;print(platform.platform(),platform.machine(),sys.version.split()[0],numpy.__version__,scipy.__version__,pyscf.__version__)"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 运行命令与输出
+      description: 你运行的命令，以及完整输出（至少最后 30 行）；用了 record_reproduction.py 的话贴 run.log
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: 耗时与内存（可选）
+      placeholder: 墙钟约 30 秒，峰值内存约 1.2 GB
