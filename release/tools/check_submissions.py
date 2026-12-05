@@ -66,7 +66,7 @@ DIR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.]*-[A-Za-z0-9][A-Za-z0-9_.-]*$")
 SKILL_DIR_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-SKIP = {"_template", "README.md", ".DS_Store"}
+SKIP = {"_template", "README.md", "REPRODUCE.md", ".DS_Store"}
 
 
 def strip_code(text: str) -> str:
