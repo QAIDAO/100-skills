@@ -2,6 +2,19 @@
 
 We welcome solutions to any of the 100 open problems, discussions on problem statements, quantitative acceptance gates, and classical baselines, as well as **negative results**. A reproducible failure analysis under a fixed compute or shot budget saves the community from repeating dead ends.
 
+## Challenge and judging
+
+The four-week pilot is in preparation. Dates and reviewers are pending. The open collection remains available to individuals and teams. Report AI tools, their use, manual checks, external sources and licenses. Authors remain responsible. Use an alias if desired and obtain consent for assisted submissions. Remove secrets, personal paths and restricted data.
+
+1. Submit the target and version, environment, steps and redacted output via [Issue or PR](solutions/REPRODUCE.md). Installation reports and starter runs earn separate credit. Neither qualifies a solution for promotion.
+2. Judges check inputs, controls, budget, errors and stopping rules against the version claimed. Report complete, partial or changes requested. Negative or inconclusive findings can complete a task. Keep the original problem open. Change thresholds only in a new version.
+3. A non-author reruns the specified solution independently. Verify identity, conflicts, revision, input hashes, logs and every required metric. Document limits and accepted claims. Retain old records and request missing evidence. No automatic promotion. For [skills](skills/README.md), also verify independent inputs, failure boundaries and a held-out run.
+4. During the event aim to acknowledge within 2 working days and return a first decision within 5 working days of complete evidence. Use the [receipt](milestones/REVIEW.md) with owner, reasons, gaps and next date. Appeal on the original thread within 5 working days of publication. A fresh reviewer checks the cited rule and records corrections.
+
+Rank only research submissions passing all hard gates on the same card, version and budget. Award 30 for fair controls, 25 for statistical evidence, 25 for reproducibility and 20 for insight and reuse. Give zero, half or full credit for absent, partial or fully verifiable evidence. Two independent judges give reasons and average their scores. Ties stand. On pass disagreement or a gap over 15 points, a third judge adjudicates under the original rules. Use the median of three scores.
+
+Authors, teammates and interested parties recuse. Pending reproductions may be shown but cannot win. Suspend ranking if judges are unavailable. Maintainer examples are calibration only. Recognize independent checks, useful bug reports, rigorous negative results, engineering and reusable methods separately. Credit duplicate reports for the same version and environment together. Do not rank by votes or PR counts.
+
 ## Quick Start (First Contribution)
 
 The easiest first contribution is an **independent reproduction** of one of the reference solutions: one command runs its `--check` mode and appends a reproduction record to `review.json` (see [solutions/REPRODUCE.md](solutions/REPRODUCE.md); no domain background needed, and a zero-install [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1) is available). Beyond that, start from the entry track ([starters/README.md](starters/README.md)). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) use public inputs and run on a laptop CPU with Python 3.12:
@@ -44,7 +57,7 @@ Code may live inside your solution's `code/` directory (files ≤ 5 MB; adding a
 Pull Requests run two workflow tiers:
 
 - **`check` workflow (runs on all PRs without executing untrusted submission code)**: read-only verification of problem/page synchronization, repository-wide Markdown relative links, submission/skill schema compliance, DCO sign-off, and multi-viewport Playwright checks for both web pages.
-- **`starters` workflow (runs when `starters/` or `solutions/` change)**: executes all `starters/*/run.py` benchmarks and solution scripts supporting `--check` in an isolated read-only container with cached `uv` dependencies (first-time fork PRs require maintainer approval under standard GitHub Actions security policy).
+- **`starters` workflow (runs when `starters/` or `solutions/` change)**: executes all `starters/*/run.py` benchmarks and solution scripts supporting `--check` on a CI runner with read-only repository permissions with cached `uv` dependencies (first-time fork PRs require maintainer approval under standard GitHub Actions security policy).
 
 ## Editing Problems & Rebuilding Pages
 

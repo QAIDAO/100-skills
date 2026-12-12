@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- [四周主题挑战](milestones/PILOT.md) 加入四项分级任务、双人评议、申诉和离线故障报告。C07 新增两张任务卡，当前 10 张就绪。B16 热身记录与解法复现分开。
+- C07 与两份 B16 试点解法生成逐项证据并检查版本、输入、预算和完整性。复核失败时命令返回非零，失败报告仍可保留。两站共用活动入口与按审核状态生成的复现清单。
+
 全面打通「开放题 → 5/5 热身 Starters → 就绪小任务 → 6 份可复现标杆解法 → Skill 校验器 → 双展示页与 CI 门禁」闭环；题库不再收量子机器学习题。
 
 - **降低新人入门门槛**：README 顶部新增「第一个 30 分钟」入口（[`starters/FIRST-30-MIN.md`](starters/FIRST-30-MIN.md)）；新增 [`.devcontainer/`](.devcontainer/devcontainer.json)，可在 GitHub Codespaces 一键打开与 CI 同版本的 Python 3.12 环境；把「独立复现示例解法」立为新人首选贡献：[`solutions/REPRODUCE.md`](solutions/REPRODUCE.md) 指南、`release/tools/record_reproduction.py`（运行解法 `--check`，自动记录环境、耗时与内存，向 `review.json`/`REVIEW.md` 追加非作者复现记录，拒绝作者自复现，不改审核状态）与「复现报告」issue 模板。
@@ -10,7 +13,7 @@
   - 100 题全覆盖三级难度（热身 5 / 进阶 60 / 前沿 35）、三类背景（量子化学 52 / 凝聚态与动力学 35 / 优化与算法 13）、8 类标准量子方法族（动力学/模拟 39、VQE 36、QPE 24、量子嵌入/混合 16、振幅估计/采样 14、SQD 12、量子退火/QAOA 10、线性求解/QLSA 2）与基准输入分类（`public` 31 / `substitute` 29 / `self_build` 40），逐题修正方法误标漏标并写入领域索引。
   - 为 10 道标杆题（`B01`、`B14`、`B16`、`B22`、`B32`、`M01`、`M15`、`M17`、`C07`、`F16`）引入结构化 `acceptance_gates`（目标精度、物理与收敛检验、资源账本），升级组合优化与强关联题目的经典基线硬约束，补齐 `B14`、`C07`、`F16`、`M01`（R153）等自包含模型参数与双因子化 QPE 资源记录，彻底清理内部日志术语与私有路径残留。
 - **入门轨道 5/5 热身题 Starter 全覆盖**：除 `B16` 外，补齐 `B14`（光合四位点激子网络）、`B22`（BODIPY 双态 SS-ADAPT-VQE 与有限采样）、`C07`（自由基对开放量子通道三种读出方差对比）、`F16`（H + H₂ 共线反应散射波包关联与 QFT-Strang 重叠），全部在笔记本 CPU 上一键下载校验公开输入并逐项复现参照数字；`starters/_common.py` 支持系统 CA 证书链回退、HTTP Range 切片校验与原子缓存写入。
-- **8 张就绪小任务卡与 6 份标杆解法**：`milestones/` 在 `B16-M01/M02` 基础上新增 `B14-M01`、`B22-M01`、`C07-M01`、`B32-M01`、`M01-M01`、`M17-M01` 共 8 张 `ready` 任务卡；`solutions/` 新增 `M01/qaidao-df-qpe-resource`、`B32/qaidao-cu2o2-ed-vqe-spin`、`B16/qaidao-adaptive-shot-allocation`、`C07/qaidao-kraus-step-vs-eigenreadout`，并升级 `B16/qaidao-vqe-shot-budget` 与 `M17/qaidao-two-level-audit`，全部 6 份解法支持 `--check` 自动验收。
+- **首批 8 张小任务卡与 6 份标杆解法**：`milestones/` 在 `B16-M01/M02` 基础上新增 `B14-M01`、`B22-M01`、`C07-M01`、`B32-M01`、`M01-M01`、`M17-M01` 共 8 张 `ready` 任务卡；`solutions/` 新增 `M01/qaidao-df-qpe-resource`、`B32/qaidao-cu2o2-ed-vqe-spin`、`B16/qaidao-adaptive-shot-allocation`、`C07/qaidao-kraus-step-vs-eigenreadout`，并升级 `B16/qaidao-vqe-shot-budget` 与 `M17/qaidao-two-level-audit`，全部 6 份解法支持 `--check` 自动验收。
 - **提交与 Skill 校验工具链升级**：`check_submissions.py` 强制 8 类受控 `method.family` 词表、`baseline_comparison` 必填 `unit`、`review.json` 版本与 `REVIEW.md` 完整性、`SOLUTION.md` 相对链接存在性，并新增 `check_skills()` 自动核验 `skills/<name>/SKILL.md` 的 frontmatter、六节结构与 ≥2 份同族 `accepted` 来源解法；`new_solution.py` 兼容 `jj`/`git`、支持 `--root` 与 `--family` 自动映射并生成完整目录脚手架；`selftest.py` 扩展全仓规范 Markdown 断链检查。
 - **双展示页重构与 CI / 任务自动化**：
   - `release/promo/` 新增 8 类量子方法族、3 类背景与可复现资产快捷筛选，修复全文检索漏检、详情卡 `01→05` 逻辑顺序、WCAG AA 对比度与 ARIA `listbox` 键盘导航，增加手动亮/暗主题切换与研究漏斗统计。

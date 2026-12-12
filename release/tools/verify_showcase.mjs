@@ -1,6 +1,7 @@
 // 图文展示页（Showcase）浏览器检查。用法：node verify_showcase.mjs <showcase/index.html> <输出目录>
 // 需要环境变量 PLAYWRIGHT_MODULE；CHROME_PATH 可选。写出 <输出目录>/checks.json 与亮/暗色多视口截图。
 import fs from 'node:fs';
+import {verifyEvent} from './verify_event.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -36,6 +37,8 @@ const data = await page.evaluate(() => JSON.parse(document.getElementById('case-
 check('内嵌 100 道不重复开放题', data.length === 100 && new Set(data.map(c => c.id)).size === 100);
 check('1440 桌面端无横向滚动', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await page.screenshot({path: path.join(outDir, 'desktop-light.png')});
+
+await verifyEvent(page, check);
 
 // 检查机制图外置 SVG 实际加载成功
 await page.evaluate(() => document.getElementById('atlas').scrollIntoView());
@@ -146,6 +149,7 @@ await mobile.keyboard.press('Escape');
 check('390 移动端页面无横向滚动', await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await mobile.evaluate(() => scrollTo(0, 0));
 await mobile.screenshot({path: path.join(outDir, 'mobile-light.png')});
+await verifyEvent(mobile, check);
 await mobile.close();
 await page.close();
 await browser.close();

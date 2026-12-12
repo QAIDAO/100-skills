@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from build_promo import EVENT_CSS, community_stats, pilot_section  # noqa: E402
 from build_promo import BACKGROUNDS, DOMAINS, LEVELS, METHODS, SKIP, reference, release_version, scan_milestones, scan_solutions  # noqa: E402
 from showcase_assets import LOGO_PNG_B64, VISUAL_META  # noqa: E402
 
@@ -386,13 +387,12 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                 method_counts[m] = method_counts.get(m, 0) + 1
         domain_counts[area] = area_count
 
-    all_sols = [s for lst in sols_by_id.values() for s in lst]
     stats = {
         "total": len(cases),
         "with_reference": with_ref,
         "with_starter": with_starter,
         "problems_with_solutions": len(sols_by_id),
-        "total_solutions": len(all_sols),
+        **community_stats(root, cases),
         "domains": domain_counts,
         "methods": method_counts,
         "backgrounds": bg_counts,
@@ -972,7 +972,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="洽道量子 100-skills 科学计算图文图谱：{total} 道开放题、4 大领域、8 类量子方法族与可复核参照记录。">
 <title>洽道量子 · 100-skills 科学能力与案例图谱</title>
-<style>{CSS}</style>
+<style>{CSS}{EVENT_CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -994,7 +994,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <p>连接量子计算与经典科学计算。<br>围绕 {total} 道真实研发开放题，把公开输入、强经典基线、量子角色与误差边界组织成可复核的判断。</p>
 <div class="actions">
 <a class="btn" href="#atlas">浏览机制图谱 <span>↗</span></a>
-<a class="btn secondary" href="{PAGES_PROMO}" target="_blank" rel="noopener">打开双栏开放题库 <span>↗</span></a>
+<a class="btn secondary" href="#pilot">第一次参与？选一项挑战</a>
 </div>
 <div class="hero-bottom"><span>QUANTUM × CLASSICAL BASELINES × OPEN BENCHMARKS</span></div>
 </div>
@@ -1009,6 +1009,8 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <div class="stat"><b>{dom["model-dynamics"]}</b><span>材料模型与动力学</span></div>
 <div class="stat"><b>{dom["extensions"]}</b><span>交叉方向与算法</span></div>
 </div></div>
+
+{pilot_section(cases, stats)}
 
 <section id="capabilities" class="section"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">01 / SCIENTIFIC CAPABILITIES</div><h2>让研究方法，成为可复用的能力。</h2></div><p>从 100 道开放题与复现基准提炼三条方法主线。<br>每项能力均按公开输入、同模型基线与误差门限独立验证。</p></div>

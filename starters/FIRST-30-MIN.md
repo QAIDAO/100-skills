@@ -1,16 +1,13 @@
 # 第一个 30 分钟
 
-不需要量子化学背景，不需要集群，也不用先读完 100 道题。照下面四步走，半小时内你会跑出第一组数字，并交出第一份真正有用的贡献。
+先试 C07，再决定是否继续复现。目标是在半小时内交一份能判断的报告。下载安装时间依网络而异。无需先 fork 仓库、写解法或使用量子硬件。
 
-## 第 1 步：打开一个能跑的环境（约 5 分钟）
+[交报告或报错](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml) · [无账号用离线模板](REPORT.md) · [选其他任务](../milestones/README.md)
 
-**A. 什么都不装（推荐第一次用）**：点下面的按钮，在浏览器里打开一个已配好 Python 3.12 和固定依赖的云端环境（需要 GitHub 账号，个人账号每月有免费额度）。
+## 1. 打开环境
 
-[![在 GitHub Codespaces 中打开](https://github.com/codespaces/badge.svg)](https://codespaces.new/QAIDAO/100-skills?quickstart=1)
-
-首次创建约需 3–5 分钟安装依赖，终端里出现「环境就绪」即可。本地装了 VS Code 和 Docker 的话，也可以克隆仓库后选「Reopen in Container」，用的是同一份配置 [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json)。
-
-**B. 装在自己电脑上**：需要 Python 3.12，推荐用 [uv](https://docs.astral.sh/uv/)：
+- **浏览器**　[启动 Codespaces](https://codespaces.new/QAIDAO/100-skills?quickstart=1)。需 GitHub 账号，先检查个人额度和费用。等终端显示“环境就绪”再运行，完成后停止云端环境。已有 Docker 和 VS Code 可用 Reopen in Container。
+- **本地**　用 Python 3.12 和 uv，Windows 建议用 WSL。下面的命令适用于 macOS、Linux 和 WSL。已有仓库就从其根目录执行后两行。
 
 ```bash
 git clone https://github.com/QAIDAO/100-skills.git && cd 100-skills
@@ -18,34 +15,31 @@ uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -r starters/requirements.txt
 ```
 
-依赖只有 numpy、scipy、pyscf 三个，版本已固定。Windows 上 pyscf 装不上时，用 WSL 或方式 A。
+**装不上也能交。** 打开 [故障入口](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)，写系统、刚才做了什么、第一条错误和预期结果即可。下载失败请附来源，哈希不一致时停止，保留错误，不要跳过校验。
 
-## 第 2 步：跑出第一组数字（约 2 分钟）
-
-先跑最快的一道（约 2 秒）：
+## 2. C07 热身
 
 ```bash
 python -B starters/C07/run.py
 ```
 
-最后一行出现「你已经复现了现有参照」，说明你的环境算出的数字和项目参照一致。这道题是鸟类磁感应里的自由基对反应，比较三种量子读出方式在相同测量次数下谁误差更小；输出怎么读见 [starters/C07/README.md](C07/README.md#怎么读输出)。
+看同一行的三列读出误差。第一行示例为 0.01099543、0.00320474、0.00030275。同样的测量次数下，第三种误差最小。用你自己的输出说明哪一列最小、比较时固定了什么。[如何读数](C07/README.md#怎么读输出)
 
-想看量子化学的例子，再跑 B16（约 40 秒，两比特 VQE 算一个分子的能量）：
+- 全部必需项通过即可结束。标记“跳过”的可选项不影响 quick。交 [热身报告](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)，写 C07-M02 v1，附环境、输出和一句解释。
+- 数字超差或缺项请保留日志，选“数值超差或缺项”。不要改容差。
+
+## 3. 在同一环境核对完整解法
+
+非解法作者可直接从这里开始。换成自己的署名。
 
 ```bash
-python -B starters/B16/run.py
+python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "你的署名" --dry-run
 ```
 
-有 `✗` 或报错也没关系：把完整输出贴进 [issue](https://github.com/QAIDAO/100-skills/issues/new/choose)，这本身就帮我们修了文档。
+这次会核对完整采样预算和离散偏差。命令会实际运行，在临时目录生成报告，不改仓库。先保存终端提示的 `reproduction.json` 和 `run.log`，再关闭环境。查看 [C07-M03 的要求](../milestones/C07-M03.md)。
 
-## 第 3 步：交出第一份贡献：独立复现一份解法（约 20 分钟）
+## 4. 交报告，等回执
 
-`solutions/` 里的 6 份示例解法都还处在 `unreviewed`：要被采纳，必须先有作者以外的人在另一台机器上重跑并核对数字。这一步**不需要懂背后的物理**，只需要跑一条命令、如实记录结果，而且是项目眼下最缺的贡献。
+[打开复现报告](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)，填写 C07-M03 v1、解法版本、与作者的关系和运行环境，附逐项记录和脱敏日志。可打包为 zip。检查并删除私人路径或令牌，日志经过删改请注明，保留原件供自己核对。失败也请如实报告，不会自动升级审核状态。
 
-照 [复现一份解法](../solutions/REPRODUCE.md) 做：挑一份、运行一行命令自动生成复现记录、开 PR。结果对不上同样是有效结果。
-
-## 第 4 步：之后往哪走
-
-- **按背景挑热身题**：化学背景从 [B16](B16/README.md)、[B22](B22/README.md) 开始；物理与动力学背景从 [C07](C07/README.md)、[B14](B14/README.md)、[F16](F16/README.md) 开始；工程背景可以先多做几份复现，或改进工具链与文档。
-- **往前走一小步**：每个 starter 的 README 末尾都有「下一步」，[小任务板](../milestones/README.md) 有拆好范围、冻结验收判据的任务卡。
-- **完整说明**：[入门轨道](README.md)、[贡献指南](../CONTRIBUTING.md)。
+没有 GitHub 账号可用 [离线模板](REPORT.md)。熟悉 Git 可选 [PR 路径](../solutions/REPRODUCE.md)。[回执与申诉](../milestones/REVIEW.md) 会说明哪些证据通过，哪里需要补充。想继续研究可选 [B16 预算复核](../milestones/B16-M02.md) 或 [B22 双态挑战](../milestones/B22-M01.md)。

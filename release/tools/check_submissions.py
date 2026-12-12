@@ -20,6 +20,9 @@ import math  # noqa: E402
 import re  # noqa: E402
 from pathlib import Path  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pilot_evidence as pilot  # noqa: E402
+
 SCHEMA_VERSION = 2
 REVIEW_SCHEMA_VERSION = 1
 SECTIONS = ("## 方法", "## 结果", "## 经典对照", "## 复现", "## 局限")
@@ -288,7 +291,8 @@ def check_json(data: object, problem_dir: str, problems: set[str], root: Path | 
     return errors
 
 
-def check_review(data: object, authors: list[str], review_md: str | None = None) -> list[str]:
+def check_review(data: object, authors: list[str], review_md: str | None = None,
+                 *, solution_dir: Path | None = None) -> list[str]:
     """review.json 由审核者写。复现/采纳状态必须能追溯到非作者的复现记录。"""
     if not isinstance(data, dict):
         return ["review.json 顶层必须是对象"]
@@ -309,6 +313,7 @@ def check_review(data: object, authors: list[str], review_md: str | None = None)
     if status != "unreviewed" and not reviews:
         errors.append(f"status={status} 须至少有一条 reviews 记录")
     author_norms = {norm_identity(a) for a in authors if non_empty_str(a)}
+    target = solution_dir.relative_to(solution_dir.parents[1]).as_posix() if solution_dir else None
     reproduced = False
     for i, r in enumerate(reviews):
         where = f"reviews[{i}]"
@@ -330,9 +335,11 @@ def check_review(data: object, authors: list[str], review_md: str | None = None)
         if not ok_rows:
             errors.append(f"{where}.results 每项须包含 observable、tolerance 与布尔值 within_tolerance")
         elif norm_identity(r["reviewer"]) not in author_norms and all(x["within_tolerance"] for x in rows):
-            reproduced = True
+            if target not in pilot.PILOTS or pilot.eligible(solution_dir.parents[2], target, r):
+                reproduced = True
     if status in {"independently_reproduced", "accepted"} and not reproduced:
-        errors.append(f"status={status} 须有一条非作者、全部结果在容差内的 reproduction 记录")
+        detail = "。试点须用当前代码、输入与完整配置重新生成逐项证据，旧记录保留待补核" if target in pilot.PILOTS else ""
+        errors.append(f"status={status} 须有一条非作者、全部结果在容差内的 reproduction 记录{detail}")
     claims = data.get("accepted_claims")
     if status == "accepted" and (not isinstance(claims, list) or not claims or not all(non_empty_str(c) for c in claims)):
         errors.append("status=accepted 须在 accepted_claims 写明采纳的具体命题")
@@ -382,7 +389,7 @@ def check_solution(path: Path, problems: set[str], root: Path) -> list[str]:
                     review_md_text = review_md_path.read_text(encoding="utf-8", errors="replace")
                     errors += check_md_links(review_md_path, root)
                 try:
-                    errors += check_review(json.loads(review.read_text(encoding="utf-8")), authors, review_md_text)
+                    errors += check_review(json.loads(review.read_text(encoding="utf-8")), authors, review_md_text, solution_dir=path)
                 except json.JSONDecodeError as exc:
                     errors.append(f"review.json 不是合法 JSON：{exc}")
     return errors

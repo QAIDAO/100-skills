@@ -10,6 +10,7 @@ on:
       - "release/promo/**"
       - "release/showcase/**"
       - "release/tools/verify_promo.mjs"
+      - "release/tools/verify_event.mjs"
       - "release/tools/verify_showcase.mjs"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

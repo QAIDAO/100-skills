@@ -2,17 +2,29 @@
 
 100 道来自真实研发场景的开放题，覆盖生物医药、应用材料、强关联模型与动力学，以及开放系统、优化、振幅估计和线性求解等交叉方向。我们把这些题目开放给量子开源社区：欢迎提交解法，也欢迎提交负结果。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
 
-> **第一次来？** 不需要量子化学背景，也不用先装任何东西：**[第一个 30 分钟 →](starters/FIRST-30-MIN.md)**
-> 在浏览器里打开云端环境，2 秒跑出第一组数字，再独立复现一份示例解法，交出你的第一个 PR。
+> **第一次来，从 C07 开始。** [浏览器试跑或本地安装](starters/FIRST-30-MIN.md) · [交报告或报错](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml) · [无账号模板](starters/REPORT.md)
 >
-> [![在 GitHub Codespaces 中打开](https://github.com/codespaces/badge.svg)](https://codespaces.new/QAIDAO/100-skills?quickstart=1)
+> 四周主题挑战筹备中，常设开放题可随时参与。无需先 fork。Codespaces 需要 GitHub 账号，请先确认个人额度。
+
+## 同样的计算预算，结论还成立吗？
+
+按时间选一项，预计投入包含读题和交付，首次下载另计。个人和团队均可参加。
+
+| 任务 | 交什么 | 谁来核对 |
+|---|---|---|
+| [L0 · C07 热身](milestones/C07-M02.md) · 约 10 分钟 | 一行读数和解释，跑不通可报错 | 入门助教 |
+| [L1 · C07 独立复现](milestones/C07-M03.md) · 约 30 分钟 | 指定解法完整记录和脱敏日志 | 开放量子系统审核者 |
+| [L2 · B16 测量分配](milestones/B16-M02.md) · 半天至一天 | 复核先导代价或做新比较 | 量子算法审核者 |
+| [L3 · B22 双态能隙](milestones/B22-M01.md) · 一至两周 | 同预算迁移、误差和边界 | 量子化学与测量算法审核者 |
+
+[待复现清单](solutions/REPRODUCE.md) · [四周安排与开放条件](milestones/PILOT.md) · [评分与署名](CONTRIBUTING.md#主题挑战与评审) · [评审回执与申诉](milestones/REVIEW.md)
 
 ## 双展示页（在线预览与检索）
 
 [![100 道开放题展示页首屏：左侧标题与研究漏斗统计，右侧 10×10 题板](release/promo/preview.png)](release/promo/index.html)
 
 1. **双栏开放题库主页（[`release/promo/index.html`](release/promo/index.html) · 在线：[qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）**：
-   - 100 道题按领域排成 10×10 题板（绿点标出 5 道热身题，白方点标出已有示例解法的题目），首屏展示「开放题 → 参照记录 → 可运行 Starters → 示例解法 → 就绪小任务 → 已沉淀 Skills」完整研究漏斗。
+   - 100 道题按领域排成 10×10 题板（绿点标出 5 道热身题，白方点标出已有示例解法的题目，绿底标出有采纳解法的题目），首屏展示「开放题 → 参照记录 → 可运行 Starters → 示例解法 → 就绪小任务 → 已沉淀 Skills」完整研究漏斗。
    - 题库支持按 **4 大领域**、**8 类量子方法族**（QPE / VQE / SQD / 动力学与模拟 / 量子退火与 QAOA / 振幅估计与采样 / 线性求解 QLSA / 量子嵌入与混合）、**3 类学科背景**、**难度**以及快捷条件（`有 starter` / `有示例解法` / `公开输入` / `只看有参照`）组合检索，支持亮/暗主题切换与 `#p-<题号>` 深链直达。
    - 自包含单文件 HTML，下载到本地也可直接用浏览器打开；配套文字版见 [release/promo/发布稿.md](release/promo/发布稿.md)。
 2. **科学能力与机制图谱展示页（[`release/showcase/index.html`](release/showcase/index.html) · 在线：[qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/)）**：
@@ -26,7 +38,7 @@
 |---|---|
 | [`problems/`](problems/INDEX.md) | 公开单一权威题库源（`problem.json`、`BACKGROUND.md`、`REFERENCE.md`、`*.svg`）及自动生成的 `PROBLEM.md` 与各级 `INDEX.md` |
 | [`starters/`](starters/README.md) | 入门轨道：5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）全部配有笔记本 CPU 可一键复现参照数字的 `run.py` |
-| [`milestones/`](milestones/README.md) | 可单独认领、独立验收的研究小任务卡（现有 8 张 `ready` 任务卡：`B16-M01/M02`、`B14-M01`、`B22-M01`、`C07-M01`、`B32-M01`、`M01-M01`、`M17-M01`） |
+| [`milestones/`](milestones/README.md) | 可单独认领、独立验收的研究小任务卡（现有 10 张 `ready` 任务卡：`B16-M01/M02`、`B14-M01`、`B22-M01`、`C07-M01/M02/M03`、`B32-M01`、`M01-M01`、`M17-M01`） |
 | [`solutions/`](solutions/README.md) | 社区与维护者提交的可复现解法（含正面基准与严谨负结果审计，共 6 份标杆示例解法）、标准模板 `_template/` 与新人首选贡献 [独立复现指南](solutions/REPRODUCE.md) |
 | [`skills/`](skills/README.md) | 从至少 2 份同方法族已采纳（`accepted`）解法中提炼的可复用科学计算 Skill 与标准模板 [`_template/SKILL.md`](skills/_template/SKILL.md) |
 | [`release/`](release/showcase/README.md) | 确定性构建与校验工具链（`release/tools/`）、统计汇总 `release/stats.json`、宣发页 `release/promo/` 与图文页 `release/showcase/` |
@@ -62,7 +74,7 @@
 
 ## 怎么参与
 
-第一次参与，最短路径是 [第一个 30 分钟](starters/FIRST-30-MIN.md)：云端环境跑通一道热身题，然后用一条命令 [独立复现一份示例解法](solutions/REPRODUCE.md)，这是项目眼下最缺、也最不需要领域背景的贡献。想深入的话，从 [入门轨道](starters/README.md) 的 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）开始，每道都已配齐一键复现脚本。例如在 Python 3.12 环境中：
+第一次参与可先读 [第一个 30 分钟](starters/FIRST-30-MIN.md)：云端环境跑通一道热身题，然后用一条命令 [独立复现一份示例解法](solutions/REPRODUCE.md)。热身、故障和独立复现都可交 Issue。想深入的话，从 [入门轨道](starters/README.md) 的 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）开始，每道都已配齐一键复现脚本。例如在 Python 3.12 环境中：
 
 ```bash
 uv venv --python 3.12 .venv && source .venv/bin/activate
@@ -78,7 +90,7 @@ python -B starters/B16/run.py
 
 参考标杆解法见 [solutions/README.md](solutions/README.md)（共 6 份：[B16 测量预算](solutions/B16/qaidao-vqe-shot-budget/SOLUTION.md)、[B16 自适应分配](solutions/B16/qaidao-adaptive-shot-allocation/SOLUTION.md)、[M01 双因子化 QPE 资源账本](solutions/M01/qaidao-df-qpe-resource/SOLUTION.md)、[M17 两级活性空间负结果审计](solutions/M17/qaidao-two-level-audit/SOLUTION.md)、[B32 双铜氧桥自旋关联基准](solutions/B32/qaidao-cu2o2-ed-vqe-spin/SOLUTION.md) 与 [C07 开放通道读出对照](solutions/C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md)）。
 
-解法经过格式校验、非作者独立复现、采纳三步。同一方法族积累至少 2 份已采纳解法后，按 [skills/README.md](skills/README.md) 提炼为可复用的 skill，并由 `check_submissions.py` 自动核验沉淀资格，署名全部来源作者。
+解法经过格式校验、非作者独立复现、采纳三步。同一方法族积累至少 2 份已采纳解法，覆盖多题或独立输入，记录失败边界并通过留出验证后，按 [skills/README.md](skills/README.md) 提炼为可复用的 skill，并由 `check_submissions.py` 自动核验沉淀资格，署名全部来源作者。
 
 ## 证据口径与许可
 
@@ -101,4 +113,4 @@ mise run starters    # 运行全部 5 道热身题 starter
 
 ## English
 
-**100-skills** publishes 100 open research problems in quantum and scientific computing across biomedicine (31), applied materials (30), strongly correlated models & dynamics (23), and cross-cutting algorithms (16), tagged across 8 controlled quantum method families (`qpe`, `vqe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, `embedding`). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) ship with laptop-runnable CPU starters under [`starters/`](starters/README.md), alongside scoped [`milestones/`](milestones/README.md) and 6 reproducible reference [`solutions/`](solutions/README.md) (including rigorous negative results). **New here?** Follow [the first 30 minutes](starters/FIRST-30-MIN.md) (Chinese): open a ready-made [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1), run a starter in seconds, then make your first PR by independently reproducing one of the reference solutions with a single command ([solutions/REPRODUCE.md](solutions/REPRODUCE.md)). Browse online at [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/) and [qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/). Contributions are welcome—see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and [CITATION.cff](CITATION.cff). Content is CC BY 4.0; code is Apache-2.0.
+**100-skills** publishes 100 open research problems in quantum and scientific computing across biomedicine (31), applied materials (30), strongly correlated models & dynamics (23), and cross-cutting algorithms (16), tagged across 8 controlled quantum method families (`qpe`, `vqe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, `embedding`). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) ship with laptop-runnable CPU starters under [`starters/`](starters/README.md), alongside scoped [`milestones/`](milestones/README.md) and 6 reproducible reference [`solutions/`](solutions/README.md) (including rigorous negative results). **New here?** Follow [the first 30 minutes](starters/FIRST-30-MIN.md) (Chinese): open a ready-made [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1), run a starter in seconds, then submit an Issue or optionally a signed PR for an independent check ([solutions/REPRODUCE.md](solutions/REPRODUCE.md)). Browse online at [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/) and [qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/). Contributions are welcome—see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and [CITATION.cff](CITATION.cff). Content is CC BY 4.0; code is Apache-2.0.

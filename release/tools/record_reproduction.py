@@ -12,7 +12,7 @@
 
 它不改 status：把状态升为 independently_reproduced 由维护者在核对记录后决定。
 `--check` 失败（退出码非 0）同样会记录，within_tolerance=false，失败的复现也是有效结果。
-加 --dry-run 只运行并打印记录，不写文件。
+加 --dry-run 只写临时目录中的日志与 reproduction.json，不改仓库。
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 
 import argparse  # noqa: E402
 import datetime as dt  # noqa: E402
+import hashlib  # noqa: E402
 import json  # noqa: E402
 import os  # noqa: E402
 import platform  # noqa: E402
@@ -36,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import pilot_evidence as pilot  # noqa: E402
 from check_submissions import COMMIT_RE, check_review, norm_identity  # noqa: E402
 
 DEFAULT_ROOT = HERE.parents[1]
@@ -101,6 +103,7 @@ def build_record(*, reviewer: str, commit: str, environment: str, command: str, 
         "command": command,
         "wall_seconds": round(seconds, 1),
         "peak_memory_mb": round(rss_mb) if rss_mb else None,
+        "exit_code": returncode,
         "results": [
             {
                 "observable": f"{script_rel} --check 事先声明的全部验收判据",
@@ -114,10 +117,35 @@ def build_record(*, reviewer: str, commit: str, environment: str, command: str, 
     }
 
 
+def collect_evidence(record: dict, root: Path, target: str, out_json: Path, log_path: Path) -> bool:
+    record["log_sha256"] = hashlib.sha256(log_path.read_bytes()).hexdigest()
+    if target in pilot.PILOTS:
+        try:
+            evidence = pilot.binding(root, target, record["solution_commit"])
+            measurements = json.loads(out_json.read_text(encoding="utf-8"))
+            rows = pilot.metrics(root, target, measurements)
+            record.update(evidence=evidence, measurements=measurements, results=rows)
+        except pilot.BAD_REPORT as exc:
+            record["results"][0]["within_tolerance"] = False
+            record["notes"] = f"逐项证据不完整（{type(exc).__name__}），请核对日志并报告故障。"
+            return False
+    passed = record["exit_code"] == 0 and all(row["within_tolerance"] for row in record["results"])
+    if not passed:
+        record["notes"] = "复核未通过，保留本次尝试。请附脱敏日志。"
+    return passed
+
+
 def review_md_entry(record: dict, log_tail: str) -> str:
-    verdict = "全部判据通过" if record["results"][0]["within_tolerance"] else f"未通过（退出码 {record['results'][0]['exit_code']}）"
+    rows = record["results"]
+    passed = record["exit_code"] == 0 and all(row["within_tolerance"] for row in rows)
+    verdict = f"全部 {len(rows)} 项通过" if passed else f"未通过（退出码 {record['exit_code']}）"
     mem = f"，峰值内存约 {record['peak_memory_mb']} MB" if record.get("peak_memory_mb") else ""
     tail = "\n".join(log_tail.strip().splitlines()[-8:])
+    for directory, marker in ((tempfile.gettempdir(), "$TMPDIR"), (Path.home(), "$HOME")):
+        for path in {str(directory), str(Path(directory).resolve())}:
+            if len(path) > 1:
+                tail = tail.replace(path, marker)
+    tail = re.sub(r"/(?:Users|home)/[^/\s]+/", "$HOME/", tail)
     return (
         f"### {record['date']} · {record['reviewer']}\n\n"
         f"- 被复现版本：`{record['solution_commit']}`\n"
@@ -184,13 +212,23 @@ def main() -> int:
         reviewer=args.reviewer, commit=commit, environment=environment, command=shown, script_rel=script_rel,
         returncode=proc.returncode, seconds=seconds, rss_mb=peak_rss_mb(), date=dt.date.today().isoformat(),
     )
+    target = sol_dir.relative_to(root / "solutions").as_posix()
+    passed = collect_evidence(record, root, target, out_json, log_path)
+    attachment = log_dir / "reproduction.json"
+    attachment.write_text(pilot.canonical(record) + "\n", encoding="utf-8")
     print("\n".join(log_text.strip().splitlines()[-8:]))
-    print("\n复现记录：\n" + json.dumps(record, ensure_ascii=False, indent=2))
+    if target in pilot.PILOTS:
+        print(f"复现记录：{len(record['results'])} 项，完整 JSON 见报告附件。")
+        for row in record["results"]:
+            if not row["within_tolerance"]:
+                print(f"未通过：{row['observable']}")
+    else:
+        print("\n复现记录：\n" + json.dumps(record, ensure_ascii=False, indent=2))
 
     if not args.dry_run:
         review = json.loads(review_json.read_text(encoding="utf-8"))
         review.setdefault("reviews", []).append(record)
-        problems = check_review(review, authors)
+        problems = check_review(review, authors, solution_dir=sol_dir)
         if problems:
             raise SystemExit("生成的记录未通过 review.json 校验，未写入：" + "；".join(problems))
         review_json.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -199,9 +237,10 @@ def main() -> int:
         print(f"\n已写入 {review_json.relative_to(root)} 与 {review_md.relative_to(root)}。")
         print("下一步：运行 python3 -I release/tools/check_submissions.py --root .，附上 run.log，用 git commit -s 提交并开 PR。")
 
-    verdict = "通过" if proc.returncode == 0 else f"未通过（退出码 {proc.returncode}）"
-    print(f"\n--check {verdict}，墙钟 {seconds:.1f} 秒。")
-    return 0
+    verdict = "通过" if passed else "未通过，请核对日志与逐项证据"
+    print(f"\n复核{verdict}（--check 退出码 {proc.returncode}），墙钟 {seconds:.1f} 秒。")
+    print(f"报告附件：{attachment}\n日志：{log_path}（提交前请脱敏）")
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":

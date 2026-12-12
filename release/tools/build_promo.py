@@ -55,9 +55,10 @@ GATE_LABELS = (
     ("resource_ledger", "资源账本"),
 )
 SPECIMEN = "M01"
-WARM_DEMO = "B16"
+WARM_DEMO = "C07"
 TOC = (
     ("top", "开篇"),
+    ("pilot", "主题挑战"),
     ("why", "为什么值得做"),
     ("anatomy", "一道题长什么样"),
     ("start", "从热身题开始"),
@@ -177,6 +178,7 @@ header{position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1
 @media (hover:hover){.cell:hover{transform:scale(1.12);background:color-mix(in srgb,var(--dn) 30%,transparent);z-index:1}}
 .cell.warm:after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--warm)}
 .cell.has-sol{background:color-mix(in srgb,var(--dn) 24%,transparent);border-color:color-mix(in srgb,var(--dn) 88%,white)}
+.cell.accepted{box-shadow:inset 0 0 0 2px #90efb8;background:#186341;color:#fff}
 .cell.has-sol:before{content:"";position:absolute;left:3px;bottom:3px;width:5px;height:5px;border-radius:1px;background:var(--on-deep)}
 .legend{position:relative;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;color:var(--on-deep-muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -941,8 +943,17 @@ def scan_milestones(root: Path) -> dict[str, list[dict]]:
                 break
         m_status = re.search(r"状态[：:]\s*([A-Za-z_-]+)", text)
         m_kind = re.search(r"类型[：:]\s*([A-Za-z_-]+)", text)
+        # Cards own the event label, effort and reviewer shown on both pages.
+        pilot = re.search(r"^- 试点：(L[0-3])｜([^｜\n]+)｜([^\n]+)$", text, re.M)
+        extra = {}
+        if pilot:
+            reviewer = re.search(r"审核角色：([^（\n]+)", text)
+            if not m_status or not reviewer:
+                raise ValueError(f"{path.name} 缺少审核角色或状态")
+            extra = {"pilot": list(pilot.groups()), "reviewer": reviewer.group(1)}
         out.setdefault(pid, []).append(
             {
+                **extra,
                 "id": path.stem,
                 "title": title,
                 "kind": m_kind.group(1) if m_kind else "",
@@ -957,6 +968,92 @@ def count_skills(root: Path) -> int:
     if not skills_dir.is_dir():
         return 0
     return sum(1 for p in skills_dir.iterdir() if p.name not in SKIP and p.is_dir() and (p / "SKILL.md").is_file())
+
+
+EVENT_CSS = """
+#pilot{--edge:var(--rule,var(--line));--link:var(--accent-ink,var(--purple-ink));padding:54px 0;scroll-margin-top:74px;color:var(--ink)}
+#pilot h2{text-wrap:balance;font-size:clamp(26px,3vw,38px);line-height:1.35;letter-spacing:-.025em;margin:8px 0 12px}
+#pilot p,#pilot summary,#pilot li{font-size:15px;line-height:1.75}
+#pilot .event-note,#pilot small{color:var(--muted)}
+#pilot .event-label,#pilot a,#pilot summary{color:var(--link);font-weight:600}
+#pilot .event-label{font-size:13px;letter-spacing:.06em}
+#pilot a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#pilot a:focus-visible,#pilot summary:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+#pilot .event-actions{display:flex;gap:10px 24px;flex-wrap:wrap;margin:16px 0;font-size:15px}
+#pilot .event-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+#pilot .event-cards a{padding:17px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--edge);border-radius:12px;text-decoration:none}
+#pilot .event-cards a:hover{border-color:var(--link)}
+#pilot .event-cards b{text-wrap:balance;font-size:18px;color:var(--ink);line-height:1.5}
+#pilot .event-cards span,#pilot small{font-size:13px;line-height:1.6}
+#pilot small{margin-top:auto;font-weight:400}
+#pilot details{padding:13px 0;border-top:1px solid var(--edge)}
+#pilot summary{cursor:pointer}
+#pilot ul{list-style:none;padding:0;margin:12px 0}
+#pilot li{padding:6px 0}
+#pilot code{display:block;padding:10px 12px;border-radius:6px;background:var(--surface);overflow-wrap:anywhere;font-size:14px}
+@media(max-width:980px){#pilot .event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#pilot .event-cards{grid-template-columns:1fr}#pilot{padding:32px 0}#pilot .event-cards a{gap:4px}}
+"""
+
+
+def accepted_problem(problem: dict) -> bool:
+    return any(sol["status"] == "accepted" for sol in problem.get("solutions", []))
+
+
+def pilot_section(problems: list[dict], stats: dict) -> str:
+    cards = []
+    queue = []
+    for problem in problems:
+        for m in problem["milestones"]:
+            if "pilot" not in m:
+                continue
+            level, duration, title = m["pilot"]
+            availability = "" if m["status"] == "ready" else f' · {esc(m["status"])}'
+            cards.append((level, (
+                f'<a href="{BLOB}/milestones/{esc(m["id"])}.md" target="_blank" rel="noopener">'
+                f'<span>{esc(level)}　{esc(duration)}{availability}</span><b>{esc(title)} ↗</b>'
+                f'<small>{esc(m["id"])} · {esc(m["reviewer"])}</small></a>'
+            )))
+        for sol in problem["solutions"]:
+            if sol["status"] in ("unreviewed", "reviewed"):
+                href = f'{BLOB}/solutions/{problem["id"]}/{sol["slug"]}/SOLUTION.md'
+                queue.append(f'<li>{esc(problem["id"])}　<a href="{esc(href)}" target="_blank" rel="noopener">{esc(sol["title"])} ↗</a></li>')
+    if sorted(level for level, _ in cards) != ["L0", "L1", "L2", "L3"]:
+        raise ValueError("试点须各有一张 L0 至 L3 任务卡")
+    return f"""<section id="pilot" aria-labelledby="pilot-title"><div class="wrap">
+<div class="event-label">四周主题挑战 · 筹备中</div>
+<h2 id="pilot-title">同样的计算预算，结论还成立吗？</h2>
+<p class="event-note">按时间选一项，个人或组队都可以。预计投入含读题和提交，首次下载另计。热身、故障报告和独立复现分别记录。</p>
+<div class="event-actions">
+<a href="{BLOB}/starters/FIRST-30-MIN.md" target="_blank" rel="noopener">从 C07 开始 ↗</a>
+<a href="{REPO}/issues/new?template=reproduction.yml" target="_blank" rel="noopener">交报告或报错 ↗</a>
+<a href="{BLOB}/starters/REPORT.md" target="_blank" rel="noopener">离线模板 ↗</a>
+<a href="{BLOB}/milestones/REVIEW.md" target="_blank" rel="noopener">评审回执与申诉 ↗</a>
+<a href="{BLOB}/milestones/PILOT.md" target="_blank" rel="noopener">四周安排 ↗</a>
+</div>
+<div class="event-cards">{"".join(content for _, content in sorted(cards))}</div>
+<details><summary>先看一行 C07 输出，再自己试跑</summary>
+<p>同一预算下，第一行三种读出的误差分别为 0.01099543、0.00320474、0.00030275。本征加权误差最小。示例只供读数练习。</p>
+<p><a href="https://codespaces.new/QAIDAO/100-skills?quickstart=1" target="_blank" rel="noopener">打开 Codespaces ↗</a> 需要 GitHub 账号，请先确认额度。环境就绪后运行</p>
+<code>python -B starters/C07/run.py</code>
+<p>报错时提供系统、步骤和第一条脱敏错误即可。热身通过后可自选 L1，核对完整采样预算。</p></details>
+<details class="event-queue"><summary>待独立复现 · {len(queue)} 份解法</summary>
+<p>按审核状态列出待核实的解法。先看 <a href="{BLOB}/solutions/REPRODUCE.md" target="_blank" rel="noopener">复现指南 ↗</a>，再选一份。仅运行热身不能晋级。</p>
+<ul>{"".join(queue)}</ul></details>
+<p class="event-note">{stats["ready_milestones"]} 张就绪卡 · {stats["total_solutions"]} 份解法 · {stats["accepted_solutions"]} 份已采纳，覆盖 {stats["accepted_problems"]} 道题 · {stats["total_skills"]} 个已沉淀 skill</p>
+</div></section>"""
+
+
+def community_stats(root: Path, problems: list[dict]) -> dict:
+    solutions = [s for p in problems for s in p["solutions"]]
+    return {
+        "total_solutions": len(solutions),
+        "accepted_solutions": sum(s["status"] == "accepted" for s in solutions),
+        "accepted_problems": sum(map(accepted_problem, problems)),
+        "ready_milestones": sum(m["status"] == "ready" for p in problems for m in p["milestones"]),
+        "total_skills": count_skills(root),
+    }
+
 
 
 def load_problems(root: Path) -> tuple[list[dict], dict]:
@@ -1019,17 +1116,12 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
                 in_stat[in_kind] = in_stat.get(in_kind, 0) + 1
         domains_stat[domain] = {"problems": d_count, "with_reference": d_ref}
 
-    all_sols = [s for lst in sols_by_id.values() for s in lst]
-    all_ms = [m for lst in ms_by_id.values() for m in lst]
     stats = {
         "total_problems": len(rows),
         "with_reference": with_ref,
         "with_starter": with_starter,
         "problems_with_solutions": len(sols_by_id),
-        "total_solutions": len(all_sols),
-        "accepted_solutions": sum(1 for s in all_sols if s.get("status") == "accepted"),
-        "ready_milestones": sum(1 for m in all_ms if m.get("status") == "ready"),
-        "total_skills": count_skills(root),
+        **community_stats(root, rows),
         "domains": domains_stat,
         "levels": levels_stat,
         "backgrounds": bgs_stat,
@@ -1066,20 +1158,20 @@ def board(problems: list[dict], stats: dict) -> str:
     cells = "".join(
         f'<button type="button" class="cell {DOMAINS[p["area"]][1]}'
         f'{" warm" if p["track"]["level"] == "热身" else ""}'
-        f'{" has-sol" if p.get("solutions") else ""}" '
+        f'{" has-sol" if p.get("solutions") else ""}{" accepted" if accepted_problem(p) else ""}" '
         f'style="--i:{i}" data-open="{esc(p["id"])}" '
         f'title="{esc(p["id"])} {esc(p["title"])}（{esc(p["track"]["level"])}）" '
-        f'aria-label="{esc(p["id"])} {esc(p["title"])}，{esc(p["track"]["level"])}">{esc(p["id"])}</button>'
+        f'aria-label="{esc(p["id"])} {esc(p["title"])}，{esc(p["track"]["level"])}{"，已有采纳解法" if accepted_problem(p) else ""}">{esc(p["id"])}</button>'
         for i, p in enumerate(problems)
     )
     legend = "".join(f'<span class="{cls}"><i></i>{esc(label)}</span>' for label, cls in DOMAINS.values())
     legend += '<span class="warm-key"><i></i>热身题</span>'
     legend += '<span class="sol-key"><i></i>已有示例解法</span>'
     return f"""<div class="board" aria-label="题板：{total} 道开放题">
-<div class="board-head"><b>{total} 道题，全部开放</b><span>已采纳 {stats["accepted_solutions"]} / {total} · 示例解法 {stats["total_solutions"]} 份</span></div>
+<div class="board-head"><b>{total} 道题，全部开放</b><span>有采纳解法 {stats["accepted_problems"]} / {total} 题 · 解法 {stats["total_solutions"]} 份</span></div>
 <div class="cells">{cells}</div>
 <div class="legend">{legend}</div>
-<p class="board-foot">每一格是一道题，点一格直接打开它。<b>第一份经独立复现采纳的解法，会点亮对应的格子。</b></p>
+<p class="board-foot">点击格子查看题目。<b>绿底表示该题已有采纳解法。</b></p>
 </div>"""
 
 
@@ -1120,7 +1212,7 @@ def warmup(problems: list[dict], stats: dict) -> str:
         for p in warm
     )
     demo_prob = next((p for p in warm if p["id"] == WARM_DEMO and p["track"].get("starter")), None)
-    demo_path = demo_prob["track"]["starter"]["path"] if demo_prob else "starters/B16"
+    demo_path = demo_prob["track"]["starter"]["path"] if demo_prob else "starters/C07"
     levels = stats["levels"]
     return f"""<section id="start"><div class="wrap">
 <div class="section-head"><div><p class="kicker">First steps</p><h2>第一次参与，从一道热身题开始</h2></div>
@@ -1130,18 +1222,20 @@ def warmup(problems: list[dict], stats: dict) -> str:
 <ol class="steps">
 <li><span class="num">01</span><b>装环境</b><span>Python 3.12，依赖固定版本，只用 CPU。</span></li>
 <li><span class="num">02</span><b>复现参照</b><span>脚本下载公开输入、校验哈希，跑完后逐项对照参照数字；必需项缺失或超差都会失败。</span></li>
-<li><span class="num">03</span><b>往前一步，提交</b><span>从 starter 的「下一步」或就绪小任务挑一个方向；结果不论好坏，用脚手架建目录提交。</span></li>
+<li><span class="num">03</span><b>往前一步，提交</b><span>热身和报错用 <a href="{REPO}/issues/new?template=reproduction.yml" target="_blank" rel="noopener">报告表单</a>。研究解法再用脚手架。</span></li>
 </ol>
-<pre><code>uv venv --python 3.12 .venv &amp;&amp; uv pip install -r starters/requirements.txt
-python {esc(demo_path)}/run.py
+<pre><code>uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r starters/requirements.txt
+python -B {esc(demo_path)}/run.py
 <span class="dim">…</span>
-<span class="ok">✓</span> E_CAS2[5] = -343.4792527（参照 -343.4792527）
-<span class="ok">✓</span> E_VQE[5] = -343.4792527（参照 -343.4792527）
+<span class="ok">✓</span> err_3q_Pauli_hbar32 ≈ 0.00030275
+<span class="ok">✓</span> err_povm_Pauli_hbar32 ≈ 0.00320474
 全部必需指标落在容差内：你已经复现了现有参照。</code></pre>
 </div>
 <div>
 <ul class="warmlist">{items}</ul>
-<p class="warm-foot"><a href="{BLOB}/starters/README.md" target="_blank" rel="noopener">入门轨道说明</a> · <a href="{BLOB}/milestones/README.md" target="_blank" rel="noopener">可认领小任务</a> · <a href="{BLOB}/solutions/B16/qaidao-vqe-shot-budget/SOLUTION.md" target="_blank" rel="noopener">入门示例解法</a></p>
+<p class="warm-foot"><a href="{BLOB}/starters/README.md" target="_blank" rel="noopener">入门轨道说明</a> · <a href="{BLOB}/milestones/README.md" target="_blank" rel="noopener">可认领小任务</a> · <a href="{BLOB}/solutions/C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md" target="_blank" rel="noopener">入门示例解法</a></p>
 </div>
 </div>
 </div></section>"""
@@ -1240,7 +1334,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>100-skills 开放题</title>
 <meta name="description" content="{total} 道还开放着的量子计算与科学计算研究题：固氮、碳捕集、PFAS 治理、电池、药物、高温超导。挑一道，提交你的解法。">
-<style>{CSS}</style>
+<style>{CSS}{EVENT_CSS}</style>
 </head>
 <body>
 <a class="skip" href="#problems">跳到题库</a>
@@ -1258,7 +1352,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <p class="kicker">Open problems · {esc(version)}</p>
 <h1><span class="num">{total}</span> 道还开放着的科学计算题</h1>
 <p class="lead">固氮、碳捕集、PFAS 治理、电池、药物、高温超导……每一道题都卡在一个<strong>真实的研发判断</strong>上：经典方法做到了哪一步，量子方法能不能补上。挑一道，提交你的解法；被采纳的解法会记入这道题的参照，并在沉淀出的 skill 里署名。</p>
-<div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="#start">第一次参与？从热身题开始</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
+<div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
 <div class="figures" aria-label="研究与社区沉淀漏斗">
 <div><b>{total}</b><span>道开放题（4 领域）</span></div>
 <div><b>{with_ref}</b><span>道有参照记录</span></div>
@@ -1270,6 +1364,8 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 </div>
 {board(problems, stats)}
 </div></div>
+
+{pilot_section(problems, stats)}
 
 <section id="why"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Why it matters</p><h2>每道题背后，是一个等着被做出的判断</h2></div>
@@ -1359,11 +1455,11 @@ python3 -I release/tools/check_submissions.py --root .</code></pre>
 
 <footer class="closing"><div class="wrap">
 <p class="kicker" style="color:var(--on-deep-muted)">Start here</p>
-<h2>挑一道题，成为点亮第一格的人</h2>
+<h2>选一项任务，交出你的证据</h2>
 <p class="lead">{total} 道题都还开放着。可以从一道热身题复现参照开始，认领一张就绪小任务卡，或者直接提交一份解法。</p>
 <a class="btn" href="#problems">去题库{ARROW}</a>
 <div class="fine">
-<p>题面与文档采用 CC BY 4.0，代码采用 Apache-2.0，贡献需要 DCO 签名。英文参与指南见 <a href="{BLOB}/CONTRIBUTING.en.md" target="_blank" rel="noopener">CONTRIBUTING.en.md</a>，中文规范见 <a href="{BLOB}/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>，图文机制展示见 <a href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">Showcase</a>。</p>
+<p>题面与文档采用 CC BY 4.0，代码采用 Apache-2.0，代码与文档提交需要 DCO 签名。英文参与指南见 <a href="{BLOB}/CONTRIBUTING.en.md" target="_blank" rel="noopener">CONTRIBUTING.en.md</a>，中文规范见 <a href="{BLOB}/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>，图文机制展示见 <a href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">Showcase</a>。</p>
 <p>社区沉淀出的 skill 也会内置到晓梦 Agent，让更多研发团队可以直接调用。</p>
 </div>
 </div></footer>

@@ -2,6 +2,7 @@
 // 需要环境变量 PLAYWRIGHT_MODULE（playwright 的 index.mjs 路径）；CHROME_PATH 可选，指定本机 Chrome。
 // 写出 <输出目录>/checks.json 与各宽度截图；任一检查失败时退出码为 1。
 import fs from 'node:fs';
+import {verifyEvent} from './verify_event.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -35,6 +36,7 @@ for (const [width, height] of [[1440, 1000], [768, 1024], [390, 844]]) {
     await page.screenshot({path: path.join(outDir, 'hero-1440.png'), fullPage: false});
   }
   check(`${width} 无横向滚动`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await verifyEvent(page, check);
   const ids = await rows(page).evaluateAll(rs => rs.map(r => r.dataset.id));
   const total = await page.evaluate(() => JSON.parse(document.getElementById('data').textContent).length);
   check(`${width} 列表列出全部 ${total} 题且不重复`, total >= 84 && ids.length === total && new Set(ids).size === total);
