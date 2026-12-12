@@ -22,6 +22,7 @@ import argparse  # noqa: E402
 import copy  # noqa: E402
 import io  # noqa: E402
 import json  # noqa: E402
+import math  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
 import tempfile  # noqa: E402
@@ -33,6 +34,7 @@ DEFAULT_ROOT = TOOLS_DIR.parents[1]
 sys.path.insert(0, str(TOOLS_DIR))
 sys.path.insert(0, str(DEFAULT_ROOT / "starters"))
 import check_submissions as cs  # noqa: E402
+import pilot_evidence as pilot  # noqa: E402
 import record_reproduction as rr  # noqa: E402
 from _common import check  # noqa: E402
 
@@ -265,7 +267,72 @@ def reproduction_record_cases(root: Path) -> None:
     expect("REVIEW.md 追加后保留三节、去掉「暂无」占位并写入记录",
            not cs.check_sections(new_md, cs.REVIEW_SECTIONS, "REVIEW.md") and "### 2026-12-05 · Alice" in new_md
            and "暂无。欢迎认领" not in new_md and new_md.index("### 2026-12-05") < new_md.index("## 采纳范围"))
+    redacted = rr.review_md_entry(ok_rec, f"{Path.home()}/test.py {tempfile.gettempdir()}/run.log /Users/private-name/x")
+    expect("复现日志自动隐去主目录和临时目录", all(x not in redacted for x in (str(Path.home()), tempfile.gettempdir(), "private-name")))
     expect("日志尾部放进代码块，不触发占位符检查", not cs.PLACEHOLDER_RE.search(cs.strip_code(new_md)))
+
+
+def pilot_cases(root: Path) -> None:
+    print("试点复现证据：")
+    for target, (script, reference, profile) in pilot.PILOTS.items():
+        sol = root / "solutions" / target
+        authors = json.loads((sol / "solution.json").read_text(encoding="utf-8"))["authors"]
+        report = json.loads((sol / "data" / f"{reference}.json").read_text(encoding="utf-8"))
+        if target == pilot.C07:
+            # Convert the archived historical-32 fixture to the full branch-wise test protocol.
+            report["full17_sampling"] = profile
+            report["shots_drawn"] = dict.fromkeys(("full17", "povm", "spectral"), 94_556_160)
+            report["shots_drawn"]["discrete"] = 14_053_376
+            for sample in report["continuous_readout_comparison_M8192"]:
+                case = sample["spin_convention"], sample["hbar_J_s"]
+                sample["full17_median_max_error"] = pilot.BRANCH_MEDIANS[case]
+
+        def errors(entry: dict, status="independently_reproduced") -> list[str]:
+            review = {"schema_version": 1, "status": status, "reviews": [entry],
+                      "application_status": "open", "accepted_claims": ["仅验指定预算"]}
+            return cs.check_review(review, authors, solution_dir=sol)
+
+        rel = f"solutions/{target}/code/{script}.py"
+        entry = rr.build_record(reviewer="Bob", commit="abc1234", environment="test",
+                                command=f"python -B {rel} --check --out check.json", script_rel=rel,
+                                returncode=0, seconds=1, rss_mb=128, date="2026-12-12")
+        expect(f"{script} 旧汇总可保留但不能晋级", not errors(entry, "unreviewed") and bool(errors(entry)))
+        with tempfile.TemporaryDirectory() as td:
+            result, log = Path(td) / "check.json", Path(td) / "run.log"
+            result.write_text(json.dumps(report), encoding="utf-8")
+            log.write_text("synthetic fixture", encoding="utf-8")
+            ok = rr.collect_evidence(entry, root, target, result, log)
+            expect(f"{script} 逐项证据可通过", ok and not errors(json.loads(pilot.canonical(entry)), "accepted"))
+            result.write_text("{}", encoding="utf-8")
+            broken = copy.deepcopy(entry)
+            expect(f"{script} 不完整输出保留失败记录",
+                   not rr.collect_evidence(broken, root, target, result, log)
+                   and not errors(broken, "unreviewed") and bool(errors(broken)))
+        rows = entry["results"]
+        evidence = entry["evidence"]
+        for case, updates in (
+            ("缺指标", {"results": rows[:-1]}),
+            ("重复", {"results": rows + [rows[0]]}),
+            ("自审", {"reviewer": "@" + authors[0].upper()}),
+            ("旧提交", {"solution_commit": "decade7"}),
+            ("过期代码", {"evidence": {**evidence, "version_sha256": "0" * 64}}),
+            ("错输入", {"evidence": {**evidence, "input_sha256": ["0" * 64]}}),
+            ("热身", {"evidence": {**evidence, "profile": "quick"}}),
+            ("失败退出码", {"exit_code": 1}),
+            ("缺日志摘要", {"log_sha256": ""}),
+            ("NaN", {"measurements": {**report, "unexpected": math.nan}}),
+            ("伪造通过", {"results": [{**rows[0], "observed": -999}, *rows[1:]]}),
+        ):
+            expect(f"{script} 拒绝{case}", bool(errors({**entry, **updates}, "accepted")))
+        if target == pilot.C07:
+            report["shots_drawn"]["full17"] -= 1
+        elif target == pilot.BUDGET:
+            report["species"]["5"]["scan"].pop()
+        else:
+            report["species"]["5"]["budgets"].pop()
+        rows = pilot.metrics(root, target, report)
+        expect(f"{script} 拒绝缺少预算的实测",
+               not all(r["within_tolerance"] for r in rows) and bool(errors({**entry, "measurements": report, "results": rows})))
 
 
 def starter_cases(root: Path) -> None:
@@ -435,6 +502,7 @@ def main() -> int:
     solution_cases(root)
     skill_and_scaffold_cases(root)
     reproduction_record_cases(root)
+    pilot_cases(root)
     starter_cases(root)
     build_cases(root)
     promo_and_showcase_cases(root)
