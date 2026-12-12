@@ -35,6 +35,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 sys.path.insert(0, str(DEFAULT_ROOT / "starters"))
 import check_submissions as cs  # noqa: E402
 import pilot_evidence as pilot  # noqa: E402
+import build_promo as promo  # noqa: E402
 import record_reproduction as rr  # noqa: E402
 from _common import check  # noqa: E402
 
@@ -494,6 +495,29 @@ def repo_markdown_links(root: Path) -> None:
     expect(f"全仓 {len(targets)} 份社区规范与模板 Markdown 零断链", link_errors == [])
 
 
+def event_cases(root: Path) -> None:
+    print("活动入口与任务板：")
+    problems, stats = promo.load_problems(root)
+    section = promo.pilot_section(problems, stats)
+    for name in ("promo", "showcase"):
+        page = (root / "release" / name / "index.html").read_text(encoding="utf-8")
+        expect(f"{name} 使用相同的四项活动入口", page.count(section) == 1)
+    for file in ("README.md", "starters/FIRST-30-MIN.md", "solutions/REPRODUCE.md"):
+        text = (root / file).read_text(encoding="utf-8")
+        expect(f"{file} 可直接打开报告表单", "issues/new?template=reproduction.yml" in text)
+    board = (root / "milestones/README.md").read_text(encoding="utf-8")
+    for problem in problems:
+        for m in problem["milestones"]:
+            match = [line for line in board.splitlines() if line.startswith(f'| [{m["id"]}](')]
+            expect(f'{m["id"]} 状态与任务板一致', len(match) == 1 and f'| {m["status"]} |' in match[0])
+    pair = next(p for p in problems if p["id"] == "B16")
+    pair["solutions"] = [dict(s, status="accepted") for s in pair["solutions"][:2]]
+    stats = promo.community_stats(root, [pair])
+    expect("同题两份采纳只点亮一格", stats["accepted_solutions"] == 2 and stats["accepted_problems"] == 1
+           and promo.board([pair], {**stats, "total_problems": 1}).count("has-sol accepted") == 1)
+    expect("已采纳从待复现列表移除", all(s["slug"] not in promo.pilot_section(problems, stats) for s in pair["solutions"]))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="仓库根目录（测试用）")
@@ -503,6 +527,7 @@ def main() -> int:
     skill_and_scaffold_cases(root)
     reproduction_record_cases(root)
     pilot_cases(root)
+    event_cases(root)
     starter_cases(root)
     build_cases(root)
     promo_and_showcase_cases(root)

@@ -1,6 +1,6 @@
 # 复现一份解法
 
-**这是最适合新人的第一份贡献。** 一份解法要被采纳，必须先有作者以外的人在另一台机器上重跑、核对数字。这件事不需要懂背后的物理：跑一条命令，如实记录。下面 6 份示例解法目前都在等第一份独立复现。
+**这是最适合新人的第一份贡献。** 一份解法要被采纳，必须先有作者以外的人在另一台机器上重跑、核对数字。这件事不需要懂背后的物理：跑一条命令，如实记录。下表列出六份示例，审核状态见各解法目录的 `review.json`。
 
 结果对不上、装不上环境，同样请提交：失败的复现会暴露平台差异或文档漏洞，和成功的复现一样有价值。
 
@@ -10,14 +10,14 @@
 
 都只用 CPU，依赖与 [入门轨道](../starters/README.md) 相同（numpy、scipy、pyscf，固定版本），首次运行会自动下载公开输入并校验 SHA-256。耗时为维护者在 Apple Silicon 笔记本上的实测，下载时间另计。
 
-| 解法 | 在做什么 | 耗时 | 状态 |
-|---|---|---:|---|
-| [B32 双铜氧桥自旋关联](B32/qaidao-cu2o2-ed-vqe-spin/SOLUTION.md) | 精确对角化当真值，看 VQE 总能对了、自旋关联却可能错得离谱 | 约 10 秒 | 等待复现 |
-| [M01 双因子化 QPE 资源账本](M01/qaidao-df-qpe-resource/SOLUTION.md) | 催化剂反应能垒的经典基准与量子相位估计所需比特数、门数 | 约 25 秒 | 等待复现 |
-| [B16 测量预算](B16/qaidao-vqe-shot-budget/SOLUTION.md) | 两比特 VQE 要测多少次才能达到化学精度 | 约 30 秒 | 等待复现 |
-| [B16 自适应分配](B16/qaidao-adaptive-shot-allocation/SOLUTION.md) | 同样的总测量次数，怎么分给各组测量误差最小 | 约 30 秒 | 等待复现 |
-| [C07 开放通道读出对照](C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md) | 三种量子读出方式在相同测量次数下的误差 | 约 30 秒 | 等待复现 |
-| [M17 两级活性空间审计](M17/qaidao-two-level-audit/SOLUTION.md) | 金属有机框架吸附 CO₂ 的活性空间截断是否可靠（负结果审计） | 约 40 秒，内存约 2.5 GB | 等待复现 |
+| 解法 | 在做什么 | 耗时 |
+|---|---|---:|
+| [B32 双铜氧桥自旋关联](B32/qaidao-cu2o2-ed-vqe-spin/SOLUTION.md) | 精确对角化当真值，看 VQE 总能对了、自旋关联却可能错得离谱 | 约 10 秒 |
+| [M01 双因子化 QPE 资源账本](M01/qaidao-df-qpe-resource/SOLUTION.md) | 催化剂反应能垒的经典基准与量子相位估计所需比特数、门数 | 约 25 秒 |
+| [B16 测量预算](B16/qaidao-vqe-shot-budget/SOLUTION.md) | 两比特 VQE 要测多少次才能达到化学精度 | 约 30 秒 |
+| [B16 自适应分配](B16/qaidao-adaptive-shot-allocation/SOLUTION.md) | 同样的总测量次数，怎么分给各组测量误差最小 | 约 30 秒 |
+| [C07 开放通道读出对照](C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md) | 三种量子读出方式在相同测量次数下的误差 | 约 30 秒 |
+| [M17 两级活性空间审计](M17/qaidao-two-level-audit/SOLUTION.md) | 金属有机框架吸附 CO₂ 的活性空间截断是否可靠（负结果审计） | 约 40 秒，内存约 2.5 GB |
 
 同一份解法欢迎多人复现：不同操作系统、CPU 架构的记录越多越好。动手前可以用「认领任务」issue 模板留个言，但不是必须。
 
