@@ -21,43 +21,29 @@
 
 同一份解法欢迎多人复现：不同操作系统、CPU 架构的记录越多越好。动手前可以用「认领任务」issue 模板留个言，但不是必须。
 
-## 三步完成
+## 首选 Issue 提交
 
-**1. 准备环境**（已经跑通过 starter 可以跳过）：最省事的是 [Codespaces 一键环境](../starters/FIRST-30-MIN.md#第-1-步打开一个能跑的环境约-5-分钟)；本地安装见 [入门轨道](../starters/README.md#1-装环境一次)。先 fork 本仓库，再克隆你自己的 fork。
-
-**2. 运行并生成记录**（仓库根目录，署名写你自己的名字或 GitHub 用户名）：
+按 [环境说明](../starters/FIRST-30-MIN.md) 安装一次。已跑过 C07 可直接继续。无需 fork 或提交代码。
 
 ```bash
-python -B release/tools/record_reproduction.py solutions/B32/qaidao-cu2o2-ed-vqe-spin --reviewer "你的署名"
+python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "你的署名" --dry-run
 ```
 
-脚本会：
+`--dry-run` 仍会实际复核，在临时目录保留 `reproduction.json` 和 `run.log`，不改审核文件。只运行你信任的代码，第三方解法先审阅再放进无凭证的隔离环境。C07 和两份 B16 解法需要逐项记录、版本与输入校验。旧的汇总记录保留，缺项须补核。其他解法的脚本总判据仍需结合日志人工审核。
 
-- 用当前环境运行这份解法的 `--check` 模式。验收判据和容差是作者事先写死在脚本里的，你不需要自己判断数字对不对；
-- 记下你的平台、Python 与依赖版本、耗时和内存；
-- 在该解法的 `review.json` 末尾追加一条 `kind: reproduction` 记录，并在 `REVIEW.md`「复现记录」一节写一段说明。
+[提交热身、复现或故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。完整复现请附记录、与作者的关系和脱敏日志，可打包为 zip。超差保留原数值，安装失败只报系统、步骤与首条错误。无账号用 [离线报告](../starters/REPORT.md)。经授权代录时维护者保留原署名和报告出处。未经核实不得晋级。
 
-它不会修改审核状态：维护者核对你的记录后，再把状态升为「已复现」（`independently_reproduced`）。只想先看看、不写文件，加 `--dry-run`。
+## 可选 PR 路径
 
-**3. 校验并开 PR**：
+先 fork 并克隆自己的 fork。在干净工作区、独立环境中操作。去掉 `--dry-run` 会将记录追加到解法的 `review.json` 和 `REVIEW.md`，审核状态由维护者另行判定。
 
 ```bash
+git checkout -b repro-c07
+python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "你的署名"
 python3 -I release/tools/check_submissions.py --root .
-git checkout -b repro-b32
-git add solutions/B32/qaidao-cu2o2-ed-vqe-spin
-git commit -s -m "repro(B32): independent reproduction on <你的平台>"
-git push -u origin repro-b32
+git add solutions/C07/qaidao-kraus-step-vs-eigenreadout/{review.json,REVIEW.md}
+git commit -s -m "repro(C07): record an independent check"
+git push -u origin repro-c07
 ```
 
-`-s` 会加上 DCO 签名（见 [CONTRIBUTING.md](../CONTRIBUTING.md)）。PR 描述里贴上脚本打印的完整日志路径中的 `run.log` 内容，或至少贴最后几十行。
-
-## 不想开 PR，或者跑不起来
-
-用「复现报告」issue 模板提交，贴上环境和输出即可，维护者会代为录入，并署你的名字。
-
-## 常见问题
-
-- **我是解法作者本人，能复现吗？** 不能，脚本会拒绝：独立复现必须由作者以外的人完成。
-- **`--check` 没通过怎么办？** 脚本照样会写入记录（`within_tolerance: false`）。照常开 PR，在描述里贴出完整日志；这往往说明跨平台浮点差异超出了作者预设的容差，或文档漏写了某个步骤，都是值得修的问题。
-- **下载失败？** 公开输入来自 arXiv、Zenodo 或作者 GitHub 仓库的固定版本，偶尔会限流，稍后重试即可；网络受限时可在 issue 里说明。
-- **之后还能做什么？** 回到 [第一个 30 分钟](../starters/FIRST-30-MIN.md#第-4-步之后往哪走) 的第 4 步，按背景挑热身题或 [小任务](../milestones/README.md)。
+复核未通过时先检查失败记录，再决定提交。仔细检查日志和文件中是否有敏感信息。PR 附脱敏日志、说明机器与作者的关系并按 [DCO](../CONTRIBUTING.md) 签名。维护者依 [评审回执](../milestones/REVIEW.md) 核验。若自己是作者，请改为提交解法说明或修订。

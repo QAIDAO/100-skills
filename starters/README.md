@@ -1,8 +1,6 @@
 # 入门轨道
 
-第一次参与，建议走这条路：先挑一道热身题，用一条命令复现现有参照的数字，再在这个基础上往前走一小步，最后写成一份解法提交。不需要集群，不需要 QPU，笔记本就够。
-
-只有半小时、或者不想在本机装环境：先看 [第一个 30 分钟](FIRST-30-MIN.md)，用 Codespaces 云端环境跑通，再 [独立复现一份示例解法](../solutions/REPRODUCE.md) 作为第一份贡献。
+先看 [第一个 30 分钟](FIRST-30-MIN.md)。同一道 C07 可以只交热身、继续完整复现或 [报告故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。无需 fork。无账号可用 [离线模板](REPORT.md)。下文也提供 B16 化学例子。
 
 ## 1. 装环境（一次）
 

@@ -1,57 +1,55 @@
-name: 复现报告
-description: 重跑了一份解法或热身题 starter，不想开 PR 或跑不起来？在这里贴结果，维护者代为录入并署你的名字
-title: "[复现] <解法目录或 starter>: "
-labels: ["reproduction"]
+name: 热身、复现或故障报告
+description: 无需 fork 或 PR。安装失败也可以报告，代录需本人同意。
+title: "[报告] "
 body:
   - type: markdown
     attributes:
       value: |
-        步骤见 solutions/REPRODUCE.md。成功、失败、装不上环境都请提交：失败的复现同样是有效结果。
-  - type: input
-    id: target
-    attributes:
-      label: 复现对象
-      description: 解法目录或 starter
-      placeholder: solutions/B32/qaidao-cu2o2-ed-vqe-spin
-    validations:
-      required: true
-  - type: input
-    id: reviewer
-    attributes:
-      label: 署名
-      description: 录入 review.json 时使用的名字或 GitHub 用户名（须不是该解法作者）
-    validations:
-      required: true
+        公开 Issue，请去掉令牌、用户名路径、联系方式和私有数据。只写你实际观察到的结果。
+        [新人指南](https://github.com/QAIDAO/100-skills/blob/main/starters/FIRST-30-MIN.md) · [回执](https://github.com/QAIDAO/100-skills/blob/main/milestones/REVIEW.md)
   - type: dropdown
     id: outcome
     attributes:
-      label: 结果
+      label: 这次完成了什么
       options:
-        - 全部判据通过
-        - 有判据未通过
-        - 运行报错或环境装不上
+        - 热身通过（只运行 starter）
+        - 解法完整复现通过（独立环境、非作者）
+        - 数值超差或缺项
+        - 环境或安装问题
+        - 输入下载或哈希问题
+        - 其他运行错误
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 任务或解法及版本
+      placeholder: C07-M02 v1 或 C07-M03 v1 和解法提交号，不知道版本可填所用链接
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
       label: 环境
-      description: 操作系统与 CPU；在仓库根目录运行下面这行并贴出输出
-      value: |
-        python -c "import platform,sys,numpy,scipy,pyscf;print(platform.platform(),platform.machine(),sys.version.split()[0],numpy.__version__,scipy.__version__,pyscf.__version__)"
-      render: text
+      description: 系统和设备，能运行时附版本。安装失败可只填系统或 Codespaces。已附完整记录可填见附件。
+      placeholder: macOS、Windows + WSL、Linux、Codespaces 等
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
-      label: 运行命令与输出
-      description: 你运行的命令，以及完整输出（至少最后 30 行）；用了 record_reproduction.py 的话贴 run.log
-      render: text
+      label: 操作与结果
+      description: 热身附输出和一句解读。完整复现附 reproduction.json 与脱敏 run.log（可打包成 zip）。故障只需步骤、第一条错误与预期结果。
+      placeholder: 我运行了什么，看到了什么，哪些没跑完？
     validations:
       required: true
   - type: input
-    id: time
+    id: reviewer
     attributes:
-      label: 耗时与内存（可选）
-      placeholder: 墙钟约 30 秒，峰值内存约 1.2 GB
+      label: 公开署名与角色（可选）
+      description: 可用化名。独立复现须声明与作者关系，维护者核验后再记入。代录注明授权和署名选择。Issue 发帖账号公开可见。
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充信息（如适用）
+      description: 下载及计算耗时、内存、求助点、AI 工具与人工复核、外部来源及许可。
