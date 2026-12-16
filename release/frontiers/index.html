@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Quantum Frontiers · QAIDAO</title>
+<link rel="canonical" href="https://qaidao-quantum-frontiers.qiangua.workers.dev/">
+<style>
+body{min-height:94vh;display:grid;place-items:center;font:16px/1.65 system-ui;color:#16171b;background:#f7f5ef}
+main{max-width:34rem;padding:6vw}strong{font-size:13px;letter-spacing:.22em;border-bottom:3px solid #f2a900}
+h1{font:600 clamp(32px,6vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:24px 0}
+a{color:inherit}#open{display:inline-block;padding:12px 24px;border-radius:8px;color:white;background:#0c0d10;text-decoration:none;margin:10px 0 28px}
+</style>
+</head>
+<body>
+<main><strong>QAIDAO</strong><h1>Quantum Frontiers</h1>
+<p>正在进入量子计算互动题库。你可以查看数据与验证规则，参与讨论和悬赏。</p>
+<a id="open" href="https://qaidao-quantum-frontiers.qiangua.workers.dev/">进入互动题库 →</a>
+<div><a href="../">开放题主页</a>　<a href="../showcase/">科学成果展示</a></div></main>
+<script>
+const link = document.getElementById('open')
+if (/^#(?:p\/[BCFM]\d{2}(?:\/(?:overview|data|rules|verify|board|talk|bounty))?|bounties|guide|console|mine)$/.test(location.hash)) link.hash = location.hash
+location.replace(link.href)
+</script>
+</body>
+</html>

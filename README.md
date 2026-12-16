@@ -19,6 +19,10 @@
 
 [待复现清单](solutions/REPRODUCE.md) · [四周安排与开放条件](milestones/PILOT.md) · [评分与署名](CONTRIBUTING.md#主题挑战与评审) · [评审回执与申诉](milestones/REVIEW.md)
 
+## [Quantum Frontiers 互动题库](https://qaidao.github.io/100-skills/frontiers/)
+
+浏览题面和计算参照、检查解法、参加讨论与悬赏。互动平台独立运行，账户及提交记录保存在平台。正式科研采纳仍以本仓库的独立复现与审核记录为准。
+
 ## 双展示页（在线预览与检索）
 
 [![100 道开放题展示页首屏：左侧标题与研究漏斗统计，右侧 10×10 题板](release/promo/preview.png)](release/promo/index.html)

@@ -694,6 +694,10 @@ function renderDetail(p) {
   node.querySelector('[data-link="showcase"]').href = `${SHOWCASE}#case-${p.id}`;
   node.querySelector('[data-link="issue"]').href = `${REPO}/issues/new?template=problem.yml&title=${encodeURIComponent(`[题目] ${p.id}: `)}`;
   const actions = node.querySelector('.pactions');
+  const arena = document.createElement('a');
+  arena.href = 'https://qaidao.github.io/100-skills/frontiers/#p/' + p.id;
+  arena.textContent = '进入本题 · 讨论与悬赏';
+  actions.prepend(arena);
   if (p.solutions && p.solutions.length) {
     const sa = document.createElement('a');
     sa.href = `${REPO}/tree/main/solutions/${p.id}`; sa.target = '_blank'; sa.rel = 'noopener';
@@ -1352,7 +1356,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <p class="kicker">Open problems · {esc(version)}</p>
 <h1><span class="num">{total}</span> 道还开放着的科学计算题</h1>
 <p class="lead">固氮、碳捕集、PFAS 治理、电池、药物、高温超导……每一道题都卡在一个<strong>真实的研发判断</strong>上：经典方法做到了哪一步，量子方法能不能补上。挑一道，提交你的解法；被采纳的解法会记入这道题的参照，并在沉淀出的 skill 里署名。</p>
-<div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
+<div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="https://qaidao.github.io/100-skills/frontiers/">Quantum Frontiers · 互动解题 ↗</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
 <div class="figures" aria-label="研究与社区沉淀漏斗">
 <div><b>{total}</b><span>道开放题（4 领域）</span></div>
 <div><b>{with_ref}</b><span>道有参照记录</span></div>

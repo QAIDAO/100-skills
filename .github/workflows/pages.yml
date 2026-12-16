@@ -9,6 +9,7 @@ on:
     paths:
       - "release/promo/**"
       - "release/showcase/**"
+      - "release/frontiers/**"
       - "release/tools/verify_promo.mjs"
       - "release/tools/verify_event.mjs"
       - "release/tools/verify_showcase.mjs"
@@ -45,7 +46,8 @@ jobs:
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node release/tools/verify_showcase.mjs release/showcase/index.html "$RUNNER_TEMP/showcase-check"
       - name: 组装站点（发布 promo 与 showcase 含 visuals/，并记录来源提交）
         run: |
-          mkdir -p _site/showcase
+          mkdir -p _site/showcase _site/frontiers
+          cp release/frontiers/index.html _site/frontiers/
           cp release/promo/index.html release/promo/preview.png _site/
           cp release/showcase/index.html release/showcase/preview.png release/showcase/manifest.json _site/showcase/
           cp -R release/showcase/visuals _site/showcase/visuals
