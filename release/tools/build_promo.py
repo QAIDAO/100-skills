@@ -630,6 +630,16 @@ function renderDetail(p) {
 
   const gatesBox = node.querySelector('[data-sec="gates"]');
   const gatesList = node.querySelector('[data-list="gates"]');
+  if (p.benchmark) {
+    const link = document.createElement('a');
+    link.href = `${REPO}/blob/main/problems/${p.area}/${p.id}/PROBLEM.md`;
+    link.textContent = '悬赏测试（评审稿） · ' + p.benchmark.question + ' 查看材料与判据 ↗';
+    gatesBox.querySelector('.gates-title').replaceChildren(link);
+    const label = document.createElement('p');
+    label.className = 'pcap';
+    label.textContent = '完整开放题 · 以下五项不计入悬赏测试';
+    gatesBox.after(label);
+  }
   if (p.acceptance_gates) {
     for (const [k, label] of GATE_LABELS) {
       if (!p.acceptance_gates[k]) continue;
@@ -1096,6 +1106,8 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
                     "reference_input",
                 )
             }
+            if "benchmark" in data:
+                row["benchmark"] = data["benchmark"]
             row["criteria"] = criteria_for(data)
             row["reference"] = reference(path.parent / "REFERENCE.md")
             row["solutions"] = sols_by_id.get(pid, [])

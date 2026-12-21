@@ -1,0 +1,52 @@
+{
+ "id": "B02",
+ "archive": "p450_for_zenodo.tar.gz",
+ "url": "https://zenodo.org/records/5941130/files/p450_for_zenodo.tar.gz?download=1",
+ "sha256": "1a2d0dfff1135183969c3025619aeafd1c2db45e2de0b62dce98f03f19993ad8",
+ "members": {
+  "p450_for_zenodo/molecules/oxo/active_spaces/hamiltonians/A_spin5.h5": {
+   "sha256": "d34b3f040503a941fdbdb584ed774b737f2a2a6d05af1de0846ba2cde703092d",
+   "electrons": 5,
+   "norb": 5,
+   "ecore_Ha": -2752.81728377566,
+   "reference_Ha": {
+    "1": -2756.537582524914,
+    "3": -2756.5375801614236,
+    "5": -2756.4926114581917
+   }
+  },
+  "p450_for_zenodo/molecules/oxo/active_spaces/hamiltonians/B_spin5.h5": {
+   "sha256": "855726eb4d0c4a7e13870555603ede17167f332dfdce58c9e71ae5cb0527cce0",
+   "electrons": 11,
+   "norb": 8,
+   "ecore_Ha": -2734.902657458171,
+   "reference_Ha": {
+    "1": -2756.5379964480117,
+    "3": -2756.5379849965216,
+    "5": -2756.492612296278
+   }
+  },
+  "p450_for_zenodo/molecules/water/active_spaces/hamiltonians/A_spin5.h5": {
+   "sha256": "bb122c8d82de6721dada3b03da5be8e8e2b264c8844f9b2386bacdaba60e609b",
+   "electrons": 5,
+   "norb": 5,
+   "ecore_Ha": -2753.4641176662826,
+   "reference_Ha": {
+    "1": -2757.8083109031113,
+    "3": -2757.812336896632,
+    "5": -2757.7725271480467
+   }
+  },
+  "p450_for_zenodo/molecules/water/active_spaces/hamiltonians/B_spin5.h5": {
+   "sha256": "1be82022569573042e8242fb93b646d2c11632740d8227370e3cc02c77a2a21e",
+   "electrons": 9,
+   "norb": 8,
+   "ecore_Ha": -2737.9157989403725,
+   "reference_Ha": {
+    "1": -2757.808955756865,
+    "3": -2757.8126241763944,
+    "5": -2757.7727355909547
+   }
+  }
+ }
+}

@@ -2,7 +2,7 @@
 """从仓库内的公开源确定性地生成题库的说明页与索引。只读本仓库，不读私有目录、不读时钟、不联网。
 
 每题目录 problems/<领域>/<题号>/ 里：
-  源（可以直接改，改动走 PR）：problem.json、BACKGROUND.md、REFERENCE.md（有参照的题）、*.svg
+  源（可以直接改，改动走 PR）：problem.json、BACKGROUND.md、REFERENCE.md、BENCHMARK.md、input.json、*.svg
   生成物（勿手改）：PROBLEM.md
 另生成 problems/INDEX.md、problems/<领域>/INDEX.md 与 release/stats.json。
 
@@ -19,6 +19,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse  # noqa: E402
+import hashlib  # noqa: E402
 import json  # noqa: E402
 import re  # noqa: E402
 import subprocess  # noqa: E402
@@ -56,7 +57,7 @@ METHODS = (
     "线性求解/QLSA",
     "量子嵌入/混合",
 )
-SOURCE_FILES = ("problem.json", "BACKGROUND.md", "REFERENCE.md")
+SOURCE_FILES = ("problem.json", "BACKGROUND.md", "REFERENCE.md", "BENCHMARK.md", "input.json")
 STATUS_LABEL = {"incomplete": "未完成（incomplete）"}
 INPUT_KIND_LABEL = {"public": "公开", "substitute": "替代", "self_build": "自建"}
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
@@ -113,15 +114,30 @@ def reference_input(case: dict) -> list[str]:
     return lines
 
 
-def acceptance(case: dict) -> list[str]:
+def acceptance(case: dict, protocol: str = "") -> list[str]:
     gate_lines: list[str] = []
     gates = case.get("acceptance_gates")
-    if isinstance(gates, dict) and gates:
+    if isinstance(gates, dict) and gates and (protocol or not case.get("benchmark")):
         gate_lines = [
             "**定量验收与资源门限：**",
             "",
             *[f"- **{label}**：{gates[key].strip()}" for key, label in ACCEPTANCE_GATES],
             "",
+        ]
+    if protocol:
+        return [
+            protocol.strip(), "",
+            *gate_lines,
+            "### 交付与判定", "",
+            "按本页版本和题库提交哈希锁定输入。可全程使用 CPU。提交一条从原始输入生成全部结果的命令、"
+            "依赖版本、代码、输入 SHA-256、运行日志与逐项结果表（CSV 或 JSON）。表中保留未舍入值、单位、"
+            "参照差、通过与否和原因。记录硬件、线程、墙钟、峰值内存及随机种子。确定性算法说明数值误差来源。"
+            "另做真机实验须单列设备、线路、shots 和费用。", "",
+            "**完成**要求全部必做项、数值校验和同预算对照通过，非作者在独立环境重跑后逐项符合容差、"
+            "得到相同判定。方法未改善也可完成。仅有部分有效对照记为**部分完成**。缺输入、代码、日志或"
+            "出现非有限数值须**补件**。未收敛、换模型或只抄参照值不能证明负结果。", "",
+            f"按[项目评审规则]({TO_ROOT}/CONTRIBUTING.md#主题挑战与评审)在同版同预算内评分。"
+            "下方完整开放题和延伸研究不计入本次必做项。",
         ]
     return [
         *gate_lines,
@@ -221,6 +237,18 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
             errors.append(
                 f"{where}/problem.json 的 acceptance_gates 须为包含非空字符串键 {tuple(k for k, _ in ACCEPTANCE_GATES)} 的对象"
             )
+    if "benchmark" in case or (pdir / "BENCHMARK.md").exists():
+        spec = case.get("benchmark")
+        protocol = pdir / "BENCHMARK.md"
+        data = pdir / "input.json"
+        if not isinstance(spec, dict) or not str(spec.get("question") or "").strip() or not gates:
+            errors.append(f"{where}：悬赏测试须有问题和定量验收标准")
+        elif not data.is_file() or hashlib.sha256(data.read_bytes()).hexdigest() != spec.get("sha256"):
+            errors.append(f"{where}：input.json 缺失或 SHA-256 不符")
+        if not protocol.is_file() or not protocol.read_text(encoding="utf-8").strip():
+            errors.append(f"{where}：缺少悬赏测试说明 BENCHMARK.md")
+        else:
+            errors += check_links(protocol, root)
     if case.get("has_reference") != (pdir / "REFERENCE.md").is_file():
         errors.append(f"{where}：has_reference 与 REFERENCE.md 是否存在不一致")
     if not (pdir / "BACKGROUND.md").is_file():
@@ -231,7 +259,7 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
     return case, errors
 
 
-def problem_md(case: dict, label: str, background: str, has_reference: bool) -> str:
+def problem_md(case: dict, label: str, background: str, has_reference: bool, protocol: str = "") -> str:
     track = case["track"]
     statement = ["| 环节 | 内容 |", "|---|---|"] + [f"| {name} | {cell(case.get(key))} |" for key, name in STATEMENT]
     if not case["has_reference"]:
@@ -245,8 +273,18 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool) -> 
         ]
         if has_reference:
             status.append("- 最新研究报告：[REFERENCE.md](REFERENCE.md)")
+    intro = []
+    if protocol:
+        spec = case["benchmark"]
+        intro = [
+            "## 悬赏测试（评审稿）", "", f"**{spec['question']}**", "",
+            "只需完成本节。下方另列完整开放题，供扩展研究使用。", "",
+            f"从本题目录的 [input.json](input.json) 开始，SHA-256 为 `{spec['sha256']}`。", "",
+            *acceptance(case, protocol), "",
+        ]
     lines = [
-        "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
+        "<!-- 由 release/tools/build_problems.py 从 problem.json、BENCHMARK.md 与 BACKGROUND.md 生成，勿手改 -->"
+        if protocol else "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
         "",
         f"# {case['id']} · {case['title']}",
         "",
@@ -254,7 +292,8 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool) -> 
         f"> 难度：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']} · 方法：{' / '.join(track['methods'])}",
         "",
         *start_here(case, track),
-        "## 题面",
+        *intro,
+        "## 完整开放题" if protocol else "## 题面",
         "",
         *statement,
         "",
@@ -262,7 +301,7 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool) -> 
         "",
         *reference_input(case),
         "",
-        "## 什么算解",
+        "## 什么算解（完整开放题）" if protocol else "## 什么算解",
         "",
         *acceptance(case),
         "",
@@ -325,7 +364,8 @@ def render(root: Path) -> dict[Path, str]:
             if found:
                 continue
             background = (pdir / "BACKGROUND.md").read_text(encoding="utf-8")
-            outputs[pdir / "PROBLEM.md"] = problem_md(case, label, background, (pdir / "REFERENCE.md").is_file())
+            protocol = (pdir / "BENCHMARK.md").read_text(encoding="utf-8") if case.get("benchmark") else ""
+            outputs[pdir / "PROBLEM.md"] = problem_md(case, label, background, (pdir / "REFERENCE.md").is_file(), protocol)
             cases.append(case)
         by_domain[domain] = cases
     stray = [p.name for p in problems.iterdir() if p.is_dir() and p.name not in DOMAINS]

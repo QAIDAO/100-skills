@@ -1,5 +1,14 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "悬赏测试核对 CAS9 与四种 CAS7。对校准表和独立重算，逐态总能量偏差 ≤10⁻⁸ Ha，两种分区每组布居偏差 ≤10⁻⁹ 个电子。比较能量和 Fe 布居排名，不设期望铁氧化态。",
+    "physical_checks": "每态归一化平方误差 ≤10⁻⁸，原 H 本征残差二范数 ≤10⁻⁸ Ha，‖(S²−8.75)ψ‖₂ ≤10⁻⁷。两自旋密度迹与各自电子数、每套布居和与 5 的偏差均 ≤10⁻⁸。",
+    "resource_ledger": "固定一套九轨道输入和四种冻结组合。逐态报轨道、行列式维数、解算与布居分析用时。五个态和两种分区均须保留，不要求重建蛋白环境或计算 KIE。"
+  },
   "area": "biomedicine",
+  "benchmark": {
+    "question": "脂氧合酶的七轨道模型中，能量误差最小的选择也最能保留铁中心自旋布居吗？",
+    "sha256": "938abd15d0da6804f29baca0a3a0add8a09502f6e9a423b37e1beaab4325f9dd"
+  },
   "classical_baseline": "QM/MM自由能与路径积分分子动力学；局域电子活性空间对照DMRG/选态CI/CASPT2，质子—电子耦合核量子演化对照同模型精确网格传播、MCTDH或TDVP-MPS多体动力学基线",
   "decision": "判断突变改变的是供受体距离分布、电子能面还是耦合，避免误归因酶活性变化。",
   "domain": "生物医药",
@@ -9,7 +18,7 @@
   "original_target_status": "incomplete",
   "quantum_role": "拟以高精度电子求解器修正局部PES，再用核动力学/PCET理论求KIE",
   "reference_input": {
-    "gaps": "2018 年 122 原子 QM/MM 的 WT/突变体采样模型未公开；参照发现未配对电子主要在碳骨架而非铁上，活性空间的化学身份待核。",
+    "gaps": "此处只提供固定轨道计算所需数据。题库未取得 2018 年 122 原子 QM/MM 的 WT/突变体完整采样输入，铁中心化学态仍待核。",
     "items": [
       {
         "label": "几何",
@@ -21,7 +30,7 @@
         "label": "论文",
         "origin": "原文",
         "url": "https://doi.org/10.1021/jz501655v",
-        "value": "J. Phys. Chem. Lett. 2014；2018 JACS 沿用该模型"
+        "value": "J. Phys. Chem. Lett. 2014 气相簇。2018 年 WT/突变体 QM/MM 是不同模型"
       },
       {
         "label": "参照所用模型",
@@ -86,5 +95,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

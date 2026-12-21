@@ -374,6 +374,8 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                     "milestones": ms_by_id.get(cid, []),
                 }
             )
+            if "benchmark" in data:
+                cases[-1]["benchmark"] = data["benchmark"]
             area_count += 1
             if data.get("has_reference"):
                 with_ref += 1
@@ -810,7 +812,10 @@ function openCase(id) {
   const v = visuals[id];
   const inKind = c.reference_input?.kind;
   const inBadge = inKind && INPUT_LABELS[inKind] ? `<span>${esc(INPUT_LABELS[inKind])}</span>` : '';
-  const gatesHtml = c.acceptance_gates ? `<div class="boundary"><h3>定量验收与资源门限</h3><p><b>目标精度：</b>${esc(c.acceptance_gates.accuracy_target)}</p><p><b>物理与收敛检验：</b>${esc(c.acceptance_gates.physical_checks)}</p><p><b>资源账本：</b>${esc(c.acceptance_gates.resource_ledger)}</p></div>` : '';
+  const gateHeading = c.benchmark
+    ? `悬赏测试（评审稿） · ${esc(c.benchmark.question)} <a href="${REPO}/blob/main/problems/${c.area}/${c.id}/PROBLEM.md" target="_blank" rel="noopener">材料与判据 ↗</a>`
+    : '定量验收与资源门限';
+  const gatesHtml = c.acceptance_gates ? `<div class="boundary"><h3>${gateHeading}</h3><p><b>目标精度：</b>${esc(c.acceptance_gates.accuracy_target)}</p><p><b>物理与收敛检验：</b>${esc(c.acceptance_gates.physical_checks)}</p><p><b>资源账本：</b>${esc(c.acceptance_gates.resource_ledger)}</p></div>` : '';
   const refHtml = c.reference
     ? `<h3>本项目现有参照（${c.has_reference ? '经典计算与模拟记录' : '文献整理'}）</h3><p><b>${esc(c.reference.title)}</b></p><p>${esc(c.reference.summary)}</p><p><a href="${REPO}/blob/main/problems/${c.area}/${c.id}/REFERENCE.md" target="_blank" rel="noopener">阅读完整 REFERENCE.md ↗</a></p>`
     : `<h3>现有参照状态</h3><p>本题目前为文献整理，尚无本项目的本地数值执行记录；欢迎直接从公开文献与基准输入切入。</p>`;

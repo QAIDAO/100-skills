@@ -61,6 +61,8 @@ Pull Requests run two workflow tiers:
 
 ## Editing Problems & Rebuilding Pages
 
+For scoped bounty tests, `BENCHMARK.md` contains the protocol and `input.json` the data or manifest. The `benchmark` field in `problem.json` pins the question and input SHA-256. Its `acceptance_gates` apply only to the test.
+
 The public source of truth lives under `problems/<domain>/<id>/`: `problem.json` (including `track` and optional `acceptance_gates`), `BACKGROUND.md`, `REFERENCE.md`, and `*.svg`. Do **not** edit generated `PROBLEM.md`, `INDEX.md`, `release/promo/index.html`, or `release/showcase/index.html` by hand.
 
 1. Edit the source files and increment `version` in `problem.json`.

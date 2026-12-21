@@ -54,6 +54,8 @@
 
 题目的唯一公开权威源位于 `problems/<领域>/<题号>/`：`problem.json`（五段题面、基准输入、难度与 8 类方法标签、可选 `acceptance_gates`）、`BACKGROUND.md`（原案例说明）、`REFERENCE.md`（现有参照）与 `*.svg`。`PROBLEM.md`、各级 `INDEX.md`、`release/stats.json` 以及两个展示页均为派生生成物，切勿手改。
 
+若有悬赏测试，`BENCHMARK.md` 提供任务步骤，`input.json` 提供输入或文件清单。`problem.json` 的 `benchmark` 记录问题和输入文件 SHA-256，`acceptance_gates` 只用于该测试。更换输入前先核对来源和参照值。
+
 1. 修改题库源文件，并将对应 `problem.json` 的 `version` 加 1。
 2. 重新生成全部派生产物并本地校验（安装 `mise` 时可直接运行 `mise run build && mise run check`）：
 

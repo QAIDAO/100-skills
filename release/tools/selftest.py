@@ -379,6 +379,18 @@ def build_cases(root: Path) -> None:
         build()
         expect("连续两次构建结果逐字节一致", snapshot() == before)
 
+        b04 = fake / "problems" / "biomedicine" / "B04"
+        text = (b04 / "PROBLEM.md").read_text(encoding="utf-8")
+        expect("悬赏独立于完整开放题，门限只展示一次",
+               text.index("## 悬赏测试") < text.index("## 完整开放题")
+               and text.count("定量验收与资源门限") == 1)
+        for name in ("input.json", "BENCHMARK.md"):
+            fixture = b04 / name
+            content = fixture.read_bytes()
+            fixture.write_bytes(b"")
+            expect(f"悬赏材料 {name} 损坏时拒绝构建", build() != 0)
+            fixture.write_bytes(content)
+
         bg = fake / "problems" / "biomedicine" / "B16" / "BACKGROUND.md"
         bg.write_text(bg.read_text(encoding="utf-8") + "\n补充一句背景。\n", encoding="utf-8")
         build()

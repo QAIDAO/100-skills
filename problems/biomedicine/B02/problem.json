@@ -1,5 +1,14 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "悬赏测试按 oxo、water 的 A/B 原积分逐态对照。12 个总能量各距 FCI 参照 ≤10⁻⁸ Ha，8 个带符号能隙各差 ≤0.00002 mHa。另判排序和最小能隙的 10% 目标，未达到该目标也可完成。",
+    "physical_checks": "每态归一化平方误差 ≤10⁻⁸，原 H 的本征残差二范数 ≤10⁻⁷ Ha，自旋残差 ‖(S²−S(S+1))ψ‖₂ ≤10⁻⁷。逐态核对电子数，禁止只用 Mₛ 标态。",
+    "resource_ledger": "固定四个文件和三个自旋。逐态报固定 Mₛ 行列式维数、实际求解维数与耗时。附 A/B 成本比较及两种配位的决策表。"
+  },
   "area": "biomedicine",
+  "benchmark": {
+    "question": "P450 从八轨道缩到五轨道，还能保留三种自旋态的顺序和最小能隙吗？",
+    "sha256": "27f8eaf24d687a53b0a7033f9074bbc1bae41d1664a2f72024417bcc9754148e"
+  },
   "classical_baseline": "同态DMRG、多参考微扰、CC方法适用性诊断、不同DFT泛函",
   "decision": "判断代谢氧化路径、自旋交叉和潜在反应性排序是否对电子关联敏感。",
   "domain": "生物医药",
@@ -73,5 +82,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }
