@@ -114,30 +114,62 @@ def reference_input(case: dict) -> list[str]:
     return lines
 
 
-def acceptance(case: dict, protocol: str = "") -> list[str]:
+def benchmark_md(case: dict, protocol: str) -> str:
+    """悬赏单独成篇。保留互动站读取的基准输入和五项开放题规则。"""
+    spec = case["benchmark"]
+    gates = case["acceptance_gates"]
+    inputs = case.get("reference_input") or {}
+    sources = [f"[{item['label']}]({item['url']})" for item in inputs.get("items", []) if item.get("url")]
+    sources.append("[研究背景与图解](BACKGROUND.md)")
+    if case["has_reference"]:
+        sources.append("[现有参照](REFERENCE.md)")
+    lines = [
+        "<!-- 由 release/tools/build_problems.py 从 problem.json 和 BENCHMARK.md 生成，勿手改 -->",
+        "",
+        f"# {spec['question']}", "",
+        f"## 悬赏测试（评审稿） · {case['id']} v{case['version']}", "",
+        protocol.strip(), "",
+        "### 定量验收与资源门限", "",
+        *[f"- **{label}**　{gates[key].strip()}" for key, label in ACCEPTANCE_GATES], "",
+        "### 提交与复核", "",
+        "可全程用 CPU。通过本题悬赏入口提交公开 HTTPS 链接，包含以下三项。", "",
+        "1. **复算方法**　题面版本、题库提交哈希、输入 SHA-256、代码、依赖版本和一条生成全部结果的命令。",
+        "2. **结果表**　提供 CSV 或 JSON，保留未舍入值、单位、与参照的差值、判定及理由。",
+        "3. **运行日志**　记录硬件、线程、总耗时、峰值内存与随机种子。确定性计算说明数值误差来源。"
+        "另做真机实验时，单列设备、线路、采样次数和费用。", "",
+        "- **完成**　同预算对照齐全，数值检查通过。非作者独立复算，各项在容差内且判定一致。"
+        "有证据的负结果同样有效。",
+        "- **部分完成**　只提供了部分有效对照。",
+        "- **补件**　缺少输入、代码或日志，或结果含 NaN、无穷值。", "",
+        ""
+        "未收敛、换模型或照抄参照值不能作为负结果。"
+        "评分和同分处理以本题悬赏条款为准。", "",
+        f"input.json 的 SHA-256　`{spec['sha256']}`", "",
+        "---", "",
+        "## 完整开放题（选读，不计入悬赏）", "",
+        f"**{case['title']}**　{case['decision']}", "",
+        "## 基准输入（选读）", "",
+        inputs.get("gaps") or "采用题库列出的基准输入。更换输入时请说明来源和理由。", "",
+        " · ".join(sources), "",
+        "## 什么算解（选读）", "",
+        f"1. **模型对应**　说明建模假设及简化。研究对象为 {case['system']}。",
+        f"2. **可观测量**　注明单位和不确定度。关注{case['observable']}。",
+        f"3. **经典对照**　在同一模型或数据上至少选一种对照。可选 {case['classical_baseline']}。",
+        "4. **可复现**　提供代码、环境、种子、输入来源与哈希、计算成本及真机设备与采样次数（如适用）。",
+        f"5. **研发决策**　说明证据支持哪些结论、还缺什么。按[贡献指南]({TO_ROOT}/CONTRIBUTING.md)提交研究解法。",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def acceptance(case: dict) -> list[str]:
     gate_lines: list[str] = []
     gates = case.get("acceptance_gates")
-    if isinstance(gates, dict) and gates and (protocol or not case.get("benchmark")):
+    if isinstance(gates, dict) and gates:
         gate_lines = [
             "**定量验收与资源门限：**",
             "",
             *[f"- **{label}**：{gates[key].strip()}" for key, label in ACCEPTANCE_GATES],
             "",
-        ]
-    if protocol:
-        return [
-            protocol.strip(), "",
-            *gate_lines,
-            "### 交付与判定", "",
-            "按本页版本和题库提交哈希锁定输入。可全程使用 CPU。提交一条从原始输入生成全部结果的命令、"
-            "依赖版本、代码、输入 SHA-256、运行日志与逐项结果表（CSV 或 JSON）。表中保留未舍入值、单位、"
-            "参照差、通过与否和原因。记录硬件、线程、墙钟、峰值内存及随机种子。确定性算法说明数值误差来源。"
-            "另做真机实验须单列设备、线路、shots 和费用。", "",
-            "**完成**要求全部必做项、数值校验和同预算对照通过，非作者在独立环境重跑后逐项符合容差、"
-            "得到相同判定。方法未改善也可完成。仅有部分有效对照记为**部分完成**。缺输入、代码、日志或"
-            "出现非有限数值须**补件**。未收敛、换模型或只抄参照值不能证明负结果。", "",
-            f"按[项目评审规则]({TO_ROOT}/CONTRIBUTING.md#主题挑战与评审)在同版同预算内评分。"
-            "下方完整开放题和延伸研究不计入本次必做项。",
         ]
     return [
         *gate_lines,
@@ -260,6 +292,8 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
 
 
 def problem_md(case: dict, label: str, background: str, has_reference: bool, protocol: str = "") -> str:
+    if protocol:
+        return benchmark_md(case, protocol)
     track = case["track"]
     statement = ["| 环节 | 内容 |", "|---|---|"] + [f"| {name} | {cell(case.get(key))} |" for key, name in STATEMENT]
     if not case["has_reference"]:
@@ -273,18 +307,8 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         ]
         if has_reference:
             status.append("- 最新研究报告：[REFERENCE.md](REFERENCE.md)")
-    intro = []
-    if protocol:
-        spec = case["benchmark"]
-        intro = [
-            "## 悬赏测试（评审稿）", "", f"**{spec['question']}**", "",
-            "只需完成本节。下方另列完整开放题，供扩展研究使用。", "",
-            f"从本题目录的 [input.json](input.json) 开始，SHA-256 为 `{spec['sha256']}`。", "",
-            *acceptance(case, protocol), "",
-        ]
     lines = [
-        "<!-- 由 release/tools/build_problems.py 从 problem.json、BENCHMARK.md 与 BACKGROUND.md 生成，勿手改 -->"
-        if protocol else "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
+        "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
         "",
         f"# {case['id']} · {case['title']}",
         "",
@@ -292,8 +316,7 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         f"> 难度：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']} · 方法：{' / '.join(track['methods'])}",
         "",
         *start_here(case, track),
-        *intro,
-        "## 完整开放题" if protocol else "## 题面",
+        "## 题面",
         "",
         *statement,
         "",
@@ -301,7 +324,7 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         "",
         *reference_input(case),
         "",
-        "## 什么算解（完整开放题）" if protocol else "## 什么算解",
+        "## 什么算解",
         "",
         *acceptance(case),
         "",

@@ -380,10 +380,15 @@ def build_cases(root: Path) -> None:
         expect("连续两次构建结果逐字节一致", snapshot() == before)
 
         b04 = fake / "problems" / "biomedicine" / "B04"
-        text = (b04 / "PROBLEM.md").read_text(encoding="utf-8")
-        expect("悬赏独立于完整开放题，门限只展示一次",
-               text.index("## 悬赏测试") < text.index("## 完整开放题")
-               and text.count("定量验收与资源门限") == 1)
+        for pid in ("B02", "B04", "B13"):
+            text = (b04.parent / pid / "PROBLEM.md").read_text(encoding="utf-8")
+            rules = text.split("## 什么算解", 1)[1].split("\n## ", 1)[0]
+            expect(f"{pid} 悬赏要求只列一次，保留互动站五项规则和材料入口",
+                   text.index("## 悬赏测试") < text.index("## 完整开放题")
+                   and text.count("定量验收与资源门限") == 1
+                   and text.count("](input.json)") == 1 and "](BACKGROUND.md)" in text
+                   and "### 原案例说明" not in text and "## 基准输入" in text
+                   and sum(line.startswith(f"{i}. **") for line in rules.splitlines() for i in range(1, 6)) == 5)
         for name in ("input.json", "BENCHMARK.md"):
             fixture = b04 / name
             content = fixture.read_bytes()
