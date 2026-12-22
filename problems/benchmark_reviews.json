@@ -1,0 +1,29 @@
+{
+  "scope": "仅审核题面、输入和验收要求。悬赏开放状态和奖励来源以互动站记录为准。",
+  "approved": {
+    "B02": {
+      "version": 5,
+      "sha256": {
+        "problem.json": "0dacbd1b56333d4a76f67a9a8b8b404dfccaadfb369f7b2eb3e42d87ef4b713d",
+        "BENCHMARK.md": "b0cb8553e9651089e1b2b3c1c4045a146a49afaa22e3a3aaccafd2f5a20cf4c5",
+        "input.json": "27f8eaf24d687a53b0a7033f9074bbc1bae41d1664a2f72024417bcc9754148e"
+      }
+    },
+    "B04": {
+      "version": 5,
+      "sha256": {
+        "problem.json": "36e7eb3e5ea5c141cc6461171a476dc884f279e98bb789e3d9c82407df363831",
+        "BENCHMARK.md": "c32c5211882e6c47e03fb2480b8532202c8f6323bdff18782aef0b4e58f0edbc",
+        "input.json": "75cccba8713f0f609b767aafb8774d25489df9fafe0e72b689789a9b4575449a"
+      }
+    },
+    "B13": {
+      "version": 4,
+      "sha256": {
+        "problem.json": "53c59a2ec0188f01ee51551052ad5064d856d6cd85274df431b8ad75661e3511",
+        "BENCHMARK.md": "7e29ab79d332e63ccca5664810fae60f8efcd72e97e316d316399cc97ce2d1ba",
+        "input.json": "938abd15d0da6804f29baca0a3a0add8a09502f6e9a423b37e1beaab4325f9dd"
+      }
+    }
+  }
+}

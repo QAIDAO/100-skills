@@ -115,6 +115,21 @@ def reference_input(case: dict) -> list[str]:
     return lines
 
 
+def benchmark_label(pdir: Path, case: dict) -> str:
+    """Only the exact reviewed source files carry approval into the three sites."""
+    draft = "悬赏测试（评审稿）"
+    ledger = pdir.parents[1] / "benchmark_reviews.json"
+    if not ledger.is_file():
+        return draft
+    entry = json.loads(ledger.read_text(encoding="utf-8"))["approved"].get(case["id"])
+    if not entry or entry["version"] != case["version"]:
+        return draft
+    for name in ("problem.json", "BENCHMARK.md", "input.json"):
+        if hashlib.sha256((pdir / name).read_bytes()).hexdigest() != entry["sha256"][name]:
+            return draft
+    return "悬赏测试（题面已审核）"
+
+
 def benchmark_md(case: dict, protocol: str) -> str:
     """悬赏单独成篇。保留互动站读取的基准输入和五项开放题规则。"""
     spec = case["benchmark"]
@@ -128,7 +143,7 @@ def benchmark_md(case: dict, protocol: str) -> str:
         "<!-- 由 release/tools/build_problems.py 从 problem.json 和 BENCHMARK.md 生成，勿手改 -->",
         "",
         f"# {spec['question']}", "",
-        f"## 悬赏测试（评审稿） · {case['id']} v{case['version']}", "",
+        f"## {spec['label']} · {case['id']} v{case['version']}", "",
         protocol.strip(), "",
         "### 定量验收与资源门限", "",
         *[f"- **{label}**　{gates[key].strip()}" for key, label in ACCEPTANCE_GATES], "",
@@ -391,6 +406,8 @@ def render(root: Path) -> dict[Path, str]:
                 continue
             background = (pdir / "BACKGROUND.md").read_text(encoding="utf-8")
             protocol = (pdir / "BENCHMARK.md").read_text(encoding="utf-8") if case.get("benchmark") else ""
+            if protocol:
+                case["benchmark"]["label"] = benchmark_label(pdir, case)
             outputs[pdir / "PROBLEM.md"] = problem_md(case, label, background, (pdir / "REFERENCE.md").is_file(), protocol)
             cases.append(case)
         by_domain[domain] = cases

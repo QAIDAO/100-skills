@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from build_problems import benchmark_label  # noqa: E402
 from build_promo import EVENT_CSS, community_stats, pilot_section  # noqa: E402
 from build_promo import BACKGROUNDS, DOMAINS, LEVELS, METHODS, SKIP, reference, release_version, scan_milestones, scan_solutions  # noqa: E402
 from showcase_assets import LOGO_PNG_B64, VISUAL_META  # noqa: E402
@@ -375,7 +376,7 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                 }
             )
             if "benchmark" in data:
-                cases[-1]["benchmark"] = data["benchmark"]
+                cases[-1]["benchmark"] = dict(data["benchmark"], label=benchmark_label(pdir, data))
             area_count += 1
             if data.get("has_reference"):
                 with_ref += 1
@@ -813,7 +814,7 @@ function openCase(id) {
   const inKind = c.reference_input?.kind;
   const inBadge = inKind && INPUT_LABELS[inKind] ? `<span>${esc(INPUT_LABELS[inKind])}</span>` : '';
   const gateHeading = c.benchmark
-    ? `悬赏测试（评审稿） · ${esc(c.benchmark.question)} <a href="${REPO}/blob/main/problems/${c.area}/${c.id}/PROBLEM.md" target="_blank" rel="noopener">材料与判据 ↗</a>`
+    ? `${esc(c.benchmark.label)} · ${esc(c.benchmark.question)} <a href="${REPO}/blob/main/problems/${c.area}/${c.id}/PROBLEM.md" target="_blank" rel="noopener">材料与判据 ↗</a>`
     : '定量验收与资源门限';
   const gatesHtml = c.acceptance_gates ? `<div class="boundary"><h3>${gateHeading}</h3><p><b>目标精度：</b>${esc(c.acceptance_gates.accuracy_target)}</p><p><b>物理与收敛检验：</b>${esc(c.acceptance_gates.physical_checks)}</p><p><b>资源账本：</b>${esc(c.acceptance_gates.resource_ledger)}</p></div>` : '';
   const refHtml = c.reference

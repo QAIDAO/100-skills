@@ -18,7 +18,13 @@ import json  # noqa: E402
 import re  # noqa: E402
 from pathlib import Path  # noqa: E402
 
-DEFAULT_ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from build_problems import benchmark_label  # noqa: E402
+
+DEFAULT_ROOT = HERE.parents[1]
 DOMAINS = {  # 目录 → (中文名, 题板色类名)
     "biomedicine": ("生物医药", "d-bio"),
     "applied-materials": ("应用材料", "d-mat"),
@@ -633,7 +639,7 @@ function renderDetail(p) {
   if (p.benchmark) {
     const link = document.createElement('a');
     link.href = `${REPO}/blob/main/problems/${p.area}/${p.id}/PROBLEM.md`;
-    link.textContent = '悬赏测试（评审稿） · ' + p.benchmark.question + ' 查看材料与判据 ↗';
+    link.textContent = p.benchmark.label + ' · ' + p.benchmark.question + ' 查看材料与判据 ↗';
     gatesBox.querySelector('.gates-title').replaceChildren(link);
     const label = document.createElement('p');
     label.className = 'pcap';
@@ -1107,7 +1113,7 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
                 )
             }
             if "benchmark" in data:
-                row["benchmark"] = data["benchmark"]
+                row["benchmark"] = dict(data["benchmark"], label=benchmark_label(path.parent, data))
             row["criteria"] = criteria_for(data)
             row["reference"] = reference(path.parent / "REFERENCE.md")
             row["solutions"] = sols_by_id.get(pid, [])
