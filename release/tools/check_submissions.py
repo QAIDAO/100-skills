@@ -3,6 +3,7 @@
 
 用法：python3 -I release/tools/check_submissions.py --root <仓库根>
 全部合规时退出码为 0；否则逐条列出错误，退出码为 1。
+两个展示页内嵌解法清单与审核状态，新增解法或改动审核记录后须重建；过期时本命令同样失败并给出重建命令。
 
 通过只说明元数据齐全、类型正确、相对链接与本地代码路径存在；不说明科学结论成立，
 也不说明已经被独立复现。审核与采纳状态记在各解法的 review.json 里。
@@ -18,6 +19,7 @@ import argparse  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
 import re  # noqa: E402
+import subprocess  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -524,6 +526,20 @@ def check_skills(root: Path) -> tuple[dict[str, list[str]], int]:
     return report, count
 
 
+def stale_pages(root: Path) -> list[str]:
+    """返回需要重建的展示页命令。CI 会另行检查同步，这里让贡献者在本地就能发现。"""
+    commands = []
+    for name in ("promo", "showcase"):
+        out = root / "release" / name
+        if not (out / "index.html").is_file():
+            continue
+        tool = Path(__file__).resolve().parent / f"build_{name}.py"
+        args = [sys.executable, "-I", "-B", str(tool), "--root", str(root), "--out", str(out), "--check"]
+        if subprocess.run(args, capture_output=True, cwd=root).returncode:
+            commands.append(f"python3 -I release/tools/build_{name}.py --out release/{name}")
+    return commands
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
@@ -563,6 +579,12 @@ def main() -> int:
     total_bad = len(report) + len(skill_report)
     if total_bad:
         print(f"\n{total_bad} 处不合规，共检查 {count} 份解法、{skill_count} 个 skill。")
+        return 1
+    stale = stale_pages(root)
+    if stale:
+        print("解法与 skill 格式合规，但展示页与仓库内容不同步，CI 会失败。请重建并把 release/ 的改动一起提交：")
+        for command in stale:
+            print(f"  {command}")
         return 1
     print(f"全部合规，共检查 {count} 份解法、{skill_count} 个 skill。")
     return 0

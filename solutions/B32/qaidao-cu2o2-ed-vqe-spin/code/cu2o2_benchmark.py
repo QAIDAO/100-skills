@@ -35,8 +35,8 @@ for _env_k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VE
 
 import numpy as np
 from scipy.linalg import expm
-from scipy.optimize import minimize
-from scipy.sparse import csr_matrix, kron
+from scipy.optimize import brentq, minimize
+from scipy.sparse import csr_matrix, diags, kron
 from scipy.sparse.linalg import eigsh
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +52,7 @@ INPUT_SPEC = {
 }
 
 U0_HA = 0.29340
+S2_PENALTY_HA = 1.0  # M_s=0 扇区加 κS²：单重态能量不变，三重态抬高 2κ，避免把 M_s=0 三重态误当单重态
 J_HUND_HA = 0.02939
 CHEM_ACC = 1.6e-3
 SEED_HEA = 20261132
@@ -194,6 +195,29 @@ def jw_fermion_ops_6q() -> tuple[list[np.ndarray], list[np.ndarray]]:
     return cdag, cann
 
 
+def total_spin_squared(nq: int) -> csr_matrix:
+    """总自旋 S² = S₋S₊ + S_z² + S_z。偶数比特为 ↑、奇数比特为 ↓，同轨道两比特相邻，自旋翻转没有 JW 符号。"""
+    dim = 1 << nq
+    basis = np.arange(dim)
+    up = [(basis >> (nq - 1 - 2 * k)) & 1 for k in range(nq // 2)]
+    dn = [(basis >> (nq - 2 - 2 * k)) & 1 for k in range(nq // 2)]
+    rows, cols = [], []
+    for k in range(nq // 2):
+        src = basis[(up[k] == 0) & (dn[k] == 1)]
+        cols.append(src)
+        rows.append(src ^ (0b11 << (nq - 2 - 2 * k)))
+    r, c = np.concatenate(rows), np.concatenate(cols)
+    s_plus = csr_matrix((np.ones(len(r)), (r, c)), shape=(dim, dim))
+    sz = 0.5 * (sum(up) - sum(dn))
+    return (s_plus.T @ s_plus + diags(sz * sz + sz)).tocsr()
+
+
+def lowest_energy(h: csr_matrix) -> float:
+    if h.shape[0] > 32:
+        return float(eigsh(h, k=1, which="SA", return_eigenvectors=False)[0])
+    return float(np.linalg.eigvalsh(h.toarray())[0])
+
+
 def ed_and_u_scan(parsed: dict[int, list[tuple[float, list[tuple[str, int]]]]]) -> dict:
     out = {}
     for nq in sorted(parsed):
@@ -221,7 +245,7 @@ def ed_and_u_scan(parsed: dict[int, list[tuple[float, list[tuple[str, int]]]]]) 
 
         sel_s = np.where((n_up == best_k) & (n_dn == best_k))[0]
         sel_t = np.where((n_up == best_k + 1) & (n_dn == best_k - 1))[0]  # 固定总电子数 N=2*best_k 的 Ms=+1 三重态扇区
-        h_s0 = h_sp[sel_s][:, sel_s]
+        h_s0 = h_sp[sel_s][:, sel_s] + S2_PENALTY_HA * total_spin_squared(nq)[sel_s][:, sel_s]
         h_t0 = h_sp[sel_t][:, sel_t]
         if len(sel_s) > 32:
             ws, vs = eigsh(h_s0, k=2, which="SA")
@@ -268,18 +292,33 @@ def ed_and_u_scan(parsed: dict[int, list[tuple[float, list[tuple[str, int]]]]]) 
         s1_dot_s2_s = float(psi_s_sub.T @ (s1s2_full[sel_s][:, sel_s] @ psi_s_sub))
 
         u_grid = [0.05, 0.15, 0.2205, 0.2934, 0.45, 0.65, 0.90]
+
+        def singlet_triplet(u_val: float, j_hund: float) -> tuple[float, float]:
+            """H(U) − 2·J_Hund·S1·S2 的最低单重态与最低三重态能量。"""
+            du = u_val - U0_HA
+            pair = []
+            for h0, sel in ((h_s0, sel_s), (h_t0, sel_t)):
+                h_u = h0 + diags(du * hubbard_imp[sel])
+                pair.append(lowest_energy((h_u - 2.0 * j_hund * s1s2_full[sel][:, sel]).tocsr()))
+            return pair[0], pair[1]
+
+        def crossings(j_hund: float) -> list[float]:
+            """扫描区间内 E_T − E_S 变号的 U 值。"""
+            def gap(u_val: float) -> float:
+                e_singlet, e_triplet = singlet_triplet(u_val, j_hund)
+                return e_triplet - e_singlet
+
+            gaps = [gap(u) for u in u_grid]
+            return [
+                float(brentq(gap, u_grid[i], u_grid[i + 1], xtol=1e-8))
+                for i in range(len(u_grid) - 1)
+                if gaps[i] * gaps[i + 1] < 0
+            ]
+
         u_scan_rows = []
         for u_val in u_grid:
-            du = u_val - U0_HA
-            hs_u = h_s0 + csr_matrix(np.diag(du * hubbard_imp[sel_s]))
-            ht_u = h_t0 + csr_matrix(np.diag(du * hubbard_imp[sel_t]))
-            es_u = float(np.min(eigsh(hs_u, k=1, which="SA", return_eigenvectors=False)) if len(sel_s) > 32 else np.min(np.linalg.eigvalsh(hs_u.toarray())))
-            et_u = float(np.min(eigsh(ht_u, k=1, which="SA", return_eigenvectors=False)) if len(sel_t) > 32 else np.min(np.linalg.eigvalsh(ht_u.toarray())))
-            # 含直接铁磁耦合 -2 * J_Hund * S1·S2 时的有效单三重态竞争
-            hs_j = hs_u - 2.0 * J_HUND_HA * s1s2_full[sel_s][:, sel_s]
-            ht_j = ht_u - 2.0 * J_HUND_HA * s1s2_full[sel_t][:, sel_t]
-            es_j = float(np.min(eigsh(hs_j, k=1, which="SA", return_eigenvectors=False)) if len(sel_s) > 32 else np.min(np.linalg.eigvalsh(hs_j.toarray())))
-            et_j = float(np.min(eigsh(ht_j, k=1, which="SA", return_eigenvectors=False)) if len(sel_t) > 32 else np.min(np.linalg.eigvalsh(ht_j.toarray())))
+            es_u, et_u = singlet_triplet(u_val, 0.0)
+            es_j, et_j = singlet_triplet(u_val, J_HUND_HA)
             u_scan_rows.append({
                 "U_Ha": u_val,
                 "U_eV": round(u_val * 27.211386245988, 3),
@@ -287,8 +326,10 @@ def ed_and_u_scan(parsed: dict[int, list[tuple[float, list[tuple[str, int]]]]]) 
                 "bare_E_T_Ha": et_u,
                 "bare_gap_ET_minus_ES_Ha": et_u - es_u,
                 "with_direct_JHund_gap_ET_minus_ES_Ha": et_j - es_j,
+                "bare_ground_spin": "singlet" if et_u > es_u else "triplet",
                 "ground_spin_with_JHund": "singlet" if et_j > es_j else "triplet",
             })
+        u_crossings = {"bare": crossings(0.0), "with_direct_JHund": crossings(J_HUND_HA)}
 
         l1_nonid = float(sum(abs(c) for c, ops in terms if ops))
         out[str(nq)] = {
@@ -304,6 +345,7 @@ def ed_and_u_scan(parsed: dict[int, list[tuple[float, list[tuple[str, int]]]]]) 
             "impurity_S1_dot_S2": s1_dot_s2_s,
             "triplet_Ms1_Sz1_Sz2": corr_szsz_t_ms1,
             "u_scan": u_scan_rows,
+            "singlet_triplet_crossings_U_Ha": u_crossings,
         }
     return out
 
@@ -719,6 +761,14 @@ def acceptance(got: dict, ref: dict) -> list[str]:
             fails.append(f"{nq_s}q E_singlet 偏差 {ge['E_singlet_Ha'] - re_ed['E_singlet_Ha']:.2e}")
         if abs(ge["impurity_Sz1_Sz2"] - re_ed["impurity_Sz1_Sz2"]) > 1e-7:
             fails.append(f"{nq_s}q <Sz1 Sz2> 偏差 {ge['impurity_Sz1_Sz2'] - re_ed['impurity_Sz1_Sz2']:.2e}")
+        for key in ("bare_gap_ET_minus_ES_Ha", "with_direct_JHund_gap_ET_minus_ES_Ha"):
+            for row, ref_row in zip(ge["u_scan"], re_ed["u_scan"], strict=True):
+                if abs(row[key] - ref_row[key]) > 1e-8:
+                    fails.append(f"{nq_s}q U={row['U_Ha']} {key} 偏差 {row[key] - ref_row[key]:.2e}")
+        for kind, ref_u in re_ed["singlet_triplet_crossings_U_Ha"].items():
+            got_u = ge["singlet_triplet_crossings_U_Ha"][kind]
+            if len(got_u) != len(ref_u) or any(abs(a - b) > 1e-6 for a, b in zip(got_u, ref_u)):
+                fails.append(f"{nq_s}q 单/三重态交叉点（{kind}）{got_u} 与参考 {ref_u} 不符")
 
     sc = got["vqe_6q"]["spin_conserved_uccsd"]
     if sc["energy_abs_err_Ha"] > 1e-7 or sc["Sz1_Sz2_abs_err"] > 1e-5:

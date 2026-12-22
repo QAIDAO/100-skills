@@ -92,7 +92,7 @@
     "code": [
       "solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py"
     ],
-    "command": "python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py --check --out \"$TMPDIR/m01_check.json\"",
+    "command": "python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py --check --out \"${TMPDIR:-/tmp}/m01_check.json\"",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [],
     "seeds_note": "RHF（含稳定性分析）、MP2、CCSD(T)、两级对称本征双因子化与 QROM QPE 资源公式均为确定性计算，无随机种子。",

@@ -71,7 +71,7 @@
 
   ```bash
   # 快速复核（扫描 1e-2, 1e-3, 1e-4 三档并逐项核对逻辑比特、Toffoli 与能量，约 25 秒）
-  python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py --check --out "$TMPDIR/m01_check.json"
+  python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py --check --out "${TMPDIR:-/tmp}/m01_check.json"
 
   # 完整五档 DF 阈值重算
   python -B solutions/M01/qaidao-df-qpe-resource/code/df_qpe_resource.py

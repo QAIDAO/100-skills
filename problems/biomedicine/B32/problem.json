@@ -1,6 +1,6 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "在公开的 6、8、14 比特双铜氧桥 Anderson 杂质模型 Pauli 哈密顿量上，基态能量相对精确对角化（ED/Lanczos）绝对误差 ≤ 1.0 mHa（相对误差 ≤ 0.2%），且双铜杂质间自旋关联 ⟨S_z^(1) S_z^(2)⟩ 绝对误差 ≤ 0.01（如 6 比特基准真值约 −0.307），正确复现随 U 变化的单重—三重态交叉点。",
+    "accuracy_target": "在公开的 6、8、14 比特双铜氧桥 Anderson 杂质模型 Pauli 哈密顿量上，基态能量相对精确对角化（ED/Lanczos）绝对误差 ≤ 1.0 mHa（相对误差 ≤ 0.2%），且双铜杂质间自旋关联 ⟨S_z^(1) S_z^(2)⟩ 绝对误差 ≤ 0.01。算符取 S_z^(i)=(n_i↑−n_i↓)/2，逻辑比特 0、1 为第一个 Cu 的 ↑、↓，2、3 为第二个 Cu；附录哈密顿量的精确基态值为 −0.11815（6 比特）、−0.11867（8 比特）、−0.14390（14 比特）。论文表 II 的 −0.307 与附录哈密顿量不符，不作验收值。须复现随 U 变化的单重—三重态交叉点，并按总自旋 S² 区分两态，不能只比较 M_s=0 扇区的最低能量。",
     "physical_checks": "同时核验总能量与非局域自旋关联算符 ⟨S_z·S_z⟩、总粒子数及总自旋量子数（禁止在总能量相对误差 <1% 但自旋关联误差 >50% 时宣称物理收敛）；对比不同量子比特轨道排布与噪声强度下的平台效应；若采用 Trotter 时间演化/相位估计，须对照换位子范数误差界与实测谱误差。",
     "resource_ledger": "上报量子比特数（6/8/14 比特）、Pauli 项数与 1-范数、拟设参数个数、路由后双比特门（CX/ZZ）数量与深度、优化迭代总函数评估次数、能量与自旋关联读出的总 shots（或 Trotter 步数与 Clifford+T 合成门数）及同矩阵 ED/Lanczos 耗时。"
   },
@@ -36,7 +36,7 @@
     {
       "access_level": "full_text",
       "id": "Q1",
-      "supports": "oxyHc 双杂质 Anderson 模型（U=0.2934 Eh、J_Hund=0.02939）的 6–16 比特 VQE；Quantinuum 6 比特收敛到精确值 0.485% 以内，IBM 真机陷入平台；表 II 自旋关联精确值 −0.307 与各拟设、排布结果；附录给出 6、8、14 比特 Pauli 哈密顿量；代码链接缺失",
+      "supports": "oxyHc 双杂质 Anderson 模型（U=0.2934 Eh、J_Hund=0.02939）的 6–16 比特 VQE；Quantinuum 6 比特收敛到精确值 0.485% 以内，IBM 真机陷入平台；表 II 报告自旋关联精确值 −0.307 与各拟设、排布结果（该值与附录哈密顿量对角化所得 −0.11815 不符）；附录给出 6、8、14 比特 Pauli 哈密顿量；代码链接缺失",
       "title": "Quantum Embedding of Non-local Quantum Many-body Interactions in Prototypal Anti-tumor Vaccine Metalloprotein on Near Term Quantum Computing Hardware",
       "type": "预印本；期刊版 Int. J. Mol. Sci. 26(4), 1550 (2025)",
       "url": "https://arxiv.org/abs/2410.12733",
@@ -69,5 +69,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

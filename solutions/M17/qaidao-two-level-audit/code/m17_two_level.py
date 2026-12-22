@@ -7,7 +7,7 @@
 
 用法（仓库根目录）：
   快速复核（自动拉取 3 份公开 FCIDUMP 并对照 data/results.json 验收，约 50 秒）：
-    python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out "$TMPDIR/m17_results.json"
+    python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out "${TMPDIR:-/tmp}/m17_results.json"
   完整重算（含 1a 28 比特自洽 RHF 基底单重态 FCI）：
     python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py [--src <作者仓库根目录>] [--out <输出路径>]
 """

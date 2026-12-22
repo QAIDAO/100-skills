@@ -29,7 +29,7 @@
 python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "你的署名" --dry-run
 ```
 
-`--dry-run` 仍会实际复核，在临时目录保留 `reproduction.json` 和 `run.log`，不改审核文件。只运行你信任的代码，第三方解法先审阅再放进无凭证的隔离环境。C07 和两份 B16 解法需要逐项记录、版本与输入校验。旧的汇总记录保留，缺项须补核。其他解法的脚本总判据仍需结合日志人工审核。
+`--dry-run` 仍会实际复核，在临时目录保留 `reproduction.json` 和 `run.log`，不改审核文件。下载 ZIP 也能运行：没有提交号时记录文件 SHA-256，请在报告里写明下载日期或链接。只运行你信任的代码，第三方解法先审阅再放进无凭证的隔离环境。C07 和两份 B16 解法需要逐项记录、版本与输入校验。旧的汇总记录保留，缺项须补核。其他解法的脚本总判据仍需结合日志人工审核。
 
 [提交热身、复现或故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。完整复现请附记录、与作者的关系和脱敏日志，可打包为 zip。超差保留原数值，安装失败只报系统、步骤与首条错误。无账号用 [离线报告](../starters/REPORT.md)。经授权代录时维护者保留原署名和报告出处。未经核实不得晋级。
 
@@ -40,7 +40,7 @@ python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-v
 ```bash
 git checkout -b repro-c07
 python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "你的署名"
-python3 -I release/tools/check_submissions.py --root .
+python3 -I release/tools/check_submissions.py --root .   # 若提示展示页过期，按提示重建并一并提交
 git add solutions/C07/qaidao-kraus-step-vs-eigenreadout/{review.json,REVIEW.md}
 git commit -s -m "repro(C07): record an independent check"
 git push -u origin repro-c07

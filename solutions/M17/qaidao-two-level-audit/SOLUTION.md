@@ -167,7 +167,7 @@ D = D_HF,周期 + [E_corr(MOF) + E_corr(CO₂) − E_corr(ads)]
 
   ```bash
   # 快速复核（自动轻量拉取 3 份 FCIDUMP，跑完 8/20/28q 冻结芯 CAS 与母空间对照，约 50 秒）
-  python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out "$TMPDIR/m17_results.json"
+  python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out "${TMPDIR:-/tmp}/m17_results.json"
 
   # 完整重算（含 1a 28q 自洽 RHF 基底 FCI、母空间平衡扫描与 8q JW 1-norm 核对）
   python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py

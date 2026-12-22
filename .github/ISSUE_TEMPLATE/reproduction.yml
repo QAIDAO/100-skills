@@ -1,55 +1,60 @@
-name: 热身、复现或故障报告
-description: 无需 fork 或 PR。安装失败也可以报告，代录需本人同意。
+name: 热身、复现或故障报告 / Reproduction or problem report
+description: 无需 fork 或 PR，安装失败也可以报告。No fork or PR needed. Failed installs count too. Write in Chinese or English.
 title: "[报告] "
+labels: ["reproduction"]
 body:
   - type: markdown
     attributes:
       value: |
-        公开 Issue，请去掉令牌、用户名路径、联系方式和私有数据。只写你实际观察到的结果。
+        公开 Issue，请去掉令牌、用户名路径、联系方式和私有数据。只写你实际观察到的结果。代录需本人同意。
         [新人指南](https://github.com/QAIDAO/100-skills/blob/main/starters/FIRST-30-MIN.md) · [回执](https://github.com/QAIDAO/100-skills/blob/main/milestones/REVIEW.md)
+
+        This issue is public. Remove tokens, home-directory paths, contact details and private data. Report only what you observed. Get consent before filing for someone else.
+        [How to report in English](https://github.com/QAIDAO/100-skills/blob/main/CONTRIBUTING.en.md#reporting-a-reproduction)
   - type: dropdown
     id: outcome
     attributes:
-      label: 这次完成了什么
+      label: 这次完成了什么 / Outcome
       options:
-        - 热身通过（只运行 starter）
-        - 解法完整复现通过（独立环境、非作者）
-        - 数值超差或缺项
-        - 环境或安装问题
-        - 输入下载或哈希问题
-        - 其他运行错误
+        - 热身通过（只运行 starter） / Starter passed
+        - 解法完整复现通过（独立环境、非作者） / Full solution reproduced independently by a non-author
+        - 数值超差或缺项 / Values out of tolerance or missing
+        - 环境或安装问题 / Environment or installation problem
+        - 输入下载或哈希问题 / Input download or hash problem
+        - 其他运行错误 / Other runtime error
     validations:
       required: true
   - type: input
     id: target
     attributes:
-      label: 任务或解法及版本
-      placeholder: C07-M02 v1 或 C07-M03 v1 和解法提交号，不知道版本可填所用链接
+      label: 任务或解法及版本 / Task or solution, with version
+      description: 不知道版本可填所用链接。If unsure of the version, paste the link you used.
+      placeholder: C07-M02 v1, or C07-M03 v1 + solution commit
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: 环境
-      description: 系统和设备，能运行时附版本。安装失败可只填系统或 Codespaces。已附完整记录可填见附件。
-      placeholder: macOS、Windows + WSL、Linux、Codespaces 等
+      label: 环境 / Environment
+      description: 系统和设备，能运行时附版本。安装失败可只填系统或 Codespaces。已附完整记录可填见附件。OS and machine, plus package versions if it ran. Write "see attachment" if the record is attached.
+      placeholder: macOS, Windows + WSL, Linux, Codespaces
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
-      label: 操作与结果
-      description: 热身附输出和一句解读。完整复现附 reproduction.json 与脱敏 run.log（可打包成 zip）。故障只需步骤、第一条错误与预期结果。
-      placeholder: 我运行了什么，看到了什么，哪些没跑完？
+      label: 操作与结果 / Steps and result
+      description: 热身附输出和一句解读。完整复现附 reproduction.json 与脱敏 run.log（可打包成 zip）。故障只需步骤、第一条错误与预期结果。Starter - output and one sentence on what it shows. Full reproduction - attach reproduction.json and a redacted run.log (zip is fine). Problem - steps, first error, expected result.
+      placeholder: 我运行了什么，看到了什么，哪些没跑完？ What did you run, what did you see, what did not finish?
     validations:
       required: true
   - type: input
     id: reviewer
     attributes:
-      label: 公开署名与角色（可选）
-      description: 可用化名。独立复现须声明与作者关系，维护者核验后再记入。代录注明授权和署名选择。Issue 发帖账号公开可见。
+      label: 公开署名与角色（可选） / Public name and role (optional)
+      description: 可用化名。独立复现须声明与作者关系，维护者核验后再记入。代录注明授权和署名选择。Issue 发帖账号公开可见。Aliases are fine. For an independent reproduction, state your relationship to the authors.
   - type: textarea
     id: notes
     attributes:
-      label: 补充信息（如适用）
-      description: 下载及计算耗时、内存、求助点、AI 工具与人工复核、外部来源及许可。
+      label: 补充信息（如适用） / Notes (if any)
+      description: 下载及计算耗时、内存、求助点、AI 工具与人工复核、外部来源及许可。Download and run time, memory, where you got stuck, AI tools and manual checks, external sources and licenses.
