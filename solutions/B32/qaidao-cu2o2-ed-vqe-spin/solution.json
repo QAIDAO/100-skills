@@ -42,6 +42,20 @@
       "unit": "mHa"
     },
     {
+      "observable": "6 / 8 / 14 比特加入直接交换 −2J_Hund S_1·S_2（J_Hund=0.02939 Ha）后的单重—三重态交叉点 U",
+      "value": [
+        0.288335,
+        0.277663,
+        0.207009
+      ],
+      "unit": "Ha"
+    },
+    {
+      "observable": "8 比特附录原哈密顿量在 U∈[0.05, 0.90] Ha 内的单重—三重态交叉点 U（6 与 14 比特在此区间无交叉）",
+      "value": 0.452695,
+      "unit": "Ha"
+    },
+    {
       "observable": "6 比特三重态混入 ε=0.22 时的总能量相对误差 vs 杂质自旋关联相对误差（验证总能误差 <1% 时关联误差 >50%）",
       "value": [
         0.741,
@@ -93,7 +107,7 @@
     "code": [
       "solutions/B32/qaidao-cu2o2-ed-vqe-spin/code/cu2o2_benchmark.py"
     ],
-    "command": "python -B solutions/B32/qaidao-cu2o2-ed-vqe-spin/code/cu2o2_benchmark.py --check --out \"$TMPDIR/b32_check.json\"",
+    "command": "python -B solutions/B32/qaidao-cu2o2-ed-vqe-spin/code/cu2o2_benchmark.py --check --out \"${TMPDIR:-/tmp}/b32_check.json\"",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [
       20261132,
@@ -111,7 +125,7 @@
   "compute": {
     "hardware": "Apple Silicon 笔记本 CPU（单线程 BLAS）",
     "qpu": false,
-    "wall_time": "缓存命中约 8–10 秒（含 6/8/14 比特 ED/Lanczos、三种拓扑 VQE、密度矩阵去极化扫描与二阶 Trotter 谱界）"
+    "wall_time": "缓存命中约 10–20 秒（含 6/8/14 比特 ED/Lanczos、三种拓扑 VQE、密度矩阵去极化扫描与二阶 Trotter 谱界）"
   },
   "claims": {
     "conclusion": "supported",
