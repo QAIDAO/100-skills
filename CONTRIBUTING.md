@@ -30,11 +30,15 @@
    - **`method.family` 受控词表**：必须取自 8 类标准枚举之一：`vqe`、`qpe`、`sqd`、`dynamics`、`annealing`、`amplitude-estimation`、`qlsa`、`embedding`（细分变体可在 `quantum_component` 说明）。
    - **单位要求**：`results` 与 `baseline_comparison` 中每一项都必须提供非空字符串 `unit`（如 `Ha`、`kJ/mol`、`eV`、`shots`，无量纲量写 `无量纲`）。
    - **范围诚实声明**：不必一次解决整道原题，只覆盖一小部分的解法同样欢迎，在 `scope` 和「局限」里写清楚边界即可，写法参考 [solutions/README.md](solutions/README.md) 中的 6 份标杆解法。
-5. 本地运行校验（或直接执行 `mise run check`）：
+5. 重建两个展示页（页面内嵌解法清单，不重建 CI 会失败），再运行校验。安装 `mise` 时可直接运行 `mise run build && mise run check`：
 
    ```bash
+   python3 -I release/tools/build_promo.py --out release/promo
+   python3 -I release/tools/build_showcase.py --out release/showcase
    python3 -I release/tools/check_submissions.py --root .
    ```
+
+   把 `release/promo/` 与 `release/showcase/` 的改动和解法一起提交。之后又改了标题、作者或审核记录，须重新运行；与 `main` 在这两个页面上冲突时，合并 `main` 后重建即可，不必手工合并。
 
    校验通过只说明：元数据字段齐全、受控词表与数值类型合规、相对链接与本地代码路径存在、每个输入带有 64 位小写 SHA-256（或整目录输入的 git 提交）、给出了运行命令与耗时、无随机种子或无误差条时说明了理由。它**不**说明结论科学上成立，也不说明结果已被独立复现。模板里的 `<...>` 占位符未替换完时校验会拒绝。
 6. 附 DCO 签名提交（见下文「许可与 DCO」），然后开 PR。

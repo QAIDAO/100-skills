@@ -80,7 +80,7 @@ $$\operatorname{Var}(Y) = \operatorname{Var}(\mathbb{E}[Y\mid j]) + \mathbb{E}[\
 
   ```bash
   # 按跨环境协议复核完整预算；结果另存 JSON
-  python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --check --out "$TMPDIR/c07_check.json"
+  python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --check --out "${TMPDIR:-/tmp}/c07_check.json"
 
   # 在参照环境回放历史 32 类样本，与原归档比较
   python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --historical --check

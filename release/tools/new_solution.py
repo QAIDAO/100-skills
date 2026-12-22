@@ -163,8 +163,11 @@ def main() -> int:
     print("接下来：")
     print(f"  1. 把代码放进 {rel}/code/（单文件 ≤ 5MB；大型数据只填 URL 与 SHA-256）")
     print("  2. 填写 SOLUTION.md 的五节，替换 solution.json 里所有 <...> 占位符（不填完校验不会通过）")
-    print("  3. python3 -I release/tools/check_submissions.py --root .")
-    print("  4. 提交时附 DCO 签名（Signed-off-by: Name <email>，如 git commit -s），然后开 PR")
+    print("  3. 重建内嵌解法清单的两个展示页，把 release/ 的改动一起提交：")
+    print("     python3 -I release/tools/build_promo.py --out release/promo")
+    print("     python3 -I release/tools/build_showcase.py --out release/showcase")
+    print("  4. python3 -I release/tools/check_submissions.py --root .")
+    print("  5. 提交时附 DCO 签名（Signed-off-by: Name <email>，如 git commit -s），然后开 PR")
     print("通过校验只说明格式与证据齐全；独立复现与采纳由非作者审核者另开 PR 更新 review.json 与 REVIEW.md。")
     return 0
 

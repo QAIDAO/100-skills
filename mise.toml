@@ -30,7 +30,7 @@ run = [
 [tasks.verify-web]
 description = "使用 Playwright 对 promo 与 showcase 双展示页执行多视口与深浅主题检查"
 run = """
-set -euo pipefail
+set -eu
 : "${PLAYWRIGHT_MODULE:?请先设置 PLAYWRIGHT_MODULE 指向 playwright/index.mjs}"
 OUT="${TMPDIR:-/tmp}/100-skills-web-check"
 rm -rf "$OUT"
@@ -41,7 +41,7 @@ node release/tools/verify_showcase.mjs release/showcase/index.html "$OUT/showcas
 [tasks.starters]
 description = "运行全部热身题 starter（quick 必需指标核验）"
 run = """
-set -euo pipefail
+set -eu
 for script in starters/*/run.py; do
   echo "=== $script ==="
   python -B "$script"

@@ -43,6 +43,7 @@ ACCEPTANCE_GATES = (
     ("physical_checks", "物理与收敛检验"),
     ("resource_ledger", "资源账本"),
 )
+BOUNTY_URL = "https://qaidao.github.io/100-skills/frontiers/#p/{}/bounty"
 GATE_KEYS = {k for k, _ in ACCEPTANCE_GATES}
 REQUIRED = ("id", "version", "title", "domain", "subdomain", *(k for k, _ in STATEMENT), "track", "area", "has_reference")
 LEVELS = ("热身", "进阶", "前沿")
@@ -132,7 +133,9 @@ def benchmark_md(case: dict, protocol: str) -> str:
         "### 定量验收与资源门限", "",
         *[f"- **{label}**　{gates[key].strip()}" for key, label in ACCEPTANCE_GATES], "",
         "### 提交与复核", "",
-        "可全程用 CPU。通过本题悬赏入口提交公开 HTTPS 链接，包含以下三项。", "",
+        f"可全程用 CPU。在[本题悬赏页]({BOUNTY_URL.format(case['id'])})提交公开 HTTPS 链接，包含以下三项。"
+        "页面显示「暂无悬赏」或未在接收作品时，表示现在不能参赛。"
+        f"此时仍可按[贡献指南]({TO_ROOT}/CONTRIBUTING.md)开 PR 提交解法，但不计入悬赏。", "",
         "1. **复算方法**　题面版本、题库提交哈希、输入 SHA-256、代码、依赖版本和一条生成全部结果的命令。",
         "2. **结果表**　提供 CSV 或 JSON，保留未舍入值、单位、与参照的差值、判定及理由。",
         "3. **运行日志**　记录硬件、线程、总耗时、峰值内存与随机种子。确定性计算说明数值误差来源。"
@@ -143,7 +146,7 @@ def benchmark_md(case: dict, protocol: str) -> str:
         "- **补件**　缺少输入、代码或日志，或结果含 NaN、无穷值。", "",
         ""
         "未收敛、换模型或照抄参照值不能作为负结果。"
-        "评分和同分处理以本题悬赏条款为准。", "",
+        "评分和同分处理以悬赏页公布的条款为准。", "",
         f"input.json 的 SHA-256　`{spec['sha256']}`", "",
         "---", "",
         "## 完整开放题（选读，不计入悬赏）", "",

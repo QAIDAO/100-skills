@@ -1455,9 +1455,11 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <ol class="join">
 <li><span class="num">01</span><h3>挑一道题</h3><p>第一次参与先挑热身题或就绪小任务。读它的 PROBLEM.md：五段题面、验收门限和现有参照都在里面。</p></li>
 <li><span class="num">02</span><h3>建目录、写解法</h3><p>脚手架建好 <code>solutions/&lt;题号&gt;/&lt;名字&gt;-&lt;短名&gt;/</code>，自动预填方法族与公开输入信息，填写 SOLUTION.md 与 solution.json。</p></li>
-<li><span class="num">03</span><h3>校验后开 PR</h3><p>本地跑一遍校验器，附 DCO 签名（<code>Signed-off-by</code>）提交，CI 会自动复核。</p></li>
+<li><span class="num">03</span><h3>校验后开 PR</h3><p>重建展示页并在本地跑一遍校验器，附 DCO 签名（<code>Signed-off-by</code>）提交，CI 会自动复核。</p></li>
 </ol>
 <pre><code>python3 -I release/tools/new_solution.py B16 alice-shot-budget --author "王小明"
+python3 -I release/tools/build_promo.py --out release/promo
+python3 -I release/tools/build_showcase.py --out release/showcase
 python3 -I release/tools/check_submissions.py --root .</code></pre>
 <ol class="pipeline" aria-label="从提交到 skill">{pipeline}</ol>
 <ul class="credit">

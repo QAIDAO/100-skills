@@ -81,7 +81,7 @@ $$B_{\text{crit}} = \frac{G m_{\text{pilot}}}{1 - \big(\sum_g \sigma_g\big)^2 \b
 
   ```bash
   # 快速复核并对照已提交结果验收（退出码 0）
-  python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py --check --out "$TMPDIR/b16_alloc_check.json"
+  python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py --check --out "${TMPDIR:-/tmp}/b16_alloc_check.json"
 
   # 重新生成提交结果
   python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py

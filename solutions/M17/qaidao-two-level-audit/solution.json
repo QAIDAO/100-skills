@@ -107,7 +107,7 @@
       "solutions/M17/qaidao-two-level-audit/code/balanced_scan.py",
       "solutions/M17/qaidao-two-level-audit/code/check_l1.py"
     ],
-    "command": "python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out \"$TMPDIR/m17_results.json\"；完整重算：python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py && python -B solutions/M17/qaidao-two-level-audit/code/balanced_scan.py && python -B solutions/M17/qaidao-two-level-audit/code/check_l1.py",
+    "command": "python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py --check --out \"${TMPDIR:-/tmp}/m17_results.json\"；完整重算：python -B solutions/M17/qaidao-two-level-audit/code/m17_two_level.py && python -B solutions/M17/qaidao-two-level-audit/code/balanced_scan.py && python -B solutions/M17/qaidao-two-level-audit/code/check_l1.py",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [],
     "seeds_note": "FCI、CCSD(T)、MP2 与 λ 计算均为确定性的，没有随机初值或抽样。",

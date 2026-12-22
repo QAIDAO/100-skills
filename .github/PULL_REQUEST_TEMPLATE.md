@@ -19,7 +19,7 @@ AI 辅助工具、用途和人工核验（无则填无）、外部来源与许�
 
 ## 自查（只勾选适用项）
 
-- [ ] `python3 -I release/tools/check_submissions.py --root .` 通过（只说明格式与证据齐全，不代表科学正确）
+- [ ] `python3 -I release/tools/check_submissions.py --root .` 通过（只说明格式与证据齐全，不代表科学正确）；新增解法或改动审核记录后已重建展示页，并提交 `release/` 的改动
 - [ ] `solution.json` 的 `scope` 写清覆盖与不覆盖的范围
 - [ ] 五条验收标准在 `SOLUTION.md` 中都有回应
 - [ ] 经典对照与被测方法使用同一模型或数据

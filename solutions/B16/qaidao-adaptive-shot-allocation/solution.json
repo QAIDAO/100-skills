@@ -79,7 +79,7 @@
       "solutions/B16/qaidao-vqe-shot-budget/code/shot_budget.py",
       "starters/B16/run.py"
     ],
-    "command": "python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py --check --out \"$TMPDIR/b16_alloc_check.json\"",
+    "command": "python -B solutions/B16/qaidao-adaptive-shot-allocation/code/shot_allocation.py --check --out \"${TMPDIR:-/tmp}/b16_alloc_check.json\"",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [
       0,

@@ -27,6 +27,16 @@ python -B starters/B16/run.py
 
 In under a minute, each starter downloads its pinned public input, verifies its SHA-256 hash, reproduces the reference numbers, and checks every required metric against `expected.json` (or run all 5 starters via `mise run starters`).
 
+### Reporting a reproduction
+
+No fork is needed. In the same environment, check a full solution you did not write:
+
+```bash
+python -B release/tools/record_reproduction.py solutions/C07/qaidao-kraus-step-vs-eigenreadout --reviewer "Your Name" --dry-run
+```
+
+It runs the solution's own acceptance checks and prints the paths of `reproduction.json` and `run.log` in a temporary directory. Nothing in the repository changes. A downloaded ZIP works too: without a commit hash the record keeps file SHA-256 values, so say when or where you downloaded it. Remove private paths and tokens from the log, then attach both files to the [bilingual report form](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml). Failed runs and failed installs are useful reports too. Tool output and most linked guides are in Chinese. Reports in English are welcome.
+
 ## Submitting a Solution
 
 1. Pick a problem from [problems/INDEX.md](problems/INDEX.md) (or browse by domain, 8 quantum method families, and readiness on [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)), or claim a `ready` milestone task from [milestones/README.md](milestones/README.md).
@@ -41,16 +51,22 @@ In under a minute, each starter downloads its pinned public input, verifies its 
    - **Controlled `method.family`**: must be one of `vqe`, `qpe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, or `embedding`.
    - **Explicit units**: every entry in both `results` and `baseline_comparison` must include a non-empty `unit` string (e.g., `Ha`, `kJ/mol`, `eV`, `shots`, or `无量纲` for dimensionless quantities).
    - **Scoped contributions**: partial scope is welcome—state clearly what is covered and what is omitted in `scope` and `## 局限`. See [solutions/README.md](solutions/README.md) for 6 reference examples.
-4. Run the local validator (or `mise run check`):
+4. Rebuild the two web pages (they embed the solution list, so CI fails if you skip this), then run the validator. With `mise`, use `mise run build && mise run check`:
 
    ```bash
+   python3 -I release/tools/build_promo.py --out release/promo
+   python3 -I release/tools/build_showcase.py --out release/showcase
    python3 -I release/tools/check_submissions.py --root .
    ```
+
+   Commit the changes in `release/promo/` and `release/showcase/` with your solution. Run it again after changing the title, authors or review record. If these pages conflict with `main`, merge `main` and rebuild instead of resolving by hand.
 
    Validation checks metadata completeness, controlled vocabularies, numeric types, relative links, local code paths, input SHA-256 hashes, run commands, wall time, and seed/uncertainty notes. It does **not** certify scientific validity or independent reproduction.
 5. Commit with a DCO sign-off (`Signed-off-by: Name <email>`, e.g., `git commit -s`) and open a Pull Request.
 
 Code may live inside your solution's `code/` directory (files ≤ 5 MB; adding a `--check` fast verification flag is encouraged) or in an external repository referenced via `{"repository": "<URL>", "commit": "<hash>"}`. Never commit large datasets; provide public download URLs and SHA-256 hashes instead.
+
+`contribution_type` must be one of `reproduction`, `baseline`, `method-comparison`, `failure-analysis`, `hardware-validation`, `input-curation` or `literature`. The last two may have an empty results list. When a result cannot be computed, set `value` to `null` and add a `status` (`not_evaluable` or `skipped`) and a `reason`.
 
 ## CI Checks & Execution Boundaries
 
@@ -87,11 +103,17 @@ Four concerns are tracked separately:
 | Original problem status (`application_status`) | `review.json` | Maintainer | `open`, `completed` |
 
 - Submissions merge as `unreviewed` after format validation so others can reproduce them.
-- `independently_reproduced` requires a reviewer **other than the author** (checked case-insensitively and ignoring `@` prefixes) to re-run the submission, log a `kind: reproduction` record in `review.json` (`schema_version: 1`), and complete `REVIEW.md` without placeholders.
+- `reviewed` requires passing format validation, a response to all five acceptance criteria, and a classical baseline that uses the same model or data as the tested method.
+- `independently_reproduced` requires a reviewer **other than the author** (checked case-insensitively and ignoring `@` prefixes) to re-run the submission, log a `kind: reproduction` record in `review.json` (`schema_version: 1`), and complete `REVIEW.md` without placeholders. Every metric must be within tolerance.
+- `accepted` requires an independent reproduction plus accurately stated conclusions and limits. `accepted_claims` lists the exact claims adopted, which are then added to the problem's existing references. Merging a PR is not acceptance.
 - Once at least 2 `accepted` solutions accumulate in the same `method.family` across ≥ 2 problems (or ≥ 2 independent inputs) with documented failure boundaries, they can be distilled into a reusable skill under `skills/<skill-name>/SKILL.md` (see [skills/README.md](skills/README.md) and [skills/_template/SKILL.md](skills/_template/SKILL.md)), validated automatically by `check_submissions.py`, crediting all source authors.
+
+## Claiming a Task
+
+Claim a [milestone task](milestones/README.md) with the "认领任务" (claim a task) issue form and give the date of your first update, ideally within two weeks. Claims are not exclusive, so others may still submit independently. If a claim goes quiet past its date, maintainers will ask before releasing it.
 
 ## License & DCO
 
 - Problem statements, figures, and documentation: **CC BY 4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)).
 - Code (including submitted solution code): **Apache-2.0** ([LICENSE](LICENSE)); solutions may also declare `MIT` or `BSD-3-Clause` in `solution.json`.
-- Citation metadata is provided in [CITATION.cff](CITATION.cff). Every commit requires a [Developer Certificate of Origin](https://developercertificate.org/) `Signed-off-by` line. For full Chinese guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Citation metadata is provided in [CITATION.cff](CITATION.cff). Every commit requires a [Developer Certificate of Origin](https://developercertificate.org/) `Signed-off-by` line, which `git commit -s` adds (GitHub noreply addresses are fine). If the `dco` check fails, run `git rebase --signoff origin/main` on your branch and update it with `git push --force-with-lease`. For full Chinese guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).

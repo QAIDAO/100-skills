@@ -271,6 +271,31 @@ def reproduction_record_cases(root: Path) -> None:
     redacted = rr.review_md_entry(ok_rec, f"{Path.home()}/test.py {tempfile.gettempdir()}/run.log /Users/private-name/x")
     expect("复现日志自动隐去主目录和临时目录", all(x not in redacted for x in (str(Path.home()), tempfile.gettempdir(), "private-name")))
     expect("日志尾部放进代码块，不触发占位符检查", not cs.PLACEHOLDER_RE.search(cs.strip_code(new_md)))
+    with tempfile.TemporaryDirectory() as td:
+        bare = Path(td).resolve()
+        copied = bare / "solutions" / "B16" / sol.name
+        shutil.copytree(sol, copied)
+
+        def refused(claimed) -> bool:
+            try:
+                rr.resolve_commit(bare, copied, claimed, dry_run=False)
+            except SystemExit:
+                return True
+            return False
+
+        expect("无版本记录的副本可 --dry-run，提交号留空", rr.resolve_commit(bare, copied, None, dry_run=True) == (None, False))
+        expect("查不到的手填提交号标为未核验", rr.resolve_commit(bare, copied, "4eb4a05abcde", dry_run=True) == ("4eb4a05abcde", False))
+        expect("缺失或查不到的提交号不能写入 review.json", refused(None) and refused("4eb4a05abcde"))
+        hashes = rr.file_hashes(bare, copied)
+        expect("文件摘要覆盖 solution.json 与主脚本", hashes == rr.file_hashes(root, sol) and len(hashes) >= 2)
+        expect("缺提交号的记录不能支撑晋级", bool(cs.check_review({**passing, "reviews": [{**ok_rec, "solution_commit": None}]}, authors)))
+
+
+def portability_cases(root: Path) -> None:
+    print("跨平台命令与表单：")
+    docs = [p for pat in ("*/*/SOLUTION.md", "*/*/solution.json", "*/*/code/*.py") for p in (root / "solutions").glob(pat)]
+    expect("解法命令在未设置 TMPDIR 时仍有默认目录", not [p for p in docs if "$TMPDIR" in p.read_text(encoding="utf-8")])
+    expect("mise 任务不依赖 bash 专有的 pipefail", "pipefail" not in (root / "mise.toml").read_text(encoding="utf-8"))
 
 
 def pilot_cases(root: Path) -> None:
@@ -387,6 +412,7 @@ def build_cases(root: Path) -> None:
                    text.index("## 悬赏测试") < text.index("## 完整开放题")
                    and text.count("定量验收与资源门限") == 1
                    and text.count("](input.json)") == 1 and "](BACKGROUND.md)" in text
+                   and f"https://qaidao.github.io/100-skills/frontiers/#p/{pid}/bounty" in text
                    and "### 原案例说明" not in text and "## 基准输入" in text
                    and sum(line.startswith(f"{i}. **") for line in rules.splitlines() for i in range(1, 6)) == 5)
         for name in ("input.json", "BENCHMARK.md"):
@@ -489,6 +515,34 @@ def promo_and_showcase_cases(root: Path) -> None:
         expect("过期 showcase 时 --check 失败", run_showcase("--out", str(sout), "--check") != 0)
 
 
+def stale_page_cases(root: Path) -> None:
+    print("新增解法后的展示页同步：")
+    expect("当前仓库展示页未过期", cs.stale_pages(root) == [])
+    with tempfile.TemporaryDirectory() as td:
+        fake = Path(td)
+        ignore = shutil.ignore_patterns(".cache", "__pycache__")
+        for sub in ("problems", "solutions", "milestones", "skills", "starters", "release/promo", "release/showcase"):
+            shutil.copytree(root / sub, fake / sub, ignore=ignore)
+        shutil.copy(root / "release" / "stats.json", fake / "release")
+        shutil.copy(root / "CHANGELOG.md", fake)
+        checker = [sys.executable, "-I", "-B", str(TOOLS_DIR / "check_submissions.py"), "--root", str(fake)]
+        before = subprocess.run(checker, capture_output=True, text=True)
+        expect("复制的仓库通过 check_submissions", before.returncode == 0)
+        source = fake / "solutions" / "C07" / "qaidao-kraus-step-vs-eigenreadout"
+        shutil.copytree(source, source.with_name("alice-new-solution"))
+        after = subprocess.run(checker, capture_output=True, text=True)
+        expect("新增解法未重建展示页时 check_submissions 失败并给出两条命令",
+               after.returncode == 1 and all(f"build_{n}.py --out release/{n}" in after.stdout for n in ("promo", "showcase")))
+        for name in ("promo", "showcase"):
+            subprocess.run([sys.executable, "-I", "-B", str(TOOLS_DIR / f"build_{name}.py"), "--root", str(fake),
+                            "--out", str(fake / "release" / name)], capture_output=True, check=True)
+        expect("按提示重建后 check_submissions 通过", subprocess.run(checker, capture_output=True).returncode == 0)
+    for rel in ("CONTRIBUTING.md", "CONTRIBUTING.en.md", "release/tools/new_solution.py"):
+        text = (root / rel).read_text(encoding="utf-8")
+        expect(f"{rel} 的提交流程包含重建展示页", text.find("build_showcase.py") != -1
+               and text.find("build_showcase.py") < text.find("check_submissions.py --root ."))
+
+
 def repo_markdown_links(root: Path) -> None:
     print("规范文档与模板相对链接：")
     targets: list[Path] = [
@@ -543,11 +597,13 @@ def main() -> int:
     solution_cases(root)
     skill_and_scaffold_cases(root)
     reproduction_record_cases(root)
+    portability_cases(root)
     pilot_cases(root)
     event_cases(root)
     starter_cases(root)
     build_cases(root)
     promo_and_showcase_cases(root)
+    stale_page_cases(root)
     repo_markdown_links(root)
     if failures:
         print(f"\n{len(failures)} 项失败：{failures}")

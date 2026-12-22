@@ -79,7 +79,7 @@
     "code": [
       "solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py"
     ],
-    "command": "python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --check --out \"$TMPDIR/c07_check.json\"",
+    "command": "python -B solutions/C07/qaidao-kraus-step-vs-eigenreadout/code/kraus_vs_eigenreadout.py --check --out \"${TMPDIR:-/tmp}/c07_check.json\"",
     "environment": "Python 3.12.13；starters/requirements.txt（numpy 1.26.4、scipy 1.13.1、pyscf 2.12.1）",
     "seeds": [
       2026104801,

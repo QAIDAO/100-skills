@@ -86,11 +86,11 @@ uv pip install -r starters/requirements.txt
 python -B starters/B16/run.py
 ```
 
-几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题）。之后：
+几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题，首次使用 mise 须先在仓库根目录执行 `mise trust`）。之后：
 
 1. 从 starter 的「下一步」或 [milestones/](milestones/README.md) 的 `ready` 小任务卡中挑一个方向，或任选一道开放题阅读 `PROBLEM.md`；
 2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名> --author "署名"` 建好解法目录（自动映射受控量子方法族并预填公开输入信息），按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
-3. 运行 `python3 -I release/tools/check_submissions.py --root .`（或 `mise run check`），附 DCO 签名开 PR。
+3. 运行 `python3 -I release/tools/check_submissions.py --root .`，按提示重建展示页（安装 `mise` 时直接运行 `mise run build && mise run check`），连同 `release/` 的改动附 DCO 签名开 PR。
 
 参考标杆解法见 [solutions/README.md](solutions/README.md)（共 6 份：[B16 测量预算](solutions/B16/qaidao-vqe-shot-budget/SOLUTION.md)、[B16 自适应分配](solutions/B16/qaidao-adaptive-shot-allocation/SOLUTION.md)、[M01 双因子化 QPE 资源账本](solutions/M01/qaidao-df-qpe-resource/SOLUTION.md)、[M17 两级活性空间负结果审计](solutions/M17/qaidao-two-level-audit/SOLUTION.md)、[B32 双铜氧桥自旋关联基准](solutions/B32/qaidao-cu2o2-ed-vqe-spin/SOLUTION.md) 与 [C07 开放通道读出对照](solutions/C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md)）。
 
