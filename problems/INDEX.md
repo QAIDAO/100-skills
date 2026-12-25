@@ -7,11 +7,11 @@
 | 生物医药 | [biomedicine](biomedicine/INDEX.md) | 31 | 24 |
 | 应用材料 | [applied-materials](applied-materials/INDEX.md) | 30 | 22 |
 | 材料模型与动力学 | [model-dynamics](model-dynamics/INDEX.md) | 23 | 17 |
-| 交叉方向与算法 | [extensions](extensions/INDEX.md) | 16 | 13 |
+| 交叉方向与算法 | [extensions](extensions/INDEX.md) | 16 | 12 |
 
 ## 统计概览
 
-- **量子方法族（可多标）**：QPE 24 题 · VQE 36 题 · SQD 12 题 · 动力学/模拟 39 题 · 量子退火/QAOA 10 题 · 振幅估计/采样 14 题 · 线性求解/QLSA 2 题 · 量子嵌入/混合 16 题。
+- **量子方法族（可多标）**：QPE 24 题 · VQE 35 题 · SQD 13 题 · 动力学/模拟 38 题 · 量子退火/QAOA 10 题 · 振幅估计/采样 14 题 · 线性求解/QLSA 2 题 · 量子嵌入/混合 16 题。
 - **学科背景**：量子化学 52 题 · 凝聚态与动力学 35 题 · 优化与算法 13 题。
 - **基准输入就绪度**：公开（`public`）31 题 · 替代（`substitute`）29 题 · 自建（`self_build`）40 题。
 

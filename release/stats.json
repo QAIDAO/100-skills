@@ -21,10 +21,10 @@
     },
     "extensions": {
       "original_target_status": {
-        "incomplete": 13
+        "incomplete": 12
       },
       "problems": 16,
-      "with_reference": 13
+      "with_reference": 12
     },
     "model-dynamics": {
       "original_target_status": {
@@ -41,9 +41,9 @@
   },
   "methods": {
     "QPE": 24,
-    "SQD": 12,
-    "VQE": 36,
-    "动力学/模拟": 39,
+    "SQD": 13,
+    "VQE": 35,
+    "动力学/模拟": 38,
     "振幅估计/采样": 14,
     "线性求解/QLSA": 2,
     "量子嵌入/混合": 16,
@@ -55,6 +55,6 @@
     "substitute": 29
   },
   "total_problems": 100,
-  "with_reference": 76,
+  "with_reference": 75,
   "with_starter": 5
 }

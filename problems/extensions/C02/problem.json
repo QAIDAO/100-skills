@@ -1,61 +1,72 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "以同一哈密顿量的单重态 CASCI 为参照。五个种子分别计算四个非锚点的相对能误差。每个种子的最大绝对误差均 ≤ 1.6 mHa 才算曲线达标。曲线达标后，生成式选态相对均匀随机线路和经典选态的 MAE 降幅须分别满足五种子均值 ≥ 0.10 mHa，且各至少 4 个种子严格改善。",
+    "physical_checks": "每点 Nα = Nβ = 7，归一化平方误差 ≤ 10⁻⁸，‖S²ψ‖₂ ≤ 10⁻⁶，投影本征残差 ≤ 10⁻⁷ Ha。核对积分、冻结核常数、轨道顺序和状态。禁止将有限距离的能量升高当成渐近解离能。",
+    "resource_ledger": "每种子、每几何、每条采样路线共 100,000 shots，含训练、筛选、校准及丢弃。最终每种方法恰用 512 个行列式。统一评分必须同时提交 G、U、C 三路和 CASCI 参照，五个固定种子共 75 行，附原始计数、选态清单、资源及可重跑脚本。"
+  },
   "area": "extensions",
-  "classical_baseline": "多态CASCI/CASSCF+NEVPT2/CASPT2及同活性空间DMRG/选态CI电子势能面；电离后非绝热核波包演化对照FOMO-CASCI最少开关面跳跃（FSSH）及同维模型上的MCTDH或TDVP-MPS基准",
-  "decision": "比较 Sn–C 与 Sn–O 激活倾向，为光刻胶局部化学模型选择提供依据。",
+  "classical_baseline": "逐点单重态 CASCI、等维经典选态 CI，并以相同算符池和采样预算的均匀随机线路对照",
+  "decision": "在固定计算预算下，判断生成式选态能否比随机线路和经典选态更准确地描述 Sn–C 拉伸曲线",
   "domain": "交叉方向与算法",
-  "has_reference": true,
+  "has_reference": false,
   "id": "C02",
-  "observable": "垂直电离能、指定键的多态势能切片、自旋和占据",
-  "original_target_status": "incomplete",
-  "quantum_role": "多态VQE/QSE或容错求解为电子态与态间矩阵元提供接口",
+  "observable": "相对能量曲线、逐点绝对误差、曲线平均与最大绝对误差（mHa），以及每种子的配对增益",
+  "quantum_role": "生成式量子本征求解器（GQE）提出线路，由测量结果选出电子组态，再用量子选态组态相互作用（QSCI）进行经典子空间对角化",
   "reference_input": {
-    "gaps": "原 FOMO 电子模型、坐标与基组设置未公开；作者开源代码不含本体系输入。",
+    "gaps": "统一判定使用下文规定的理想化几何与活性空间。参赛者按规则生成输入，提交前冻结积分。论文中的单点、薄膜实验和拓展模型均不作为本题标准答案。",
     "items": [
       {
-        "label": "体系",
+        "label": "模型与方法依据",
         "origin": "原文",
-        "url": "https://doi.org/10.1016/j.chemphys.2018.06.009",
-        "value": "TMTH Sn(CH₃)₃OH（15 原子）与 THMS Sn(OH)₃CH₃（11 原子）"
+        "url": "https://arxiv.org/abs/2607.23988",
+        "value": "正丁基三羟基锡 n-BuSn(OH)₃，Sn 5s、5p 和相连碳的 2p 轨道，GQE 与 QSCI"
+      },
+      {
+        "label": "材料背景",
+        "origin": "原文",
+        "url": "https://doi.org/10.1039/D5TC04167H",
+        "value": "正丁基锡氧笼在 EUV 曝光下的化学变化。单锡模型只描述局部键的电子结构。"
       }
     ],
     "kind": "self_build"
   },
-  "scale": "扩展基准可考察11原子，中性CAS(6,6)/阳离子CAS(5,6)，12系统比特",
+  "scale": "中性单重态，14 个活性电子、11 个空间轨道，直接编码为 22 个自旋轨道。五个 Sn–C 距离。",
   "sources": [
     {
-      "access_level": "publisher_summary",
+      "access_level": "full_text",
       "id": "R1",
-      "supports": "经典SH+FOMO-CASCI对两种有机锡模型的电离动力学",
-      "title": "Ab initio photodynamics of model EUV photoresists",
-      "type": "期刊论文",
-      "url": "https://www.sciencedirect.com/science/article/pii/S0301010418304312",
-      "year": 2018
+      "supports": "单锡模型、轨道投影与量子选态方法",
+      "title": "Scaling a CUDA-Q GQE + QSCI pipeline to 40 qubits for EUV photoresist chemistry",
+      "type": "预印本",
+      "url": "https://arxiv.org/abs/2607.23988",
+      "year": 2026
     },
     {
-      "access_level": "abstract",
+      "access_level": "full_text",
       "id": "R2",
-      "supports": "qLR/qEOM 响应方法及无噪模拟；不支持本题甲醛反演已在硬件完成",
-      "title": "Quantum simulation of molecular response properties",
-      "type": "预印本",
-      "url": "https://arxiv.org/abs/2301.06260",
-      "year": 2023
+      "supports": "EUV 曝光、正丁基脱除与锡氧笼薄膜的实验背景",
+      "title": "Extreme ultraviolet induced reactions of tin–oxo cage photoresists",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1039/D5TC04167H",
+      "year": 2026
     }
   ],
   "subdomain": "光刻与辐照化学",
-  "system": "CH₃Sn(OH)₃ 与相关 (CH₃)₃SnOH 小分子；非完整锡氧笼薄膜",
+  "system": "中性正丁基三羟基锡 n-BuSn(OH)₃ 的 Sn–C 键刚性拉伸，固定其余内坐标",
   "tags": [
     "EUV",
     "有机锡",
-    "非绝热"
+    "Sn–C",
+    "GQE",
+    "QSCI"
   ],
-  "title": "有机锡 EUV 光刻胶：电离后断键通道与多态势能面",
+  "title": "EUV 有机锡光刻胶：生成式量子选态能否改善 Sn–C 断键能的预测？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE",
-      "动力学/模拟"
+      "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }
