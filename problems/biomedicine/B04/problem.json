@@ -1,22 +1,28 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "悬赏测试须复现两种维数的样本、经典、去重三组。按题面和独立重跑逐行核对，能量差值的绝对值 ≤10⁻⁷ Ha，⟨S²⟩偏差 ≤10⁻⁵。能量与自旋分开判定，胜出不作为完成条件。",
-    "physical_checks": "固定 (15α,15β)，半串集合与规定算法一致。每根归一化平方误差 ≤10⁻⁸，‖PHPψ−Eψ‖₂ ≤10⁻⁶ Ha。给出最低根求解依据及完整 ⟨S²⟩。",
-    "resource_ledger": "固定一批 4096 次抽样，D=24、48。三组使用相同设备、线程、求解器、起点规则和停止条件。逐组报筛选与求解耗时，预计算输入成本单列，未经测量填未知。"
+    "accuracy_target": "在 ⟨S²⟩≤0.01 的可行集中，样本法需比同维 HF 筛选的最佳可行结果低 ≥0.1 mHa 才记能量获益。任一路无可行解则只报可行性差异。",
+    "physical_checks": "核对 4033 次有效样本和 3967 个不同有效整串，固定 15α、15β。受罚本征残差 ≤10⁻⁶ Ha，另列原 H 残差。不能以投影内自旋算符的平方代替完整 S²。",
+    "resource_ledger": "两维数、三组、三种罚强度共 18 行，全列筛选时间、子空间大小、矩阵乘次数和内存。同批重采样不能充当独立硬件实验。"
   },
   "area": "biomedicine",
   "benchmark": {
+    "acceptance_gates": {
+      "accuracy_target": "悬赏测试须复现两种维数的样本、经典、去重三组。按题面和独立重跑逐行核对，能量差值的绝对值 ≤10⁻⁷ Ha，⟨S²⟩偏差 ≤10⁻⁵。能量与自旋分开判定，胜出不作为完成条件。",
+      "physical_checks": "固定 (15α,15β)，半串集合与规定算法一致。每根归一化平方误差 ≤10⁻⁸，‖PHPψ−Eψ‖₂ ≤10⁻⁶ Ha。给出最低根求解依据及完整 ⟨S²⟩。",
+      "resource_ledger": "固定一批 4096 次抽样，D=24、48。三组使用相同设备、线程、求解器、起点规则和停止条件。逐组报筛选与求解耗时，预计算输入成本单列，未经测量填未知。"
+    },
+    "archived_version": 5,
     "question": "在相同子空间维数下，铁硫簇的模拟线路样本能否胜过 HF 一阶筛选？",
     "sha256": "75cccba8713f0f609b767aafb8774d25489df9fafe0e72b689789a9b4575449a"
   },
-  "classical_baseline": "DMRG、HCI/SHCI、经典构型生成，同子空间大小与墙钟预算",
-  "decision": "决定是否用量子采样改善复杂铁硫活性中心低能态描述。",
+  "classical_baseline": "同维 HF 一阶筛选与投影对角化",
+  "decision": "判断下一轮应优先增加构型数还是改善自旋适配，暂不推断电子传递速率。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B04",
-  "observable": "基态能、低能自旋关联；扩展可研究氧化还原能差",
+  "observable": "原哈密顿量能量、总自旋平方与筛选成本",
   "original_target_status": "incomplete",
-  "quantum_role": "LUCJ等线路采样→粒子数恢复→经典子空间对角化",
+  "quantum_role": "从固定的模拟线路样本挑选组态，在经典端对投影矩阵做自旋惩罚与复核。",
   "reference_input": {
     "gaps": "仓库中 localized、experimental MO 与 numeric MO 三套轨道不同，需要注明使用哪一套。",
     "items": [
@@ -35,7 +41,19 @@
     ],
     "kind": "public"
   },
-  "scale": "论文工作流最多77比特、10570门；最大值覆盖整项研究，不自动属于每个簇",
+  "research": {
+    "application": "生物医药",
+    "gap": "既有单批结果中，低能与接近单重态指向不同选态方法。需要拆开重复计数、子空间大小和自旋污染三个效应。",
+    "pilot": {
+      "download": true,
+      "scope": "对固定的模拟样本做 18 次投影空间求解，输出原始能量和总自旋平方。未做重复抽样或硬件验证。"
+    },
+    "relation": "方法迁移",
+    "setup": "沿用数值 MO 的 30e20o 积分和历史清单内的 4096 次模拟样本。比较原频数、有效整串去重、HF 一阶筛选，三路都固定同一 HF 半串并取 D² 个构型。",
+    "source": "P13",
+    "test": "在 D=24 定规则，D=48 留作检验。在同一空间再解 PHP+λPS²P，λ 取 0、0.01、0.1 Ha。以原 H 的期望值和完整 S² 画出两项误差的取舍。"
+  },
+  "scale": "30e20o 积分与 4,096 条模拟测量记录。",
   "sources": [
     {
       "access_level": "abstract",
@@ -54,17 +72,33 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/1408.5080",
       "year": 2014
+    },
+    {
+      "access_level": "earlier_text",
+      "author_count": 4,
+      "doi": "10.1002/jcc.70586",
+      "evidence_url": "https://arxiv.org/abs/2608.06415v1",
+      "first_author": "Park",
+      "id": "P13",
+      "journal": "Journal of Computational Chemistry",
+      "locator": "第 6–7 页",
+      "published_online": "2026-11-25",
+      "supports": "出版摘要报告了水分子的独立验证和 RHF 制态对照。同一组作者的早期稿题名不同，式 (13) 用批次最低能与轨道占据共同判断收敛。来自同一读出池的重抽样不能记成新的制态。",
+      "title": "Hardware‐Assisted Sample‐Based Quantum Diagonalization for Molecular Potential‐Energy Curves",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/jcc.70586",
+      "year": 2026
     }
   ],
   "subdomain": "生物能量 / 多金属簇",
-  "system": "[2Fe–2S]和[4Fe–4S]局域簇模型；不等于呼吸链完整蛋白",
+  "system": "固定 30e20o 数值分子轨道和同一批模拟样本的铁硫簇",
   "tags": [
     "铁硫簇",
-    "SQD",
-    "DMRG",
-    "电子传递"
+    "自旋污染",
+    "Fe2S2",
+    "选态"
   ],
-  "title": "铁硫簇：SQD与生物电子传递中心",
+  "title": "铁硫簇选态时，更多样本和更干净的自旋能否兼得？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -73,5 +107,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 5
+  "version": 6
 }

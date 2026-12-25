@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "开放系统量子映射相对独立 100×100 Liouvillian 超算符指数传播（或 8 维精确解析效应积分）的无噪通道/效应矩阵最大元素差 ≤ 1e-10；有限 Born 采样下全磁场极角 θ 与观测时刻的单重/三重态产率最大绝对误差中位数 ≤ 0.002（或给出明确置信上限）。",
-    "physical_checks": "验证全时刻完全正定保迹性（单重态产率 + 三重态产率 + 自由基存活概率 = 1，舍入偏差 ≤ 1e-12）、效应算符本征谱落在 [0, 1] 内；显式固定并声明自旋算符（Pauli σ 或 S=σ/2）与 ħ 物理常数约定，区分离散步长 Kraus 近似偏差与连续时间积分通道。",
-    "resource_ledger": "明确记录系统与扩张辅助比特总数（如 3 比特本征基读出 vs 5 比特等距 POVM vs 17 分支酉扩张）、原生双比特门数与深度、每角度每时刻总 Born 采样预算 B（多分支重构须将各分支 shots 求和对齐总预算）以及经典算符分解预处理耗时。"
+    "accuracy_target": "每角单重产率误差 ≤0.005，各速率下最大与最小产率之差误差 ≤0.003。若误差区间覆盖零响应，不报告首选方向。",
+    "physical_checks": "写清复合超算符和自旋单位。核对总产率为 1、有限时尾项上界、非负性及等速率极限。丢弃事件须进入无条件统计。",
+    "resource_ledger": "报辅助位、重置、通道分支及罕见产物的重试次数，与直接测量效应算符和解析积分同精度对照。"
   },
   "area": "extensions",
-  "classical_baseline": "小模型密度矩阵精确传播；大自旋体系张量网络/半经典方法",
-  "decision": "检验超精细耦合、复合与环境模型是否足以解释磁场方向依赖。",
+  "classical_baseline": "Liouvillian 逆算、等速率解析积分",
+  "decision": "判断什么时候必须显式表示复合通道。简化自旋模型不证明生物体具备方向感知。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C07",
-  "observable": "单重/三重态概率、积分反应产率、角向各向异性",
+  "observable": "积分单重产率、角向各向异性与寿命不等时的偏差",
   "original_target_status": "incomplete",
-  "quantum_role": "酉扩张编码开放系统通道并测反应通量",
+  "quantum_role": "比较直接加权测量和显式含产物态的量子通道。",
   "reference_input": {
     "items": [
       {
@@ -30,7 +30,19 @@
     ],
     "kind": "public"
   },
-  "scale": "2023文献在IBM QASM模拟器演示；QASM不是实机",
+  "research": {
+    "application": "生物医药",
+    "gap": "等速率时可把生存概率提到酉演化之外。单重态和三重态寿命不同时，原来的指数加权可能改变角向产率曲线，后选择还会损失样本。",
+    "pilot": {
+      "download": false,
+      "scope": "由自由基子空间演化和对偶效应分别算无限时产率，核验等速率解析极限，比较不等速率下的偏差。"
+    },
+    "relation": "方法迁移",
+    "setup": "三自旋取 S=I=σ/2，初态为电子单重态与核自旋 −x。H=γ[B·(S₁+S₂)+S₁·A·I]，B=5×10⁻⁵(sinθ,0,cosθ) T，A=diag(1,1,2)×10⁻⁴ T，γ=9.27×10⁻²⁴ J/T，ℏ=1.054571817×10⁻³⁴ J·s。自由基子空间满足 dρ/dt=−i[H,ρ]/ℏ−{kS P_S+kT P_T,ρ}/2。kS=10⁴ s⁻¹，kT/kS=0.5、1、2。θ 从 0 到 π 每 π/8 取点。",
+    "source": "P41",
+    "test": "用等速率和偶数角点校准。留出两个不等速率和奇数角点，比较含产物态通道、直接加权读出及经典 Liouvillian 逆算的无限时间产率。"
+  },
+  "scale": "两个电子自旋与一个核自旋，共 8 维，磁场强度 50 μT。",
   "sources": [
     {
       "access_level": "abstract",
@@ -49,17 +61,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2509.22104",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1088/2058-9565/aea2c6",
+      "evidence_url": "https://arxiv.org/abs/2605.10708v3",
+      "first_author": "Ranjan Das",
+      "id": "P41",
+      "journal": "Quantum Science and Technology",
+      "locator": "第 3 页",
+      "published_online": "2026-09-17",
+      "supports": "混合振子与量子比特方案通过振子制备和后选择表示非幺正演化。截断维数的收敛依赖目标函数的光滑与衰减条件，减少离散辅助位还要考虑后选择成功率。",
+      "title": "Gate-level quantum simulation of nonunitary linear dynamics with hybrid oscillator-qubit architecture",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/2058-9565/aea2c6",
+      "year": 2026
     }
   ],
   "subdomain": "生物物理与自旋化学",
   "system": "自由基对电子自旋及少量核自旋，简化生物罗盘模型",
   "tags": [
     "自由基对",
-    "开放系统",
-    "磁感应",
-    "自旋"
+    "磁响应",
+    "超精细耦合",
+    "复合率"
   ],
-  "title": "自由基对自旋化学：磁场方向与化学产率的模型连接",
+  "title": "自由基对两个复合率不同时，最省测量的生物磁响应读出还有效吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "热身",
@@ -72,5 +100,5 @@
       "runtime": "笔记本约 5 秒"
     }
   },
-  "version": 5
+  "version": 6
 }

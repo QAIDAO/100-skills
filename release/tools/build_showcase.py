@@ -30,7 +30,8 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from build_problems import benchmark_label  # noqa: E402
+from build_problems import benchmark_label, research_card  # noqa: E402
+from build_promo import RESEARCH_CSS, RESEARCH_JS, research_select, research_totals  # noqa: E402
 from build_promo import EVENT_CSS, community_stats, pilot_section  # noqa: E402
 from build_promo import BACKGROUNDS, DOMAINS, LEVELS, METHODS, SKIP, reference, release_version, scan_milestones, scan_solutions  # noqa: E402
 from showcase_assets import LOGO_PNG_B64, VISUAL_META  # noqa: E402
@@ -54,34 +55,22 @@ PALETTE = {
 
 EXTRAS_SPEC: dict[str, tuple] = {
     "B25": ("氢化酶活性中心与嵌入环境", ["蛋白环境", "Fe 活性中心", "局域求解"], "embedding"),
-    "B26": ("释氧中心的自旋耦合", ["Mn 活性中心", "交换耦合", "低能自旋态"], "cluster"),
-    "C10": ("反应网络中的路径搜索", ["起始分子", "反应路径", "候选产物"], "network"),
     "C13": ("资源约束下的作业调度", ["工序依赖", "设备资源", "候选排程"], "schedule"),
     "C14": ("跨介质轨迹与到达概率", ["区域 A", "区域 B", "到达事件"], "transport"),
     "C15": ("空间温度分布与热传导", ["温度分布", "空间离散", "边界条件"], "heat"),
     "M22": ("腔模与分子态耦合", ["腔模", "分子态", "混合态"], "coupling"),
-    "M23": ("锂硫产物中的断键通道", ["反应物", "断键路径", "产物候选"], "reaction"),
     "M30": ("钛基催化中心与链增长", ["Ti 中心", "单体接近", "聚合链"], "polymer"),
-    "B27": ("金属药物的水合活化与配体交换", ["Pt 中心", "水合活化", "配体交换"], "center", "Pt", "L"),
     "B28": ("Co–C 键均裂与自由基生成", ["Co–C 键", "均裂", "自由基态"], "reaction", ("Co", "C", "Co", "C·")),
     "B29": ("视黄醛光异构化的势能面交叉", ["激发态面", "锥形交叉", "异构化产物"], "surfaces"),
     "B30": ("光解酶的电子转移修复", ["嘧啶二聚体", "电子转移", "修复产物"], "reaction", ("T", "T", "T", "T")),
-    "B31": ("氧化酶中心的 O₂ 还原", ["Fe–Cu 中心", "O₂ 还原", "质子通道"], "center", "Fe", "Cu"),
     "M24": ("量子点中的多激子与俄歇通道", ["导带电子", "价带空穴", "俄歇复合"], "levels", ("CB", "VB")),
     "M25": ("异质结中的层间激子", ["上层", "下层", "层间激子"], "bilayer"),
     "M26": ("单三重态能隙与反向系间窜越", ["S₁", "T₁", "反向系间窜越"], "levels", ("S₁", "T₁")),
-    "M27": ("晶格畸变中的自陷激子", ["晶格畸变", "自陷激子", "缺陷态"], "lattice", "distort"),
     "M28": ("缺陷自旋与晶格声子", ["缺陷自旋", "声子", "退相干"], "lattice", "spin"),
     "F20": ("氢亚晶格中的电子—声子耦合", ["氢亚晶格", "电子—声子", "核量子效应"], "lattice", "hydride"),
     "F21": ("莫尔超晶格中的关联态", ["莫尔势", "平带", "关联态竞争"], "bilayer"),
-    "F22": ("分子磁体的交换耦合", ["磁性中心", "交换耦合", "自旋激发"], "cluster"),
-    "C16": ("量子精度标签校准势函数", ["量子精度标签", "势函数训练", "误差校准"], "ml"),
-    "C17": ("药物晶型的能量排序", ["晶型 A", "晶型 B", "能量排序"], "polymorph"),
     "C18": ("外力下的断键势垒", ["外力", "断键势垒", "反应分支"], "reaction", ("C", "C", "C", "C")),
-    "B32": ("双铜氧桥的超交换", ["Cu 中心", "氧桥", "自旋关联"], "center", "Cu", "O"),
     "B33": ("色氨酸链上的空穴转移", ["TrpB⁺ / TrpC", "空穴转移", "TrpB / TrpC⁺"], "levels", ("TrpB⁺ / TrpC", "TrpB / TrpC⁺")),
-    "M29": ("钚氢化物表面的 O₂ 解离", ["PuH₂ 表面", "O₂ 吸附", "解离产物"], "reaction", ("O", "O", "O", "O")),
-    "F23": ("自旋链与中子散射谱", ["自旋链", "中子散射", "自旋子连续谱"], "lattice", "spin"),
 }
 
 
@@ -94,7 +83,12 @@ def esc(text: object) -> str:
 
 
 def conceptual_svg(cid: str, fallback_title: str) -> tuple[dict, str]:
-    spec = EXTRAS_SPEC.get(cid, (fallback_title, ["研究体系", "量子方法", "观测目标"], "embedding"))
+    spec = EXTRAS_SPEC.get(cid)
+    if spec is None:
+        meta = VISUAL_META.get(cid)
+        spec = (meta["title"], meta["labels"], meta["kind"]) if meta else (
+            fallback_title, ["研究体系", "量子方法", "观测目标"], "embedding"
+        )
     title, labels, kind, *opt = spec
     s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 306" role="img"><title>{title} · 概念示意</title><g font-family="sans-serif" stroke-linecap="round">'
 
@@ -104,35 +98,129 @@ def conceptual_svg(cid: str, fallback_title: str) -> tuple[dict, str]:
     def node(x, y, t, col="#8250cf", r=24):
         return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/><text x="{x}" y="{y+5}" text-anchor="middle" fill="white" font-size="15">{t}</text>'
 
-    if kind in ["embedding", "cluster", "polymer", "center"]:
+    def label(x, y, t, size=18, ink="#514064"):
+        return (f'<text x="{x}" y="{y}" fill="{ink}" text-anchor="middle" '
+                f'font-size="{size}" font-weight="600">{esc(t)}</text>')
+
+    def arrow(x, y, u, v, ink="#587e78"):
+        angle = math.degrees(math.atan2(v-y, u-x))
+        return (f'<path d="M{x} {y}L{u} {v}" stroke="{ink}" stroke-width="3"/>'
+                f'<path d="M-11 -6L0 0L-11 6" transform="translate({u} {v}) rotate({angle:.2f})" '
+                f'stroke="{ink}" stroke-width="3" fill="none"/>')
+
+    if kind == "exchange":
+        corners = [(112, 75), (395, 75), (395, 232), (112, 232)]
+        for i, xy in enumerate(corners):
+            for j in range(i+1, 4):
+                s += line(*xy, *corners[j])
+        for i, (x, y) in enumerate(corners):
+            s += node(x, y, f"Mn{i+1}", "#587e78" if i == 3 else "#8250cf", 29)
+            s += label(x, y+53 if i > 1 else y-40, "S = 2" if i == 3 else "S = 3/2")
+    elif kind == "aquation":
+        for x, y, ligand in [(96, 84, "NH₃"), (96, 219, "NH₃"), (298, 84, "Cl"), (359, 250, "Cl")]:
+            leaving = x == 359
+            s += line(197, 152, x, y, 'stroke-dasharray="6 7"' if leaving else "")
+            s += node(x, y, ligand, "#587e78" if ligand == "Cl" else "#9c71cf", 27)
+        s += line(197, 152, 427, 150, 'stroke-dasharray="6 7"')
+        s += node(197, 152, "Pt", r=32) + node(427, 150, "H₂O", "#587e78", 30)
+        s += arrow(383, 122, 335, 122) + arrow(336, 202, 373, 225)
+    elif kind == "dioxygen":
+        s += line(88, 179, 199, 120) + line(308, 120, 419, 179) + line(199, 120, 308, 120)
+        s += node(88, 179, "Fe", r=34) + node(419, 179, "Cu", r=34)
+        for x in (199, 308):
+            s += node(x, 120, "O", "#587e78", 24)
+        s += arrow(242, 75, 174, 75) + arrow(265, 75, 333, 75)
+        s += label(254, 249, "r(O–O)", 22)
+    elif kind == "dicopper":
+        for x in (114, 395):
+            for y in (78, 212):
+                s += line(x, 145, 254, y)
+        s += node(114, 145, "Cu₁", r=34) + node(395, 145, "Cu₂", r=34)
+        for y in (78, 212):
+            s += node(254, y, "O", "#587e78", 24)
+        s += arrow(114, 96, 114, 50) + arrow(395, 50, 395, 96)
+        s += label(254, 281, "C = ⟨S₁ᶻ S₂ᶻ⟩", 21)
+    elif kind == "procurement":
+        for y, block, dest in [(48, "A + B", 99), (118, "C", 99), (188, "2 A", 210), (258, "B + C", 210)]:
+            for token, origin in (("A", 66), ("B", 153), ("C", 240)):
+                if token in block:
+                    s += line(112, origin, 210, y)
+            s += line(300, y, 414, dest)
+            s += f'<rect x="204" y="{y-22}" width="102" height="44" rx="9" fill="#ece4fa"/>'
+            s += label(255, y+6, block)
+        for i, count in enumerate([3, 4, 4]):
+            s += node(97, 66+87*i, "ABC"[i], r=25)
+            s += label(40, 72+87*i, f"≤{count}")
+        s += node(423, 99, "X", "#587e78", 26) + node(423, 210, "Y", "#587e78", 26)
+    elif kind == "water_grid":
+        for j in range(4):
+            y = 55 + 52*j
+            s += label(55, y+6, f"{90+10*j}°")
+            for i in range(13):
+                x = 108 + 29*i
+                color = "#587e78" if j == 3 else "#8250cf" if i % 4 == 0 else "#d9cde7"
+                s += node(x, y, "", color, 10 if j == 3 or i % 4 == 0 else 5)
+        s += label(108, 265, "0.80") + label(282, 265, "r(O–H) / Å") + label(456, 265, "1.40")
+    elif kind == "crystal_modes":
+        for y, t, pair in ((92, "I", (40, 85)), (205, "II", (32, 95))):
+            s += label(50, y+6, t, 22) + line(79, y, 467, y)
+            for v in pair:
+                x = int(80 + 3.8*v)
+                s += f'<path d="M{x} {y}v-40" stroke="#8250cf" stroke-width="9"/>'
+                s += label(x, y+27, str(v))
+        s += label(256, 278, "ν̃ / cm⁻¹", 20)
+    elif kind == "spin_pair":
+        s += line(139, 142, 370, 142) + label(255, 123, "J", 23)
+        for i, x in enumerate((139, 370)):
+            s += node(x, 142, "S = 1", r=35)
+            s += arrow(x, 91 if not i else 43, x, 43 if not i else 91)
+        s += label(139, 232, "S₁ˣ − S₂ˣ", 21) + label(370, 232, "S₁ᶻ − S₂ᶻ", 21)
+        s += label(255, 268, "D / J = −0.2, 0, 0.2", 17)
+    elif kind == "periodic_chain":
+        sites = [(round(255 + 170*math.cos(i*math.pi/4)), round(150 + 102*math.sin(i*math.pi/4)))
+                 for i in range(8)]
+        for i, xy in enumerate(sites):
+            s += line(*xy, *sites[i-1])
+        for i, (x, y) in enumerate(sites):
+            s += node(x, y, str(i), "#587e78" if i % 2 else "#8250cf", 20)
+        s += label(255, 141, "L = 8", 21) + label(255, 177, "q = π, π/2", 18)
+    elif kind == "stretch":
+        s += line(110, 80, 252, 80) + node(110, 80, "H", "#587e78") + node(252, 80, "Li", r=28)
+        s += label(383, 86, "LiH")
+        s += line(95, 234, 179, 184) + line(179, 184, 405, 184, 'stroke-dasharray="6 6"')
+        s += node(95, 234, "H", "#587e78") + node(179, 184, "S", "#587e78", 28)
+        s += node(405, 184, "Li", r=28) + arrow(202, 237, 398, 237)
+        s += label(300, 266, "S → Li", 17)
+    elif kind == "holstein":
+        sites = [(144, 74), (366, 74), (366, 231), (144, 231)]
+        for i, xy in enumerate(sites):
+            s += line(*xy, *sites[i-1])
+        for i, (x, y) in enumerate(sites):
+            direction = 1 if x > 250 else -1
+            pts = ' '.join(f"{x + direction*(n*9+32)},{y + (0 if n in (0, 8) else (-1)**n*10)}" for n in range(9))
+            s += f'<polyline points="{pts}" stroke="#9c71cf" stroke-width="3" fill="none"/>'
+            s += node(x, y, str(i), "#8250cf" if i else "#587e78", 22)
+        s += label(144, 38, "−V") + label(255, 57, "−t")
+        s += label(255, 158, "ℏω = t", 23)
+    elif kind == "two_blocks":
+        for x, title, values, coupling in [(134, "A", ("0.00", "0.40"), "0.05 λ"),
+                                            (375, "B", ("0.03", "0.13"), "0.12 λ")]:
+            s += label(x, 50, title, 24)
+            s += f'<rect x="{x-98}" y="71" width="196" height="143" rx="12" fill="#eee6f7"/>'
+            for i, entry in enumerate((values[0], coupling, coupling, values[1])):
+                s += label(x-45+i%2*90, 122+54*(i//2), entry, 18, "#36695e" if i in (1, 2) else "#514064")
+        s += label(255, 266, "E₀(B) − E₀(A)   /   eV", 20)
+    elif kind in ("embedding", "polymer"):
         s += '<ellipse cx="250" cy="151" rx="173" ry="105" fill="#eee6f7" stroke="#cfbddf" stroke-dasharray="5 7"/>'
         pts = [(173, 109), (270, 76), (333, 152), (260, 220), (163, 195)]
         for i, (x, y) in enumerate(pts):
             u, v = pts[(i + 1) % len(pts)]
             s += line(x, y, u, v) + line(x, y, 250, 151)
         for x, y in pts:
-            lbl = opt[1] if kind == "center" else ("Mn" if kind == "cluster" else ("L" if kind == "polymer" else "·"))
+            lbl = "L" if kind == "polymer" else "·"
             s += node(x, y, lbl, "#a990bd", 18)
-        center_lbl = opt[0] if kind == "center" else ("Ti" if kind == "polymer" else ("Mn" if kind == "cluster" else "Fe"))
+        center_lbl = "Ti" if kind == "polymer" else "Fe"
         s += node(250, 151, center_lbl, r=30)
-    elif kind == "network":
-        pts = [(62, 152), (183, 79), (183, 221), (316, 116), (316, 238), (450, 152)]
-        for a, b in [(0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 5)]:
-            s += line(*pts[a], *pts[b])
-        for i, (x, y) in enumerate(pts):
-            s += node(x, y, ["A", "B", "C", "D", "E", "F"][i], "#8250cf" if i in [0, 1, 3, 5] else "#bba5d0")
-    elif kind == "ml":
-        for i in range(5):
-            for j in range(3):
-                s += f'<rect x="{55+i*13}" y="{114+j*20}" width="9" height="15" rx="2" fill="{["#8250cf","#bba5d0","#587e78"][(i+j)%3]}"/>'
-        for i in range(3):
-            for j in range(3):
-                s += line(220, 89 + i * 65, 310, 89 + j * 65)
-        for x in [220, 310]:
-            for i in range(3):
-                s += node(x, 89 + i * 65, "", r=11)
-        s += line(123, 151, 205, 151) + line(325, 151, 391, 151)
-        s += '<path d="M406 204V89M406 204H465" stroke="#bba5d0"/><rect x="416" y="144" width="15" height="60" fill="#bba5d0"/><rect x="444" y="107" width="15" height="97" fill="#8250cf"/>'
     elif kind == "schedule":
         for i in range(4):
             s += f'<text x="43" y="{85+i*48}" fill="#685775" font-size="13">M{i+1}</text>' + line(85, 92 + i * 48, 456, 92 + i * 48)
@@ -170,13 +258,6 @@ def conceptual_svg(cid: str, fallback_title: str) -> tuple[dict, str]:
             for i in range(9):
                 s += line(60 + i * 48 + j * 14, y, 84 + i * 48 + j * 14, y) + node(60 + i * 48 + j * 14, y, "", col, 8)
         s += '<ellipse cx="254" cy="150" rx="70" ry="62" fill="none" stroke="#587e78" stroke-width="2" stroke-dasharray="6 6"/>' + node(240, 100, "e", r=13) + node(268, 200, "h", "#a990bd", 13) + line(240, 113, 268, 187, 'stroke-dasharray="3 5"')
-    elif kind == "polymorph":
-        for ox, col, dy in [(60, "#8250cf", 0), (290, "#bba5d0", 14)]:
-            s += f'<rect x="{ox-20}" y="40" width="190" height="190" rx="12" fill="#eee6f7"/>'
-            for j in range(4):
-                for i in range(4):
-                    s += node(ox + i * 48 + (j % 2) * (dy and 18), 70 + j * 44, "", col, 9)
-        s += '<path d="M120 268H390" stroke="#587e78" stroke-width="2"/><text x="120" y="292" fill="#685775" font-size="13">ΔE ~ kJ/mol</text>'
     elif kind == "lattice":
         for j in range(5):
             for i in range(8):
@@ -196,9 +277,8 @@ def conceptual_svg(cid: str, fallback_title: str) -> tuple[dict, str]:
             for j in range(4):
                 for i in range(7):
                     s += node(105 + i * 50 + (6 if j % 2 else 0), 83 + j * 46, "", "#587e78", 4)
-        if v == "distort":
-            for a in range(0, 360, 60):
-                s += f'<path d="M238 152L{238+70*math.cos(a/57.3):.0f} {152+70*math.sin(a/57.3):.0f}" stroke="#8250cf" stroke-width="2" stroke-dasharray="3 5"/>'
+    else:
+        raise ValueError(f"未定义 {cid} 的示意图类型 {kind}")
     s += "</g></svg>"
     return {"kind": kind, "title": title, "labels": labels, "insight": title}, s
 
@@ -377,7 +457,9 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
             )
             if "review_reference" in data:
                 cases[-1]["review_reference"] = data["review_reference"]
-            if "benchmark" in data:
+            if "research" in data:
+                cases[-1]["research"] = research_card(data)
+            if "benchmark" in data and "archived_version" not in data["benchmark"]:
                 cases[-1]["benchmark"] = dict(data["benchmark"], label=benchmark_label(pdir, data))
             area_count += 1
             if data.get("has_reference"):
@@ -639,7 +721,7 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 """
 
-JS = """
+JS = RESEARCH_JS + """
 const visuals = JSON.parse(document.getElementById('visual-data').textContent);
 const cases = JSON.parse(document.getElementById('case-data').textContent);
 const REPO = JSON.parse(document.getElementById('repo-url').textContent);
@@ -653,7 +735,7 @@ for (const c of cases) {
   c._haystack = [
     c.id, c.domain, c.subdomain, c.title, c.system, c.observable, c.classical_baseline, c.quantum_role, c.decision,
     c.track?.level, c.track?.background, ...(c.track?.methods || []), ...(c.tags || []),
-    inKind, INPUT_LABELS[inKind] || ''
+    inKind, INPUT_LABELS[inKind] || '', researchTerms(c.research)
   ].join(' ').toLowerCase();
 }
 
@@ -727,7 +809,7 @@ document.querySelectorAll('[data-scene]').forEach((b, i) => { b.onclick = () => 
 setScene(0);
 
 let areaFilter = 'all', methodFilter = 'all', limit = 12;
-const chips = {starter: false, solution: false, ref: false};
+const chips = {starter: false, solution: false, ref: false, pilot: false};
 const search = document.getElementById('search');
 
 function matches(c) {
@@ -736,9 +818,10 @@ function matches(c) {
   if (chips.starter && !c.track?.starter) return false;
   if (chips.solution && !(c.solutions && c.solutions.length)) return false;
   if (chips.ref && !c.has_reference) return false;
+  if (!hitResearch(c.research) || (chips.pilot && !c.research?.pilot)) return false;
   const q = search.value.trim().toLowerCase();
   if (!q) return true;
-  return c._haystack.includes(q);
+  return byId[q.toUpperCase()] ? c.id === q.toUpperCase() : c._haystack.includes(q);
 }
 
 function render() {
@@ -747,7 +830,8 @@ function render() {
     const v = visuals[c.id];
     const methods = (c.track?.methods || []).slice(0, 2);
     const extraTags = (c.tags || []).filter(t => !methods.includes(t)).slice(0, 2);
-    const refLabel = c.solutions?.length ? `示例解法 ${c.solutions.length}` : (c.has_reference ? '含现有参照' : c.review_reference ? '统一输入' : '文献整理');
+    const refLabel = c.solutions?.length ? `示例解法 ${c.solutions.length}` :
+      c.research?.pilot ? '本地校准' : c.has_reference ? '含现有参照' : c.review_reference ? '统一输入' : '研究题';
     return `<button class="catalog-card" data-case="${c.id}" aria-label="查看 ${c.id} ${esc(c.title)}"><span class="case-art"><span class="case-number">${c.id} · ${esc(c.track.background)}</span><span class="case-level${c.track.level === '热身' ? ' warm' : ''}">${esc(c.track.level)}</span><img src="${esc(v.thumb)}" alt="${esc(v.title)}，概念示意" loading="lazy" width="509" height="306"><span class="case-art-caption"><span>${esc(v.labels[0] || '')}</span><span>机制示意 · 非实测</span></span></span><span class="case-content"><span class="case-domain">${esc(c.domain)} · ${esc(c.subdomain)}</span><strong class="case-title">${esc(c.title.split('：')[0])}</strong><span class="case-question">${esc(c.decision)}</span><span class="case-chips">${methods.map(m => `<span class="method-chip">${esc(m)}</span>`).join('')}${extraTags.map(t => `<span>${esc(t)}</span>`).join('')}</span><span class="case-foot"><span class="case-evidence">${esc(refLabel)}</span><span class="case-open">研究详情<i>↗</i></span></span></span></button>`;
   }).join('') : '<p class="empty">未找到匹配案例。试试其他关键词（如 VQE、QPE、动力学、M01），或重置筛选条件。</p>';
   document.getElementById('result-info').textContent = `找到 ${found.length} 道开放题 · 当前显示 ${Math.min(limit, found.length)} 道`;
@@ -779,6 +863,7 @@ document.querySelectorAll('[data-chip]').forEach(b => {
   };
 });
 search.oninput = () => { limit = 12; render(); };
+researchFilter.onchange = () => { limit = 12; render(); };
 document.getElementById('more').onclick = () => { limit += 12; render(); };
 render();
 
@@ -822,7 +907,7 @@ function openCase(id) {
   const refHtml = c.reference
     ? `<h3>本项目现有参照（${c.has_reference ? '经典计算与模拟记录' : '文献整理'}）</h3><p><b>${esc(c.reference.title)}</b></p><p>${esc(c.reference.summary)}</p><p><a href="${REPO}/blob/main/problems/${c.area}/${c.id}/REFERENCE.md" target="_blank" rel="noopener">阅读完整 REFERENCE.md ↗</a></p>`
     : c.review_reference ? `<h3>统一基准输入与评审参照</h3><p>${esc(c.review_reference)}</p>`
-    : `<h3>现有参照状态</h3><p>本题目前为文献整理，尚无本项目的本地数值执行记录；欢迎直接从公开文献与基准输入切入。</p>`;
+    : `<h3>现有参照状态</h3><p>暂无历史参照报告。${c.research?.pilot ? '本地校准可核对部分指标，完整开放题需另行评测。' : '可从题面参数和公开文献入手。'}</p>`;
   const starterLink = c.track?.starter
     ? `<p>可运行基准：<a href="${REPO}/tree/main/${esc(c.track.starter.path)}" target="_blank" rel="noopener">${esc(c.track.starter.path)}/run.py ↗</a>（${esc(c.track.starter.runtime || '')}）</p>`
     : '';
@@ -851,6 +936,7 @@ function openCase(id) {
      <p><b>量子角色：</b>${esc(c.quantum_role)}</p>
      <h3>03 · 支撑的研发决策</h3>
      <p>${esc(c.decision)}</p>
+     ${researchMarkup(c.research)}
      ${gatesHtml}
      ${refHtml}
      <div class="join-box"><h3>公开题面与参与入口</h3>
@@ -940,6 +1026,7 @@ openFromHash();
 def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
     total = stats["total"]
     with_ref = stats["with_reference"]
+    n_studies, n_papers, n_pilots = research_totals(cases)
     warm_n = stats["levels"].get("热身", 0)
     dom = stats["domains"]
     scenes_meta = [
@@ -965,6 +1052,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
         for m in METHODS
     ]
     chip_buttons = [
+        f'<button type="button" aria-pressed="false" data-chip="pilot">本地校准<span class="num">{n_pilots}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="starter">有 starter<span class="num">{stats["with_starter"]}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="solution">有示例解法<span class="num">{stats["problems_with_solutions"]}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="ref">含现有参照<span class="num">{with_ref}</span></button>',
@@ -982,7 +1070,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="洽道量子 100-skills 科学计算图文图谱：{total} 道开放题、4 大领域、8 类量子方法族与可复核参照记录。">
 <title>洽道量子 · 100-skills 科学能力与案例图谱</title>
-<style>{CSS}{EVENT_CSS}</style>
+<style>{CSS}{EVENT_CSS}{RESEARCH_CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -1001,7 +1089,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <div>
 <div class="eyebrow">100-SKILLS · {esc(stats["version"])} · SCIENCE INTO DECISIONS</div>
 <h1>从微观世界，<br>找到研发的<br><em>下一步。</em></h1>
-<p>连接量子计算与经典科学计算。<br>围绕 {total} 道真实研发开放题，把公开输入、强经典基线、量子角色与误差边界组织成可复核的判断。</p>
+<p>用量子计算研究材料与生物医药问题。<br>本期从 {n_papers} 篇论文延伸出 {n_studies} 道研究题。沿着机制图找到关键观测量，再用经典对照检验量子方法能否改变判断。</p>
 <div class="actions">
 <a class="btn" href="#atlas">浏览机制图谱 <span>↗</span></a>
 <a class="btn secondary" href="#pilot">第一次参与？选一项挑战</a>
@@ -1013,7 +1101,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 </div></div></section>
 
 <div class="wrap"><div class="stats" aria-label="四领域与参照统计">
-<div class="stat-intro"><b>公开权威源实时生成</b><span class="tiny">100-skills · {with_ref} 题含现有参照 · {stats["with_starter"]} 个可运行 Starters</span></div>
+<div class="stat-intro"><b>{n_pilots} 题可在本地校准</b><span class="tiny">{with_ref} 题有历史参照 · {stats["with_starter"]} 个热身程序</span></div>
 <div class="stat"><b>{total}</b><span>开放研究题</span></div>
 <div class="stat"><b>{dom["biomedicine"]}</b><span>生物医药</span></div>
 <div class="stat"><b>{dom["applied-materials"]}</b><span>应用材料</span></div>
@@ -1060,13 +1148,14 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 </div></section>
 
 <section id="atlas" class="section atlas"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">04 / THE RESEARCH ATLAS</div><h2>{total} 道开放题，每一道都可追溯。</h2></div><p>支持按 4 大领域、8 类量子方法族与可复现资产筛选。<br>第一次参与，推荐从标有「热身」的 {warm_n} 道题切入。</p></div>
+<div class="section-head"><div><div class="eyebrow">04 / THE RESEARCH ATLAS</div><h2>{total} 道开放题，每一道都可追溯。</h2></div><p>按应用、量子方法或论文 DOI 找题。选「本地校准」可查看复算命令。<br>第一次参与，推荐从标有「热身」的 {warm_n} 道题切入。</p></div>
 <div class="atlas-tools">
 <div class="tool-line"><span class="tlabel">领域</span><div class="filters" role="group" aria-label="按研究领域筛选">{''.join(area_buttons)}</div></div>
 <div class="tool-line"><span class="tlabel">方法族</span><div class="filters" role="group" aria-label="按量子方法族筛选">{''.join(method_buttons)}</div></div>
 <div class="search-row">
 <div class="filters" role="group" aria-label="快捷筛选"><span class="tlabel">快捷</span>{''.join(chip_buttons)}</div>
-<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索题号、体系或方法：FeMoco、VQE、QPE、动力学" aria-label="搜索案例"></label>
+{research_select(cases)}
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索题号、体系、方法或 DOI" aria-label="搜索案例"></label>
 </div>
 </div>
 <div class="result-info" id="result-info" role="status"></div>

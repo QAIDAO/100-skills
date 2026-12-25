@@ -4,7 +4,7 @@
 每题目录 problems/<领域>/<题号>/ 里：
   源（可以直接改，改动走 PR）：problem.json、BACKGROUND.md、REFERENCE.md、BENCHMARK.md、input.json、*.svg
   生成物（勿手改）：PROBLEM.md
-另生成 problems/INDEX.md、problems/<领域>/INDEX.md 与 release/stats.json。
+另生成 problems/INDEX.md、problems/RESEARCH.md、各领域索引与 release/stats.json。
 
 用法：
   python3 -I release/tools/build_problems.py           # 校验源并更新生成物，只写有变化的文件
@@ -19,10 +19,13 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse  # noqa: E402
+import ast  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import re  # noqa: E402
 import subprocess  # noqa: E402
+from collections import Counter, defaultdict  # noqa: E402
+from datetime import date  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 DOMAINS = {
@@ -45,6 +48,12 @@ ACCEPTANCE_GATES = (
 )
 BOUNTY_URL = "https://qaidao.github.io/100-skills/frontiers/#p/{}/bounty"
 GATE_KEYS = {k for k, _ in ACCEPTANCE_GATES}
+RESEARCH_WINDOW = ("2026-08-25", "2026-12-25")
+APPLICATIONS = ("材料计算", "生物医药")
+EVIDENCE = {
+    "abstract": "出版摘要", "data_note": "摘要与数据声明", "published_text": "出版正文",
+    "author_text": "作者版正文", "earlier_text": "摘要与同组早期稿",
+}
 REQUIRED = ("id", "version", "title", "domain", "subdomain", *(k for k, _ in STATEMENT), "track", "area", "has_reference")
 LEVELS = ("热身", "进阶", "前沿")
 BACKGROUNDS = ("量子化学", "凝聚态与动力学", "优化与算法")
@@ -92,6 +101,117 @@ def strip_code(text: str) -> str:
     return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
 
 
+def pilot_command(case: dict) -> str:
+    flag = " --download" if case["research"]["pilot"]["download"] else ""
+    return f"python -B starters/benchmarks {case['id']}{flag}"
+
+
+def byline(paper: dict) -> str:
+    return paper["first_author"] + (" 等" if paper["author_count"] > 1 else "")
+
+
+def evidence_text(paper: dict) -> str:
+    level = EVIDENCE[paper["access_level"]]
+    return f"{level} · {paper['locator']}" if paper.get("locator") else level
+
+
+def evidence_markdown(paper: dict) -> str:
+    text = evidence_text(paper)
+    return f"[{text}]({paper['evidence_url']})" if paper.get("evidence_url") else text
+
+
+def research_card(case: dict) -> dict:
+    """两个展示页和题面从同一份来源记录取题名、证据和 DOI。"""
+    research = case["research"]
+    paper = next(p for p in case["sources"] if p["id"] == research["source"])
+    card = dict(research, size=case["scale"], paper=paper,
+                byline=byline(paper), evidence=evidence_text(paper))
+    if "pilot" in research:
+        card["command"] = pilot_command(case)
+    return card
+
+
+def validate_research(case: dict) -> list[str]:
+    def filled(item: dict, keys: tuple[str, ...]) -> bool:
+        return all(isinstance(item.get(k), str) and item[k].strip() for k in keys)
+
+    spec = case.get("research")
+    if not isinstance(spec, dict) or not filled(spec, ("source", "gap", "setup", "test")):
+        return ["research 须说明论文来源、问题、输入和留出测试"]
+    errors = []
+    if spec.get("application") not in APPLICATIONS or spec.get("relation") not in ("方法迁移", "直接延伸"):
+        errors.append("研究题须标明应用领域和与论文的关系")
+    if not case.get("acceptance_gates") or not case.get("reference_input"):
+        errors.append("研究题须有定量标准和基准输入")
+    tags = case.get("tags")
+    if (not filled(case, ("scale",)) or not isinstance(tags, list) or not tags
+            or not all(isinstance(t, str) and t.strip() for t in tags)):
+        errors.append("研究题须标明计算规模和可检索的关键词")
+    if "pilot" in spec:
+        pilot = spec["pilot"]
+        if (not isinstance(pilot, dict) or not filled(pilot, ("scope",))
+                or not isinstance(pilot.get("download"), bool)):
+            errors.append("pilot 须给出校准范围和是否需要下载")
+    sources = case.get("sources")
+    papers = [s for s in sources if isinstance(s, dict) and s.get("id") == spec["source"]] if isinstance(sources, list) else []
+    if len(papers) != 1 or not filled(papers[0], ("journal", "title", "published_online", "doi", "url", "supports")):
+        return errors + ["research.source 须唯一指向一篇有在线发表日、刊物、DOI 和证据说明的论文"]
+    p = papers[0]
+    try:
+        published = date.fromisoformat(p["published_online"])
+        if (published.isoformat() != p["published_online"] or p.get("year") != published.year
+                or not RESEARCH_WINDOW[0] <= published.isoformat() <= RESEARCH_WINDOW[1]):
+            raise ValueError
+    except ValueError:
+        errors.append("论文正式在线发表日无效、年份不符或超出本期窗口")
+    if not re.fullmatch(r"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+", p["doi"]) or p["url"] != "https://doi.org/" + p["doi"]:
+        errors.append("DOI 与正式链接不符")
+    if not filled(p, ("first_author",)) or type(p.get("author_count")) is not int or p["author_count"] < 1:
+        errors.append("须标明第一作者姓氏和作者人数")
+    if (p.get("type") not in ("期刊论文", "会议论文")
+            or not isinstance(p.get("access_level"), str) or p["access_level"] not in EVIDENCE):
+        errors.append("须标明发表类型及证据范围")
+    if p.get("access_level") == "abstract":
+        if "locator" in p or "evidence_url" in p:
+            errors.append("只查出版摘要时不能附加正文定位")
+    elif (not filled(p, ("evidence_url", "locator"))
+          or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s<>\"'()]+", p["evidence_url"])):
+        errors.append("须给出查阅的正文或数据声明的 HTTPS 来源与位置")
+    elif "arxiv.org/" in p["evidence_url"] and not re.fullmatch(
+        r"https://arxiv\.org/abs/\d{4}\.\d{4,5}v[1-9]\d*", p["evidence_url"]
+    ):
+        errors.append("作者版 arXiv 来源应标明用于定位页码的具体版本")
+    return errors
+
+
+def research_intro(case: dict) -> list[str]:
+    if "research" not in case:
+        return []
+    r = research_card(case)
+    p = r["paper"]
+    return [
+        f"## {r['application']} · {r['relation']}", "",
+        f"[{p['title']}]({p['url']})", "",
+        f"{r['byline']} · {p['journal']} · {p['published_online']} 在线发表 · {evidence_markdown(p)}", "",
+        f"**论文结果**　{p['supports']}", "",
+        f"**待检验的问题**　{r['gap']}", "",
+        f"[共同评测约定]({TO_ROOT}/problems/RESEARCH.md#评测约定) · "
+        f"[按应用浏览研究题]({TO_ROOT}/problems/RESEARCH.md#{r['application']})", "",
+    ]
+
+
+def historical_test(case: dict) -> list[str]:
+    spec = case.get("benchmark", {})
+    if "archived_version" not in spec:
+        return []
+    return [
+        f"### 历史测试 · v{spec['archived_version']}", "",
+        f"{spec['question']}　[原测试说明](BENCHMARK.md) · [输入清单](input.json)", "",
+        f"输入 SHA-256 为 `{spec['sha256']}`。以下门限仅用于核对旧版。", "",
+        *[f"- **{name}**　{spec['acceptance_gates'][k]}" for k, name in ACCEPTANCE_GATES], "",
+    ]
+
+
 def demote(text: str) -> str:
     """原案例说明并入「现有参照」节，标题整体降两级。"""
     return HEADING_RE.sub(lambda m: "#" * min(len(m.group(1)) + 2, 6) + " ", text)
@@ -108,8 +228,20 @@ def reference_input(case: dict) -> list[str]:
     for item in spec["items"]:
         where = f"[{item['origin']}]({item['url']})" if item.get("url") else item["origin"]
         rows.append(f"| {cell(item['label'])} | {cell(item['value'])} | {where} |")
-    lead = INPUT_LEAD[spec["kind"]]
-    lines = [lead + "「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。", "", *rows]
+    if "research" in case:
+        lines = [case["research"]["setup"], "", "**对照与留出测试**　" + case["research"]["test"], ""]
+        if "pilot" in case["research"]:
+            pilot = case["research"]["pilot"]
+            cmd = pilot_command(case)
+            lines += [
+                f"**[本地校准]({TO_ROOT}/starters/benchmarks/README.md)**　{pilot['scope']}",
+                "", "```bash", cmd, "```", "",
+            ]
+        kind = INPUT_KIND_LABEL[spec["kind"]]
+        lines += [f"### 原案例输入 · {kind}", "", "下表说明既有资料的来源。新增参数与留出划分以上文为准。", "", *rows]
+    else:
+        lead = INPUT_LEAD[spec["kind"]]
+        lines = [lead + "「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。", "", *rows]
     if spec.get("gaps"):
         lines += ["", f"**尚未公开或需注意：**{spec['gaps']}"]
     return lines
@@ -117,6 +249,8 @@ def reference_input(case: dict) -> list[str]:
 
 def benchmark_label(pdir: Path, case: dict) -> str:
     """Only the exact reviewed source files carry approval into the three sites."""
+    if archived := case.get("benchmark", {}).get("archived_version"):
+        return f"历史测试 · v{archived}"
     draft = "悬赏测试（评审稿）"
     ledger = pdir.parents[1] / "benchmark_reviews.json"
     if not ledger.is_file():
@@ -182,6 +316,20 @@ def benchmark_md(case: dict, protocol: str) -> str:
 def acceptance(case: dict) -> list[str]:
     gate_lines: list[str] = []
     gates = case.get("acceptance_gates")
+    if "research" in case:
+        return [
+            "### 定量验收与资源门限", "",
+            "以下阈值由题库提出。未达标也可提交，请给出误差来源以及能推翻或缩小原结论的证据。", "",
+            *[f"- **{label}**　{gates[key]}" for key, label in ACCEPTANCE_GATES], "",
+            "### 交付与复核", "",
+            "1. **模型对应**　给出输入来源、参数、单位、版本和哈希，标明自建与替代部分。",
+            f"2. **可观测量**　报告{case['observable']}，给出逐例数据和不确定度。",
+            f"3. **经典对照**　在相同输入上比较{case['classical_baseline']}，写明调参和评测预算。",
+            "4. **可复现**　提供环境、代码、种子、失败记录和复算命令。区分经典计算、量子模拟、真机和资源外推。",
+            f"5. **研发决策**　{case['decision']}",
+            "",
+            "按[统一评测说明](../../RESEARCH.md#评测约定)标明证据范围和未决项。",
+        ]
     if isinstance(gates, dict) and gates:
         gate_lines = [
             "**定量验收与资源门限：**",
@@ -208,6 +356,12 @@ def start_here(case: dict, track: dict) -> list[str]:
     if track["level"] != "热身":
         return []
     starter = track.get("starter")
+    if "research" in case and starter:
+        return [
+            "## 从这里开始", "",
+            f"先按[热身说明]({TO_ROOT}/{starter['path']}/README.md)运行 `python {starter['path']}/run.py`。"
+            f"{starter['reproduces']}。这一步验证原参照，新问题还需完成下面的留出测试。", "",
+        ]
     if starter is None:
         return [
             "## 从这里开始",
@@ -287,6 +441,8 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
             errors.append(
                 f"{where}/problem.json 的 acceptance_gates 须为包含非空字符串键 {tuple(k for k, _ in ACCEPTANCE_GATES)} 的对象"
             )
+    if "research" in case:
+        errors += [f"{where}/problem.json：{e}" for e in validate_research(case)]
     if "frozen_inputs" in case:
         spec = case["frozen_inputs"]
         folder = pdir / "inputs"
@@ -325,6 +481,15 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
             errors.append(f"{where}：缺少悬赏测试说明 BENCHMARK.md")
         else:
             errors += check_links(protocol, root)
+        if isinstance(spec, dict) and "archived_version" in spec:
+            ledger = json.loads((root / "problems/benchmark_reviews.json").read_text(encoding="utf-8"))
+            old = ledger["approved"].get(pdir.name, {})
+            limits = spec.get("acceptance_gates")
+            if (spec["archived_version"] != old.get("version") or not isinstance(limits, dict)
+                    or set(limits) != GATE_KEYS or not all(isinstance(v, str) and v.strip() for v in limits.values())
+                    or any(not (pdir / f).is_file() or hashlib.sha256((pdir / f).read_bytes()).hexdigest() != old["sha256"][f]
+                           for f in ("BENCHMARK.md", "input.json"))):
+                errors.append(f"{where}：历史版号、测试说明、校验和或门限不完整")
     if case.get("has_reference") != (pdir / "REFERENCE.md").is_file():
         errors.append(f"{where}：has_reference 与 REFERENCE.md 是否存在不一致")
     if not (pdir / "BACKGROUND.md").is_file():
@@ -336,10 +501,13 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
 
 
 def problem_md(case: dict, label: str, background: str, has_reference: bool, protocol: str = "") -> str:
-    if protocol:
+    if protocol and "archived_version" not in case["benchmark"]:
         return benchmark_md(case, protocol)
     track = case["track"]
-    statement = ["| 环节 | 内容 |", "|---|---|"] + [f"| {name} | {cell(case.get(key))} |" for key, name in STATEMENT]
+    fields = list(STATEMENT)
+    if "research" in case:
+        fields.insert(1, ("scale", "计算规模"))
+    statement = ["| 环节 | 内容 |", "|---|---|"] + [f"| {name} | {cell(case.get(key))} |" for key, name in fields]
     if case.get("review_reference"):
         status = [case["review_reference"], "", "[读取统一输入及校验和](INPUTS.md)"]
     elif not case["has_reference"]:
@@ -353,14 +521,21 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         ]
         if has_reference:
             status.append("- 最新研究报告：[REFERENCE.md](REFERENCE.md)")
+    if "research" in case:
+        status = (
+            ["[历史参照](REFERENCE.md) 记录先前的输入、计算或审计。新问题按本页的留出条件单独评测。"]
+            if has_reference else ["原案例没有独立的数值参照报告。请把校准模型与完整应用的结果分开。"]
+        )
     lines = [
         "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
         "",
         f"# {case['id']} · {case['title']}",
         "",
-        f"> 开放题 · {label} · {case.get('subdomain', '')} · 题面版本 v{case['version']}",
-        f"> 难度：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']} · 方法：{' / '.join(track['methods'])}",
+        f"> 开放题 · {label} · {case.get('subdomain', '')} · 题面版本 v{case['version']}"
+        + (" ·" if "research" in case else ""),
+        f"> {'起步难度' if 'research' in case else '难度'}：{track['level']}（[分级说明]({TO_ROOT}/starters/README.md#难度分级)） · 背景：{track['background']} · 方法：{' / '.join(track['methods'])}",
         "",
+        *research_intro(case),
         *start_here(case, track),
         "## 题面",
         "",
@@ -378,8 +553,10 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         "",
         *status,
         "",
+        *historical_test(case),
         "### 原案例说明",
         "",
+        *(["以下保留早期研究背景和当时的资料状态。新增问题的输入、证据与验收要求以上文为准。", ""] if "research" in case else []),
         demote(background).strip(),
         "",
         "## 如何提交",
@@ -404,9 +581,11 @@ def domain_index(label: str, cases: list[dict]) -> str:
     for case in cases:
         if case["has_reference"]:
             value = case.get("original_target_status")
-            ref = f"有执行记录；原应用目标{STATUS_LABEL.get(value, value) if value else '状态未记录'}"
+            ref = f"有参照报告，原应用目标{STATUS_LABEL.get(value, value) if value else '状态未记录'}"
         else:
-            ref = "仅文献整理"
+            ref = "无原参照报告"
+        if case.get("research", {}).get("pilot"):
+            ref += " · 可本地校准"
         track = case["track"]
         methods = " / ".join(track["methods"])
         kind = INPUT_KIND_LABEL.get((case.get("reference_input") or {}).get("kind", ""), "未指定")
@@ -415,6 +594,165 @@ def domain_index(label: str, cases: list[dict]) -> str:
             f"| {cell(methods)} | {kind} | {cell(case.get('subdomain'))} | {ref} |"
         )
     return "\n".join(out) + "\n"
+
+
+def research_index(cases: list[dict]) -> tuple[str, dict]:
+    """按应用找题、按正式 DOI 反查复用同一篇论文的题。"""
+    papers: dict[str, dict] = {}
+    used: dict[str, list[str]] = defaultdict(list)
+    ordered = sorted((c for c in cases if "research" in c), key=lambda c: c["id"])
+    focus = Counter(c["research"]["application"] for c in ordered)
+    relations = Counter(c["research"]["relation"] for c in ordered)
+    for c in ordered:
+        p = research_card(c)["paper"]
+        key = p["doi"].lower()
+        if key in papers and papers[key] != p:
+            raise SourceError(f"{c['id']} 与 {used[key][0]} 的同一篇论文元数据或证据不一致：{key}")
+        papers[key] = p
+        used[key].append(c["id"])
+    dates = sorted(papers.values(), key=lambda p: (p["published_online"], p["doi"]), reverse=True)
+    numbers = {p["doi"]: f"P{i:02}" for i, p in enumerate(dates, 1)}
+    pilots = [c for c in ordered if "pilot" in c["research"]]
+    offline = sum(not c["research"]["pilot"]["download"] for c in pilots)
+    stats = {
+        "window": list(RESEARCH_WINDOW), "problems": len(ordered), "papers": len(papers),
+        "applications": dict(focus), "relations": dict(relations),
+        "publication_types": dict(Counter(p["type"] for p in dates)), "local_calibrations": len(pilots),
+        "offline_calibrations": offline,
+        "evidence": dict(Counter(p["access_level"] for p in dates)),
+    }
+    paths = {c["id"]: f"{c['area']}/{c['id']}/PROBLEM.md" for c in ordered}
+    out = [
+        "# 从新论文到计算实验", "",
+        f"本期收录 {len(ordered)} 道研究题，对应 {len(papers)} 篇正式论文。"
+        f"材料计算 {focus['材料计算']} 题，生物医药 {focus['生物医药']} 题。"
+        "其他题请查[全库索引](INDEX.md)。", "",
+        "[材料计算](#材料计算) · [生物医药](#生物医药) · [论文与题号](#论文与题号) · [评测约定](#评测约定)", "",
+        "## 怎么选题", "",
+        f"- **直接延伸**　{relations['直接延伸']} 题。在同一体系、模型或数据上增加留出条件、成本对照或新的可观测量。",
+        f"- **方法迁移**　{relations['方法迁移']} 题。把论文的方法、误差诊断或对照设计引入另一项计算，应用效果有待检验。",
+        "- **先选一个可能改变判断的量。** 例如比较铜原子之间的自旋关联、两种晶型的自由能差，或固定预算下找到候选结构的概率。"
+        "题面把论文证据和新增实验分开，精度门槛由题库提出。", "",
+    ]
+    if pilots:
+        out += [
+            f"**本地校准**　{len(pilots)} 题有可运行的 CPU 对照。安装依赖后，{offline} 题可离线运行，"
+            f"{len(pilots) - offline} 题需另取输入。点击下表中的校准链接可直接查看命令。", "",
+            "命令、校验值与已知限制见[校准工具](../starters/benchmarks/README.md)。"
+            "这些小算例独立于既有热身脚本，不能代替对实际应用的验证。", "",
+        ]
+    out += [
+        "## 评测约定", "",
+        "1. **先冻结，再比较。** 在接触留出结果前固定输入哈希、模型、符号、训练与评测划分、主指标、预算、随机种子及停止条件。"
+        "公开答案可用于回算，已知答案的测试不称盲测。对同一数据改名、重采样或重排只考查稳定性。",
+        "2. **把三层误差分开。** 先在小规模同一哈密顿量或目标函数上核对求解器，再改变模型截断或表示，最后与独立的材料或生物数据比较。"
+        "缺输入、无真值或未收敛时标出结论的上限，不用一个小模型替整条链验收。",
+        "3. **先配对，再算区间。** 对同一构型、实例、轨迹或批次算方法差。默认给出 95% 区间和独立单元数，"
+        "有自相关的时间点按轨迹或时间块处理。单独报告最差例、无效率和样本不足。多个主终点需说明同时覆盖或校正办法。",
+        "4. **给经典方法同等机会。** 区分用于判分的昂贵真值与同预算竞争者。"
+        "一张表固定任务精度比较总成本，另一张表固定预算比较误差或命中率。计入输入处理、调参、制态、失败、缓解、重试、解码和经典后处理。",
+        "5. **限定结论。** 分开报告模拟、设备运行与容错估算。明确决策阈值和能推翻结论的控制实验。"
+        "若无法分辨，请给出误差上界、反例或必要的下一项测量。一次有效负结果也可以提交。", "",
+        "建议逐例保留题号与版本、输入哈希、划分、方法、独立重复编号、参照值、估计值、单位、区间、成本、是否有效和原因。"
+        "按[贡献指南](../CONTRIBUTING.md)提交，原有解法仍以各自锁定的题面版本为准。", "",
+    ]
+    for app in APPLICATIONS:
+        out += [f"## {app}", "", "| 题号 | 要回答的问题 | 论文依据 | 关系 | 本地校准 |", "|---|---|---|---|---|"]
+        for c in ordered:
+            r = research_card(c)
+            if r["application"] != app:
+                continue
+            p = r["paper"]
+            label = "—"
+            if "pilot" in r:
+                kind = "另取输入" if r["pilot"]["download"] else "离线"
+                label = f"[{kind}]({paths[c['id']]}#基准输入)"
+            paper_id = numbers[p["doi"]]
+            out.append(f"| [{c['id']}]({paths[c['id']]}) | {cell(c['title'])} | "
+                       f"[{paper_id}](#{paper_id.lower()}) | {r['relation']} | {label} |")
+        out.append("")
+    out += [
+        "## 论文与题号", "",
+        f"按 Crossref 正式在线发表日（published-online）筛选 {RESEARCH_WINDOW[0]} 至 {RESEARCH_WINDOW[1]}，含首尾。"
+        "按量子化学、量子模拟、量子优化、材料和药物应用等题名检索，逐项复核 DOI 与发表日期。"
+        "按正式 DOI 去重，预印本日期不计入窗口。各题另列原案例早期的模型和输入来源。"
+        "这是选题用的文献集，没有穷尽相关工作，也未证明所有新任务在全球尚无人完成。", "",
+        "**核对范围**　" + "，".join(f"{name} {stats['evidence'][level]} 篇"
+                                     for level, name in EVIDENCE.items() if level in stats["evidence"]) + "。"
+        "页码按链接版本的 PDF 顺序，作者版和早期稿的参数可能与终稿有别。只核到摘要的条目，不据此推断全文没有做过某项对照。", "",
+    ]
+    for p in dates:
+        key = p["doi"]
+        links = " · ".join(f"[{pid}]({paths[pid]})" for pid in used[key])
+        out += [
+            f"### {numbers[key]}", "",
+            f"{byline(p)} · {p['published_online']} · {p['journal']} · {p['type']} · {evidence_markdown(p)}", "",
+            f"[{p['title']}]({p['url']})", "",
+            f"{p['supports']}　{links}", "",
+        ]
+    return "\n".join(out), stats
+
+
+def check_calibrations(root: Path, cases: list[dict]) -> None:
+    """只读检查题面里的命令，不导入求解器、不运行外部代码、不下载数据。"""
+    folder = root / "starters" / "benchmarks"
+    pilots = {c["id"]: c["research"]["pilot"] for c in cases if "pilot" in c.get("research", {})}
+    if not pilots and not folder.exists():
+        return
+
+    def check_file(spec: dict, key: str, filename: str) -> None:
+        if (not isinstance(spec, dict) or not re.fullmatch(r"[a-f0-9]{64}", str(spec.get("sha256", "")))
+                or type(spec.get("bytes")) is not int or spec["bytes"] <= 0):
+            raise SourceError(f"{key} 的 {filename} 缺少有效 SHA-256 或文件长度")
+        if "path" in spec:
+            path = (root / spec["path"]).resolve()
+            if (not path.is_relative_to(root.resolve()) or path.name != filename or "url" in spec
+                    or not path.is_file() or path.stat().st_size != spec["bytes"]
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != spec["sha256"]):
+                raise SourceError(f"{key} 本地校准输入与清单不符：{filename}")
+        elif not str(spec.get("url", "")).startswith("https://"):
+            raise SourceError(f"{key} 外部校准输入需要 HTTPS 地址：{filename}")
+
+    try:
+        solvers = json.loads((folder / "solvers.json").read_text(encoding="utf-8"))
+        inputs = json.loads((folder / "inputs.json").read_text(encoding="utf-8"))
+        if not isinstance(solvers, dict) or not isinstance(inputs, dict):
+            raise SourceError("校准程序和输入清单均应为 JSON 对象")
+        for name in ("__main__.py", "common.py"):
+            ast.parse((folder / name).read_text(encoding="utf-8"), filename=name)
+        seen = set()
+        for module, keys in solvers.items():
+            if not module.isidentifier() or not isinstance(keys, list) or not keys:
+                raise SourceError(f"无效校准模块或空题号表：{module}")
+            src = folder / (module + ".py")
+            tree = ast.parse(src.read_text(encoding="utf-8"), filename=src.name)
+            defs = Counter(n.name for n in tree.body if isinstance(n, ast.FunctionDef))
+            for key in keys:
+                if key in seen or key not in pilots or defs[key.lower()] != 1:
+                    raise SourceError(f"校准题号重复、缺少题面或求解函数：{module} / {key}")
+                seen.add(key)
+        if seen != pilots.keys() or not inputs.keys() <= seen:
+            raise SourceError(f"校准程序、输入清单和题面不一致：{sorted((seen ^ pilots.keys()) | (inputs.keys() - seen))}")
+        for key, pilot in pilots.items():
+            files = inputs.get(key, {})
+            if not isinstance(files, dict):
+                raise SourceError(f"{key} 的校准输入须按文件名索引")
+            download = False
+            for name, spec in files.items():
+                if Path(name).name != name or name in ("", ".", ".."):
+                    raise SourceError(f"{key} 校准文件名不能包含路径：{name}")
+                check_file(spec, key, name)
+                if "extract" in spec:
+                    local = spec["extract"]
+                    if "url" not in spec or not isinstance(local, dict) or "path" not in local:
+                        raise SourceError(f"{key} 摘录须绑定原始数据和本地副本")
+                    check_file(local, key, Path(local["path"]).name)
+                elif "url" in spec:
+                    download = True
+            if download != pilot["download"]:
+                raise SourceError(f"{key} 的下载标记与校准输入不一致")
+    except (OSError, TypeError, SyntaxError, ValueError) as exc:
+        raise SourceError(f"校准清单或模块无法解析：{exc}") from exc
 
 
 def render(root: Path) -> dict[Path, str]:
@@ -446,8 +784,11 @@ def render(root: Path) -> dict[Path, str]:
         raise SourceError("\n".join(errors))
 
     every = [c for cases in by_domain.values() for c in cases]
+    check_calibrations(root, every)
+    outputs[problems / "RESEARCH.md"], research_stats = research_index(every)
     stats: dict = {
         "total_problems": len(every),
+        "research": research_stats,
         "with_reference": 0,
         "with_starter": 0,
         "levels": {},
@@ -475,7 +816,9 @@ def render(root: Path) -> dict[Path, str]:
         "",
         f"{len(every)} 道量子计算与科学计算研究问题，分 4 个领域。提交方式见 [CONTRIBUTING.md](../CONTRIBUTING.md)。",
         "",
-        "| 领域 | 目录 | 题数 | 有执行记录 |",
+        "[从新论文选题](RESEARCH.md) · [评测约定](RESEARCH.md#评测约定) · [论文与题号](RESEARCH.md#论文与题号)",
+        "",
+        "| 领域 | 目录 | 题数 | 有参照报告 |",
         "|---|---|---|---|",
     ]
     for domain, (_, label) in DOMAINS.items():

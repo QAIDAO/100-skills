@@ -9,7 +9,9 @@
 
 ![F17 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 候选QPU求有限体积内的多电子本征态与边界系数；经典端保留外区传播和截面重建。。**证据边界：** 未完成现实连续态收敛或硬件截面计算；最小H₂模型不足以替代成熟碰撞数据库。
+**图 2 · 计算与验证路径。** 候选QPU求有限体积内的多电子本征态与边界系数；经典端保留外区传播和截面重建。
+
+**证据边界**　未完成现实连续态收敛或硬件截面计算；最小H₂模型不足以替代成熟碰撞数据库。
 
 图解依据：[R1 · Electron–molecule scattering via R-matrix variational algorithms on a quantum computer](https://arxiv.org/html/2507.05514v2)；[R2 · Complete Solution of Electronic Excitation and Ionization in Electron-Hydrogen Molecule Scattering](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.233201)。解释性连线与图形布局由本库整理，未复制论文原图。
 

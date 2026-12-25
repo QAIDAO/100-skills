@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出能隙误差 ≤0.02 eV。对 η=5、10、20 meV 分别报告指标第一名与参照是否相符，排名随 η 改变时不作唯一推荐。",
+    "physical_checks": "先在无自旋轨道极限核对 S²，再对三重态分量求和并统一能量单位。检查电荷转移态换根。指标不含振电谱密度，不能直接视为速率。",
+    "resource_ledger": "分别记基态、三根激发态、非对角矩阵元读出和相对论项分解费用。列出仅测能量会省下的资源。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "TDDFT、EOM-CC、ADC、多参考方法；与发光谱和延迟荧光动力学实验比较",
-  "decision": "判断候选分子的单三重态能隙与自旋轨道耦合是否足以支撑高效反向系间窜越，从而筛选 TADF 与磷光发光体。",
+  "classical_baseline": "多参考态相互作用与仅按能隙排序",
+  "decision": "判断哪些构象值得进入更高成本的振电耦合和反向系间窜越计算。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M26",
-  "observable": "S₁–T₁ 能隙 ΔE_ST、跃迁偶极与自旋轨道耦合矩阵元",
+  "observable": "单三重能隙、自旋轨道矩阵元和自旋混合指标排序",
   "original_target_status": null,
-  "quantum_role": "用 qEOM-VQE、VQD 等多态子空间算法求 S₁ 与 T₁，近期限于前线轨道活性空间；远期用 QPE 扩大活性空间（已有真机演示）",
+  "quantum_role": "先求低能根，再测各三重态分量与单重态的跃迁矩阵元。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 Q1",
@@ -20,7 +25,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "已有演示只用 HOMO/LUMO 双轨道活性空间（约化后 2 个量子比特）与 STO-3G、双 ζ 基组；实用筛选需要更大活性空间与环境效应",
+  "research": {
+    "application": "材料计算",
+    "gap": "光敏分子的相对论线路给出了自旋轨道项的处理方式。发光体筛选还要同时考虑能级距离和矩阵元，单看能隙可能选错构象。",
+    "relation": "方法迁移",
+    "setup": "选择一种苯磺酰咔唑衍生物，冻结结构与供受体二面角定义。每 15° 取 0–90° 七个构象。先在无自旋轨道的共同空间求 S₁、T₁、T₂，再算三轴自旋轨道耦合。",
+    "source": "P47",
+    "test": "用 0°、45°、90° 选轨，其余四个角留出。比较仅按 |ΔE_ST| 排名和按 Σₙ|H_SO(S₁,Tₙ)|²/(ΔEₙ²+η²) 排名，η=10 meV，参照为同空间多参考态相互作用。"
+  },
+  "scale": "一个发光体，供受体二面角从 0° 到 90° 每 15° 取一点。",
   "sources": [
     {
       "access_level": "full_text",
@@ -30,17 +43,33 @@
       "type": "期刊论文；npj Computational Materials；期刊页需登录跳转，读取 arXiv 2007.15795 预印本全文",
       "url": "https://doi.org/10.1038/s41524-021-00540-6",
       "year": 2021
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 1,
+      "doi": "10.1002/qua.70269",
+      "evidence_url": "https://arxiv.org/abs/2601.18898v1",
+      "first_author": "Zak",
+      "id": "P47",
+      "journal": "International Journal of Quantum Chemistry",
+      "locator": "第 2、23–24 页",
+      "published_online": "2026-08-28",
+      "supports": "Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。",
+      "title": "Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/qua.70269",
+      "year": 2026
     }
   ],
   "subdomain": "光电材料 / 有机发光",
-  "system": "苯磺酰咔唑类热激活延迟荧光（TADF）分子，以及含重原子的磷光发光体",
+  "system": "苯磺酰咔唑类热激活延迟荧光发光体的扭转构象",
   "tags": [
     "OLED",
-    "TADF",
-    "激发态",
-    "真机演示"
+    "自旋混合",
+    "单三重能隙",
+    "自旋轨道耦合"
   ],
-  "title": "OLED 的 TADF 与磷光发光体：单三重态能隙与自旋轨道耦合",
+  "title": "OLED 发光体的单三重能隙最小，是否也最利于自旋混合？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
@@ -49,5 +78,5 @@
       "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

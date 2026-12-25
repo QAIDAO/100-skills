@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "所有留出扇区的最佳可行能量距精确值 ≤1 meV/FU，原始合法率 ≥90%。按每批至少命中一个精确基态统计成功率，保留并列构型。",
+    "physical_checks": "逐位串核对两种粒子数，用未加惩罚的原系数重算。总能按 16 个化学式单位换算，Fe²⁺ 与 Fe³⁺ 是同一格点的两种状态。",
+    "resource_ledger": "各路 30 批、每批 2500 次原始提议。列物理嵌入、链断裂、参数训练、拒绝样本和精确枚举时间，历史硬件数据单列。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "精确枚举小系统、混合整数求解、模拟退火、并行回火和局域搜索",
-  "decision": "筛选不同锂含量下值得继续第一性原理计算的低能排布，解释充电曲线与相分离趋势。",
+  "classical_baseline": "全扇区精确枚举、交换式模拟退火和强制周期重复",
+  "decision": "判断能否在给定预算下产生值得送入 DFT 复核的候选，点电荷模型不能直接给出实验充电曲线。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M06",
-  "observable": "最低模型能量、有效低能样本、充电曲线与成功概率/成本",
+  "observable": "合法率、各粒子数扇区能量误差与基态命中率",
   "original_target_status": "incomplete",
-  "quantum_role": "量子退火求含粒子数约束的离散优化；经典构造能量模型与重评分",
+  "quantum_role": "在两种数目约束下比较守数 QAOA 或退火采样。",
   "reference_input": {
     "gaps": "Fe²⁺/Fe³⁺ 是同一位点的标签，不是另外 32 个 Fe 位点。",
     "items": [
@@ -20,7 +25,19 @@
     ],
     "kind": "public"
   },
-  "scale": "二进制占据变量映射为QUBO/Ising；物理退火比特随嵌入链增加，不等于电子轨道数",
+  "research": {
+    "application": "材料计算",
+    "gap": "在合金上成功的构型搜索迁移到电池时，要同时满足离子数与氧化还原电子数。过强的周期约束会排除低能态。",
+    "pilot": {
+      "download": false,
+      "scope": "用随题的 CC0 整数系数穷举两种超胞的六个扇区，逐项复核能量，报告简并度和首个不同能级。"
+    },
+    "relation": "方法迁移",
+    "setup": "用公开 CC0 系数，分别读取 1×2×2、1×4×1 两个超胞的 16 个 Li 位与 16 个 Fe 电子占据位。固定 NLi=Ne=4、8、12 的六个扇区，保留完整交叉项。",
+    "source": "P18",
+    "test": "只用 1×2×2 的 N=4 调罚权或混合器，冻结到其余五例。比较守数 QAOA 或量子退火、交换式模拟退火、严格枚举，并将强制周期重复的结果作为受限对照。"
+  },
+  "scale": "2 个超胞各有 16 个锂位和 16 个电子位，共 6 个固定粒子数扇区。",
   "sources": [
     {
       "access_level": "abstract",
@@ -39,15 +56,34 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2401.02165",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1140/epjqt/s40507-026-00602-y",
+      "evidence_url": "https://arxiv.org/abs/2503.09356v1",
+      "first_author": "Ichikawa",
+      "id": "P18",
+      "journal": "EPJ Quantum Technology",
+      "locator": "第 7 页",
+      "published_online": "2026-11-20",
+      "supports": "作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。",
+      "title": "Optimal elemental configuration search in crystal using quantum approximate optimization algorithm",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1140/epjqt/s40507-026-00602-y",
+      "year": 2026
     }
   ],
   "subdomain": "电池构型优化",
-  "system": "LiₓFePO₄中的Li离子与redox电子占据配置",
+  "system": "LiₓFePO₄ 两个 32 变量超胞的锂与氧化还原电子占据",
   "tags": [
-    "电池构型优化",
-    "硬件演示"
+    "磷酸铁锂",
+    "电子排布",
+    "LiFePO4",
+    "超胞",
+    "QUBO"
   ],
-  "title": "磷酸铁锂的电离子占据：量子退火搜索低能充电构型",
+  "title": "磷酸铁锂电极的低能锂离子与电子排布能跨超胞找到吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -55,5 +91,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

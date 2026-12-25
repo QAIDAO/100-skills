@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出六帧的相对能最大误差 ≤1.0 kcal/mol，估计峰顶须落在距参照最高点能量 0.5 kcal/mol 以内的帧集合中。",
+    "physical_checks": "检查相邻活性子空间的奇异值、粒子数和自旋。列出第 4–6 帧左右差分的符号，区分离散峰顶与经频率和 IRC 验证的过渡态。",
+    "resource_ledger": "将十帧最终读出的总测量数固定为 10⁶ 与 10⁷ 两档，对照均分与峰区加密。按帧记录轨道准备、优化、梯度、失败重启和最终读出。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "相同结构/活性空间的FCI、DFT、多参考电子结构及QM/MM基线",
-  "decision": "判断量子电子结构修正是否改变水网络质子转移路径的势垒排序。",
+  "classical_baseline": "相同轨道与环境的逐帧 CASCI",
+  "decision": "判断哪些帧值得增加采样或扩大活性空间，不能由十个静态电子能给出酶反应速率。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B05",
-  "observable": "沿反应坐标的电子能曲线、相对势垒",
+  "observable": "十帧相对电子能、峰位与相邻帧能量差",
   "original_target_status": "incomplete",
-  "quantum_role": "FAST-VQE与SAT门约简；经典结构与环境处理",
+  "quantum_role": "用嵌入片段 VQE 比较沿路径复用参数和独立优化。",
   "reference_input": {
     "gaps": "每帧的嵌入积分与能量常数未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "public"
   },
-  "scale": "整酶采用经典力场与DFT等分层；QPU只处理精选活性空间",
+  "research": {
+    "application": "生物医药",
+    "gap": "短轨迹中力或频率准确，未必能保证酶内相邻构型的微小能差。某个点换了活性轨道，就可能制造一个假峰。",
+    "relation": "方法迁移",
+    "setup": "按 SI 原序编号 1–10，选 178 原子、+1 电荷、单重态的封端区。以中央氧和迁移氢为中心跟踪 CAS(6,6)，冻结各帧轨道、嵌入环境和能量常数。用同一套积分比较 VQE 与 CASCI。",
+    "source": "P32",
+    "test": "只用 1、3、7、9 帧选线路与初值传递方式。先提交其余六帧的相对能，再揭示 CASCI。以第 1 帧为零点，比较最大上升量和峰顶位置，另做逐帧重新初始化。"
+  },
+  "scale": "10 帧，每帧 178 原子、电荷 +1、单重态，活性空间 CAS(6,6)。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +58,31 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2401.03759",
       "year": 2024
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/jacs.6c12123",
+      "first_author": "Kumar",
+      "id": "P32",
+      "journal": "Journal of the American Chemical Society",
+      "published_online": "2026-10-12",
+      "supports": "研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。",
+      "title": "Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/jacs.6c12123",
+      "year": 2026
     }
   ],
   "subdomain": "酶反应 / 多尺度电子结构",
-  "system": "碳酸酐酶催化CO₂水合循环中的质子转移子步骤",
+  "system": "碳酸酐酶质子转移路径上的十个封端构型",
   "tags": [
     "碳酸酐酶",
-    "FAST-VQE",
     "质子转移",
-    "QM/MM"
+    "QM/MM",
+    "势垒"
   ],
-  "title": "碳酸酐酶：量子硬件参与真实酶反应能量曲线",
+  "title": "碳酸酐酶质子转移的十帧曲线，量子求解会把峰顶移到哪一帧？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -64,5 +91,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

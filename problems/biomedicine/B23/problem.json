@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出集 ID 错配为 0，超体积绝对复算误差 ≤10⁻⁹。每路在固定提议预算下报告达到精确最优 95% 的批次比例。",
+    "physical_checks": "列出重复分数、非法组合和精确 Pareto 前沿。若迁移到公开候选表，需按相似簇隔离训练与评测，缺独立标签不能推断结合能力。",
+    "resource_ledger": "每路 32 批、每批 256 次提议。报三体项转二次模型的辅助位、罚权、解码与精确枚举成本。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "相同数据的经典多目标优化、SA、随机/贝叶斯搜索、直接序列模型；冻结实验候选预算",
-  "decision": "在候选预算有限时，平衡预测结合、模型不确定性与可开发性，挑选值得独立验证的序列候选。",
+  "classical_baseline": "组合枚举、模拟退火与贪心法",
+  "decision": "先判断筛选结果能否按候选身份复核，再决定是否需要重新审计已有排序。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B23",
-  "observable": "候选多样性、可行率、预测不确定性、独立结合与可开发性读数",
+  "observable": "三目标 Pareto 前沿、重复列引发的 ID 错配与支配超体积",
   "original_target_status": "incomplete",
-  "quantum_role": "经典编码/预测器→离散多目标优化与退火→经典解码及排序→独立实验或结构比较",
+  "quantum_role": "量子退火在匿名评分表中选出三个不同编号，经典端按 ID 验算。",
   "reference_input": {
-    "gaps": "64 位 QUBO 系数、逐轮样本与能量、NetSolP 权重版本与运行种子未公开。",
+    "gaps": "只使用上面定义的匿名数学模型。下列文献用于解释应用背景，解题无需额外的领域数据。",
     "items": [
       {
         "label": "代码与模型",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "WS-MOQA使用12,737条已标注序列；产生19,778个候选，选择5个测试，其中1个满足所需特异结合表现",
+  "research": {
+    "application": "生物医药",
+    "gap": "多目标排序若把任一列相等当作同一行，就会把不相关的候选带入前沿。代理分数再高，也要先保证候选身份和评测集相互独立。",
+    "pilot": {
+      "download": false,
+      "scope": "穷举匿名留出集的三元组，用整数容斥核对最优超体积、并列数和 Pareto 编号。"
+    },
+    "relation": "方法迁移",
+    "setup": "用匿名编号 i=0…63。i<56 时 k=i，最后 8 行取 k=i−24 以制造同分异名。三项最大化分数为 (k mod 8)/7、−(⌊k/8⌋ mod 4)/3、((3k+1) mod 11)/10。按完整三元组匹配并保留不同 ID，不使用序列。",
+    "source": "P35",
+    "test": "前 32 行调试，后 32 行验证。枚举 3 个不同 ID 的组合，求相对 (0,−1,0) 的最大支配超体积。比较量子退火、模拟退火和贪心法，另跑任一列匹配的错误对照。"
+  },
+  "scale": "64 个匿名候选，各有 3 项分数，含 8 个同分异名样本。",
   "sources": [
     {
       "access_level": "full_text",
@@ -57,17 +74,33 @@
       "url": "https://arxiv.org/abs/2503.05458",
       "work_id": "2503.05458",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1103/kpf7-fx7t",
+      "evidence_url": "https://arxiv.org/abs/2508.02369v2",
+      "first_author": "Linn",
+      "id": "P35",
+      "journal": "Physical Review Applied",
+      "locator": "第 9 页",
+      "published_online": "2026-09-28",
+      "supports": "格点蛋白设计实验中，深线路在有噪声时失去部分优势。作者用无噪模拟的参数热启动了较浅的硬件高效线路。参数取得成本及噪声下的排序要单独考察。",
+      "title": "Designing lattice proteins with variational quantum algorithms",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/kpf7-fx7t",
+      "year": 2026
     }
   ],
-  "subdomain": "治疗性序列设计",
-  "system": "治疗性肽和抗体序列候选；固定研发任务下的多目标搜索，非全蛋白电子结构",
+  "subdomain": "候选筛选 / 多目标优化",
+  "system": "模拟治疗性肽筛选评分表的 64 个匿名数字 ID，无序列输入",
   "tags": [
-    "抗体",
-    "肽",
-    "多目标优化",
-    "量子退火"
+    "多目标筛选",
+    "候选多样性",
+    "重复分数",
+    "Pareto"
   ],
-  "title": "治疗性肽与抗体：序列空间的多目标候选搜索",
+  "title": "治疗性肽筛选中，重复分数会让候选多样性看起来更高吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -75,5 +108,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

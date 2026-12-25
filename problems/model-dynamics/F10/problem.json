@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "每条留出谱的总变差 ≤0.02。真值权重在 [0.001, 0.01] 的弱谱桶至少找回 90%，找回指估计值为真值的 0.5 至 2 倍，含端点。无合格弱峰时不计召回。另报估计落在该区间而真值不在其中的桶数。",
+    "physical_checks": "遗漏概率单列为最后一桶，不能只在命中组态中归一。检查模式排序、频率单位和简并子空间旋转。",
+    "resource_ledger": "计入光源或状态制备、无效光子事件、选态、矩阵元及 VCI 对角化，比较达到相同召回率所需总成本。独立逐模采样时，N 模 P 个构型按 NP 次单模读出计。另列并行光路数和墙钟时间。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "生成函数/时间相关法、2024 量子启发经典算法、模式简化",
-  "decision": "决定目标光谱是否真的需要完整 GBS，或可由成熟经典及简化光子模型完成。",
+  "classical_baseline": "完整谐振重叠积分及经典微扰选态",
+  "decision": "确定哪些振动子空间值得采样。双模通过后仍须用独立多模计算才能解释真实碱基谱带。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F10",
-  "observable": "Franck–Condon 权重、分辨率指定的谱形、振动态分配",
+  "observable": "分桶谱、弱峰召回率与截断遗漏概率",
   "original_target_status": "incomplete",
-  "quantum_role": "振动模式映射玻色模式；位移、压缩和线性混合实现谐振态变换。",
+  "quantum_role": "用量子样本确定候选振动组态，经典端求解振动 CI。",
   "reference_input": {
     "gaps": "参数表把 θ 标为度，但只有弧度解释与硬件表一致；A7/S7 与 A8/S8 的旋转生成元方向相反。参照按弧度与 A7 处理。",
     "items": [
@@ -22,11 +27,29 @@
         "origin": "原文",
         "url": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.10.021060",
         "value": "Phys. Rev. X 10, 021060"
+      },
+      {
+        "label": "随题参数",
+        "origin": "表 I、II 逐项核对",
+        "url": "../../../starters/benchmarks/F10-modes.json",
+        "value": "初态按 H₂O (0,0)，O₃ (0,0)、(1,0)、(1,2)，NO₂ (0,0)、(1,0)，SO₂ (0,0)、(0,1)。原作者版 PDF 第 11–12 页，文件与参数哈希分别见随题参数和校准输入清单。"
       }
     ],
     "kind": "public"
   },
-  "scale": "2020 超导双玻色模并可解析每模至 15 光子；不是 15 模分子",
+  "research": {
+    "application": "生物医药",
+    "gap": "相干态采样能重建位移主导的谱。加入模式旋转、频率变化或初态振动激发后，最先丢失的可能是强度较低但能区分结构的谱带。",
+    "pilot": {
+      "download": false,
+      "scope": "积分计算四种分子跃迁的八组双模谐振谱。用相同频率分桶，比较省掉旋转与仅保留位移时的总变差和弱峰召回。不包含胸腺嘧啶或非谐结果。"
+    },
+    "relation": "方法迁移",
+    "setup": "采用随题的四组双模参数。读作者 v2 补充表 I 的初末波数和表 II 的无量纲 α、ζ、ζ′、θ，θ 按弧度，用式 S7 的旋转方向。坐标变换 q′=Lq+√2 α，L=diag(exp ζ′) R(θ) diag(exp(−ζ))，R 的首行为 (cosθ,−sinθ)。初态和末态量子数记 n、m。谱桶编号为 floor[(m·ν′−n·ν)/100]，ν、ν′ 用 cm⁻¹，保留负数。初态取真空且 L 为单位阵时，两个计数是均值为 |αᵢ|² 的独立 Poisson 变量。",
+    "source": "P17",
+    "test": "在 H₂O 和 O₃ 上选择组态预算。留出 NO₂ 和 SO₂ 的全部初态。用完整谐振重叠积分判分。依次只去掉旋转、再去掉压缩，保持位移、初态和谱桶坐标不变。比较完整玻色采样、按能量截断和微扰筛选。扩展题用固定构象的胸腺嘧啶，公开两态频率、位移、模式旋转和非谐项。"
+  },
+  "scale": "4 种分子、8 组双模初态，对照保留和去掉模旋转的结果。",
   "sources": [
     {
       "access_level": "abstract",
@@ -72,17 +95,34 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41467-024-50060-2",
       "year": 2024
+    },
+    {
+      "access_level": "published_text",
+      "author_count": 8,
+      "doi": "10.1038/s41598-026-81252-z",
+      "evidence_url": "https://www.nature.com/articles/s41598-026-81252-z.pdf#page=7",
+      "first_author": "Konyshev",
+      "id": "P17",
+      "journal": "Scientific Reports",
+      "locator": "第 3、7 页",
+      "published_online": "2026-11-21",
+      "supports": "作者在位移主导的线性耦合模型下，将 Huang–Rhys 因子映射为平均光子数。图 5 按完整构型统计收敛。N 个振动模式生成 P 个构型需要 NP 个单模样本。",
+      "title": "Coherent state sampling for molecular vibronic spectra",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1038/s41598-026-81252-z",
+      "year": 2026
     }
   ],
-  "subdomain": "振动谱与光功能材料",
-  "system": "H₂O、O₃、NO₂、SO₂ 双模示范；甲酸/胸腺嘧啶光子谱路线",
+  "subdomain": "分子振动谱与核酸光谱",
+  "system": "四个分子的双模光谱，扩展对象为胸腺嘧啶",
   "tags": [
-    "GBS",
-    "振电子谱",
-    "玻色模式",
-    "经典反证"
+    "振动光谱",
+    "弱峰",
+    "核酸碱基",
+    "Franck-Condon",
+    "Duschinsky"
   ],
-  "title": "分子振电子光谱：玻色采样示范与经典可解边界",
+  "title": "核酸碱基光谱计算中，量子采样值得用在哪些振动组态上？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -90,5 +130,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 4
+  "version": 5
 }

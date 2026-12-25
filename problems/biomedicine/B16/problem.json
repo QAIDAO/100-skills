@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "同一冻结几何与 CAS(2e,2o)/6-311G(d,p) 哈密顿量下，无噪变分态相对精确 CASCI 基态绝对误差 ≤ 1e-6 Ha；有限测量实验的电子能与反应/活化电子能差 RMSE ≤ 1.6 mHa（1 kcal/mol），并报告落在化学精度内的比例与 95% 置信区间。",
-    "physical_checks": "核验电子数、自旋多重度 ⟨S²⟩=0 及化学计量守恒（4 + H₂O → 5 + 6）；对照 CAS(4e,4o) 或更大活性空间评估轨道截断敏感性，明确区分真空电子能差 ΔE 与含溶剂、零点能、过渡态唯一虚频及热校正的溶液自由能 ΔG‡。",
-    "resource_ledger": "分列映射后量子比特数（如 parity 约化 2 比特或 JW 4 比特）、双量子比特门数与线路深度、Pauli 对易分组数、总测量 shots（两阶段自适应方法须将先导方差估计 shots 计入总预算）以及变分优化迭代函数评估次数。"
+    "accuracy_target": "按两条差值分别计算 32 次重复的 RMSE。有限采样相对同空间 CASCI ≤1.6 mHa 才算读出达标。若扩大空间漂移更大，单独标记模型限制。",
+    "physical_checks": "每一项核对电荷、自旋、冻结核常数和化学计量。两条差值共享的测量应保留协方差。无溶剂和热校正时只报电子能。",
+    "resource_ledger": "每个物种固定 1024、4096、16384、65536 shots 四档，含先导及废弃采样。分别列最终读出和制态训练代价。"
   },
   "area": "biomedicine",
-  "classical_baseline": "HF、同CAS CASCI、DFT及更大活性空间；原药物化学实验",
-  "decision": "选择能在目标环境释放母药、在非目标环境保持稳定的触发和连接策略。",
+  "classical_baseline": "同空间 CASCI 与精确态读出",
+  "decision": "决定该先增加测量预算还是扩大活性空间，并标出要得到溶液自由能仍缺的输入。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B16",
-  "observable": "反应自由能与活化自由能的混合估计、溶剂效应",
+  "observable": "E(TS)−E(4)、E(5)+E(6)+E(H₂O)−E(4) 及测量方差",
   "original_target_status": "incomplete",
-  "quantum_role": "经典几何/频率→PCM/ddCOSMO→小CAS VQE→经典热校正",
+  "quantum_role": "比较 VQE 的不同测量分配，并在两个活性空间分别复核。",
   "reference_input": {
     "gaps": "溶剂、热修正、原频率与过渡态虚频未闭合，真空 ΔE 不能当作溶液 ΔG‡。",
     "items": [
@@ -30,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "CAS(2e,2o)经parity约化到2比特；环境和热G修正经典完成",
+  "research": {
+    "application": "生物医药",
+    "gap": "加上动态关联修正可以改善单个分子的能量，但反应前后各项的偏差有不同符号。值得先查清误差最大的一项来自哪里。",
+    "relation": "方法迁移",
+    "setup": "沿用 starter 的 4、H₂O、TS、5、6 五个几何和真空 RHF/6-311G(d,p) 轨道，按守恒关系计算 E(TS)−E(4) 与 E(5)+E(6)+E(H₂O)−E(4)。分别用 CAS(2,2) 与 CAS(4,4) 的同空间 CASCI 作基线。",
+    "source": "P33",
+    "test": "在 5 和 H₂O 上选择分组与先导比例，再冻结给 4、6、TS。比较等分、先导方差分配和理想无噪 VQE。另报扩大活性空间给两条差值带来的漂移。"
+  },
+  "scale": "5 份几何输入，对照 CAS(2,2) 和 CAS(4,4)。",
   "sources": [
     {
       "access_level": "full_text",
@@ -49,17 +57,33 @@
       "type": "期刊论文",
       "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.202210001",
       "year": 2022
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1021/acs.jpca.6c02624",
+      "evidence_url": "https://arxiv.org/abs/2504.02340v3",
+      "first_author": "Zheng",
+      "id": "P33",
+      "journal": "The Journal of Physical Chemistry A",
+      "locator": "第 9–11 页",
+      "published_online": "2026-10-07",
+      "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
+      "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jpca.6c02624",
+      "year": 2026
     }
   ],
   "subdomain": "前药设计 / 活化反应",
-  "system": "β-lapachone前药的C–C断裂关键分子；关联KRAS共价键力计算",
+  "system": "β-拉帕醌前药断裂的五个固定几何",
   "tags": [
-    "前药",
-    "β-lapachone",
-    "溶剂化",
-    "断键"
+    "β-拉帕醌",
+    "前药断键",
+    "活性空间",
+    "反应势垒"
   ],
-  "title": "β-拉帕醌前药：碳碳断键与溶剂化自由能",
+  "title": "β-拉帕醌前药断键时，测量误差和选轨误差谁先改变能垒？",
   "track": {
     "background": "量子化学",
     "level": "热身",
@@ -72,5 +96,5 @@
       "runtime": "笔记本约 40 秒（--all 另需数小时）"
     }
   },
-  "version": 3
+  "version": 4
 }

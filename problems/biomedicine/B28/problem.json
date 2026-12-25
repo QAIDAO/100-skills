@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出单三重能隙最大误差 ≤0.05 eV，断键轨道自然占据数误差 ≤0.05。若发生交叉，预测应落在参照同一个 0.2 Å 区间。",
+    "physical_checks": "检查轨道连续性、总自旋和两片段局域自旋。无法稳定分开近简并根时比较子空间投影。有限扫描不当作渐近解离能。",
+    "resource_ledger": "每个距离固定同一构型上限，计入多根候选生成、样本恢复与矩阵乘法。记录各态实际共享的构型比例。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "DFT（BP86 与 B3LYP 对 Co–C 键强的系统偏差）、IMOMM/QM/MM 加溶剂模型；CASSCF/CASPT2、NEVPT2、DMRG、选定 CI",
-  "decision": "判断甲基钴胺素与腺苷钴胺素断键差异、以及自由基 SAM 断键选择性，是否来自强相关电子结构，从而决定是否值得投入高精度计算。",
+  "classical_baseline": "同维经典选态 CI 与同空间 CASCI",
+  "decision": "判断哪段距离必须把多个电子态一起选入，不把 Co–C 模型直接搬到自由基 SAM 的 S–C 反应。",
   "domain": "生物医药",
   "has_reference": false,
   "id": "B28",
-  "observable": "Co–C 与 S–C 断键能垒、键离解能差、自由基产物的自旋态序",
+  "observable": "单三重能差、断键轨道自然占据和交叉位置",
   "original_target_status": null,
-  "quantum_role": "对 Co 中心或 Fe–S 簇的断键活性空间做嵌入，再用 QPE/qubitization（远期）或小规模 VQE/SQD（近期）求势垒电子能；构象门控与反应网络留在经典端（提案）",
+  "quantum_role": "对多个根共享的 SQD 子空间做微扰扩展并跟踪态身份。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -32,7 +37,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "Co 卟啉类咕啉环加轴向配体的截断模型；Fe–S 簇为多金属中心，活性空间预计远超精确对角化范围",
+  "research": {
+    "application": "生物医药",
+    "gap": "面向多个激发根的压缩在拉伸几何仍会失准。对钴胺素，最低能量看似平滑也可能掩盖自由基态身份的突然变化。",
+    "relation": "方法迁移",
+    "setup": "固定一个甲基钴胺素截短模型，公开下轴配体、封端、总电荷和几何。以平衡距离 R₀ 为原点，沿 Co–C 轴移动甲基 0、0.2、0.4、0.6、0.8、1.0 Å。共同空间至少覆盖 σ、σ* 与相关 Co 3d 轨道。",
+    "source": "P15",
+    "test": "用前两点选子空间阈值，其余四点比较量子采样加微扰扩展、等维经典选态 CI 和同空间 CASCI。至少跟踪两根单重态与最低三重态。"
+  },
+  "scale": "一个截短簇，在平衡距离及其外侧取 6 个 Co–C 键长。",
   "sources": [
     {
       "access_level": "full_text",
@@ -60,25 +73,37 @@
       "type": "期刊论文；PNAS 119(38) e2203533119；读取 arXiv 2202.01244 全文",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9499570/",
       "year": 2022
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c01125",
+      "first_author": "Ham",
+      "id": "P15",
+      "journal": "Journal of Chemical Theory and Computation",
+      "published_online": "2026-11-24",
+      "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
+      "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01125",
+      "year": 2026
     }
   ],
   "subdomain": "金属辅因子 / 自由基酶",
-  "system": "甲基钴胺素与腺苷钴胺素的 Co–C 键均裂，以及自由基 SAM 酶中 [4Fe–4S] 簇驱动的 S–C 断键",
+  "system": "甲基钴胺素 Co–C 均裂的截短模型",
   "tags": [
-    "钴胺素",
-    "自由基SAM",
-    "断键",
-    "仅文献"
+    "维生素B12",
+    "钴碳键",
+    "甲基钴胺素",
+    "自由基"
   ],
-  "title": "维生素 B12 与自由基 SAM 酶：Co–C 断键与自由基态序",
+  "title": "维生素 B12 的 Co–C 键拉长时，小子空间会漏掉哪支自由基态？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
-      "VQE",
       "SQD"
     ]
   },
-  "version": 2
+  "version": 3
 }

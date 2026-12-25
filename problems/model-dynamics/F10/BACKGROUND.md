@@ -9,7 +9,9 @@
 
 ![F10 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 振动模式映射玻色模式；位移、压缩和线性混合实现谐振态变换。。**证据边界：** 谐振零温分桶谱不能直接借 GBS 采样复杂性宣称优势；非谐更复杂任务需另证。
+**图 2 · 计算与验证路径。** 振动模式映射玻色模式；位移、压缩和线性混合实现谐振态变换。
+
+**证据边界**　谐振零温分桶谱不能直接借 GBS 采样复杂性宣称优势；非谐更复杂任务需另证。
 
 图解依据：[R1 · Boson sampling for molecular vibronic spectra](https://www.nature.com/articles/nphoton.2015.153)；[R2 · Efficient Multiphoton Sampling of Molecular Vibronic Spectra on a Superconducting Bosonic Processor](https://journals.aps.org/prx/abstract/10.1103/PhysRevX.10.021060)；[R3 · Quantum-inspired classical algorithms for molecular vibronic spectra](https://www.nature.com/articles/s41567-023-02308-9)；[R4 · Bridging chemistry and Gaussian boson sampling: a photonic hierarchy of approximations for molecular vibronic spectra](https://www.nature.com/articles/s41534-026-01250-x)；[R5 · Large-scale photonic network with squeezed vacuum states for molecular vibronic spectroscopy](https://www.nature.com/articles/s41467-024-50060-2)。解释性连线与图形布局由本库整理，未复制论文原图。
 

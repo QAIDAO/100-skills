@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "每个反应驻点的块编码截断误差与相位估计统计误差合成后 ≤ 1.13 mHa，使关键能垒 ΔE‡ = E(TS) − E(II) 及竞争驻点能差的总量子算法不确定度 ≤ 1.6 mHa（1 kcal/mol），并与同活性空间收敛 DMRG（含键维外推）及 CCSD(T) 对照。",
-    "physical_checks": "严格锁定各驻点电子数、自旋多重度（S=0）与 defCD 轨道空间档位（区分经典已一致的中档 26o/29o 校准空间与经典分歧 ≥5 kcal/mol 的大档 62o/65o 目标空间）；逐阈值核验双因子化（DF）/THC 截断在 CCSD(T) 或 DMRG 上引入的绝对与相对能量偏差，不得假定松弛截断误差在反应物与过渡态间自动抵消；核查初态与基态重叠平方 |⟨Φ₀|Ψ₀⟩|²（警惕低键维变分 MPS 落入正交局部态）。",
-    "resource_ledger": "完整上报块编码 1-范数 λ（含对称性粒子数移位或 BLISS 优化前后对比）、双因子化秩与本征项总数、系统比特与辅助/QROM 逻辑比特总数、单步 walk 算符 Toffoli 门数、按初态重叠计入重复次数后的总 Toffoli 门数，以及同空间经典 DMRG/CCSD(T) 的 CPU 核时与峰值内存。"
+    "accuracy_target": "势垒联合误差目标 1.6 mHa。确定性偏差按绝对上界相加，随机项计入协方差。两方案达标且总成本降低 ≥20% 才支持切换。无可靠误差界时只给条件估算。",
+    "physical_checks": "按两端分别报截断偏差、核常数、自旋和初态重叠。不得把同向大误差的偶然抵消当成跨空间保证。62/65 轨道外推另列。",
+    "resource_ledger": "固定总失败概率 5%，统一逻辑门集、工厂和纠错假设。计入准备、重试、受控演化、经典预处理，分别给门数和墙钟区间。"
   },
   "area": "applied-materials",
-  "classical_baseline": "DFT多泛函、CCSD(T)适用区、DMRG/选定CI及动态关联修正",
-  "decision": "确定影响甲醇选择性与周转的竞争路径，再判断哪些驻点值得高精度校正。",
+  "classical_baseline": "FCI、收敛的 DMRG、CCSD(T)",
+  "decision": "决定哪些驻点值得扩大活性空间，保留经典方法已足以判断的情形。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M01",
-  "observable": "相对电子能、ΔE‡、反应能与误差传播后的路径排序",
+  "observable": "E(TS)−E(II)、联合误差与容错总成本",
   "original_target_status": "incomplete",
-  "quantum_role": "双因子化哈密顿量结合qubitization/QPE求驻点电子能",
+  "quantum_role": "在相同失败概率下比较原双因子分解与权重集中等 QPE 方案。",
   "reference_input": {
     "gaps": "原文 V 中间体空间应为 32e24o（参照已订正）；溶剂、零点与热修正不在积分内。",
     "items": [
@@ -36,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "分子活性空间随驻点与动态关联要求扩大；不是整个反应器的量子模拟",
+  "research": {
+    "application": "材料计算",
+    "gap": "相位估计通常按单个驻点报成本。研发要比较 TS 与 II 的差值，两端误差可能相关，制态失败率也不同。",
+    "relation": "直接延伸",
+    "setup": "对照新论文表 9 与公开 defCD 积分，先用 II 和 TS 各 8e6o 校准，再固定压缩规则到 34e26o 与 38e29o。比较原双因子化方案和另一种权重集中或对称移位方案。",
+    "source": "P26",
+    "test": "小空间用 FCI 查截断前后的 ΔE‡=E(TS)−E(II)，中档以同积分收敛的 DMRG 及 CCSD(T) 交叉核验。在不看中档误差的前提下分配两端精度，再与均分比较。"
+  },
+  "scale": "II 与 TS 先各取 8e6o，随后检验 34e26o 和 38e29o。",
   "sources": [
     {
       "access_level": "abstract",
@@ -55,15 +63,33 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41467-023-37587-6",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/863w-jxzp",
+      "evidence_url": "https://arxiv.org/abs/2603.22778v3",
+      "first_author": "Kanasugi",
+      "id": "P26",
+      "journal": "PRX Quantum",
+      "locator": "第 1–3 页",
+      "published_online": "2026-10-28",
+      "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
+      "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/863w-jxzp",
+      "year": 2026
     }
   ],
   "subdomain": "催化与绿色化学",
-  "system": "Ru–Triphos均相CO₂加氢循环中的关键中间体和过渡态",
+  "system": "Ru–Triphos 均相 CO₂ 加氢中的中间体 II 与候选过渡态 TS",
   "tags": [
-    "催化与绿色化学",
-    "资源估算"
+    "Ru–Triphos",
+    "二氧化碳加氢",
+    "CO₂",
+    "双因子分解"
   ],
-  "title": "Ru–Triphos 催化 CO₂ 制甲醇：把量子资源投向决定机理的驻点",
+  "title": "Ru–Triphos 催化 CO₂ 加氢时，省下的相位估计成本能换来可信的势垒吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
@@ -71,5 +97,5 @@
       "QPE"
     ]
   },
-  "version": 4
+  "version": 5
 }

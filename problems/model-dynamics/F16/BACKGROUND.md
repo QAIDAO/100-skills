@@ -9,7 +9,9 @@
 
 ![F16 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 以量子传播和受控态重叠估计所选通道关联；势能面、通道构造与傅里叶后处理在经典端。。**证据边界：** 低维核动力学原型；没有实机、全维多原子反应或端到端优势；共振与低幅度归一化敏感。
+**图 2 · 计算与验证路径。** 以量子传播和受控态重叠估计所选通道关联；势能面、通道构造与傅里叶后处理在经典端。
+
+**证据边界**　低维核动力学原型；没有实机、全维多原子反应或端到端优势；共振与低幅度归一化敏感。
 
 图解依据：[R1 · Simulation of Chemical Reactions on a Quantum Computer](https://arxiv.org/html/2403.03052v1)；[R2 · A Hybrid Quantum-Classical Algorithm for Multichannel Quantum Scattering of Atoms and Molecules](https://arxiv.org/html/2304.06089v1)。解释性连线与图形布局由本库整理，未复制论文原图。
 

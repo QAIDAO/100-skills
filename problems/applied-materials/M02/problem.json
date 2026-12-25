@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "裸势垒与同空间 CASCI、修正势垒与精确 RDM 修正值的偏差分别 ≤1 kcal/mol。若与 NEVPT2 的差异反而扩大，不得称化学模型改善。",
+    "physical_checks": "按物种报告一、二体密度迹、最小分母及收缩一致性。核对原子计量、MP2 自然轨道和各自的常数项，排除反应物间基组口径变化。",
+    "resource_ledger": "固定三物种总制备数，列重建各阶 RDM、外空间收缩及精确对照的时间和内存，保留不收敛分母。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同活性空间CASCI/CASSCF、收敛耦合簇及经典微扰后处理",
-  "decision": "在合成和可逆交联设计前，判断反应温区与候选路径是否受电子关联误差影响。",
+  "classical_baseline": "同空间 CASCI 和经典动态关联修正",
+  "decision": "判断下一轮应把预算投给态制备、密度测量还是更完整的外空间处理。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M02",
-  "observable": "反应物到TS的电子活化能、轨道占据和环境诱导势垒变化",
+  "observable": "环加成势垒及其对空间外关联的灵敏度",
   "original_target_status": "incomplete",
-  "quantum_role": "纠缠锻造制备关联信息，QSE扩展子空间，再经典微扰恢复动态关联",
+  "quantum_role": "量子求解活性空间，测量密度矩阵并对各端点独立作微扰修正。",
   "reference_input": {
     "gaps": "原作者未拟合积分未公开；呋喃+乙烯极化环境对照的输入未整理。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "论文硬件最多8比特；仅活性电子部分，非整个溶液或聚合物网络",
+  "research": {
+    "application": "材料计算",
+    "gap": "固定空间求解偏差和空间外关联都能改变势垒。已有 QSE 在同空间仍超出 1 kcal/mol，不能把两种误差混成一次修正。",
+    "relation": "方法迁移",
+    "setup": "按原 SI 的乙烯、环戊二烯和 TS1A 几何，依次冻结 2e2o、4e4o、6e6o 空间与 aug-cc-pVTZ 密度拟合积分。势垒定义为 TS1A 减去两个孤立反应物。",
+    "source": "P33",
+    "test": "只用反应物选 RDM 测量分组和微扰截断。留出 TS1A，比较裸 VQE、VQE 加微扰、CASCI 和用精确 RDM 做同一微扰的四条曲线端点，另以 NEVPT2 检查修正方向。"
+  },
+  "scale": "乙烯、环戊二烯、过渡态 TS1A 分别采用 2e2o、4e4o 和 6e6o。",
   "sources": [
     {
       "access_level": "full_text",
@@ -50,15 +63,33 @@
       "type": "期刊论文",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38533884/",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1021/acs.jpca.6c02624",
+      "evidence_url": "https://arxiv.org/abs/2504.02340v3",
+      "first_author": "Zheng",
+      "id": "P33",
+      "journal": "The Journal of Physical Chemistry A",
+      "locator": "第 9–11 页",
+      "published_online": "2026-10-07",
+      "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
+      "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jpca.6c02624",
+      "year": 2026
     }
   ],
   "subdomain": "反应路径与聚合材料",
-  "system": "乙烯+环戊二烯环加成；辅以呋喃+乙烯的极化环境算法对照",
+  "system": "乙烯和环戊二烯的 Diels–Alder 环加成",
   "tags": [
-    "反应路径与聚合材料",
-    "硬件演示"
+    "Diels–Alder",
+    "环加成",
+    "动态关联",
+    "反应势垒"
   ],
-  "title": "Diels–Alder 环加成势垒：把静态与动态关联接入合成路线判断",
+  "title": "Diels–Alder 环加成的势垒偏差，能靠补动态关联消除吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -66,5 +97,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

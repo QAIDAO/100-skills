@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from build_problems import benchmark_label  # noqa: E402
+from build_problems import benchmark_label, research_card  # noqa: E402
 
 DEFAULT_ROOT = HERE.parents[1]
 DOMAINS = {  # 目录 → (中文名, 题板色类名)
@@ -480,7 +480,91 @@ pre code{background:none;padding:0;color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 """.replace("GRAIN", GRAIN)
 
-JS = """
+RESEARCH_CSS = """
+.research-filter{max-width:100%;min-height:32px;font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong,var(--line));border-radius:8px;padding:5px 8px;cursor:pointer}
+.research-note{min-width:0;overflow-wrap:anywhere;margin:18px 0 16px;padding:16px 0;border-block:1px solid var(--line)}
+.research-note .study-title{font-size:15px;font-weight:650;color:var(--ink);line-height:1.5}
+.research-note p.study-text{font-size:14px;line-height:1.72;margin:10px 0;color:var(--muted)}
+.research-note .study-text b{color:var(--ink);font-weight:600;margin-right:.65em}
+.research-note .study-source{font-size:13px;line-height:1.6;margin:6px 0;color:var(--muted)}
+.research-note a{color:var(--accent-ink,var(--purple-ink));text-decoration:underline;text-underline-offset:3px}
+.research-note a.study-version{display:inline-block;max-width:100%;margin-top:3px}
+.research-note code{display:block;max-width:100%;user-select:all;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+"""
+
+
+def research_totals(rows: list[dict]) -> tuple[int, int, int]:
+    studies = [row["research"] for row in rows if "research" in row]
+    return len(studies), len({r["paper"]["doi"] for r in studies}), sum("pilot" in r for r in studies)
+
+
+def research_select(rows: list[dict]) -> str:
+    groups = [("研究题", "论文专题"), ("材料计算", "材料计算"), ("生物医药", "生物医药"),
+              ("直接延伸", "直接延伸"), ("方法迁移", "方法迁移")]
+    options = ['<option value="">全部题目</option>']
+    for key, title in groups:
+        count = sum(1 for row in rows if (r := row.get("research"))
+                    and key in ("研究题", r["application"], r["relation"]))
+        options.append(f'<option value="{key}">{title} · {count}</option>')
+    return '<select id="research-filter" aria-label="按研究专题或论文关系筛选" class="research-filter">' + "".join(options) + '</select>'
+
+
+RESEARCH_JS = """
+const researchFilter = document.getElementById('research-filter');
+function hitResearch(r) {
+  const key = researchFilter.value;
+  return !key || (r && ['研究题', r.application, r.relation].includes(key));
+}
+function researchTerms(r) {
+  if (!r) return '';
+  const p = r.paper;
+  return [r.application, r.relation, r.size, r.setup, r.gap, r.test, r.byline, r.evidence, p.doi, p.title, p.journal,
+          p.evidence_url || '', p.published_online, p.supports,
+          r.pilot ? '本地校准 ' + (r.pilot.download ? '需输入' : '离线') : ''].join(' ');
+}
+function researchMarkup(r) {
+  if (!r) return '';
+  const box = document.createElement('div');
+  box.className = 'research-note';
+  function add(tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls; el.textContent = text; box.append(el);
+    return el;
+  }
+  function line(label, value) {
+    const el = add('p', 'study-text', value);
+    const b = document.createElement('b'); b.textContent = label; el.prepend(b);
+  }
+  const p = r.paper;
+  add('div', 'study-title', `${r.application} · ${r.relation}`);
+  line('待检验', r.gap);
+  line('论文结果', p.supports);
+  const source = add('p', 'study-source', `${r.byline} · ${p.journal} · ${p.published_online}`);
+  const link = document.createElement('a');
+  link.href = p.url; link.rel = 'noopener'; link.target = '_blank'; link.textContent = p.title + ' ↗';
+  source.append(document.createElement('br'), link);
+  source.append(document.createElement('br'));
+  if (p.evidence_url) {
+    const version = document.createElement('a');
+    version.className = 'study-version';
+    version.href = p.evidence_url; version.rel = 'noopener'; version.target = '_blank';
+    version.textContent = r.evidence + ' ↗';
+    source.append(version);
+  } else {
+    source.append(r.evidence);
+  }
+  line('计算规模', r.size);
+  line('基准输入', r.setup);
+  line('对照与留出测试', r.test);
+  if (r.pilot) {
+    line(r.pilot.download ? '本地校准 · 需下载' : '本地校准 · 离线', r.pilot.scope);
+    add('code', 'study-command', r.command);
+  }
+  return box.outerHTML;
+}
+"""
+
+JS = RESEARCH_JS + """
 const problems = JSON.parse(document.getElementById('data').textContent);
 const DOMAINS = JSON.parse(document.getElementById('domains').textContent);
 const REPO = JSON.parse(document.getElementById('repo').textContent);
@@ -489,7 +573,7 @@ const ORDER = ['biomedicine','applied-materials','model-dynamics','extensions'];
 const INPUT_LABELS = {public: '公开输入', substitute: '替代输入', self_build: '自建模型'};
 const GATE_LABELS = [['accuracy_target', '目标精度'], ['physical_checks', '物理与收敛检验'], ['resource_ledger', '资源账本']];
 let domain = 'all', method = 'all', level = 'all', bg = 'all', query = '', onlyRef = false;
-const chips = {starter: false, solution: false, public: false};
+const chips = {starter: false, solution: false, public: false, pilot: false};
 let current = null, hits = [];
 const listEl = document.getElementById('mdlist'), count = document.getElementById('count');
 const detail = document.getElementById('mddetail'), body = document.getElementById('mdbody');
@@ -503,12 +587,13 @@ for (const p of problems) {
   p._haystack = [
     p.id, p.title, p.subdomain, p.system, p.observable, p.classical_baseline, p.quantum_role, p.decision,
     p.track?.level, p.track?.background, ...(p.track?.methods || []), ...(p.tags || []),
-    inKind, INPUT_LABELS[inKind] || ''
+    inKind, INPUT_LABELS[inKind] || '', researchTerms(p.research)
   ].join(' ').toLowerCase();
 }
 
 function hasActiveFilter() {
-  return domain !== 'all' || method !== 'all' || level !== 'all' || bg !== 'all' || query !== '' || onlyRef || chips.starter || chips.solution || chips.public;
+  return domain !== 'all' || method !== 'all' || level !== 'all' || bg !== 'all' || query !== '' ||
+    onlyRef || researchFilter.value !== '' || Object.values(chips).some(Boolean);
 }
 
 function matches(p) {
@@ -517,11 +602,12 @@ function matches(p) {
   if (level !== 'all' && p.track?.level !== level) return false;
   if (bg !== 'all' && p.track?.background !== bg) return false;
   if (onlyRef && !p.has_reference) return false;
+  if (!hitResearch(p.research) || (chips.pilot && !p.research?.pilot)) return false;
   if (chips.starter && !p.track?.starter) return false;
   if (chips.solution && !(p.solutions && p.solutions.length)) return false;
   if (chips.public && p.reference_input?.kind !== 'public') return false;
   if (!query) return true;
-  return p._haystack.includes(query);
+  return byId[query.toUpperCase()] ? p.id === query.toUpperCase() : p._haystack.includes(query);
 }
 function fill(root, key, value) { root.querySelectorAll(`[data-f="${key}"]`).forEach(el => { el.textContent = value || '暂无'; }); }
 
@@ -601,7 +687,7 @@ function renderDetail(p) {
   fill(node, 'bg', p.track.background);
   fill(node, 'level', p.track.level);
   node.querySelector('.lvl').dataset.level = p.track.level;
-  fill(node, 'ref', p.has_reference ? '有参照记录' : p.review_reference ? '统一输入' : '仅文献整理');
+  fill(node, 'ref', p.has_reference ? '有参照记录' : p.review_reference ? '统一输入' : p.research?.pilot ? '有本地校准' : '无历史报告');
   if (p.has_reference) node.querySelector('.md-ref').classList.add('yes');
 
   const tagWrap = node.querySelector('[data-list="methods"]');
@@ -617,6 +703,10 @@ function renderDetail(p) {
   }
 
   const inSec = node.querySelector('[data-sec="inputs"]');
+  if (p.research) {
+    inSec.insertAdjacentHTML('beforebegin', researchMarkup(p.research));
+    inSec.querySelector('.pcap').textContent = '原案例输入';
+  }
   const inList = node.querySelector('[data-list="inputs"]');
   if (p.reference_input && Array.isArray(p.reference_input.items) && p.reference_input.items.length) {
     for (const it of p.reference_input.items.slice(0, 4)) {
@@ -703,8 +793,10 @@ function renderDetail(p) {
   if (!hasEco) ecoSec.hidden = true;
 
   const ref = p.reference;
-  fill(node, 'ref_title', ref ? `本项目最新一轮研究：${ref.title}` : p.review_reference ? '统一基准输入与评审参照' : '本题暂无本项目的执行记录，从文献出发。');
-  fill(node, 'ref_summary', ref ? ref.summary : p.review_reference || '题面里的文献来源和五段拆解就是起点。');
+  fill(node, 'ref_title', ref ? (p.research ? '历史参照 · ' : '本项目最新一轮研究：') + ref.title :
+    p.review_reference ? '统一基准输入与评审参照' : '本题暂无历史参照报告。');
+  fill(node, 'ref_summary', ref ? ref.summary : p.review_reference || (p.research?.pilot ?
+    '本地校准可核对部分指标，完整开放题需另行评测。' : '题面里的文献来源和五段拆解就是起点。'));
 
   node.querySelector('[data-link="problem"]').href = `${REPO}/blob/main/problems/${p.area}/${p.id}/PROBLEM.md`;
   node.querySelector('[data-link="showcase"]').href = `${SHOWCASE}#case-${p.id}`;
@@ -762,6 +854,7 @@ function setMethod(v) { method = v; setPressed('data-method-filter', v); }
 function setLevel(v) { level = v; setPressed('data-level-filter', v); }
 function setBg(v) { bg = v; setPressed('data-bg-filter', v); }
 function resetAllFilters() {
+  researchFilter.value = '';
   setDomain('all'); setMethod('all'); setLevel('all'); setBg('all');
   query = ''; document.getElementById('q').value = '';
   onlyRef = false; document.getElementById('onlyref').checked = false;
@@ -774,6 +867,7 @@ function openProblem(id) {
   document.getElementById('problems').scrollIntoView({block: 'start'});
   select(id, {open: true});
 }
+researchFilter.onchange = () => { renderList(); listEl.scrollTop = 0; };
 document.querySelectorAll('[data-domain]').forEach(btn => btn.addEventListener('click', () => { setDomain(btn.dataset.domain); renderList(); listEl.scrollTop = 0; }));
 document.querySelectorAll('[data-method-filter]').forEach(btn => btn.addEventListener('click', () => { setMethod(btn.dataset.methodFilter); renderList(); listEl.scrollTop = 0; }));
 document.querySelectorAll('[data-level-filter]').forEach(btn => btn.addEventListener('click', () => { setLevel(btn.dataset.levelFilter); renderList(); listEl.scrollTop = 0; }));
@@ -1114,7 +1208,9 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
             }
             if "review_reference" in data:
                 row["review_reference"] = data["review_reference"]
-            if "benchmark" in data:
+            if "research" in data:
+                row["research"] = research_card(data)
+            if "benchmark" in data and "archived_version" not in data["benchmark"]:
                 row["benchmark"] = dict(data["benchmark"], label=benchmark_label(path.parent, data))
             row["criteria"] = criteria_for(data)
             row["reference"] = reference(path.parent / "REFERENCE.md")
@@ -1309,6 +1405,7 @@ def release_version(root: Path) -> str:
 def page(problems: list[dict], stats: dict, version: str) -> str:
     domains = stats["domains"]
     total, with_ref = stats["total_problems"], stats["with_reference"]
+    n_studies, n_papers, n_pilots = research_totals(problems)
     by_id = {p["id"]: p for p in problems}
     domain_filters = [
         '<span class="flabel">领域</span>',
@@ -1341,6 +1438,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
     pub_count = stats["reference_inputs"].get("public", 0)
     quick_chips = [
         '<span class="flabel">快捷</span>',
+        f'<button type="button" class="qchip" data-chip="pilot" aria-pressed="false">本地校准<span class="num">{n_pilots}</span></button>',
         f'<button type="button" class="qchip" data-chip="starter" aria-pressed="false">有 starter<span class="num">{stats["with_starter"]}</span></button>',
         f'<button type="button" class="qchip" data-chip="solution" aria-pressed="false">有示例解法<span class="num">{stats["problems_with_solutions"]}</span></button>',
         f'<button type="button" class="qchip" data-chip="public" aria-pressed="false">公开输入<span class="num">{pub_count}</span></button>',
@@ -1357,8 +1455,8 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>100-skills 开放题</title>
-<meta name="description" content="{total} 道还开放着的量子计算与科学计算研究题：固氮、碳捕集、PFAS 治理、电池、药物、高温超导。挑一道，提交你的解法。">
-<style>{CSS}{EVENT_CSS}</style>
+<meta name="description" content="{total} 道量子计算应用开放题。按材料计算、生物医药或论文 DOI 查找问题，复核经典基线，提交解法或反例。">
+<style>{CSS}{EVENT_CSS}{RESEARCH_CSS}</style>
 </head>
 <body>
 <a class="skip" href="#problems">跳到题库</a>
@@ -1374,12 +1472,12 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <div class="hero"><div class="wrap hero-grid">
 <div>
 <p class="kicker">Open problems · {esc(version)}</p>
-<h1><span class="num">{total}</span> 道还开放着的科学计算题</h1>
-<p class="lead">固氮、碳捕集、PFAS 治理、电池、药物、高温超导……每一道题都卡在一个<strong>真实的研发判断</strong>上：经典方法做到了哪一步，量子方法能不能补上。挑一道，提交你的解法；被采纳的解法会记入这道题的参照，并在沉淀出的 skill 里署名。</p>
+<h1>量子计算应用<br><span class="num">{total}</span> 道开放题</h1>
+<p class="lead">能读出电池正极谱里的弱峰吗？能分清两种药物晶型的稳定性吗？本期从 {n_papers} 篇论文出发，提出 <strong>{n_studies} 道材料计算与生物医药研究题</strong>。其中 {n_pilots} 道可在本地校准。挑一道，在相同预算下比较量子算法与经典方法，提交解法或反例。</p>
 <div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="https://qaidao.github.io/100-skills/frontiers/">Quantum Frontiers · 互动解题 ↗</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
 <div class="figures" aria-label="研究与社区沉淀漏斗">
 <div><b>{total}</b><span>道开放题（4 领域）</span></div>
-<div><b>{with_ref}</b><span>道有参照记录</span></div>
+<div><b>{with_ref}</b><span>道有历史参照</span></div>
 <div><b>{stats["with_starter"]}</b><span>个可运行 Starters</span></div>
 <div><b>{stats["total_solutions"]}</b><span>份示例解法</span></div>
 <div><b>{stats["ready_milestones"]}</b><span>张就绪小任务卡</span></div>
@@ -1401,7 +1499,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <div><p class="kicker">Problem anatomy</p>
 <div class="section-head" style="display:block;margin-bottom:28px"><h2>一道题长什么样</h2></div>
 <ol>{anatomy}</ol>
-<p class="after">每道题还给出五条「什么算解」：模型对应、可观测量与不确定度、同模型经典对照、可复现性与成本、对研发决策的支撑。标杆题还附有定量精度、物理守恒与资源账本门限。负结果同样接受。</p>
+<p class="after">每道题都说明如何核对输入、可观测量和经典对照，并给出精度、物理检验与计算成本的要求。负结果同样可以提交。</p>
 </div>
 {specimen(by_id[SPECIMEN])}
 </div></section>
@@ -1410,7 +1508,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 
 <section id="problems"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Problem set</p><h2>题库</h2></div>
-<p>按 4 个领域、8 类量子方法族、3 类学科背景与可复现资产检索全部 {total} 题；点任意一题查看五段拆解、基准输入、验收门限、可运行 starter / 示例解法与现有参照，也可用 ↑ ↓ 键逐题浏览。</p></div>
+<p>按领域或方法找题，也可用 DOI 反查论文。选「本地校准」可找到带复算命令的研究题。用 ↑ ↓ 键逐题浏览。</p></div>
 <div class="toolbar">
 <div class="tool-row">
 <div class="filters" role="group" aria-label="按领域筛选">{''.join(domain_filters)}</div>
@@ -1425,7 +1523,8 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 </div>
 <div class="tool-row">
 <div class="filters" role="group" aria-label="快捷筛选">{''.join(quick_chips)}</div>
-<label class="search">{SEARCH}<input id="q" type="search" placeholder="搜索题号、体系或方法：Hubbard、VQE" aria-label="搜索题目"></label>
+{research_select(problems)}
+<label class="search">{SEARCH}<input id="q" type="search" placeholder="搜索题号、体系、方法或 DOI" aria-label="搜索题目"></label>
 <button type="button" class="reset-btn" id="reset-filters" hidden>重置筛选</button>
 </div>
 </div>
@@ -1452,7 +1551,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <ul class="facts">
 <li>所有参照都在经典计算机上执行，不包含真机结果。</li>
 <li>按项目当前记录，原应用目标完成数为 0，这些题目都还开放着；我们不声称量子优势。</li>
-<li>原始数据与第三方数据集不随题库发布；题库只链接仓库里公开的文件，任何人都能从公开源重建。</li>
+<li>每题标明输入来源和仍缺的数据。校准所需的外部文件按字节数和 SHA-256 核对。</li>
 </ul>
 </div>
 </div></section>

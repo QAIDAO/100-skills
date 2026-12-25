@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "三态和第四态在全网格分离时，三档整数须一致，加入实测重叠噪声后错误判相率的 95% 上界 ≤5%。闭隙或奇异链接记未决。",
+    "physical_checks": "随机旋转三态基并重算，检查大规范变换、最小奇异值、能级流与电荷有序。不能只凭三重近简并宣布分数陈相。",
+    "resource_ledger": "列每个扭角的多态制备、重叠测量和局部加密费用，比较等总测量量的均匀网格。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "精确对角化、DMRG 与动力学 DMRG、变分蒙特卡罗、朗道能级映射的变分波函数",
-  "decision": "判断给定扭转角与填充下哪个关联拓扑相胜出，从而指导莫尔材料的器件参数选择。",
+  "classical_baseline": "有限晶格 ED 与规范不变离散陈数",
+  "decision": "选择向扭转 MoTe₂ 投影带迁移时的扭角采样方案。真实结论还需材料能带、相互作用和尺寸外推。",
   "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F21",
-  "observable": "分数陈绝缘体的多体陈数与基态简并、Wigner 晶体与陈绝缘体等关联态的相图、拓扑响应",
+  "observable": "三态流形的多体陈数、扭角闭隙和电荷有序",
   "original_target_status": null,
-  "quantum_role": "用数字哈密顿量模拟或模拟量子器件制备相互作用基态、测量拓扑不变量与实时响应（冷原子已有扭转双层光晶格方案）（提案）",
+  "quantum_role": "制备不同边界扭角下的低能子空间并测跨扭角重叠。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -32,7 +37,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "ED 受限于约数十个莫尔位点；DMRG 受限于圆柱宽度；分数化相需较大体系判断",
+  "research": {
+    "application": "材料计算",
+    "gap": "单粒子绕数对方向误差敏感。推广至近简并的多体流形时，随意交换根序、子空间几乎正交和有限尺寸电荷序都会干扰判断。",
+    "relation": "方法迁移",
+    "setup": "以双带模型 h(k)=(sin kx,sin ky,m+cos kx+cos ky)·σ 为校准，3×4 周期胞、4 个无自旋费米子。下带展平后投影最近邻胞密度排斥 V=1，m=−1、−1.9、−2.1。对两方向施加扭角。",
+    "source": "P27",
+    "test": "先用 m=−1 定 6×6 扭角网格。另两点留出，以 12×12、24×24 ED 对照最低三态重叠矩阵的行列式相位与电荷结构因子。带基要展开回同一实空间规范。"
+  },
+  "scale": "3×4 周期胞，4 个无自旋费米子，3 组质量参数。",
   "sources": [
     {
       "access_level": "full_text",
@@ -60,23 +73,39 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/1907.06126",
       "year": 2019
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 2,
+      "doi": "10.1088/1674-1056/aeba6a",
+      "first_author": "Liu",
+      "id": "P27",
+      "journal": "Chinese Physics B",
+      "published_online": "2026-10-28",
+      "supports": "作者测量有限动量网格上的绕数，发现相边界附近相邻赝自旋接近反向时，微小方向误差也能导致整数跳变。",
+      "title": "Winding-Number Measurements in a Noisy Quantum Simulation",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/1674-1056/aeba6a",
+      "year": 2026
     }
   ],
   "subdomain": "强关联模型 / 拓扑",
-  "system": "扭转 MoTe₂、WSe₂ 等莫尔超晶格的广义 Hubbard 模型与陈能带投影模型",
+  "system": "双带周期格点的三分之一填充投影模型，扩展对象为扭转 MoTe₂",
   "tags": [
     "莫尔材料",
-    "分数陈绝缘体",
-    "Hubbard",
-    "仅文献"
+    "多体陈数",
+    "扭角边界",
+    "拓扑能带"
   ],
-  "title": "莫尔材料的相互作用拓扑相：分数陈绝缘体与关联态竞争",
+  "title": "莫尔材料的多体陈数会被稀疏扭角网格误判吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
     "methods": [
-      "动力学/模拟"
+      "VQE",
+      "动力学/模拟",
+      "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

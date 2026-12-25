@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出两档的同空间 CASCI 能量误差均 ≤1 mHa，全虚 MP2 相关能损失 ≤1 mHa。不同理论层次的三项误差不得直接相加当作总误差界。",
+    "physical_checks": "检查六电子单重态、归一、FNO 累计占据和无序分支。分别给出有无破对激发时的一体密度差，不根据 A3 结果重排 FNO。",
+    "resource_ledger": "固定每种线路的总能量调用预算和最终读出次数，列生成 FNO、分解、路由和 400/7056 维基线成本。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "相同MI/FNO下的CCSD或可行的精确求解；跨几何再比较局部耦合簇和多参考方法",
-  "decision": "判断聚合催化剂的相关能求解是否值得建立量子与经典可替换接口。",
+  "classical_baseline": "配对 CI、同空间 CASCI 和全虚轨道 MP2",
+  "decision": "判断扩虚轨道和扩激发池何者先做，当前单结构误差不足以推断聚合活性。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M30",
-  "observable": "增量相关能、空间截断误差及求解资源；局部催化反应势垒未报告",
+  "observable": "配对空间能量差、虚轨道截断误差和一体密度偏差",
   "original_target_status": "incomplete",
-  "quantum_role": "MI分解占据轨道，FNO压缩虚轨道，再由VQE或QPE求增量相关能；经典组合总能",
+  "quantum_role": "比较固定电子配对的 VQE 与允许破对激发的线路。",
   "reference_input": {
     "gaps": "作者使用的孤立分子几何与无序处理未公开，参照的展开方式不是唯一选择。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "cc-pVDZ/cc-pVTZ完整空间956/2208比特；99% FNO代表性三体增量126/184比特，不是全问题总资源",
+  "research": {
+    "application": "材料计算",
+    "gap": "把电子问题拆得更小可以降低线路宽度，却也会排除破对激发。精确复算配对空间只检验了后一层中的一部分误差。",
+    "relation": "方法迁移",
+    "setup": "用官方 CGC(1) CIF 及参照 A2、A3 两种无序处理，固定 HOMO 到 HOMO−2。取前 3、6 个冻结自然虚轨道，形成 6e6o 与 6e9o 两档。保留完整轨道投影和常数。",
+    "source": "P16",
+    "test": "在 A2 上冻结轨道和线路规则，A3 留出。按配对 VQE 减精确配对 CI、配对 CI 减同空间 CASCI、截断 MP2 减全虚 MP2 三项报告，另加允许破对的等预算线路。"
+  },
+  "scale": "A2 和 A3 两种无序处理，各对照 6e6o 与 6e9o。",
   "sources": [
     {
       "access_level": "full_text",
@@ -52,23 +65,39 @@
       "url": "https://arxiv.org/abs/2002.07901v2",
       "work_id": "10.1063/5.0054647",
       "year": 2021
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1063/5.0342621",
+      "evidence_url": "https://arxiv.org/abs/2605.01016v1",
+      "first_author": "Jayee",
+      "id": "P16",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 7–8 页",
+      "published_online": "2026-11-23",
+      "supports": "QFlow 把电子结构和 Hubbard 问题拆成小活性空间。实例中只取单、双激发时能量较早趋稳。增加高阶激发需更多循环，作者提出按需增加高阶项。",
+      "title": "Quantum flow algorithm: Quantum simulations of chemical systems using reduced quantum resources and constant depth quantum circuits",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0342621",
+      "year": 2026
     }
   ],
   "subdomain": "聚合催化电子结构",
-  "system": "用于α-烯烃聚合的钛基constrained geometry complex；资源研究针对固定催化剂电子结构",
+  "system": "α-烯烃聚合钛基催化剂 CGC(1) 的两种无序处理",
   "tags": [
-    "CGC",
+    "钛基催化剂",
+    "虚轨道截断",
     "聚合催化",
-    "MI-FNO"
+    "配对限制"
   ],
-  "title": "钛基聚合催化剂 CGC：轨道分解后的量子资源与总成本",
+  "title": "钛基聚合催化剂的能量误差主要来自虚轨道截断还是配对限制？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

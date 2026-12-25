@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出集逐点最大布居误差 ≤0.01。参照时间均值差大于 0.02 的分子对中 ≥90% 保序，须列可分辨对数，零对时不判排序。",
+    "physical_checks": "按守粒子数的算符块删项，核对自旋和电子数，做步长减半检验。只有公开结构时不报药物反应性预测分数。",
+    "resource_ledger": "按保留 100%、75%、50%、25% 的算符块分别列实际 Pauli 项、双比特门、时间点和采样总量。按块范数排序并公开并列规则。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "完整理想动力学、经典量化特征、相同ML/数据划分",
-  "decision": "在warhead结构修改时筛掉反应性过低或潜在非特异反应过强的分子。",
+  "classical_baseline": "完整与删项后两套哈密顿量的精确传播",
+  "decision": "确定哪种压缩可保留跨分子动力学差异，再评估是否值得收集独立反应性标签。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B17",
-  "observable": "时间相关特征、下游反应性预测误差、截断误差界",
+  "observable": "LUMO 布居曲线、时间平均值及跨分子次序",
   "original_target_status": "incomplete",
-  "quantum_role": "哈密顿量项截断→Clifford分解与变换→硬件转译→经典ML",
+  "quantum_role": "按对称性成组压缩 Pauli 项，用乘积公式传播。",
   "reference_input": {
     "gaps": "DMET 哈密顿量、观测量系数、初态与 GSK 保密子集未公开，仅凭 XYZ 不能唯一重建原模型。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "代表性8比特哈密顿量动力学；大设备名称不等于用满设备",
+  "research": {
+    "application": "生物医药",
+    "gap": "能隙中的误差抵消不保证时间序列里的相位差也抵消。压缩失真可能小于单分子容差，却超过两个分子间真正的特征差。",
+    "relation": "方法迁移",
+    "setup": "在公开 XYZ 中按文件名排序，取前 12 个可定义中性闭壳层的分子并公开排除记录。固定 RHF/6-31G、前沿 CAS(4,4)、HF 初态和 LUMO 总占据数。时间取 0–20 ℏ/Ha，间隔 0.5。",
+    "source": "P05",
+    "test": "前四个分子选 Pauli 截断和二阶乘积公式步长，后八个冻结。对照完整 H 的精确传播、仅删项的精确传播及删项后的线路，比较曲线积分均值和成对排序。"
+  },
+  "scale": "12 个闭壳层分子，各用 CAS(4,4) 传播 41 个时间点。",
   "sources": [
     {
       "access_level": "abstract",
@@ -50,17 +63,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/html/2604.10487v1",
       "year": 2026
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.22331/q-2026-12-16-2304",
+      "evidence_url": "https://arxiv.org/abs/2605.00745v3",
+      "first_author": "Bay-Smidt",
+      "id": "P05",
+      "journal": "Quantum",
+      "locator": "第 13、15 页",
+      "published_online": "2026-12-16",
+      "supports": "纳米石墨烯 π 电子模型的相邻低能态可出现 Trotter 误差抵消。作者指出这不适用于任意能级对。主要检验固定核构型的垂直激发，部分大体系开销来自外推。",
+      "title": "Quantum simulation of nanographenes and Trotter error cancellation",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.22331/q-2026-12-16-2304",
+      "year": 2026
     }
   ],
   "subdomain": "反应性预测 / 量子特征",
-  "system": "含sulfonyl fluoride的药用共价抑制剂片段",
+  "system": "含磺酰氟的药物片段及其小活性空间电子动力学",
   "tags": [
     "磺酰氟",
-    "哈密顿量动力学",
-    "线路压缩",
-    "反应性"
+    "电子动力学",
+    "特征压缩",
+    "LUMO"
   ],
-  "title": "磺酰氟共价药：哈密顿量动力学作为反应性特征",
+  "title": "磺酰氟的电子动力学特征压缩到多少项还保留分子间差异？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -68,5 +97,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

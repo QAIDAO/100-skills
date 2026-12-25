@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "三个留出温度的通道总变差距离均 ≤0.05，非法路径率 ≤1%。必须正确识别 B 与 C 通道概率的排序变化。",
+    "physical_checks": "检查入度、出度、连通性和归一化。真实 BPTI 需另交构象映射、权重及节点寿命，图上的 τ 无物理温标，不能给出蛋白跃迁速率。",
+    "resource_ledger": "每档 4096 条原始样本，分 16 批。列退火与后处理用时、有效独立样本量和动态规划基线成本。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同网络Dijkstra最小动作路径、经典SA、路径蒙特卡洛/增强采样；应用层使用Anton长轨迹作参照",
-  "decision": "为构象选择与隐蔽口袋研究生成多条可比较的过渡路径，判断关键中间状态是否被探索到。",
+  "classical_baseline": "完全枚举、最短路与反向动态规划",
+  "decision": "区分应继续找低作用量路径还是优先修正通道采样偏差。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B21",
-  "observable": "有效路径比例、路径动作量、通道多样性、投影结构分布与单势垒过渡路径时间下界",
+  "observable": "按第一跳分组的路径概率、非法路径率和分布总变差",
   "original_target_status": "incomplete",
-  "quantum_role": "经典iMapD/Polar Star探索→gTPS加权图→量子退火候选路径→经典动作量与全原子轨迹核验",
+  "quantum_role": "通过量子退火抽样固定图上的路径，检查能量和路径简并对相对概率的影响。",
   "reference_input": {
     "gaps": "80 节点网络的邻接表、边权、代表构象坐标与退火样本未公开。",
     "items": [
@@ -20,7 +25,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "BPTI网络80个代表构象，原文报告使用207 qubits；全原子环境与6744个水分子在经典端，量子端编码图节点/边而非原子。",
+  "research": {
+    "application": "生物医药",
+    "gap": "最短路会忽略许多略贵但数量更多的替代通路。首达事件的精确分布可检验退火采样是否遗漏这些贡献。",
+    "pilot": {
+      "download": false,
+      "scope": "枚举六节点图的全部路径，给出通道概率、排序交叉点和只保留最短路径的偏差。"
+    },
+    "relation": "方法迁移",
+    "setup": "先用六节点有向图 A→B、A→C、B→D、C→D、C→E、D→F、E→F，对应无量纲边代价 (1,1,1,1.2,1.2,1,1)。路径权重为 exp(−总代价/τ)，按 A 后第一跳分组。",
+    "source": "P25",
+    "test": "在 τ=0.25 调 QUBO 罚项，在 τ=0.5、1、2 固定。穷举合法路径，比较退火分布、只取最短路和按终点反向递推的精确条件采样。若有真实构象图，另报同一检验。"
+  },
+  "scale": "先在 6 节点、7 条边的有向图上枚举完整路径。",
   "sources": [
     {
       "access_level": "full_text",
@@ -51,24 +68,40 @@
       "url": "https://pubs.acs.org/doi/10.1021/acs.jctc.3c01174",
       "work_id": "bpti-2311.15891",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 3,
+      "doi": "10.1609/aaaiss.v10i1.43499",
+      "evidence_url": "https://pcao3.web.engr.illinois.edu/files/aaai26-horizon.pdf#page=4",
+      "first_author": "Zhang",
+      "id": "P25",
+      "journal": "Proceedings of the AAAI Symposium Series",
+      "locator": "第 4 页",
+      "published_online": "2026-11-06",
+      "supports": "在两项可枚举的稀有事件实验里，作者比较六种 Born 机配置和逐状态回归。八个初始化种子下回归方案保持优势，但不同初始化的方差缩减幅度明显不同。",
+      "title": "Horizon-Conditioned Proposals for Rare-Event Estimation with Variational and Hybrid Quantum Circuits",
+      "type": "会议论文",
+      "url": "https://doi.org/10.1609/aaaiss.v10i1.43499",
+      "year": 2026
     }
   ],
   "subdomain": "构象动力学与路径采样",
-  "system": "显式溶剂中的BPTI原生态罕见重排；较早方法工作使用丙氨酸二肽",
+  "system": "六节点首达模型，扩展对象为 BPTI 罕见构象重排",
   "tags": [
     "BPTI",
-    "构象转换",
-    "量子退火",
-    "gTPS",
-    "路径采样"
+    "稀有事件",
+    "通道权重",
+    "作用量"
   ],
-  "title": "BPTI 罕见构象转变：在构象网络上采样反应路径",
+  "title": "BPTI 的罕见重排中，低作用量路径能代表主要通道吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
     "methods": [
-      "量子退火/QAOA"
+      "量子退火/QAOA",
+      "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

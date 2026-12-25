@@ -9,7 +9,9 @@
 
 ![F04 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 2021 原生 Rydberg blockade 模拟；2025 可重排中性原子的门式费米编码。。**证据边界：** 合成模型不是已确认真实候选材料；制备动力学、有限尺寸和误差检测会影响态判定。
+**图 2 · 计算与验证路径。** 2021 原生 Rydberg blockade 模拟；2025 可重排中性原子的门式费米编码。
+
+**证据边界**　合成模型不是已确认真实候选材料；制备动力学、有限尺寸和误差检测会影响态判定。
 
 图解依据：[R1 · Probing Topological Spin Liquids on a Programmable Quantum Simulator](https://arxiv.org/abs/2104.04119)；[R2 · Probing the Kitaev honeycomb model on a neutral-atom quantum computer](https://arxiv.org/abs/2501.18554)；[R3 · Dynamical preparation of quantum spin liquids in Rydberg atom arrays](https://arxiv.org/abs/2201.04034)。解释性连线与图形布局由本库整理，未复制论文原图。
 

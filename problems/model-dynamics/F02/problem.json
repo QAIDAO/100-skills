@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "κ 的最大误差 ≤0.03/t，窗内谱重最大绝对误差 ≤0.02。两低谷都在扫描区内部且间隔 ≤0.25t 才报共现，平坦或边界极小记未决。",
+    "physical_checks": "核对涨落式和密度差分、谱非负与积分。改变展宽和时间窗各一倍，检查离散能级是否制造假谷。",
+    "resource_ledger": "分别计热态制备、全部 μ、时间点及淬火读出的费用，保留各轮协方差。与同温格点经典求解比较。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "DQMC、METTS、有限温簇方法",
-  "decision": "检验赝能隙是否能由最小 Hubbard 模型产生，并约束温度—掺杂区域。",
+  "classical_baseline": "巨正则热 ED 与有限温张量网络",
+  "decision": "选择值得补做动量分辨谱的掺杂区间。有限簇共现只能产生后续实验假设。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F02",
-  "observable": "κ=∂n/∂μ、低能谱权重、多点自旋电荷关联",
+  "observable": "可压缩率 κ、单粒子低能谱重和极小值位置",
   "original_target_status": "incomplete",
-  "quantum_role": "光晶格费米子模拟，测压缩率与动量相关调制谱。",
+  "quantum_role": "用宇称分辨淬火读出格林函数，与同条件的密度涨落配对。",
   "reference_input": {
     "gaps": "原始图像、位串与赝能隙谱的完整测量数据未公开。",
     "items": [
@@ -20,7 +25,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "冷原子格点模型；不是全电子铜氧化物，未统一为门模型比特数",
+  "research": {
+    "application": "材料计算",
+    "gap": "密度响应变小可能源于温度或有限尺寸。缺少同条件的单粒子谱，很难判断低谷是否支持铜氧化物赝能隙的解释。",
+    "pilot": {
+      "download": false,
+      "scope": "遍历全部 49 个自旋粒子数扇区，算巨正则涨落和三档展宽的局域 Lehmann 谱重。"
+    },
+    "relation": "方法迁移",
+    "setup": "先用 2×3 开边界、t=1、U=6 的巨正则簇。μ 从 0 到 3、间隔 0.25，T=0.5 和 0.25。定义 κ=Var(Nₑ)/(L T)，Nₑ 为总电子数，L=6 为站点数。对格点平均的每自旋局域谱以 η=0.15 展宽，积分相对 μ 的 ±0.5 能窗。用归一 Lorentz 核，η 为半高半宽。",
+    "source": "P28",
+    "test": "高温校准宇称淬火和谱重建，低温锁定参数。用全粒子数扇区热 ED 比较两条曲线，再用公开冷、热数据核查 κ 处理。实验缺谱的点不配对。"
+  },
+  "scale": "6 个格点，13 个化学势与 2 个温度组合。",
   "sources": [
     {
       "access_level": "full_text",
@@ -39,17 +56,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2412.17801",
       "year": 2026
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 2,
+      "doi": "10.22331/q-2026-10-22-2245",
+      "evidence_url": "https://arxiv.org/abs/2509.03288v4",
+      "first_author": "Yi",
+      "id": "P28",
+      "journal": "Quantum",
+      "locator": "第 2–5 页",
+      "published_online": "2026-10-22",
+      "supports": "论文利用对称性与特定淬火恢复两点关联的实部和虚部。费米子例子用到粒子数宇称，需检验初态扇区和算符变换，才可将辅助位开销从对照中扣除。",
+      "title": "A Symmetry-Enabled Direct Quantum Protocol for Many-Body Green's Functions",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.22331/q-2026-10-22-2245",
+      "year": 2026
     }
   ],
   "subdomain": "强关联模型与谱学",
   "system": "二维掺杂排斥 Hubbard 模型",
   "tags": [
-    "赝能隙",
-    "冷原子",
-    "Hubbard",
-    "谱权重"
+    "掺杂Hubbard",
+    "可压缩率",
+    "低能谱",
+    "巨正则系综"
   ],
-  "title": "掺杂 Hubbard 赝能隙：热力学与谱学联合检验",
+  "title": "掺杂 Hubbard 的可压缩率低谷和低能谱抑制会同时出现吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -57,5 +90,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

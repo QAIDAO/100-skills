@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "均匀期望误差 ≤10⁻⁸。主要终点为 256 次时的命中率，相对最强经典法的配对差 95% 区间下界大于零 才判改善。只有解析期望时仅作能量审计。",
+    "physical_checks": "逐位串回代原矩阵，同时核对 Ising 偏置和端序。有坐标后另按 1 Å 内一对一最大匹配报精确率及召回率，禁止由 QUBO 值直接判定保水。",
+    "resource_ledger": "各路限制相同提议数，再给等墙钟比较。包含重启、参数搜索、丢弃串及修复。复用旧样本和新采样分别统计。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "CPLEX、同QUBO模拟退火SA、贪心局部解；应用层另对照GCMC/3D-RISM水位点预测，使用相同距离阈值",
-  "decision": "在设计配体取代基前，识别可能桥接蛋白和配体的水位点，为保水/排水假设提供结构输入。",
+  "classical_baseline": "精确分支定界或 MILP、模拟退火与贪心局部搜索",
+  "decision": "判断是否值得增加采样深度。只有在位点映射和外部结构验证齐备后才推进到保水或置换假设。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B20",
-  "observable": "离散目标函数、最优样本概率、晶体水覆盖、位置偏差和每个晶体水对应的预测水簇大小",
+  "observable": "Q71 成本、命中近最优解的概率及位点映射的可用性",
   "original_target_status": "incomplete",
-  "quantum_role": "经典3D-RISM→高斯密度拟合QUBO→门式量子优化→经典解码氧位置与晶体水比较",
+  "quantum_role": "比较量子优化器和经典提议在相同预算下的完整位串。",
   "reference_input": {
-    "gaps": "各变量对应的候选水位点坐标、3D-RISM 格点与晶体水匹配定义未公开；其余复合物实例未公开。",
+    "gaps": "本次能核对 Q71，未取得与之匹配的位点坐标和 3D-RISM 格点。Zenodo 记录 19912753 的文件访问受限，勿由能量反推位点。",
     "items": [
       {
         "label": "QUBO 实例",
@@ -20,7 +25,19 @@
     ],
     "kind": "public"
   },
-  "scale": "常规测试41–116变量；另含123变量实例；运行于IBM Heron设备。更大如900变量分析使用经典SA，不能算作量子执行。",
+  "research": {
+    "application": "生物医药",
+    "gap": "公开的 71 变量矩阵能检验组合优化，但缺少变量到三维氧坐标的映射。平均能量下降也无法说明有限次采样能否命中好解。",
+    "pilot": {
+      "download": true,
+      "scope": "从指定 Q71 文件读取数值块，核对均匀期望和整数分支定界最小值。未检验三维水位点。"
+    },
+    "relation": "直接延伸",
+    "setup": "固定 3b7eL 的原 Q71，按 C(x)=xᵀQx 计分。先复算均匀分布期望 3846.702755966201 和已记录的 MILP 最优值 −226.501130999911，保留全部耦合。不要执行下载的 pickle。",
+    "source": "R4",
+    "test": "以 32 批独立种子校准，再用 64 批新种子比较量子候选、模拟退火和局部搜索。在 64、256、1024 次完整位串提议处记录最佳成本和距最优值 1 以内的命中率。"
+  },
+  "scale": "一份 71 变量的口袋水二次模型，按原矩阵计分。",
   "sources": [
     {
       "access_level": "full_text",
@@ -53,26 +70,33 @@
       "year": 2023
     },
     {
-      "access_level": "abstract",
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/gyqr-mv1h",
+      "evidence_url": "https://arxiv.org/abs/2512.08390v2",
+      "first_author": "Loco",
       "id": "R4",
-      "supports": "正式版2026-09-21发表于PRResearch 8,033344，DOI 10.1103/gyqr-mv1h；与R1同一工作。已核查正式摘要，具体表格数值以读到的作者v1为准。",
+      "journal": "Physical Review Research",
+      "locator": "第 8–10 页",
+      "published_online": "2026-09-21",
+      "supports": "作者从 3D-RISM 水密度构造 QUBO，用门式处理器预测口袋水位点，与晶体水位置比较。分辨率和降维也会影响定位精度，所以优化误差与位置误差应分开。",
       "title": "Practical protein-pocket hydration-site prediction for drug discovery on a quantum computer",
-      "type": "期刊正式版",
-      "url": "https://journals.aps.org/prresearch/abstract/10.1103/gyqr-mv1h",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/gyqr-mv1h",
       "work_id": "hydration-2512.08390",
       "year": 2026
     }
   ],
   "subdomain": "溶剂构型与先导优化",
-  "system": "五个药物—蛋白复合物及同一蛋白的apo补充结构；水的候选氧位置，不是完整水分子量子动力学",
+  "system": "3b7eL 口袋水候选的 71 变量二次代价矩阵",
   "tags": [
-    "结合水",
+    "口袋水",
+    "水合位点",
     "3D-RISM",
     "QUBO",
-    "123 qubits",
-    "先导优化"
+    "3b7eL"
   ],
-  "title": "蛋白口袋水合位点：决定保留还是置换结合水",
+  "title": "同一个蛋白口袋，量子采样能更常找到低成本的水位点组合吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -80,5 +104,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

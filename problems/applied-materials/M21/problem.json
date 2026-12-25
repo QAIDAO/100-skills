@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出曲线五点相对能最大误差 ≤0.05 eV，且 1.8、2.2 倍距离处的断键轨道占据误差均 ≤0.10。分别报缩轨偏差。",
+    "physical_checks": "核对总电荷、自旋和片段电荷演化，检查 CCSD 收敛。近简并处补单重与三重对照，不能用有限扫描末端代替解离极限。",
+    "resource_ledger": "保持每点候选构型数和试态准备预算相同，计入 CCSD、优化失败、筛选与对角化。单列测量和经典选择代价。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同模型FCI/pair-CI、iFCI、SHCI/DMRG及多参考方法；溶液自由能和实验脱氟另层验证",
-  "decision": "判断PFAS降解候选通道的电子相关校正是否改变断键顺序或路径优先级。",
+  "classical_baseline": "同空间 FCI 和等维经典选态 CI",
+  "decision": "判断小分子试探态是否能用于目标体系初筛，不推断水中降解速率。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M21",
-  "observable": "固定电荷/几何定义的断键势能曲线及相对能，不等于水处理效率",
+  "observable": "拉伸相对能、自然占据和电荷重新分布",
   "original_target_status": null,
-  "quantum_role": "HPC优化VQE参数，IonQ Aria执行最终能量测量，配合对称性后选择与阈值缓解",
+  "quantum_role": "比较 HF 与相关初态对 C–F 键拉伸求解的影响。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "所核查v1正文CH₃F为11比特、56纠缠门；2025经典iFCI对照扩展至PFOA150电子330轨道",
+  "research": {
+    "application": "材料计算",
+    "gap": "从小分子势能曲线迁移制态策略时，经典 CCSD 先验的质量可能随断键而崩溃。训练分子上的收益不能当作目标体系的证据。",
+    "relation": "方法迁移",
+    "setup": "先用 CH₃F，再用中性三氟乙酸。固定各自平衡构型、一个标记 C–F 键和统一基组，沿原键方向把 F 拉到 1.0、1.2、1.5、1.8、2.2 倍平衡距离。记录键与孤对的投影。",
+    "source": "P13",
+    "test": "在 CH₃F 冻结线路与预算。留出三氟乙酸整条曲线，比较 HF 初态、相关初态和等维经典选态 CI。用同空间 FCI 的相对能及自然占据评价。"
+  },
+  "scale": "2 种分子，各取平衡键长的 1.0、1.2、1.5、1.8、2.2 倍。",
   "sources": [
     {
       "access_level": "full_text",
@@ -47,23 +60,40 @@
       "type": "期刊论文",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12483100/",
       "year": 2025
+    },
+    {
+      "access_level": "earlier_text",
+      "author_count": 4,
+      "doi": "10.1002/jcc.70586",
+      "evidence_url": "https://arxiv.org/abs/2608.06415v1",
+      "first_author": "Park",
+      "id": "P13",
+      "journal": "Journal of Computational Chemistry",
+      "locator": "第 6–7 页",
+      "published_online": "2026-11-25",
+      "supports": "出版摘要报告了水分子的独立验证和 RHF 制态对照。同一组作者的早期稿题名不同，式 (13) 用批次最低能与轨道占据共同判断收敛。来自同一读出池的重抽样不能记成新的制态。",
+      "title": "Hardware‐Assisted Sample‐Based Quantum Diagonalization for Molecular Potential‐Energy Curves",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/jcc.70586",
+      "year": 2026
     }
   ],
   "subdomain": "环境材料与污染物转化",
-  "system": "TFA等PFAS模拟，以及正文明确标注的CH₃F C–F断裂代理硬件模型",
+  "system": "甲基氟校准曲线与三氟乙酸 C–F 拉伸",
   "tags": [
-    "PFAS",
-    "脱氟",
-    "VQE",
-    "证据冲突"
+    "含氟羧酸",
+    "C–F断键",
+    "甲基氟",
+    "三氟乙酸"
   ],
-  "title": "PFAS 脱氟：C–F 断裂曲线与治理机理的电子结构接口",
+  "title": "甲基氟的 C–F 拉伸曲线能替含氟羧酸选择量子试探态吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "VQE"
+      "VQE",
+      "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

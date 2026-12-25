@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "逐档报告附着能偏差和两端偏差。附着能误差 ≤1 mHa 且两端各 ≤2 mHa 才达标。以 30 个独立种子的中位误差及配对区间比较效率。",
+    "physical_checks": "核对中性单重态与阴离子双重态的 S²，说明如何补自旋伙伴。基组缺弥散函数，真空结果不能判表面阴离子束缚或轨道拓扑。",
+    "resource_ledger": "每端各用 64、256 次抽样，包括重复和丢弃。列扩展前后维数、超出上限的处理及直接全空间求解时间。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同积分DMRG/选定CI、匹配规模经典构型生成、实验STM/AFM表征",
-  "decision": "判断测得的分子结构/电子特征是否支持半Möbius拓扑解释，并检查活性空间扩大后结论稳定性。",
+  "classical_baseline": "完整 CASCI、等维选态 CI 和随机子空间",
+  "decision": "判断在哪个采样量以下量子选态仍有可检验的作用，防止把遍历全空间当作选态收益。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M12",
-  "observable": "相对能、电子附着态/轨道特征、相关描述及空间收敛",
+  "observable": "电子附着的能量变化 E阴−E中、留出扇区误差",
   "original_target_status": "incomplete",
-  "quantum_role": "SqDRIFT随机短时演化采样构造Krylov候选，经典子空间对角化",
+  "quantum_role": "用量子样本作为微扰扩展起点，分别求中性与阴离子能量。",
   "reference_input": {
     "gaps": "原文 72 比特表面分子模型的积分未公开。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "原始研究量子部分72比特；方法扩展36–50轨道对应72–100比特",
+  "research": {
+    "application": "材料计算",
+    "gap": "扩大采样子空间可以逼近精确能量，但小模型很快就会遍历整个行列式空间。此时需要在相同维数下检验选态质量。",
+    "relation": "方法迁移",
+    "setup": "以 C₁₃Cl₂ 的 singlet-vacuum.xyz 为准，沿用中性 RHF/STO-3G 的共同轨道 54–57（从零编号）。在中性 4e 和阴离子 5e 扇区计算 E阴−E中，分别有 36 和 24 个固定 Mₛ 行列式。",
+    "source": "P15",
+    "test": "在中性体系选微扰阈值，阴离子留出。每端固定 8、12、16 个行列式，比较 SQD 种子加微扰扩展、等维经典选态和均匀合法抽取，对照完整 CASCI。"
+  },
+  "scale": "4 个共同轨道，中性与阴离子扇区分别含 36 和 24 个行列式。",
   "sources": [
     {
       "access_level": "search_excerpt",
@@ -50,22 +63,37 @@
       "type": "预印本",
       "url": "https://arxiv.org/html/2603.08696v2",
       "year": 2026
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c01125",
+      "first_author": "Ham",
+      "id": "P15",
+      "journal": "Journal of Chemical Theory and Computation",
+      "published_online": "2026-11-24",
+      "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
+      "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01125",
+      "year": 2026
     }
   ],
   "subdomain": "新型分子材料与拓扑",
-  "system": "2026报道的半Möbius碳环分子；需固定实验构象与电子态",
+  "system": "半 Möbius 碳环 C₁₃Cl₂ 的中性和阴离子扇区",
   "tags": [
-    "新型分子材料与拓扑",
-    "实验关联"
+    "半Möbius碳环",
+    "电子附着",
+    "C₁₃Cl₂",
+    "行列式采样"
   ],
-  "title": "半 Möbius 分子：把量子子空间计算接到真实分子表征",
+  "title": "半 Möbius 碳环的电子附着能量变化能从更少的量子样本中恢复吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "SQD",
-      "振幅估计/采样"
+      "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

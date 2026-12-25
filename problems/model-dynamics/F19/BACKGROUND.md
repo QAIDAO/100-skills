@@ -9,7 +9,9 @@
 
 ![F19 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** Sr内部态编码Cooper对占据，腔光子介导有效相互作用，泄漏光连续读出集体配对序参量。。**证据边界：** 理想模型无限程且可积；平均场能解释已测主要量；未预测材料Tc、氢化物相图或量子优势。
+**图 2 · 计算与验证路径。** Sr内部态编码Cooper对占据，腔光子介导有效相互作用，泄漏光连续读出集体配对序参量。
+
+**证据边界**　理想模型无限程且可积；平均场能解释已测主要量；未预测材料Tc、氢化物相图或量子优势。
 
 图解依据：[R1 · Observing Dynamical Phases of BCS Superconductors in a Cavity QED Simulator](https://arxiv.org/html/2306.00066v2)；[R2 · Time-Resolved Spectral Gap Spectroscopy in a Quantum Simulator of Fermionic Superfluidity inside an Optical Cavity](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.183404)；[R3 · Time-resolved pairing gap spectroscopy in a quantum simulator of fermionic superfluidity inside an optical cavity](https://arxiv.org/html/2408.12640v1)。解释性连线与图形布局由本库整理，未复制论文原图。
 

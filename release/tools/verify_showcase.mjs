@@ -2,6 +2,7 @@
 // 需要环境变量 PLAYWRIGHT_MODULE；CHROME_PATH 可选。写出 <输出目录>/checks.json 与亮/暗色多视口截图。
 import fs from 'node:fs';
 import {verifyEvent} from './verify_event.mjs';
+import {verifyResearch} from './verify_research.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -68,6 +69,7 @@ for (const m of allMethods) {
 await page.locator('[data-method="all"]').click();
 
 // 搜索与展开全部 100 题
+await verifyResearch(page, data, check, true);
 await page.locator('#search').fill('M01');
 check('搜索 M01 精确得到 1 张卡片', (await page.locator('.catalog-card').count()) === 1);
 await page.locator('.catalog-card').first().click();

@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出两例的同子空间求解误差各 ≤1 mHa。比较两种 6e6o 规则的母空间相关能损失，按 MP2 选轨相对按轨道能选轨在两例上均减少 ≥10% 才称新规则改善，分母为零时只报绝对差。",
+    "physical_checks": "固定母空间后只在其中旋转轨道，补齐冻结核常数。按占据选择时强制电子数和空间大小，记录简并切分和 MP2 失稳。",
+    "resource_ledger": "每个空间列积分变换和 MP2 的经典代价、逻辑比特数、梯度评估数及读出 shots。与等大前沿空间比较。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同CAS CASCI、CASSCF扩大空间、适用时CCSD/DFT",
-  "decision": "判断哪类药物电子子问题值得交给量子求解器，并避免“大分子小CAS”的虚假规模叙事。",
+  "classical_baseline": "嵌套 CASCI、RHF 与 MP2 选轨",
+  "decision": "判断是否值得付出额外经典选轨成本，结论只覆盖所选构象及母空间。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B19",
-  "observable": "轨道占据、相关能/相对能、选轨误差、线路资源",
+  "observable": "同空间能量偏差、相对母空间的相关能损失",
   "original_target_status": "incomplete",
-  "quantum_role": "化学选轨→UCCSD/HEA→理想/硬件分级验证",
+  "quantum_role": "在两种规则选出的子空间上运行相同预算 VQE。",
   "reference_input": {
     "gaps": "七套优化坐标、电荷/自旋/基组、各 CAS 积分与能量扣除约定未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "模拟表列CAS(2e,2o)/(4e,4o)；实际QPU段为水/苯/阿司匹林2比特HEA",
+  "research": {
+    "application": "生物医药",
+    "gap": "小活性空间内与精确求解一致，只能说明求解器准确。换到更大分子时，漏掉哪些轨道可能比求解器误差更重要。",
+    "relation": "方法迁移",
+    "setup": "从水、苯、阿司匹林、洛伐他汀四个体系起步。冻结各自的一份中性单重态坐标、RHF/6-31G 轨道及前沿 8e8o 母空间。按轨道能或 MP2 自然占据偏离整数程度选择嵌套 4e4o、6e6o 子空间。本题的母空间与留出分子由题库指定，不沿用作者金刚烷胺的片段模型。",
+    "source": "P21",
+    "test": "在水和苯上冻结简并处理与选择规则，对两种药物样分子分别做 VQE、同子空间 CASCI 和母空间 CASCI。报告相对母空间 RHF 的相关能，禁止混比总能与相关能。"
+  },
+  "scale": "4 种分子，各比较 4e4o、6e6o 和 8e8o 三个空间。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +58,33 @@
       "type": "期刊论文",
       "url": "https://doi.org/10.1073/pnas.2203533119",
       "year": 2022
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1063/5.0354467",
+      "evidence_url": "https://arxiv.org/abs/2604.01983v3",
+      "first_author": "K. S. V.",
+      "id": "P21",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 37–39 页",
+      "published_online": "2026-11-12",
+      "supports": "作者版在金刚烷胺上分 11 个片段做 DMET-SQD，并比较四档读出。第 37 页对每个片段取 4 个占据轨道和 4 个空轨道。出版摘要也提到配体样分子的 4e4o，复算时需按体系核对。",
+      "title": "Toward chemically accurate quantum simulations on quantum hardware: A quantum-HPC hybrid approach",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0354467",
+      "year": 2026
     }
   ],
   "subdomain": "量子化学选题 / 活性空间",
-  "system": "水、苯、阿司匹林、奥司他韦、吗啡、洛伐他汀、伊马替尼",
+  "system": "水、苯以及阿司匹林和洛伐他汀各一个冻结构象",
   "tags": [
     "药物样分子",
-    "活性空间",
-    "证据审计",
-    "VQE"
+    "轨道选择",
+    "阿司匹林",
+    "洛伐他汀"
   ],
-  "title": "药物样分子：选轨基准及能量定义审计",
+  "title": "在小分子上挑出的活性轨道规则，能迁移到药物样分子吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -63,5 +92,5 @@
       "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

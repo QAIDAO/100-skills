@@ -9,7 +9,9 @@
 
 ![F05 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 冷原子 Heisenberg 链或超导模拟器实现实时自旋演化。。**证据边界：** 有限时间指数、可积性、SU(2) 对称性与初态必须分别控制；非器件输运率预测。
+**图 2 · 计算与验证路径。** 冷原子 Heisenberg 链或超导模拟器实现实时自旋演化。
+
+**证据边界**　有限时间指数、可积性、SU(2) 对称性与初态必须分别控制；非器件输运率预测。
 
 图解依据：[R1 · Quantum gas microscopy of Kardar-Parisi-Zhang superdiffusion](https://arxiv.org/abs/2107.00038)；[R2 · Spin transport in a tunable Heisenberg model realized with ultracold atoms](https://www.nature.com/articles/s41586-020-3033-y)；[R3 · Probing spin hydrodynamics on a superconducting quantum simulator](https://www.nature.com/articles/s41467-024-52082-2)。解释性连线与图形布局由本库整理，未复制论文原图。
 

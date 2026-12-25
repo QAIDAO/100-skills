@@ -1,14 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "五个 Ritz 值与同空间 ED 相差均 ≤0.001 Ha，独立根投影权重误差 ≤0.02。间距小于两倍能量容差时比较合并投影。",
+    "physical_checks": "检查正交性、总自旋、态序和核排斥常数。通道试向量只作诊断，缺少物理边界函数和外区匹配时不报相移或截面。",
+    "resource_ledger": "列测 H、H² 和过渡矩阵元的次数、辅助比特与逐根优化开销。和直接解同一小矩阵的耗时对照。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "同五维问题经典对角化；实际散射需UKRmol/收敛密耦合方法与实验数据",
-  "decision": "为等离子体模型筛选可靠电子碰撞数据，判断复杂靶分子的内区电子关联是否值得量子求解。",
+  "classical_baseline": "同投影精确对角化与累进方差法",
+  "decision": "判断下一步该扩靶基组还是修复多态求解器。即使通过内区测试也不能直接用于刻蚀工艺预测。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F17",
-  "observable": "内区本征值、边界振幅、未来外区匹配得到的相移和截面",
+  "observable": "五个内区 Ritz 值、通道试向量的谱投影权重",
   "original_target_status": "incomplete",
-  "quantum_role": "候选QPU求有限体积内的多电子本征态与边界系数；经典端保留外区传播和截面重建。",
+  "quantum_role": "用多态变分或量子响应方法求固定试探空间的内区谱。",
   "reference_input": {
+    "gaps": "后续公开包提供了内区算例积分，旧报告对输入的判断以该包更新。仍需独立取得物理边界函数和外区数据才能给出截面。",
     "items": [
       {
         "label": "模型",
@@ -20,12 +26,24 @@
         "label": "数据",
         "origin": "原文",
         "url": "https://doi.org/10.5281/zenodo.20140843",
-        "value": "作者 Zenodo 档案"
+        "value": "v1.0.0，含 data/1el_ints 和 data/2el_ints；压缩包 SHA-256 69e45accfe0341565b83f711bc16f44d088ea889df996bfd570ed71cf8637fa8"
       }
     ],
     "kind": "public"
   },
-  "scale": "7比特=2靶自旋轨道+2连续态自旋轨道+3选择比特；五维试探空间；无噪声经典模拟",
+  "research": {
+    "application": "材料计算",
+    "gap": "多激发根能量可能同时接近正确值，边界振幅却因态混合而错配。为材料加工的等离子体模型提供截面前，要先检验内区的谱投影。",
+    "pilot": {
+      "download": true,
+      "scope": "从公开积分重建内区双重态块，计算五个 Ritz 根、残差和指定探针权重，未恢复散射截面。"
+    },
+    "relation": "方法迁移",
+    "setup": "用作者 Zenodo v1.0.0 的 data/1el_ints 和 data/2el_ints 重建 e + H₂，B₁ᵤ、S=1/2、M=−1/2。沿用作者五维试探空间与 10 a₀ 半径，分别保存投影矩阵和靶能。",
+    "source": "P07",
+    "test": "在最低两根选择多态优化或响应算符，后三根留出。对照五维精确对角化和累进方差法。另对选定通道试向量求各谱投影权重。取未旋转的自旋轨道占据 (0,1,9) 为探针，原始空间轨道从 0 编号，α、β 交替。"
+  },
+  "scale": "电子与 H₂ 的散射内区半径 10 a₀，五维试探空间。",
   "sources": [
     {
       "access_level": "full_text",
@@ -46,16 +64,33 @@
       "type": "期刊论文",
       "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.233201",
       "year": 2016
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c00888",
+      "evidence_url": "https://arxiv.org/abs/2604.05380v1",
+      "first_author": "Sundar",
+      "id": "P07",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 11 页",
+      "published_online": "2026-12-11",
+      "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
+      "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c00888",
+      "year": 2026
     }
   ],
   "subdomain": "电子碰撞与等离子体材料过程",
   "system": "固定核H₂靶与一个入射电子的R矩阵内区最小模型",
   "tags": [
     "电子碰撞",
-    "R矩阵",
-    "等离子体"
+    "氢分子",
+    "内区本征值",
+    "R矩阵"
   ],
-  "title": "电子—分子碰撞：R矩阵内区谱与等离子体截面接口",
+  "title": "等离子体材料模拟所需的电子碰撞数据，内区五个根能算准到哪一步？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -63,5 +98,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

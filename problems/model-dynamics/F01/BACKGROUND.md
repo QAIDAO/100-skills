@@ -9,7 +9,9 @@
 
 ![F01 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 超冷费米原子在光晶格中直接实现 Hubbard 哈密顿量。。**证据边界：** 有限二维体系与单带模型不能等同无限晶体超导相或材料发现。
+**图 2 · 计算与验证路径。** 超冷费米原子在光晶格中直接实现 Hubbard 哈密顿量。
+
+**证据边界**　有限二维体系与单带模型不能等同无限晶体超导相或材料发现。
 
 图解依据：[R1 · A cold-atom Fermi–Hubbard antiferromagnet](https://www.nature.com/articles/nature22362)；[R2 · Solutions of the Two-Dimensional Hubbard Model: Benchmarks and Results from a Wide Range of Numerical Algorithms](https://doi.org/10.1103/PhysRevX.5.041041)；[R3 · A neutral-atom Hubbard quantum simulator in the cryogenic regime](https://www.nature.com/articles/s41586-025-09112-w)。解释性连线与图形布局由本库整理，未复制论文原图。
 

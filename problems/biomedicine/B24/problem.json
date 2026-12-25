@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "独立计分与枚举最优值完全一致。八组测试的原始合法率 ≥95%，且至少 90% 的独立批次命中最优值才算稳定。修复组另评。",
+    "physical_checks": "每组检查占据和，空组与多选分别计数。报告能量下界、组合简并及惩罚强度缩放。只评价离散约束，不给出生物性能结论。",
+    "resource_ledger": "比较每批 512 次制备下的 30 批结果，计入所有非法输出、路由门、修复时间与动态规划状态数。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同目标遗传算法、SA、动态规划或整数优化（视耦合结构）；同时间与同可行解预算",
-  "decision": "在固定氨基酸序列条件下，评价同义密码子选择能否平衡预设序列代理指标。",
+  "classical_baseline": "动态规划和穷举",
+  "decision": "判断这类约束更适合在态空间内严格保持还是交给经典后处理。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B24",
-  "observable": "目标值、同义约束可行率、重复样本、完整求解时间；表达效果须另行独立验证",
+  "observable": "匿名分组选择的原始合法率、最优成本与简并度",
   "original_target_status": "incomplete",
-  "quantum_role": "经典定义同义选择及代理指标→QUBO/Ising→退火或QAOA小模型→经典约束核验",
+  "quantum_role": "比较保持单选的混合器与罚函数 QAOA，全程只用数字编号。",
   "reference_input": {
-    "gaps": "基准蛋白序列与优化输入未整理，部分来自病原体，本库不提供其编码；解法需自选非敏感蛋白并写明来源。",
+    "gaps": "只使用上面定义的匿名数学模型。下列文献用于解释应用背景，解题无需额外的领域数据。",
     "items": [
       {
         "label": "论文",
@@ -20,7 +25,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "直接退火约180候选密码子变量；资源较重映射约30氨基酸。约1000氨基酸属于混合服务；门式主比较为小规模经典模拟",
+  "research": {
+    "application": "生物医药",
+    "gap": "模型把每个位置的一组选项映射到量子比特。算法可能只在筛掉非法样本之后看似有效，需要单独检查编码带来的损失。",
+    "pilot": {
+      "download": false,
+      "scope": "分别用枚举和动态规划求匿名分组模型的最小值，并报告简并数。"
+    },
+    "relation": "方法迁移",
+    "setup": "采用与生物序列无关的匿名选择题。8 组各 3 个选项，i=0…7，j=0…2，每组恰选一个。代价为 Σ((i+2jᵢ) mod 5)+2Σ[相邻选择相同]。不提供核酸、蛋白映射或表达评分。",
+    "source": "P35",
+    "test": "先在前四组调参，再在八组比较保持单选的混合器、罚函数 QAOA 和经典动态规划。穷举 3⁸ 个合法组合，分开报告原始、后选择、修复后的结果。"
+  },
+  "scale": "8 组匿名选项、24 个二元变量，共 6,561 个可行组合。",
   "sources": [
     {
       "access_level": "full_text",
@@ -41,17 +58,33 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/23083100/",
       "work_id": "PMID23083100",
       "year": 2012
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1103/kpf7-fx7t",
+      "evidence_url": "https://arxiv.org/abs/2508.02369v2",
+      "first_author": "Linn",
+      "id": "P35",
+      "journal": "Physical Review Applied",
+      "locator": "第 9 页",
+      "published_online": "2026-09-28",
+      "supports": "格点蛋白设计实验中，深线路在有噪声时失去部分优势。作者用无噪模拟的参数热启动了较浅的硬件高效线路。参数取得成本及噪声下的排序要单独考察。",
+      "title": "Designing lattice proteins with variational quantum algorithms",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/kpf7-fx7t",
+      "year": 2026
     }
   ],
-  "subdomain": "核酸序列优化",
-  "system": "编码同一蛋白的同义选择；不是改变蛋白功能的氨基酸设计，也不是RNA折叠求解",
+  "subdomain": "组合约束 / 分组编码",
+  "system": "模拟 mRNA 选项编码约束的八组三选一匿名整数模型",
   "tags": [
-    "mRNA",
-    "密码子",
-    "QUBO",
-    "序列约束"
+    "分组约束",
+    "可行率",
+    "二元编码",
+    "QUBO"
   ],
-  "title": "mRNA 同义密码子：固定蛋白序列的多约束优化",
+  "title": "mRNA 选项编码中的分组约束会让量子优化器高估可行率吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -59,5 +92,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "恢复浓度后，相对同一步长经典离散解的逐时 L₂ 差 ≤10⁻⁸，末时相对矩阵指数的 L₂ 差 ≤0.01。另报二聚体同型占比漂移，分母过小时标为未定义。",
+    "physical_checks": "保持线性振幅的符号与尺度，核对物种非负性、总留存和累计外流。禁止把振幅平方当浓度。八状态中只含一个三聚体，不能代表完整分子量分布。",
+    "resource_ledger": "列每步条件数、逆算符误差、成功概率与失败前缀成本。比较提前停止与整段重试，并报经典稀疏指数基线。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "稀疏矩阵指数、解析活性聚合、kMC/Gillespie、矩方法和转移矩阵",
-  "decision": "比较给定反应性比和进料条件下聚合物更接近随机还是嵌段序列。",
+  "classical_baseline": "经典隐式 Euler 与矩阵指数",
+  "decision": "决定应先缩小时间步、改进逆算符还是补齐缺失的序列层。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M18",
-  "observable": "链长分布、指定序列/嵌段事件概率、分子量矩",
+  "observable": "恢复绝对尺度的物种浓度、同型二聚体占比与截断外流",
   "original_target_status": "incomplete",
-  "quantum_role": "将非幺正稀疏速率矩阵嵌入量子电路，为ODE求解提供oracle",
+  "quantum_role": "测试隐式时间步的量子线性求解与非酉演化成功概率。",
   "reference_input": {
     "gaps": "更长链与真实聚合条件下的速率参数未整理。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "状态种类随链长指数增长；论文短链模拟；约10³系统比特处10⁴–10⁵门为单次编码量级估算",
+  "research": {
+    "application": "材料计算",
+    "gap": "非酉演化在成功条件下可以很准确，恢复物理浓度仍需额外尺度因子。遗漏的长链与后选择失败不能都靠归一化消掉。",
+    "relation": "方法迁移",
+    "setup": "取 Model B，反应活性比 (1.35,0.82) 与 (28.78,0.141)。先按原 N=8 列表建矩阵，再补齐全部三聚体得到 15 个状态。初始均为单位催化剂浓度，保留截断外流。",
+    "source": "P41",
+    "test": "在第一组校准线性求解精度，第二组留出。以 t=5 为终点比较 100、200、400 步隐式 Euler、其量子线性求解实现和同矩阵指数传播。对齐物种后另算扩大截断的变化。"
+  },
+  "scale": "两组反应活性比，对照 8 态和补齐三聚体的 15 态模型。",
   "sources": [
     {
       "access_level": "full_text",
@@ -56,16 +69,33 @@
       "type": "期刊论文",
       "url": "https://pubs.acs.org/doi/10.1021/j100540a008",
       "year": 1977
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1088/2058-9565/aea2c6",
+      "evidence_url": "https://arxiv.org/abs/2605.10708v3",
+      "first_author": "Ranjan Das",
+      "id": "P41",
+      "journal": "Quantum Science and Technology",
+      "locator": "第 3 页",
+      "published_online": "2026-09-17",
+      "supports": "混合振子与量子比特方案通过振子制备和后选择表示非幺正演化。截断维数的收敛依赖目标函数的光滑与衰减条件，减少离散辅助位还要考虑后选择成功率。",
+      "title": "Gate-level quantum simulation of nonunitary linear dynamics with hybrid oscillator-qubit architecture",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/2058-9565/aea2c6",
+      "year": 2026
     }
   ],
   "subdomain": "聚合物与反应动力学",
-  "system": "单单体活性聚合与二单体配位共聚的序列分辨速率模型",
+  "system": "二单体配位共聚 Model B 的有限序列速率方程",
   "tags": [
-    "聚合物",
-    "非幺正动力学",
-    "block encoding"
+    "共聚物",
+    "序列分布",
+    "动力学截断",
+    "矩阵演化"
   ],
-  "title": "活性共聚动力学：保留单体序列的分子量分布模拟",
+  "title": "共聚物序列分布失真，是时间步太大还是短链截断太早？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -74,5 +104,5 @@
       "线性求解/QLSA"
     ]
   },
-  "version": 3
+  "version": 4
 }

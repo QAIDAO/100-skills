@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "每支积分绝对误差 ≤0.05。参考极点按间距小于 2η 合并后，权重 ≥0.01 的独立峰召回率 ≥90%，匹配半径 η。",
+    "physical_checks": "核对旋转前后谱矩、加减支和规则与各扇区丢失范数。筛选不得读取留出谱，零命中也计入。",
+    "resource_ledger": "列三扇区去重前后样本数、经典微扰访问量、稀疏矩阵峰值内存以及生成 Krylov 态的全部演化时间。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "同Hamiltonian ED/Lanczos、HF与bare轨道基、精确幅度oracle",
-  "decision": "判断量子样本筛出的紧凑基是否保留谱权重，避免把基态能量收敛当作响应完整。",
+  "classical_baseline": "Lanczos 或收敛的修正向量 DMRG",
+  "decision": "判断材料卫星峰的判读是否必须保留专门的响应空间，量化压缩率和漏峰风险。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F15",
-  "observable": "添加/移除GF、DOS极点与残量、子空间采样收敛",
+  "observable": "加减粒子谱的积分误差、卫星峰召回率和扇区权重",
   "original_target_status": "incomplete",
-  "quantum_role": "量子候选步骤是短时Krylov态制备与采样；投影、跨扇区重叠和连分式重建在经典端。",
+  "quantum_role": "从 Krylov 量子样本构造多扇区响应空间，再做经典筛选。",
   "reference_input": {
     "gaps": "作者未舍入数据与 DMFT 自洽结果未公开。",
     "items": [
@@ -20,7 +25,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "L=8/10/12轨道位点，最大1杂质+11浴；常规编码2L自旋轨道；非12比特实机",
+  "research": {
+    "application": "材料计算",
+    "gap": "多态微扰排序偏爱能量贡献大的组态。携带少量跃迁权重的高能态可能在基态筛选时被剔除，导致谱线消失。",
+    "relation": "方法迁移",
+    "setup": "从原 Table 1 的 L=8、10、12 SIAM 链开始，按原式重建 HF 旋转和反项。用 K=36、Δt=π/8 产生样本，η=0.1。分开保存 N、N+1 和 N−1 三个空间。",
+    "source": "P15",
+    "test": "在 L=8 比较仅基态筛选、多态能量筛选和按响应残差增补。固定保留比例与样本数，在 L=10、12 对照 Lanczos 或收敛的修正向量 DMRG。"
+  },
+  "scale": "8、10、12 站杂质链，采样参数 K=36、Δt=π/8。",
   "sources": [
     {
       "access_level": "full_text",
@@ -39,26 +52,38 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2501.09702",
       "year": 2025
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c01125",
+      "first_author": "Ham",
+      "id": "P15",
+      "journal": "Journal of Chemical Theory and Computation",
+      "published_online": "2026-11-24",
+      "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
+      "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01125",
+      "year": 2026
     }
   ],
   "subdomain": "量子子空间与动态响应",
   "system": "由已收敛经典DMFT取得离散浴的粒子—空穴对称SIAM链",
   "tags": [
-    "SKQD",
-    "Krylov",
-    "Green函数",
+    "卫星峰",
+    "子空间筛选",
     "SIAM",
-    "响应子空间"
+    "多态采样"
   ],
-  "title": "SKQD 杂质格林函数：从基态采样子空间扩展到粒子响应",
+  "title": "用多态筛选压缩采样子空间，会丢掉杂质谱里的弱卫星峰吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
     "methods": [
       "SQD",
-      "动力学/模拟",
-      "振幅估计/采样"
+      "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "逐态相对能偏差 ≤1.6 mHa，三点自旋能隙大于 3.2 mHa 时须保号。若包络与单重态路径差超 1 kcal/mol，标注敏感驻点。",
+    "physical_checks": "检验 S²、轨道连续性和核排斥常数。包络跨自旋不等于动力学允许跨越，未验证频率的 TS 仅作标记几何。",
+    "resource_ledger": "列出六次目标态制备、单次相位成本和按重叠调整的重试数。仅有 RC 结果时不得填写完整势垒。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同空间DMRG、收敛多参考计算；独立DFT溶剂热校正及实验反应机制",
-  "decision": "判断钼钳形配体及还原步骤的电子结构校正是否改变C–N成键和产物释放通道排序。",
+  "classical_baseline": "同空间 FCI 和较大空间 DMRG",
+  "decision": "确定需要补算自旋轨道耦合或更大轨道空间的驻点。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M19",
-  "observable": "反应物、过渡态、产物的相对能和不同自旋态能差",
+  "observable": "分自旋的活化电子能与反应能、最低能包络",
   "original_target_status": "incomplete",
-  "quantum_role": "AVAS活性空间与双因子化QPE能量估计，结合初态和容错资源模型",
+  "quantum_role": "比较跨几何复用相位分辨率与按自旋支独立制态。",
   "reference_input": {
     "gaps": "原基准 UUID 对应的积分未取得，参照模型与原模型的一致性未闭合；溶剂与活性空间收敛未处理。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "原文小/大空间混合；大空间代表101电子75轨道，不能以全分子原子数代替量子空间",
+  "research": {
+    "application": "材料计算",
+    "gap": "资源估计通常固定一个电子扇区。若反应物、过渡构型和产物的最低自旋不同，只追求单重态高精度可能无助于路径判断。",
+    "relation": "方法迁移",
+    "setup": "使用 87 原子 RC、TS、PC，固定原子顺序、总电荷和 ECP。以既有 44e31o 投影为起点，在每点建立可精确求解、含 Mo d 和反应键的缩小空间，并保存与母空间的重叠。",
+    "source": "P26",
+    "test": "在 RC 选制态和相位精度，TS 与 PC 留出。对单、三重态分别求能，比较固定单重态与逐点最低能包络的 TS−RC 和 PC−RC。用同空间 FCI 及较大空间 DMRG 抽查。"
+  },
+  "scale": "87 原子的 3 个驻点，以 44e31o 为母空间做投影。",
   "sources": [
     {
       "access_level": "full_text",
@@ -52,16 +65,33 @@
       "type": "期刊论文",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9592615/",
       "year": 2022
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/863w-jxzp",
+      "evidence_url": "https://arxiv.org/abs/2603.22778v3",
+      "first_author": "Kanasugi",
+      "id": "P26",
+      "journal": "PRX Quantum",
+      "locator": "第 1–3 页",
+      "published_online": "2026-10-28",
+      "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
+      "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/863w-jxzp",
+      "year": 2026
     }
   ],
   "subdomain": "工业均相催化",
-  "system": "PNP钳形配体钼配合物生成氰酸根的两个关键步骤",
+  "system": "PNP 钳形钼配合物生成氰酸根的 RC、TS 和 PC",
   "tags": [
+    "钼催化",
     "固氮",
-    "均相催化",
-    "QPE"
+    "自旋态",
+    "驻点能差"
   ],
-  "title": "合成固氮到氰酸根：钼钳形配合物的竞争自旋与反应能",
+  "title": "钼催化固氮模型中，哪一个驻点的自旋选择会改变反应能？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -69,5 +99,5 @@
       "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

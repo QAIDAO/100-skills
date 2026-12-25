@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "在同一公开积分（如 Reiher 54e54o 或 Li 113e76o，禁止混用）上，量子算法或块编码方案的截断误差与相位估计误差之和 ≤ 1.6 mHa（单态 ≤ 1.1 mHa）；缩小派生子空间基准须使同空间基态能量误差 ≤ 1.0 mHa，并如实量化子空间相对完整 54o/76o 模型的变分损失。",
-    "physical_checks": "严格校验积分张量对称性、核排斥常数、总电子数与目标总自旋扇区 ⟨S²⟩ = S(S+1)（不得仅凭 M_s 守恒宣称自旋纯态）；评估能量方差 ⟨H²⟩−⟨H⟩² 与初态重叠 |⟨Φ₀|Ψ₀⟩|²（警惕约 0.9 保真度仍伴随 >70 mHa 能量偏差），明确闭壳层 54e54o 与开壳层多铁自旋耦合模型的物理边界。",
-    "resource_ledger": "容错资源研究须分列系统自旋轨道比特数、辅助/QROM 逻辑比特总数、LCU/DF/THC/SCDF 1-范数 λ、单步与总 Toffoli 门数及初态制备重复开销；变分/子空间模拟须上报门数、深度、参数量、梯度评估或采样总 shots 及同哈密顿量 DMRG/CCSD(T) 对照耗时。"
+    "accuracy_target": "两档的能隙绝对误差均 ≤ 1.0 mHa，且误差区间不跨零才判态序。大空间无独立能隙参照时只报资源。",
+    "physical_checks": "对两态分别列出轨道投影、压缩和有限相位分辨率的影响。校验电子数、S²、能量方差和初态重叠。任意连续轨道窗口只作数值压力测试。",
+    "resource_ledger": "两方案固定总失败概率 0.05，逐态列制备、选择、受控演化、合成旋转和重试成本。用多组重叠假设给出总成本交叉点。"
   },
   "area": "biomedicine",
-  "classical_baseline": "DMRG、选态CI、AFQMC或多参考方法；同一积分、同一态及动态关联修正",
-  "decision": "决定哪些中间体和自旋态值得投入高精度计算，为仿生固氮催化剂排除错误机制。",
+  "classical_baseline": "自旋分辨 FCI，较大空间用收敛的 DMRG",
+  "decision": "决定压缩方案能否用于下一档自旋能隙计算，不凭轨道窗口判定天然固氮路径。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B01",
-  "observable": "相对电子能、低能自旋态、各候选中间体排序",
+  "observable": "E(S=1)−E(S=0)、扇区残差与制备成功率",
   "original_target_status": "incomplete",
-  "quantum_role": "未来QPE/qubitization求强关联活性空间能量；经典负责结构、嵌入和反应路径",
+  "quantum_role": "对同一组积分压缩前后分别做单辅助位 QPE，再把两态的失败率和成本合并。",
   "reference_input": {
     "gaps": "Li 等 2019 指出该空间缺少代表性开壳层；不要与 113e76o 输入混用。",
     "items": [
@@ -31,7 +31,15 @@
     ],
     "kind": "public"
   },
-  "scale": "原子、电子、空间轨道、逻辑比特、物理比特必须分列；活性空间模型不能称为全酶模拟",
+  "research": {
+    "application": "生物医药",
+    "gap": "压缩哈密顿量可以少用门，但两个自旋扇区的截断偏差未必抵消。若态制备重叠很低，省下的门还可能被重试耗尽。",
+    "relation": "直接延伸",
+    "setup": "只用 Reiher 结构 1 的 54e54o 积分。按文件顺序从 1 编号。校准时冻结前 23 个双占轨道、保留第 24–31 轨道做 8e8o；检验时冻结前 22 个双占轨道，保留第 23–32 轨道做 10e10o。其余轨道置空，重算冻结核贡献。",
+    "source": "P26",
+    "test": "比较未压缩与压缩的单辅助位 QPE。用 8 轨道选截断和步长，在 10 轨道一次性预测 E(S=1)−E(S=0)，以同空间自旋分辨 FCI 核对。另列 54 轨道外推。"
+  },
+  "scale": "从 54e54o 积分取 8e8o 和 10e10o 两个嵌套窗口。",
   "sources": [
     {
       "access_level": "abstract",
@@ -50,17 +58,33 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2403.03502",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/863w-jxzp",
+      "evidence_url": "https://arxiv.org/abs/2603.22778v3",
+      "first_author": "Kanasugi",
+      "id": "P26",
+      "journal": "PRX Quantum",
+      "locator": "第 1–3 页",
+      "published_online": "2026-10-28",
+      "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
+      "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/863w-jxzp",
+      "year": 2026
     }
   ],
   "subdomain": "生物催化 / 容错资源",
-  "system": "氮化酶FeMo辅因子局域活性中心；不包括完整蛋白构象与催化循环",
+  "system": "氮化酶 FeMo 辅因子的 Reiher 结构 1 与两个嵌套轨道窗口",
   "tags": [
     "FeMoco",
-    "固氮",
-    "QPE",
-    "强关联"
+    "氮化酶",
+    "自旋能隙",
+    "初态重叠"
   ],
-  "title": "氮化酶 FeMoco：固氮机理与多金属电子关联",
+  "title": "氮化酶 FeMoco 的低自旋能隙值得用多高精度的 QPE？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
@@ -69,5 +93,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

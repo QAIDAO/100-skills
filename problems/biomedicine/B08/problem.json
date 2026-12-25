@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "最低绝热曲线相对远端的峰高误差 ≤1 kcal/mol，能差大于 0.05 eV 处的目标态重叠模方 ≥0.90。近简并区改报两态子空间投影。",
+    "physical_checks": "用轨道重叠消除相位和置换歧义，列正反扫描迟滞及自旋。6J6M 只能提供结构背景，约束扫描峰不能直接认作酶内过渡态。",
+    "resource_ledger": "两方法固定九点总梯度评估次数，记录每根的能量和重叠测量、线路深度、重启及约束优化成本。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同几何FCI/CC、多参考；经典QM/MM、纯经典特征ML与同预算模型",
-  "decision": "区分结合姿态合适但反应慢的候选物，平衡目标共价反应与脱靶反应性。",
+  "classical_baseline": "同轨道 CASCI 和多参考路径",
+  "decision": "确定哪个成键区间需要态平均或更大的活性空间，再决定是否迁移到蛋白口袋。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B08",
-  "observable": "反应电子能剖面、势垒、动力学特征及实验反应性proxy",
+  "observable": "离散加成势垒、相邻根重叠和局域电荷",
   "original_target_status": "incomplete",
-  "quantum_role": "QM/QM/MM嵌入与VQE；哈密顿量演化特征配经典ML",
+  "quantum_role": "用态平均与逐根变分算法跟踪硫负离子加成模型的电子态。",
   "reference_input": {
     "gaps": "简化体系的过渡态与前络合物坐标、电荷/自旋、PCM 设置、积分与线路参数未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "CovAngelo在20比特Garnet设备上实际使用8比特简化TS线路；不能称20比特全BTK",
+  "research": {
+    "application": "生物医药",
+    "gap": "表面吸附的多态处理给出了跟踪交叉的思路。共价成键时也要排除优化器跳根和轨道突变造成的假势垒。",
+    "relation": "方法迁移",
+    "setup": "用丙烯酰胺与甲硫醇负离子的简化模型，总电荷 −1、单重态。沿硫到 β 碳距离从 3.4 到 1.8 Å 每 0.2 Å 生成约束优化构型，公开优化级别与坐标。固定含成键、反键及孤对的共同活性空间。",
+    "source": "P48",
+    "test": "端点和中点用于选算符池，其余六点比较逐根 VQE 与两态等权变分求解。以相同轨道的两根 CASCI 作对照，分别沿两个方向跟踪重叠。"
+  },
+  "scale": "负一价单重态模型，沿 S–C 距离取 9 个约束构型。",
   "sources": [
     {
       "access_level": "full_text",
@@ -54,17 +67,33 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2401.03759",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1063/5.0339816",
+      "evidence_url": "https://arxiv.org/abs/2604.17925v1",
+      "first_author": "Larsson",
+      "id": "P48",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 12–13、16 页",
+      "published_online": "2026-08-25",
+      "supports": "Rh 掺杂 TiO₂ 吸附 NO 的嵌入模型存在多个态交叉。作者在固定轨道下测试态平均算法，发现交叉附近误差和初始化相关，扩大拟设仍可能遇到优化困难。",
+      "title": "State-averaged quantum algorithms for multiconfigurational surface chemistry: A benchmark on Rh@TiO2(110)",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0339816",
+      "year": 2026
     }
   ],
   "subdomain": "共价药 / 化学反应性",
-  "system": "扎努布替尼–BTK Michael加成；简化丙烯酰胺+甲硫醇负离子；磺酰氟warhead子例",
+  "system": "BTK 共价加成的丙烯酰胺与甲硫醇负离子局部模型",
   "tags": [
     "BTK",
-    "共价抑制剂",
-    "反应势垒",
-    "磺酰氟"
+    "共价加成",
+    "丙烯酰胺",
+    "电子态跟踪"
   ],
-  "title": "共价抑制剂：BTK反应势垒与磺酰氟反应性",
+  "title": "BTK 共价加成模型中，沿成键方向跟错电子态会怎样改变势垒？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -73,5 +102,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

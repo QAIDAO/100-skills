@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "每个留出事件独立重复至少 100 次，RMSE ≤0.005，名义 95% 区间覆盖率至少 90%。报告随查询与总运行成本变化的两条误差曲线。",
+    "physical_checks": "越界一次即成功，吸收后不再移动。核对路径总质量、零概率步、反计算清零、重要性权重和极端似然解。",
+    "resource_ledger": "分别列 A 和 A† 调用、历史位、查表、反射和重复测量。与动态规划、直接蒙特卡洛及重要性采样同精度比较。"
+  },
   "area": "extensions",
-  "classical_baseline": "小模型动态规划/精确枚举；同模型Monte Carlo与方差缩减",
-  "decision": "评估特定介质模型的粒子到达概率能否用可逆模拟加QAE减少统计采样成本。",
+  "classical_baseline": "有理数动态规划、直接与重要性蒙特卡洛",
+  "decision": "判断何种穿透概率值得继续研究量子估计。单向无能损的模型不能认证实际屏蔽材料。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C14",
-  "observable": "最大飞行次数内进入指定区域的概率及估计误差",
+  "observable": "有限次飞行内首次穿透的概率、RMSE 及区间覆盖率",
   "original_target_status": "incomplete",
-  "quantum_role": "经典分布表→可逆距离/反应更新与历史保存→区域标记→QAE估计标记概率",
+  "quantum_role": "用可逆轨迹更新标记首达事件，比较不同查询深度的振幅估计。",
   "reference_input": {
     "items": [
       {
@@ -19,7 +24,19 @@
     ],
     "kind": "public"
   },
-  "scale": "附录为两区域三飞行小电路；推广100次飞行的估算约10^5逻辑比特，非实机",
+  "research": {
+    "application": "材料计算",
+    "gap": "首达概率可以用较少的轨迹查询估计，但查表、反演和罕见事件的方差缩减会改变成本。还要区分首次进入和终点占据。",
+    "pilot": {
+      "download": false,
+      "scope": "用有理数逐步传播尚未吸收或越界的概率，逐步核验守恒并给出三个首次越界概率。"
+    },
+    "relation": "方法迁移",
+    "setup": "从 x=0 出发，步长 0、1、2、3 在两区概率分别为 (0.3,0.4,0.2,0.1) 和 (0.4,0.4,0.2,0)。首步必飞，此后先按所在区以 0.25 或 0.4 吸收，未吸收才飞；x≥4 属第二介质。",
+    "source": "P25",
+    "test": "先核对三次内首次到 x≥4 的精确值。冻结振幅估计幂次和经典重要性提议分布，再测五次到 x≥7、八次到 x≥10。用有理数动态规划评分。"
+  },
+  "scale": "两层介质，每步取 0 至 3 的整数位移，按所在介质计算吸收。",
   "sources": [
     {
       "access_level": "full_text",
@@ -38,17 +55,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/1912.05559",
       "year": 2019
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 3,
+      "doi": "10.1609/aaaiss.v10i1.43499",
+      "evidence_url": "https://pcao3.web.engr.illinois.edu/files/aaai26-horizon.pdf#page=4",
+      "first_author": "Zhang",
+      "id": "P25",
+      "journal": "Proceedings of the AAAI Symposium Series",
+      "locator": "第 4 页",
+      "published_online": "2026-11-06",
+      "supports": "在两项可枚举的稀有事件实验里，作者比较六种 Born 机配置和逐状态回归。八个初始化种子下回归方案保持优势，但不同初始化的方差缩减幅度明显不同。",
+      "title": "Horizon-Conditioned Proposals for Rare-Event Estimation with Variational and Hybrid Quantum Circuits",
+      "type": "会议论文",
+      "url": "https://doi.org/10.1609/aaaiss.v10i1.43499",
+      "year": 2026
     }
   ],
-  "subdomain": "统计输运与振幅估计",
+  "subdomain": "屏蔽材料与统计输运",
   "system": "一维虚拟粒子穿过两个介质区域，仅前向散射或吸收，固定能量与时间",
   "tags": [
-    "统计输运与振幅估计",
-    "辐射输运",
-    "量子振幅估计",
-    "蒙特卡洛"
+    "屏蔽材料",
+    "首次穿透",
+    "粒子输运",
+    "振幅估计"
   ],
-  "title": "两区域辐射输运：为振幅估计构造可逆轨迹预言机",
+  "title": "分层屏蔽材料中，振幅估计能降低粒子首次穿透概率的总误差吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -56,5 +89,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 4
+  "version": 5
 }

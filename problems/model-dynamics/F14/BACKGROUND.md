@@ -9,7 +9,9 @@
 
 ![F14 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 候选量子电路准备基态与粒子/空穴响应种子；经典优化、矩处理和连分式重建谱。。**证据边界：** 没有实机运行或端到端量子优势；基态误差小也不保证谱权重可靠。
+**图 2 · 计算与验证路径。** 候选量子电路准备基态与粒子/空穴响应种子；经典优化、矩处理和连分式重建谱。
+
+**证据边界**　没有实机运行或端到端量子优势；基态误差小也不保证谱权重可靠。
 
 图解依据：[R1 · Quantum solver for single-impurity Anderson models with particle-hole symmetry](https://arxiv.org/html/2601.10594v2)；[R2 · Self-Consistent Determination of Single-Impurity Anderson Model Using Hybrid Quantum-Classical Approach on a Spin Quantum Simulator](https://arxiv.org/html/2410.07808v1)。解释性连线与图形布局由本库整理，未复制论文原图。
 

@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "未截顶原始离散能量逐态复算误差 ≤10⁻⁸ eV。成功还需四原子、最大力 ≤10⁻⁶ eV/Å、对齐后 RMS ≤0.001 Å，且能量距该胞 FCC 参照 ≤10⁻⁵ eV。",
+    "physical_checks": "核对移位和截顶顺序，保留粒子数错误、空胞、未收敛和重复起点。若留出胞的最低结构改变，另报新结构，不能强贴 FCC 标签。",
+    "resource_ledger": "统计无条件成功率区间、独立弛豫次数、力调用和总用时。枚举评分表不提供给采样器。"
+  },
   "area": "extensions",
-  "classical_baseline": "离散QUBO/HUBO子问题的精确MILP、CP-SAT或分支定界下界与最优性证书，以及同势函数、同墙钟时间预算下的模拟退火、盆地跳跃（basin hopping）、遗传搜索与连续局部弛豫",
-  "decision": "寻找预设势函数下低能结构与粒子密度，为结构搜索提出候选。",
+  "classical_baseline": "全枚举、模拟退火和分层随机起点",
+  "decision": "决定下一步投入应放在量子提案还是势能与局部弛豫。Kr 的结论不能直接外推到共价单层。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C09",
-  "observable": "低能结构命中率、势函数能、密度、连续弛豫后结构身份",
+  "observable": "粒子数、离散能、弛豫后结构和无条件成功率",
   "original_target_status": "incomplete",
-  "quantum_role": "QUBO/HUBO编码与退火；可接因子分解机代理模型",
+  "quantum_role": "量子优化仅提议格点占据，所有结构采用统一经典弛豫协议。",
   "reference_input": {
     "gaps": "参照 FCC 参考能与论文差约 1 meV/胞，未能逐点复现；共价单层 MoS₂ 输入未整理。",
     "items": [
@@ -31,7 +36,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "逻辑变量随网格/元素数增长；三体势降阶需辅助变量",
+  "research": {
+    "application": "材料计算",
+    "gap": "把团簇能量编成 Ising 模型能减少搜索空间，但若粒子数可变、势能被截顶，离散最低点与连续弛豫后的相可能不一致。",
+    "pilot": {
+      "download": false,
+      "scope": "枚举周期边界截断并平移的 Lennard-Jones 格点能，比较最低能掩码。未做连续松弛。"
+    },
+    "relation": "方法迁移",
+    "setup": "用 OpenKIM 的 Kr 截断移位势和 5.653 Å 周期立方胞，在三轴 0、a/2 的八个格点构造 256 个占据掩码。保留所有截断内周期像和自镜像，分别记录真实能量与编码上限 1 eV 的格点对能。",
+    "source": "P18",
+    "test": "原胞定退火或 QAOA 参数，胞长 ±2% 留出。只凭样本提案，再做统一的连续弛豫。与全枚举、同次数模拟退火和按粒子数分层的随机起点比较。"
+  },
+  "scale": "一个周期立方胞，8 个候选位点，穷举 256 种占位。",
   "sources": [
     {
       "access_level": "abstract",
@@ -50,17 +67,34 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2408.03556",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1140/epjqt/s40507-026-00602-y",
+      "evidence_url": "https://arxiv.org/abs/2503.09356v1",
+      "first_author": "Ichikawa",
+      "id": "P18",
+      "journal": "EPJ Quantum Technology",
+      "locator": "第 7 页",
+      "published_online": "2026-11-20",
+      "supports": "作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。",
+      "title": "Optimal elemental configuration search in crystal using quantum approximate optimization algorithm",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1140/epjqt/s40507-026-00602-y",
+      "year": 2026
     }
   ],
   "subdomain": "结构搜索与优化",
-  "system": "离散晶胞中的粒子占据；Lennard–Jones团簇与共价单层MoS₂",
+  "system": "固定周期胞的八格点 Kr 占据和连续原子弛豫",
   "tags": [
-    "晶体",
-    "QUBO",
-    "退火",
-    "MoS2"
+    "晶体占位",
+    "氪",
+    "周期边界",
+    "晶格弛豫",
+    "OpenKIM"
   ],
-  "title": "晶体结构与粒子数联合搜索：多体势的退火编码",
+  "title": "晶体占位搜索中，最低离散能量能预测弛豫后的结构吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -68,5 +102,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 3
+  "version": 4
 }

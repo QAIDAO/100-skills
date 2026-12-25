@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两档留出六个概率的最大误差 ≤0.02，步长减半和加密网格各引起 ≤0.005 的变化。若势能扰动效应小于数值误差则未分辨。",
+    "physical_checks": "在 [−8,8)² 从 64×64 周期网格起步，核对范数、边界概率和两电子态总权重。q 正半轴是模型分支代理，不能当作实验异构化量子产率。",
+    "resource_ledger": "报告每维网格比特、电子态位、动能傅里叶变换、势能装载及每个时间点的制备次数，与同网格 FFT 成本对照。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "QM/MM 加多参考方法的势能面；MCTDH/ML-MCTDH、张量网络、面跳跃动力学；两态两模加热浴的有效模型",
-  "decision": "判断哪些核运动模式的相位匹配决定高量子产率，从而决定光开关和光遗传学分子设计应调控哪些自由度。",
+  "classical_baseline": "二维网格指数传播或收敛的分裂算符传播",
+  "decision": "判断更精细的交叉区电子结构和更长的波包演化哪项先影响分支判断。",
   "domain": "生物医药",
   "has_reference": false,
   "id": "B29",
-  "observable": "异构化量子产率、经过锥形交叉的时间尺度（约 100–200 fs）、几何相位与产物分支",
+  "observable": "波包到达 q 正半轴的概率及其对势能扰动的灵敏度",
   "original_target_status": null,
-  "quantum_role": "把电子态与关键核坐标联合编码，在量子模拟器上演化锥形交叉附近的振电子有效哈密顿量；势能面参数化与蛋白环境留在经典端（提案）",
+  "quantum_role": "将电子双态和二维核坐标共同编码，测试动能与势能交替传播。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "有效模型为 2 个电子态加 2–3 个核模式；完整发色团加蛋白环境需 QM/MM",
+  "research": {
+    "application": "生物医药",
+    "gap": "激发能曲线精确不等同于锥形交叉附近的波包分流精确。势能面误差与传播误差需要用同一初态拆开。",
+    "pilot": {
+      "download": false,
+      "scope": "用两档振子基截断独立传播两态波包，积分正半轴概率，检查基组尾重。未模拟真实异构产率。"
+    },
+    "relation": "方法迁移",
+    "setup": "采用 PSB3 启发的两态两坐标模型。用无量纲扭转坐标 q 和耦合坐标 x，H=(p_q²+p_x²+q²+x²)I/2+qσz+0.3xσx。初态为中心 (−2,0)、动量 (1,0) 的振子基态波包乘 σz=−1，ℏ=1。",
+    "source": "P07",
+    "test": "用耦合 0.3 校准，在 0.2、0.4 留出。比较分裂算符量子传播与二维网格指数传播，另将 qσz 系数增加 1% 隔离势能误差。读 t=2、4、6 时 q>0 的总概率。"
+  },
+  "scale": "两电子态、两个核坐标，跟踪扭转与耦合运动。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +62,33 @@
       "type": "预印本；期刊版 Nature Chemistry 15, 1509",
       "url": "https://arxiv.org/abs/2211.07319",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c00888",
+      "evidence_url": "https://arxiv.org/abs/2604.05380v1",
+      "first_author": "Sundar",
+      "id": "P07",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 11 页",
+      "published_online": "2026-12-11",
+      "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
+      "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c00888",
+      "year": 2026
     }
   ],
   "subdomain": "光生物学 / 非绝热动力学",
-  "system": "视紫红质中质子化席夫碱视黄醛的 11-cis→全反式光异构化；常用 PSB3 等小模型代替完整发色团",
+  "system": "受 PSB3 启发的两电子态、双核运动坐标模型",
   "tags": [
     "视黄醛",
-    "光异构化",
-    "锥形交叉",
-    "仅文献"
+    "顺反异构",
+    "PSB3",
+    "非绝热动力学"
   ],
-  "title": "视黄醛光异构化：视觉第一步的非绝热动力学",
+  "title": "视黄醛模型中，一个很小的激发能误差会改变顺反分支吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
@@ -63,5 +96,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 2
+  "version": 3
 }

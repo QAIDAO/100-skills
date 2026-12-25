@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出相对能 MAE ≤1 kcal/mol，力分量 RMSE ≤0.1 eV/Å。用等成本独立重复给出相对经典选点的改进区间。先检查经典插值能否达标。比较测力收益时，同时报告每个训练点的梯度代价，只有等预算区间支持改善才称获益。",
+    "physical_checks": "核对力与能量导数、平移合力、受力单位和共享标签协方差。对每个模型做短程能量漂移检查，禁止把留出帧放入预训练。",
+    "resource_ledger": "分别列选点、轨道重算、解析梯度或差分、样本、训练和推断时间。报告达标前耗尽预算的轮次。"
+  },
   "area": "extensions",
-  "classical_baseline": "高精度经典标签（CCSD(T)、多参考方法）、Δ-learning、委员会主动学习与 D-最优主动学习",
-  "decision": "判断少量量子标签能否以更低成本把势函数修正到目标精度，从而决定难反应区的标签预算该花在经典高精度方法还是量子求解器上。",
+  "classical_baseline": "全空间 FCI 判分，RHF、等距能量插值和带力的 Hermite 插值作对照",
+  "decision": "决定水界面扩展时是否值得采集量子力标签。单体只能校准流程，不能证明液体或界面势可靠。",
   "domain": "交叉方向与算法",
   "has_reference": false,
   "id": "C16",
-  "observable": "势能面误差（对精确参照）、所需量子标签数、分子动力学稳定性与分布外误差",
+  "observable": "留出构象的相对能、核力及短时能量漂移",
   "original_target_status": null,
-  "quantum_role": "作为主动学习中可替换的标签求解器，只在模型不确定的构型上调用 VQE 计算能量或力（已有小分子的模拟器演示，尚无真机标签）",
+  "quantum_role": "量子采样提供高层能量与力标签，经典端执行选点和势函数训练。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 Q1",
@@ -32,7 +37,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "已有演示限于 H₂、BeH₂、水单体与二聚体，且均在模拟器上完成；扩展到实际体系受量子力梯度的成本与真机噪声限制",
+  "research": {
+    "application": "材料计算",
+    "gap": "量子核力可以接入动力学，但力噪声与主动选点耦合后，标签在训练集上更准未必改善未见构型。连续轨迹随机拆分还会高估泛化。",
+    "pilot": {
+      "download": false,
+      "scope": "用 PySCF 生成 52 个构型的 RHF 与全 CI 能量、解析径向力及差分对照。以 12 个固定点拟合修正，留出 120°。未测 SQD 或界面。"
+    },
+    "relation": "方法迁移",
+    "setup": "先用水单体构造可复核校准。固定一根 O–H 为 0.96 Å，另一根 0.80 至 1.40 Å 每 0.05 Å 一点，夹角 90°、100°、110°、120°。在 STO-3G 下学习从 RHF 到全空间 FCI 的能量和力修正。O 在原点，固定 H 在 x 正半轴，移动 H 在 xy 平面的 y 正半平面。力的主指标为沿变长键的径向力 −∂E/∂r，用 ±0.001 和 ±0.0005 Å 作中心差分对照。",
+    "source": "P19",
+    "test": "前三个角度只准取 12 个高精度标签，120° 整组留出。比较委员会选点、均匀选点、同点精确经典标签、有限样本 SQD 能量及力。固定总制备数另做只学能量的对照。沿每条角度曲线以 r=0.95 Å 的预测能量定零。预算记 12 个中心几何，中心差分额外单点按实计费。均匀选点每条训练曲线取 r=0.80、1.00、1.20、1.40 Å。用 cosθ 的二次插值外推相关能修正，径向分别用四点三次插值和含一阶导的分段三次 Hermite 插值。"
+  },
+  "scale": "水单体 13 个 O–H 键长与 4 个键角交叉，共 52 个构型。",
   "sources": [
     {
       "access_level": "full_text",
@@ -60,23 +77,41 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/1611.09346",
       "year": 2016
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1021/acs.jctc.6c01546",
+      "evidence_url": "https://arxiv.org/abs/2607.28548v1",
+      "first_author": "Das",
+      "id": "P19",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 7、13、32 页",
+      "published_online": "2026-11-18",
+      "supports": "作者在 STO-3G 下将 SQD 与解析梯度接入 QM/MM 动力学，逐点对照 FCI 能量与核力。所需采样批量依赖体系，单个分子的收敛结果不足以确定其他体系的预算。",
+      "title": "Quantum Computing-Enabled Ab Initio Molecular Dynamics Simulations",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01546",
+      "year": 2026
     }
   ],
-  "subdomain": "AI × 量子 / 势函数",
-  "system": "以 DFT 预训练的神经网络势函数，在主动学习中用 VQE 等量子求解器提供难区域的高精度能量与力标签",
+  "subdomain": "分子势函数与核力",
+  "system": "水单体的能量和力校准集，扩展对象为含水材料界面",
   "tags": [
-    "机器学习势",
-    "主动学习",
-    "VQE",
-    "AI×量子"
+    "界面水",
+    "势函数",
+    "核力",
+    "主动选点",
+    "FCI"
   ],
-  "title": "用量子精度标签校准机器学习势函数",
+  "title": "训练水界面势函数时，同样预算该多算构型还是多测力？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "VQE"
+      "VQE",
+      "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

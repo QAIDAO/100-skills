@@ -1,22 +1,28 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "悬赏测试按 oxo、water 的 A/B 原积分逐态对照。12 个总能量各距 FCI 参照 ≤10⁻⁸ Ha，8 个带符号能隙各差 ≤0.00002 mHa。另判排序和最小能隙的 10% 目标，未达到该目标也可完成。",
-    "physical_checks": "每态归一化平方误差 ≤10⁻⁸，原 H 的本征残差二范数 ≤10⁻⁷ Ha，自旋残差 ‖(S²−S(S+1))ψ‖₂ ≤10⁻⁷。逐态核对电子数，禁止只用 Mₛ 标态。",
-    "resource_ledger": "固定四个文件和三个自旋。逐态报固定 Mₛ 行列式维数、实际求解维数与耗时。附 A/B 成本比较及两种配位的决策表。"
+    "accuracy_target": "两种配位各自的最近能隙须保号且绝对误差 ≤ 对应 B 模型精确间距的 10%。置信区间跨零记为未分辨，分别判读出和缩轨。",
+    "physical_checks": "以原 H 复算自旋投影态残差 ≤ 10⁻⁷ Ha，核对 ecore、能窗折叠及总自旋。切勿把 Mₛ 当 S，也不要跨文件相减总能。",
+    "resource_ledger": "固定每种配位的受控演化总时间，比较统一位数与按能隙分配。逐态列相位位数、制备成功率、重试数及 FCI 代价。"
   },
   "area": "biomedicine",
   "benchmark": {
+    "acceptance_gates": {
+      "accuracy_target": "悬赏测试按 oxo、water 的 A/B 原积分逐态对照。12 个总能量各距 FCI 参照 ≤10⁻⁸ Ha，8 个带符号能隙各差 ≤0.00002 mHa。另判排序和最小能隙的 10% 目标，未达到该目标也可完成。",
+      "physical_checks": "每态归一化平方误差 ≤10⁻⁸，原 H 的本征残差二范数 ≤10⁻⁷ Ha，自旋残差 ‖(S²−S(S+1))ψ‖₂ ≤10⁻⁷。逐态核对电子数，禁止只用 Mₛ 标态。",
+      "resource_ledger": "固定四个文件和三个自旋。逐态报固定 Mₛ 行列式维数、实际求解维数与耗时。附 A/B 成本比较及两种配位的决策表。"
+    },
+    "archived_version": 5,
     "question": "P450 从八轨道缩到五轨道，还能保留三种自旋态的顺序和最小能隙吗？",
     "sha256": "27f8eaf24d687a53b0a7033f9074bbc1bae41d1664a2f72024417bcc9754148e"
   },
-  "classical_baseline": "同态DMRG、多参考微扰、CC方法适用性诊断、不同DFT泛函",
-  "decision": "判断代谢氧化路径、自旋交叉和潜在反应性排序是否对电子关联敏感。",
+  "classical_baseline": "逐模型按总自旋投影的 FCI",
+  "decision": "决定应增加相位分辨率还是保留更多轨道，不将活性中心态序外推为药物代谢速率。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B02",
-  "observable": "自旋态能隙、相对电子能、自然轨道占据、资源误差曲线",
+  "observable": "最低三种自旋态的次序、最近能隙及其跨空间变化",
   "original_target_status": "incomplete",
-  "quantum_role": "容错QPE与SCDF；近期VQE用于选轨和硬件误差研究",
+  "quantum_role": "将同一套 QPE 相位读出策略从 water 迁移到 oxo，显式计入目标态重叠。",
   "reference_input": {
     "gaps": "不应从结构重建替代模型后与原积分结果混比。",
     "items": [
@@ -35,7 +41,19 @@
     ],
     "kind": "public"
   },
-  "scale": "活性中心的电子/轨道模型与完整药物分子原子数分开；本例不宣称全酶上机",
+  "research": {
+    "application": "生物医药",
+    "gap": "同一套相位精度对不同配位并不等价。已有精确能量能检验轨道裁剪，也能区分模型偏差与有限相位分辨率。",
+    "pilot": {
+      "download": false,
+      "scope": "用既有自旋能量检查 1 Ha 窗内的理想相位网格、众数概率和能隙误差。未重新求电子态或制态成功率。"
+    },
+    "relation": "直接延伸",
+    "setup": "按历史清单下载 oxo、water 的 A 和 B 积分。分别求二、四、六重态最低根，用各文件内部差值。对 B 模型先用锁定能窗的理想 QPE 分布，再加入已声明的试态重叠。",
+    "source": "P26",
+    "test": "只用 water 校准寄存器位数与重试数，留出 oxo。对两种配位分别报告 B 的最近自旋对、A 上同标签能隙和 B 上相位读出的误差。公开答案仅用于回算。"
+  },
+  "scale": "两种配位环境各有 A、B 两套积分，每套求二、四、六重态。",
   "sources": [
     {
       "access_level": "search_excerpt",
@@ -63,24 +81,39 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2512.18203",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/863w-jxzp",
+      "evidence_url": "https://arxiv.org/abs/2603.22778v3",
+      "first_author": "Kanasugi",
+      "id": "P26",
+      "journal": "PRX Quantum",
+      "locator": "第 1–3 页",
+      "published_online": "2026-10-28",
+      "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
+      "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/863w-jxzp",
+      "year": 2026
     }
   ],
   "subdomain": "药物代谢 / 金属酶",
-  "system": "P450活性中心模型及反应中间体；附药物样分子选轨基准",
+  "system": "P450 活性中心 oxo 和 water 的两套轨道模型",
   "tags": [
     "P450",
-    "代谢",
-    "自旋",
-    "活性空间"
+    "自旋排序",
+    "oxo",
+    "water"
   ],
-  "title": "P450：药物代谢自旋态与活性空间选择",
+  "title": "P450 的 oxo 与 water 模型中，QPE 还能分清最近的两个自旋态吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "QPE",
-      "VQE"
+      "QPE"
     ]
   },
-  "version": 5
+  "version": 6
 }

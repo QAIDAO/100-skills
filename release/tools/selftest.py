@@ -387,6 +387,9 @@ def build_cases(root: Path) -> None:
         fake = Path(tmp)
         shutil.copytree(root / "problems", fake / "problems")
         shutil.copytree(root / "starters", fake / "starters", ignore=shutil.ignore_patterns(".cache", "__pycache__", "results.json"))
+        cu = Path("solutions/B32/qaidao-cu2o2-ed-vqe-spin/data/cu2o2_hamiltonians.json")
+        (fake / cu).parent.mkdir(parents=True)
+        shutil.copy(root / cu, fake / cu)
         (fake / "release" / "tools").mkdir(parents=True)
         shutil.copy(root / "release" / "stats.json", fake / "release")
         tool = fake / "release" / "tools" / "build_problems.py"
@@ -405,16 +408,39 @@ def build_cases(root: Path) -> None:
         expect("连续两次构建结果逐字节一致", snapshot() == before)
 
         b04 = fake / "problems" / "biomedicine" / "B04"
-        for pid in ("B02", "B04", "B13"):
-            text = (b04.parent / pid / "PROBLEM.md").read_text(encoding="utf-8")
+        # 互动站逐题提取五条编号规则和第一段输入说明，历史测试不再占用新版标题。
+        for pid in ("B02", "B04", "B13", "C02", "M17"):
+            case_dir = next((fake / "problems").glob(f"*/{pid}"))
+            text = (case_dir / "PROBLEM.md").read_text(encoding="utf-8")
             rules = text.split("## 什么算解", 1)[1].split("\n## ", 1)[0]
+            expect(f"{pid} 保留互动站五项规则和输入说明",
+                   sum(line.startswith(f"{i}. **") for line in rules.splitlines() for i in range(1, 6)) == 5
+                   and "## 基准输入" in text)
+            if pid in ("B02", "B04"):
+                expect(f"{pid} 新版独立验收，仍可找到旧版测试与输入",
+                       "## 历史测试 · v5" in text and "](BENCHMARK.md)" in text
+                       and text.count("](input.json)") == 1 and "/bounty" not in text
+                       and "## 生物医药 · " in text)
+                continue
+            if pid != "B13":
+                continue
             expect(f"{pid} 悬赏要求只列一次，保留互动站五项规则和材料入口",
                    text.index("## 悬赏测试") < text.index("## 完整开放题")
                    and text.count("定量验收与资源门限") == 1
                    and text.count("](input.json)") == 1 and "](BACKGROUND.md)" in text
                    and f"https://qaidao.github.io/100-skills/frontiers/#p/{pid}/bounty" in text
-                   and "### 原案例说明" not in text and "## 基准输入" in text
-                   and sum(line.startswith(f"{i}. **") for line in rules.splitlines() for i in range(1, 6)) == 5)
+                   and "### 原案例说明" not in text)
+        cases = [json.loads(p.read_text(encoding="utf-8")) for p in (fake / "problems").glob("*/*/problem.json")]
+        expect("除本期保留的三题外，每题有论文依据、留出测试和独立验收",
+               {c["id"] for c in cases if "research" not in c} == {"B13", "C02", "M17"}
+               and all(c.get("acceptance_gates") for c in cases))
+        bench = fake / "starters" / "benchmarks"
+        for name in ("F10-modes.json", "M06-coefficients.json", "solvers.json", "spins.py"):
+            fixture = bench / name
+            content = fixture.read_bytes()
+            fixture.write_bytes(b"{}")
+            expect(f"校准文件 {name} 损坏时拒绝构建", build() != 0)
+            fixture.write_bytes(content)
         for name in ("input.json", "BENCHMARK.md"):
             fixture = b04 / name
             content = fixture.read_bytes()
@@ -436,6 +462,25 @@ def build_cases(root: Path) -> None:
         meta = fake / "problems" / "biomedicine" / "B14" / "problem.json"
         good = meta.read_text(encoding="utf-8")
         data = json.loads(good)
+        for key, value in (("published_online", "2026-08-24"), ("published_online", "2026-09-31"),
+                           ("url", "https://doi.org/10.1000/wrong"), ("type", "预印本"), ("supports", ""),
+                           ("author_count", 0), ("first_author", ""), ("locator", ""),
+                           ("evidence_url", "https://arxiv.org/abs/2607.19467"), ("access_level", "abstract")):
+            broken = json.loads(good)
+            paper = next(p for p in broken["sources"] if p["id"] == broken["research"]["source"])
+            paper[key] = value
+            meta.write_text(json.dumps(broken), encoding="utf-8")
+            expect(f"无效研究来源 {key}={value!r} 阻止写入", build() != 0)
+        for key, value in (("scale", ""), ("tags", []), ("tags", [" "])):
+            broken = json.loads(good)
+            broken[key] = value
+            meta.write_text(json.dumps(broken), encoding="utf-8")
+            expect(f"缺少规模或关键词 {key}={value!r} 阻止写入", build() != 0)
+        for key, value in (("test", ""), ("source", "unknown"), ("application", "未分类"), ("pilot", {})):
+            broken = json.loads(good)
+            broken["research"][key] = value
+            meta.write_text(json.dumps(broken), encoding="utf-8")
+            expect(f"缺失或错误的研究题字段 {key} 阻止写入", build() != 0)
         data["acceptance_gates"] = {"accuracy_target": "≤ 0.002"}
         meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         expect("缺键的 acceptance_gates 被拒绝", build("--check") != 0)

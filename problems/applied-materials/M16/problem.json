@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "报告两种假设各自覆盖的行数及最大相对偏差。若两者都兼容则不裁定。量子读出须使亮态激发能误差 ≤0.02 eV、归一强度总变差 ≤0.05。",
+    "physical_checks": "分自旋扇区归一，零强度不做相对误差。表格一致性只约束记号，不能替作者更正原物理量，也不包含非辐射损耗。",
+    "resource_ledger": "单列无线路的表格审计。34e18o 仅有 630 个两空穴行列式，须报分块 ED 时间并计入跃迁矩、制态和后选择成本。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "QDET+FCI/多参考响应、合适TDDFT，以及实验PL/ODMR资料",
-  "decision": "判断缺陷候选是否具有足够强的光学跃迁，并识别需要实验进一步检验的亮态。",
+  "classical_baseline": "独立公式复算与两空穴精确解",
+  "decision": "判定现有表格是否足以复核亮态排名，以及哪些跃迁需要重新取得偶极矩阵。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M16",
-  "observable": "光学活性激发态、|〈f|μ|i〉|²、跃迁频率与模型辐射发射率",
+  "observable": "激发能、偶极强度、辐射寿命和亮态排名",
   "original_target_status": "incomplete",
-  "quantum_role": "偶极算符block encoding＋QPE，选择性采样具有较强跃迁振幅的态",
+  "quantum_role": "先核对印刷表的单位，再用量子子空间求跃迁偶极。",
   "reference_input": {
     "gaps": "有效一二体积分、三轴偶极算符与基态定义未公开；论文表 I 偶极列定义与寿命计算不一致。",
     "items": [
@@ -20,7 +25,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "缺陷超胞经QDET降维；具体活性空间、辅助比特、纠错开销分层核算",
+  "research": {
+    "application": "材料计算",
+    "gap": "激发根能量正确时，跃迁强度的定义仍会决定辐射寿命。原表中偶极幅度与平方的解释需要在独立数据上分开检验。",
+    "relation": "方法迁移",
+    "setup": "从原表 I 抄录 16 行能量、偶极列 d 与寿命，保存有效数字。按 Γ=(4/3)α³(ΔE/Ha)³S/tₐ 分别令 S=d 与 S=d²。使用论文常数和现代常数两套独立复算。",
+    "source": "P07",
+    "test": "前八行确定单位，后八行留出。比较由印刷舍入区间得到的寿命区间和亮态次序。再在有三轴偶极的两空穴模型上用量子子空间读出对照 ED 的 S=Σ|μᵢ|²。"
+  },
+  "scale": "16 行公开跃迁数据，分别将偶极列解释为线强或振幅。",
   "sources": [
     {
       "access_level": "full_text",
@@ -39,23 +52,41 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2002.11173",
       "year": 2020
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c00888",
+      "evidence_url": "https://arxiv.org/abs/2604.05380v1",
+      "first_author": "Sundar",
+      "id": "P07",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 11 页",
+      "published_online": "2026-12-11",
+      "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
+      "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c00888",
+      "year": 2026
     }
   ],
   "subdomain": "二维缺陷与量子传感",
-  "system": "六方氮化硼团簇中的带负电硼空位V_B⁻",
+  "system": "六方氮化硼 V_B⁻ 的缺陷激发态和辐射跃迁",
   "tags": [
-    "二维缺陷与量子传感",
-    "资源估算"
+    "六方氮化硼",
+    "硼空位",
+    "hBN",
+    "跃迁偶极",
+    "辐射寿命"
   ],
-  "title": "hBN 负硼空位：直接面向亮态与辐射发射率的容错算法",
+  "title": "hBN 负硼空位的哪条跃迁最亮，偶极矩定义会改变判断吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
-      "振幅估计/采样",
+      "VQE",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

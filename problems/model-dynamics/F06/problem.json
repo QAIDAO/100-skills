@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两结构因子误差均 ≤0.02，每站能量误差 ≤0.005t。仅当 Nπ−Sπ 的区间不跨零时比较主导关联。",
+    "physical_checks": "把态和测量变回同一物理基底。检查总粒子数、声子顶层权重及再加两级的变化，单列变换后截断与先截断后变换的差异。",
+    "resource_ledger": "按相同结构因子精度列声子比特、受控位移次数、测量组、制备与重试时间。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "截断声子 ED、DMRG、DQMC、主方程求解",
-  "decision": "判断电子排斥与晶格介导吸引何时改变电荷序和磁序，确定是否必须增加声子自由度。",
+  "classical_baseline": "逐级增大截断的 ED、DMRG 和静态有效作用",
+  "decision": "判断哪些耦合允许压缩声子空间。四站主导关联不能确定热力学相界或开放器件电流。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F06",
-  "observable": "电荷/自旋结构因子、有效跃迁、稳态电流",
+  "observable": "电荷及自旋结构因子、基态能和声子尾重",
   "original_target_status": "incomplete",
-  "quantum_role": "量子电路拟表示电子关联；声子重整化经典优化；另一支提案为原生电子—机械振动模拟。",
+  "quantum_role": "用位移变换压缩声子编码，变换物理算符后比较关联。",
   "reference_input": {
     "gaps": "原文 HVA 起态未保存，历史结果无法唯一复现；纳米管四量子点开放系统输入未整理。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "NGS–VQE 论文含 4 位点状态矢量基准；纳米管研究四个自旋极化量子点",
+  "research": {
+    "application": "材料计算",
+    "gap": "渐近开销降低后，有限声子基底、反变换和初态制备仍可能改变结构因子。能量收敛未必意味着电荷关联已经可靠。",
+    "relation": "直接延伸",
+    "setup": "取四站开链、上下自旋各两电子，t=1、U=4、ω=10，以 g(n−1)(a+a†) 耦合。固定 g²=10、15、20、25，分别计算原基和位移基。令 Nπ 和 Sπ 分别为交错电荷 n−1 与磁化 n↑−n↓ 的平方期望除以站点数。",
+    "source": "P12",
+    "test": "用 g²=15 定截断和线路，对其余三点盲算。对照逐级增大局域维数的原基 ED 与声子优化 DMRG，另列静态 Ueff=U−2g²/ω 对照。"
+  },
+  "scale": "4 站开链、4 个电子，比较四档电子声子耦合。",
   "sources": [
     {
       "access_level": "full_text",
@@ -44,23 +57,40 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41534-022-00675-4",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 2,
+      "doi": "10.1103/c233-6588",
+      "evidence_url": "https://arxiv.org/abs/2601.17732v1",
+      "first_author": "Apel",
+      "id": "P12",
+      "journal": "Physical Review Research",
+      "locator": "第 1、7、26 页",
+      "published_online": "2026-11-25",
+      "supports": "作者借极化子变换把 Hubbard–Holstein 模拟对玻色截断的复杂度依赖降到多对数。文中分别核算编码、演化和反算，截断本身造成的物理误差仍需检查。",
+      "title": "Quantum fast-forwarding fermion-boson interactions via the polaron transform",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/c233-6588",
+      "year": 2026
     }
   ],
   "subdomain": "电子—声子与极化子",
-  "system": "Hubbard–Holstein 链与悬空纳米管四量子点开放系统",
+  "system": "半填充 Hubbard–Holstein 四站开链",
   "tags": [
-    "电子声子",
-    "Peierls",
-    "Holstein",
-    "CDW"
+    "极化子",
+    "电荷序",
+    "声子截断",
+    "Hubbard-Holstein"
   ],
-  "title": "电子—声子竞争与 Peierls 电荷序：混合求解和开放器件提案",
+  "title": "极化子变换能让少量声子态保住电荷序和磁序的竞争吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
     "methods": [
-      "VQE"
+      "VQE",
+      "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

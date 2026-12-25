@@ -9,7 +9,9 @@
 
 ![F12 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 量子电路提供试探波函数重叠信息；随机行走和大空间相关处理主要在经典端。。**证据边界：** 测量与经典影子后处理、微小重叠统计、试探态表示限制；不能称消除任意符号问题。
+**图 2 · 计算与验证路径。** 量子电路提供试探波函数重叠信息；随机行走和大空间相关处理主要在经典端。
+
+**证据边界**　测量与经典影子后处理、微小重叠统计、试探态表示限制；不能称消除任意符号问题。
 
 图解依据：[R1 · Unbiasing fermionic quantum Monte Carlo with a quantum computer](https://www.nature.com/articles/s41586-021-04351-z)；[R2 · Evaluating a quantum-classical quantum Monte Carlo algorithm with Matchgate shadows](https://arxiv.org/html/2404.18303v2)；[R3 · QCQMC](https://quantumai.google/cirq/experiments/qcqmc)。解释性连线与图形布局由本库整理，未复制论文原图。
 

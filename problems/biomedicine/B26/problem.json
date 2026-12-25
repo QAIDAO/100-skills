@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "报告 50 行。最低两扇区间距绝对误差 ≤0.05 cm⁻¹，参照间距大于 0.10 cm⁻¹ 时最低 S 全部判对。分别给出最小已测翻转幅度或未观察到。",
+    "physical_checks": "检验 [H,S²]=0 和多重态简并。同一 S 的不同 Mₛ 不算两个扇区。两组模型的能量零点不可用于比较结构热稳定性。",
+    "resource_ledger": "给出分块维数、时间窗、步长、采样或变分优化次数、分辨率及每个扰动点的经典成本。列出复用未扰动态的节省。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同参数320维模型精确对角化；另查电子结构参数和光谱模型误差",
-  "decision": "通过低能自旋谱判断两个OEC候选结构哪一个更符合实验约束。",
+  "classical_baseline": "总自旋分辨 ED 和一阶微扰",
+  "decision": "找出最值得重新标定的交换通道，并区分参数误差和求解误差导致的态序不确定性。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B26",
-  "observable": "低能自旋阶梯、峰位置、自旋标签和结构间排序",
+  "observable": "最低两个不同总自旋的能隙、基态标签和翻转边界",
   "original_target_status": "incomplete",
-  "quantum_role": "经典交换参数→有效自旋模型编码→时间演化和模拟测量→经典自旋分辨谱恢复",
+  "quantum_role": "在固定自旋模型中测试有限深度制态或有限时间谱估计。",
   "reference_input": {
     "items": [
       {
@@ -25,7 +30,19 @@
     ],
     "kind": "public"
   },
-  "scale": "13比特编码的数值演示；物理自旋空间维数320由局域维数推导；非全电子PSII",
+  "research": {
+    "application": "生物医药",
+    "gap": "准确复算给定交换常数下的基态，仍不能保证自旋指认稳定。交换参数的不确定性可能先于量子读出误差改变最低自旋。",
+    "pilot": {
+      "download": false,
+      "scope": "在固定磁量子数的空间中按总自旋分块，复算两组交换常数及逐项扰动引发的基态变化。"
+    },
+    "relation": "方法迁移",
+    "setup": "用 SI 的 S₂H-1b 与 S₂H-2b，四个自旋为 3/2、3/2、3/2、2。按 H=−2ΣJᵢⱼSᵢ·Sⱼ 逐个将六条边各扰动 ±0.1、±0.5 cm⁻¹，其余不变。",
+    "source": "P29",
+    "test": "用 2b 选择谱估计时间窗或变分深度，冻结到 1b。对两个原点及 48 个扰动点，以总自旋分块 ED 给出最低两个不同自旋扇区，比较量子读出及一阶能量导数预测的翻转。"
+  },
+  "scale": "2 组四自旋模型，各有 6 条交换边，每条做 4 种单边扰动。",
   "sources": [
     {
       "access_level": "full_text",
@@ -46,17 +63,34 @@
       "url": "https://pubs.rsc.org/en/content/articlelanding/2015/sc/c4sc03720k",
       "work_id": "10.1039/C4SC03720K",
       "year": 2015
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1103/82g5-bsvp",
+      "evidence_url": "https://arxiv.org/abs/2509.18029v3",
+      "first_author": "Tounsi",
+      "id": "P29",
+      "journal": "Physical Review Research",
+      "locator": "第 9、11 页",
+      "published_online": "2026-10-21",
+      "supports": "作者在 kagome 反铁磁的小单元上测试几何启发的 VQE。静态自旋结构因子对噪声可比能量更不敏感，能量与关联的误差需要各自测量。",
+      "title": "Probing the ground state of the antiferromagnetic Heisenberg model on the kagome lattice using geometrically informed variational quantum eigensolver",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/82g5-bsvp",
+      "year": 2026
     }
   ],
   "subdomain": "光系统II与多金属自旋",
-  "system": "OEC的S₂H-1b与S₂H-2b有效Heisenberg模型；三处自旋3/2和一处自旋2",
+  "system": "光系统 II 放氧中心 S₂H-1b 与 S₂H-2b 的四自旋模型",
   "tags": [
+    "光系统II",
+    "交换耦合",
     "PSII",
-    "Mn4CaO5",
-    "自旋阶梯",
-    "量子模拟"
+    "Mn4",
+    "自旋能隙"
   ],
-  "title": "PSII释氧中心：低能自旋阶梯的量子模拟框架",
+  "title": "光系统 II 的微小自旋能隙能承受多大的交换参数误差？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -64,5 +98,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

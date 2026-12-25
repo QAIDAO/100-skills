@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "能隙误差 ≤0.03 eV，亮峰相对强度误差 ≤5%，禁阻峰权重 ≤10⁻⁴ bohr²。十个中点至少九个落入报告区间，中位区间宽度 ≤0.02 Å。",
+    "physical_checks": "按对称性和跃迁密度跟踪态，明确强度为三方向跃迁偶极平方均值。区分测量噪声、插值误差及几何先验，保留多峰解。",
+    "resource_ledger": "计入所有制备、额外基旋转、矩阵元协方差和反演重采样。按真实线路深度比较固定与自适应分配。"
+  },
   "area": "extensions",
-  "classical_baseline": "同模型多态CASCI+偶极矩阵元；经典网格/贝叶斯参数推断",
-  "decision": "检验量子前向模拟能否给参数反演提供可信信息，再迁移至复杂分子。",
+  "classical_baseline": "相同活性空间 CASCI 与独立几何插值",
+  "decision": "决定羰基振动引起的局部结构变化是否能在给定读出预算下辨认。固定几何族之外需重新校准。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C04",
-  "observable": "前三个激发单重态的能隙、取向平均偶极强度、C=O键长区间",
+  "observable": "前三个单重激发能、跃迁偶极平方与键长置信域",
   "original_target_status": "incomplete",
-  "quantum_role": "qLR、qEOM、多态VQE或相关函数计算谱，经典外层反演",
+  "quantum_role": "通过量子响应或多态 VQE 的能量和跃迁测量给经典反演提供数据。",
   "reference_input": {
     "gaps": "键长网格之外的几何参数需在解法中写明。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "扩展基准可考察CAS(4,3)/CAS(6,5)，6/10系统比特；非已完成硬件规模",
+  "research": {
+    "application": "材料计算",
+    "gap": "断键时不同激发根受噪声影响不同。即使最亮的峰位准确，暗态误报或根序交换仍会让键长反演得到过窄的区间。",
+    "relation": "方法迁移",
+    "setup": "用甲醛作羰基探针，固定平面 C₂ᵥ、C–H=1.10 Å、H–C–H=116°，R(C=O)=1.15 至 1.35 Å，步长 0.02 Å。def2-SVP、CAS(6,5)，公开初始轨道和重叠跟踪规则。",
+    "source": "P07",
+    "test": "在 11 个公开点设计测量，留出相邻点中点。以独立 CASCI 的三条单重激发和取向平均强度生成盲谱。比较仅峰位与联合反演，固定总次数。"
+  },
+  "scale": "11 个 C=O 键长，CAS(6,5)，跟踪三条激发线。",
   "sources": [
     {
       "access_level": "abstract",
@@ -44,16 +57,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2404.16586",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c00888",
+      "evidence_url": "https://arxiv.org/abs/2604.05380v1",
+      "first_author": "Sundar",
+      "id": "P07",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 11 页",
+      "published_online": "2026-12-11",
+      "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
+      "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c00888",
+      "year": 2026
     }
   ],
   "subdomain": "光谱与模型反演",
-  "system": "H₂CO有限活性空间，理想化C₂v几何族",
+  "system": "理想化 C₂ᵥ 甲醛的羰基键长探针",
   "tags": [
-    "qLR",
-    "光谱反演",
-    "不确定性"
+    "甲醛",
+    "羰基光谱",
+    "键长反演",
+    "激发态"
   ],
-  "title": "甲醛电子谱与键长反演：可验收的光谱求解器原型",
+  "title": "含羰基材料的光谱反演，三条激发线能把键长限定到多窄？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -61,5 +91,5 @@
       "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

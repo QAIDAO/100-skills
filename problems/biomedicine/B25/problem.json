@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两个局部势垒的绝对偏差均 ≤1 kcal/mol 且差值区间不跨零才判次序可靠。若修正只改善一处，须保留另一处的退化。",
+    "physical_checks": "检查两端氢原子去向、电子数和自旋，逐态列最小分母及态重叠。缺唯一虚频与路径连接证据时，只比较标记构型的能量起伏。",
+    "resource_ledger": "分开计入嵌入场、VQE 训练、各阶 RDM 测量、外空间收缩及五点母空间求解。小分母触发的退出也记入。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同积分小空间精确对角化/CCSD，环境层DLPNO-CCSD，DFT路径；分离嵌入与求解器增益",
-  "decision": "判断小活性空间量子求解器替换是否真正改变氢活化路径判断。",
+  "classical_baseline": "统一轨道母空间 CASCI",
+  "decision": "判断在该模型上应优先补动态关联还是重选轨道，不能用局部电子势垒直接指定全酶限速步。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B25",
-  "observable": "驻点相对能、活性空间替换增量、候选路径与轨道连续性",
+  "observable": "两个局部电子势垒和两者的带符号差",
   "original_target_status": "incomplete",
-  "quantum_role": "经典QM/MM几何和环境→固定活性空间→VQE-UCCSD数值模拟→减法嵌入→相对能比较",
+  "quantum_role": "测量小活性空间约化密度，比较 VQE 裸能与微扰修正。",
   "reference_input": {
     "gaps": "RE、TS1、IS、TS2、PR 五个驻点的几何、哈密顿量与完整 MM 电荷场未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "(4电子,4空间轨道)活性空间；氢化酶结果为数值模拟；同文F₂硬件演示不能移用",
+  "research": {
+    "application": "生物医药",
+    "gap": "在简单分子上准确的微扰修正，到了金属中心未必能平衡处理两个过渡区。只看产物反应能会漏掉这一偏差。",
+    "relation": "方法迁移",
+    "setup": "按 RE、TS1、IS、TS2、PR 的顺序提交一套可公开的派生几何及环境电荷，保留铁配位和 H₂ 相关轨道。以共同母空间 CAS(8,8) 为比较起点，向下派生 CAS(4,4)。",
+    "source": "P33",
+    "test": "在 RE、IS、PR 定轨道规则和微扰分母下限。两处 TS 留出，比较裸 VQE、RDM 微扰修正和母空间 CASCI，分别算 TS1−RE 与 TS2−IS。"
+  },
+  "scale": "一个反应物、两个过渡态、一个中间体和一个产物。",
   "sources": [
     {
       "access_level": "full_text",
@@ -47,16 +60,33 @@
       "url": "https://pubs.rsc.org/en/content/articlelanding/2014/sc/c4sc01605j",
       "work_id": "10.1039/C4SC01605J",
       "year": 2014
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1021/acs.jpca.6c02624",
+      "evidence_url": "https://arxiv.org/abs/2504.02340v3",
+      "first_author": "Zheng",
+      "id": "P33",
+      "journal": "The Journal of Physical Chemistry A",
+      "locator": "第 9–11 页",
+      "published_online": "2026-10-07",
+      "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
+      "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jpca.6c02624",
+      "year": 2026
     }
   ],
   "subdomain": "氢化酶与反应路径",
-  "system": "单铁[Fe]氢化酶氢活化的五个驻点；不是[NiFe]/[FeFe]酶的完整产氢循环",
+  "system": "单铁 [Fe] 氢化酶氢活化的五个驻点",
   "tags": [
-    "氢化酶",
-    "VQE",
-    "嵌入"
+    "单铁氢化酶",
+    "氢活化",
+    "动态关联",
+    "势垒排序"
   ],
-  "title": "单铁氢化酶：氢活化路径的嵌入式VQE",
+  "title": "单铁氢化酶两步氢活化中，动态关联修正会交换两个局部势垒的次序吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -65,5 +95,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

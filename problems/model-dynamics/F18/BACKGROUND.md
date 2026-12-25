@@ -9,7 +9,9 @@
 
 ![F18 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 量子候选电路实现多次光场作用、环境辅助演化与多时关联；经典端合并路径并生成频率谱。。**证据边界：** 没有实机完整分子二维谱或量子优势；模型交叉峰非唯一机理证据；耗散截断和路径数量影响成本。
+**图 2 · 计算与验证路径。** 量子候选电路实现多次光场作用、环境辅助演化与多时关联；经典端合并路径并生成频率谱。
+
+**证据边界**　没有实机完整分子二维谱或量子优势；模型交叉峰非唯一机理证据；耗散截断和路径数量影响成本。
 
 图解依据：[R1 · Simulating Non-Markovian Dynamics in Multidimensional Electronic Spectroscopy via Quantum Algorithm](https://arxiv.org/html/2409.05548v1)；[R2 · A unified framework for efficient quantum simulation of nonlinear spectroscopy](https://arxiv.org/html/2604.16164v1)；[R3 · Nonlinear Molecular Electronic Spectroscopy via MCTDH Quantum Dynamics: From Exact to Approximate Expressions](https://mukamel.ps.uci.edu/publications/pdfs/1040.pdf)；[R4 · Nonlinear Spectroscopy via Generalized Quantum Phase Estimation](https://quantum-journal.org/papers/q-2025-08-07-1822/)。解释性连线与图形布局由本库整理，未复制论文原图。
 

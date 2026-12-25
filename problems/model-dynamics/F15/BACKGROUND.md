@@ -9,7 +9,9 @@
 
 ![F15 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 量子候选步骤是短时Krylov态制备与采样；投影、跨扇区重叠和连分式重建在经典端。。**证据边界：** 仅三个系统尺寸，有限shots与响应扇区完备性限制；不能由压缩比宣称端到端加速。
+**图 2 · 计算与验证路径。** 量子候选步骤是短时Krylov态制备与采样；投影、跨扇区重叠和连分式重建在经典端。
+
+**证据边界**　仅三个系统尺寸，有限shots与响应扇区完备性限制；不能由压缩比宣称端到端加速。
 
 图解依据：[R1 · Green's Functions from Sample-based Krylov Quantum Diagonalization: An Impurity Solver for Dynamical Mean-Field Theory](https://arxiv.org/html/2609.09147v1)；[R2 · Quantum-Centric Algorithm for Sample-Based Krylov Diagonalization](https://arxiv.org/abs/2501.09702)。解释性连线与图形布局由本库整理，未复制论文原图。
 

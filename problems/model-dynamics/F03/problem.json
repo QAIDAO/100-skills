@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "四个留出点的标准化残差绝对值均 ≤2，并且换窗口与圆滑尺度后同侧临界密度移动 ≤0.01 粒子/格，才报稳健位置。",
+    "physical_checks": "分别做独立 SEM 与同侧共同偏移模型，报告参数剖面和边界解。检验两侧临界位置是否服从粒子空穴对称，不强制对称。",
+    "resource_ledger": "记录每个窗口的拟合及自举次数。分列已公开的模拟器测量和为分辨 0.01 密度差仍需补测的点位与次数假设。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "半填充 QMC、临界标度拟合、不同均匀性模型",
-  "decision": "检验温度、相互作用和掺杂对反铁磁有序的临界约束。",
+  "classical_baseline": "幂律与线性拟合、半填充 QMC",
+  "decision": "决定优先提高密度均匀性还是增加散射计数，避免从单温密度扫描推出完整温度相图。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F03",
-  "observable": "自旋结构因子、临界温度/掺杂趋势",
+  "observable": "Bragg 结构因子、临界密度和拟合窗口漂移",
   "original_target_status": "incomplete",
-  "quantum_role": "锂-6 原子构成模拟量子实验，Bragg 散射读取磁结构因子。",
+  "quantum_role": "复核三维光晶格量子模拟的公开测量，确定还需要哪些观测。",
   "reference_input": {
     "gaps": "原始位串与探测校准未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "约 800,000 晶格位点；不是 800,000 通用逻辑比特",
+  "research": {
+    "application": "材料计算",
+    "gap": "辅助自旋研究提醒我们区分模拟器观测与物理序参量。三维 Bragg 峰还受密度不均匀和观测窗影响，拟合误差条可能漏掉这两项。",
+    "relation": "方法迁移",
+    "setup": "使用公开 46 个 n、Sπ 和 SEM，沿用图注两侧窗口。对距离临界密度的幂律加自由背景，分别固定 γ=1.396 和放开 γ。将未测的密度展宽 σₙ=0、0.002、0.005 作为敏感性假设，非零时用有限圆滑核 [δn²+σₙ²]^(−γ/2)。",
+    "source": "P14",
+    "test": "逐侧留出离峰最近的两点。用剩余点拟合，比较预测对数似然与局部线性基线。用半填充 QMC 的结构因子定义检查模拟器的归一化。"
+  },
+  "scale": "46 个公开密度点及其误差，比较固定和自由临界指数。",
   "sources": [
     {
       "access_level": "search_excerpt",
@@ -54,17 +67,33 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/nature14223",
       "year": 2015
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 14,
+      "doi": "10.1103/s7tq-rz7c",
+      "evidence_url": "https://arxiv.org/abs/2510.05897v1",
+      "first_author": "Julià-Farré",
+      "id": "P14",
+      "journal": "Physical Review Research",
+      "locator": "第 1、8–9 页",
+      "published_online": "2026-11-24",
+      "supports": "作者用自洽耦合的费米子与辅助自旋近似二维 Hubbard 系统。附录比较原辅助自旋哈密顿量和 Rydberg 阵列实现的体内准粒子权重，可与前一步模型近似分开检验。",
+      "title": "Hybrid quantum-classical analog simulation of two-dimensional Fermi-Hubbard models with neutral atoms within an auxiliary-spin approximation",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/s7tq-rz7c",
+      "year": 2026
     }
   ],
   "subdomain": "强关联模型与相变",
   "system": "三维排斥费米 Hubbard 模型",
   "tags": [
-    "三维Hubbard",
+    "冷原子",
+    "临界密度",
     "反铁磁相变",
-    "中国科大",
-    "冷原子"
+    "临界指数"
   ],
-  "title": "三维 Hubbard 反铁磁相变：宏观均匀格点的临界行为",
+  "title": "三维冷原子模拟给出的反铁磁临界密度有多稳？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -72,5 +101,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

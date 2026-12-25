@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "独立校验所有机器零重叠、先后关系和加工时长。超时批数须达到已证下界，随后工期距同一超时数的有效下界 ≤5%，否则只报当前界差。",
+    "physical_checks": "核对相邻工序端点恰好相等时可交接。验证 W 放宽后最优超时数不增加。局部窗口要重放到完整日程，丢弃批次算失败。",
+    "resource_ledger": "对所有重排、冲突修复、嵌入和 QPU 排队计时，分别报首张可行表与最终界差；统一墙钟上限。"
+  },
   "area": "extensions",
-  "classical_baseline": "CP-SAT/约束规划、MILP、禁忌搜索与现代memetic方法；共同墙钟预算",
-  "decision": "在固定机器与工序约束下，快速提出可执行且完工时间较短的生产时间表。",
+  "classical_baseline": "CP-SAT 与最早可用机器规则",
+  "decision": "判断引入时间窗后值得改进量子子问题还是全局协调。等待上限为合成压力测试，材料性能须另测。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C13",
-  "observable": "工序约束可行率、最大完工时间makespan、最优界及总运行时间",
+  "observable": "超时批次、完工时间与可行时间表的界差",
   "original_target_status": "incomplete",
-  "quantum_role": "经典排程建模与分解→混合BQM/DQM/CQM服务→独立时间表验证",
+  "quantum_role": "通过分解和混合退火求局部排程，在全局时间轴上验证。",
   "reference_input": {
     "items": [
       {
@@ -19,7 +24,19 @@
     ],
     "kind": "public"
   },
-  "scale": "2022在线发表/2023卷期论文采用混合求解；2015直接QPU先导最高六作业六机器",
+  "research": {
+    "application": "材料计算",
+    "gap": "最短总工期可能掩盖批次在两道关键工序之间等待过久的问题。混合求解的局部窗口还可能把冲突推到下一段。",
+    "pilot": {
+      "download": true,
+      "scope": "对 MK01 生成最早完工的可行排程，独立核验冲突、等待超限和工期下界，不声称最优。"
+    },
+    "relation": "方法迁移",
+    "setup": "将 MK01 的每个作业视作一批薄膜样品，保留机器、顺序和时长。把前两道工序视为干燥与退火，在第一道结束和第二道开始之间设置等待上限 W=2、5、10 个原时间单位。此映射是新增假设。",
+    "source": "P04",
+    "test": "W=5 定窗口大小和罚项，其余两档留出。按先最少超时批次、再最短工期的字典序比较混合退火、CP-SAT 与最早可用机器规则。求解器只看本轮实例。"
+  },
+  "scale": "同一个 MK01 排程实例，分别取 2、5、10 个时间单位的等待上限。",
   "sources": [
     {
       "access_level": "full_text",
@@ -38,17 +55,31 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/1506.08479",
       "year": 2015
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 6,
+      "doi": "10.1002/qute.70573",
+      "first_author": "Giudici",
+      "id": "P04",
+      "journal": "Advanced Quantum Technologies",
+      "published_online": "2026-12-18",
+      "supports": "作者把作业车间排程拆成迭代经典预处理和量子退火步骤，在较难实例上仍观察到明显最优性差距。",
+      "title": "Solving Job Shop Scheduling by Iterative Quantum Annealing",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/qute.70573",
+      "year": 2026
     }
   ],
-  "subdomain": "制造排程",
-  "system": "柔性作业车间的工序—可选机器—开始时间分配；MK01–MK10公开基准",
+  "subdomain": "材料制备与批次排程",
+  "system": "以 MK01 为基础的薄膜批次排程模型，额外等待限制由题库给定",
   "tags": [
-    "制造排程",
-    "柔性作业车间",
-    "量子退火",
-    "组合优化"
+    "薄膜退火",
+    "等待上限",
+    "柔性排程",
+    "MK01"
   ],
-  "title": "制造柔性作业车间：混合退火排程的可行性",
+  "title": "薄膜材料批次有等待上限时，混合排程能避免多少样品超时？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -56,5 +87,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

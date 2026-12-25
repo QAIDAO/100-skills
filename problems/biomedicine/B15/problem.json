@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "五对均收敛、留出 ΔE 求解器误差各 ≤0.5 kcal/mol、两种切分对参照间距大于 1 kcal/mol 的配体对都保序，才支持排序稳定。",
+    "physical_checks": "原样报告 ESP 总电荷与正文差异，不自行平移电荷。核对化学势、总电子数和片段双计数。缺任一真空或电场值不得删去该配体后声称五例通过。",
+    "resource_ledger": "按配体和环境记录 SCF、浴构造、化学势迭代、测量与墙钟上限，单列边界移动增加的开销。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "理想UCCSD/CCSD、同片段CASCI、噪声模拟与未分片参考",
-  "decision": "检验同系列抑制剂结合能排序能否从局部关联修正受益。",
+  "classical_baseline": "固定浴与化学势规则的精确片段解",
+  "decision": "识别哪些配体的静电响应值得进一步采样，不能按该响应直接排列实验结合自由能。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B15",
-  "observable": "片段能量、蛋白/真空能差与实验相关性",
+  "observable": "五个配体的电场响应能与两种切分的排序差异",
   "original_target_status": "incomplete",
-  "quantum_role": "DMET划分→目标片段VQE→其他片段CCSD→经典能量合并",
+  "quantum_role": "在 DMET 浴上做 VQE 并保留每片段的装配权重。",
   "reference_input": {
     "gaps": "DMET 片段原子/AO 映射、bath、收敛化学势与嵌入积分未公开；作者的转译器为商业秘密。ESP 总电荷与正文所写 −1 不一致。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "整体蛋白不在QPU；实际硬件限制4比特，完整5配体独立优化不应默认已完成",
+  "research": {
+    "application": "生物医药",
+    "gap": "片段基态能量的误差可能在真空和蛋白电场中抵消，也可能叠加。单独检查片段无法回答配体排序会不会反转。",
+    "relation": "方法迁移",
+    "setup": "固定 2zfp、2zgb、2zc9、3dux、3dhk 的 SI 坐标和原始 4023 个点电荷。先复建 +1 单重态 STO-3G 前沿 CAS(4,4) 的真空与电场基线，再提交两套只移动一个边界重原子的三片段映射。",
+    "source": "P30",
+    "test": "用前三个配体选浴阈值，留出后两个。分别用 DMET-VQE 和相同浴上的精确求解装配 ΔE=E场−E真空，比较两种切分的五配体排序。记录历史超时的 3dhk 是否完整。"
+  },
+  "scale": "5 个配体，各与同一组 4,023 个环境点电荷耦合。",
   "sources": [
     {
       "access_level": "search_excerpt",
@@ -50,17 +63,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/html/2605.01138v2",
       "year": 2026
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1063/5.0338676",
+      "evidence_url": "https://arxiv.org/abs/2511.22158v4",
+      "first_author": "Patra",
+      "id": "P30",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 9、14 页",
+      "published_online": "2026-10-19",
+      "supports": "作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。",
+      "title": "Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0338676",
+      "year": 2026
     }
   ],
   "subdomain": "抗凝靶点 / 结合电子能",
-  "system": "Thrombin与5个配体；蛋白用点电荷表示，每个配体分为3片段",
+  "system": "凝血酶静电环境中的五个配体及其真空对照",
   "tags": [
-    "Thrombin",
     "凝血酶",
-    "DMET",
-    "VQE"
+    "环境响应",
+    "片段边界",
+    "点电荷"
   ],
-  "title": "凝血酶五配体：DMET/VQE结合能分解",
+  "title": "凝血酶五个配体的环境响应排序，能经受片段边界移动吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -69,5 +98,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

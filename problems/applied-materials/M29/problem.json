@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出能差最大偏差 ≤5 meV。参照差值绝对值大于 10 meV 时必须保号，给出首个排序翻转区间。分别列模型误差和读出误差。",
+    "physical_checks": "核对厄米性、能量原点和态标签。抽象耦合无元素标定，不能将测试块的差值称为真实氧化反应能或安全判据。",
+    "resource_ledger": "统一成功概率，逐档报告相位位数、演化时间、两态制备与重试代价，和解析解比较。实际材料资源估算另列。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同活性空间 CASCI/CASSCF/SA-CASSCF；含自旋轨道耦合的 DFT（PBE-D3、非共线）；相对论多参考方法（CASPT2、DMRG 加自旋轨道耦合）",
-  "decision": "判断钚氢化物催化氧化中关键步骤的反应能是否需要多参考与自旋轨道处理，从而决定核材料储存的安全评估能否继续只依赖 DFT。",
+  "classical_baseline": "二阶实对称矩阵解析根与无耦合极限",
+  "decision": "判断何时应先补自旋相关项，再讨论增加读出精度。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M29",
-  "observable": "各物种总能、O₂ 解离反应能、与 CASCI/CASSCF 的偏差（mHa）",
+  "observable": "抽象能级块的最低根差、符号与排序翻转区间",
   "original_target_status": null,
-  "quantum_role": "DFT 结构与片段截取→AVAS/CASSCF 活性空间→统计 QPE（单辅助比特，以经典变分编译代替受控时间演化，QCELS 取相位）或 QCM4 矩方法→与 CASCI/CASSCF 对照",
+  "quantum_role": "以两组解析块实施相位估计，分离缺项和有限读出误差。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "只使用上面定义的匿名数学模型。下列文献用于解释应用背景，解题无需额外的领域数据。",
     "items": [
       {
         "label": "参考文献 Q1",
@@ -20,7 +25,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "硬件实验最多 19 比特（18 个系统比特加 1 个辅助比特），活性空间至 (10e,10o)；Pu₂O₃ 的 QPE 到 (2e,8o)、QCM4 到 (2e,6o)；高自旋基态算不动时改用单重态",
+  "research": {
+    "application": "材料计算",
+    "gap": "若自旋轨道项本身就移动了待分辨的能量差，提高相位精度并不能弥补哈密顿量的缺项。资源外推需要一个可核对的相对论极限。",
+    "pilot": {
+      "download": false,
+      "scope": "解析求两个匿名 2×2 矩阵的最低本征值，给出能差曲线和忽略耦合的误差。"
+    },
+    "relation": "方法迁移",
+    "setup": "先用两个抽象局域能级块校验，单位 eV。A、B 的对角分别为 (0,0.4)、(0.03,0.13)，实对称非对角分别为 0.05λ、0.12λ。λ 从 0 到 1 每 0.1 取点。该参数表仅用于灵敏度测试。",
+    "source": "P47",
+    "test": "用 λ=0、0.5 校准 QPE 能窗，留出其余点。比较两块最低根之差 B−A 的解析值与相位估计，并将省略耦合的结果作为模型对照。真实材料需另有同源标量与自旋相关积分。"
+  },
+  "scale": "两个二能级块，λ 从 0 到 1 取 11 个等距点。",
   "sources": [
     {
       "access_level": "full_text",
@@ -30,25 +47,39 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2510.25675",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 1,
+      "doi": "10.1002/qua.70269",
+      "evidence_url": "https://arxiv.org/abs/2601.18898v1",
+      "first_author": "Zak",
+      "id": "P47",
+      "journal": "International Journal of Quantum Chemistry",
+      "locator": "第 2、23–24 页",
+      "published_online": "2026-08-28",
+      "supports": "Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。",
+      "title": "Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/qua.70269",
+      "year": 2026
     }
   ],
-  "subdomain": "核材料 / 锕系腐蚀",
-  "system": "气相反应 3PuH₂ + O₂ → Pu₂O₃ + 2PuH₃ 的片段模型，以及 PuH₂(110) 表面物理吸附 O₂ 的解离（截取 Pu₅H₁₂ 团簇）",
+  "subdomain": "重元素材料 / 相对论效应",
+  "system": "两个未做元素标定的相对论局域能级块",
   "tags": [
-    "锕系",
-    "钚",
-    "腐蚀",
-    "QPE"
+    "重元素材料",
+    "自旋轨道耦合",
+    "氧化能",
+    "灵敏度"
   ],
-  "title": "钚氢化物与氧化物：锕系腐蚀反应能的量子相位估计",
+  "title": "重元素氧化能的误差预算中，自旋轨道项会超过相位读出误差吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
-      "VQE",
-      "动力学/模拟"
+      "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

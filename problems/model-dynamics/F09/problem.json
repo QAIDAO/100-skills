@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "名义先验邻域内两个拟合耦合各偏差 ≤5 Hz，95% 区间同时覆盖真值且各宽 ≤20 Hz。给出达标最低采样量或不可辨识证据。",
+    "physical_checks": "先证明原回波的不变方向。报告局部秩、全局多解、核标号互换与整体符号对称性，不能以优化器单次收敛排除多解。",
+    "resource_ledger": "按准备和读出基计 shots、回波反演深度与脉冲时长。分列模拟器投影噪声和真实 NMR 系综噪声假设。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "精确自旋动力学、既有 NMR 谱法、经典分子动力学/力场",
-  "decision": "判断新增多体 NMR 信号能否区分候选构象并改进结构参数置信区间。",
+  "classical_baseline": "8 维精确传播、灵敏度和似然剖面",
+  "decision": "确定是否值得增加核选择读出。要用于药物联苯构象，还需独立的取向张量和完整自旋网络。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F09",
-  "observable": "核自旋 OTOC 曲线、平均 H–H 距离、平均二面角",
+  "observable": "回波和两点关联、耦合灵敏度矩阵及反演区间",
   "original_target_status": "incomplete",
-  "quantum_role": "超导 QPU 计算给定核自旋 Hamiltonian 的 OTOC，经典优化几何参数。",
+  "quantum_role": "比较原三自旋回波和核选择制备后读出两点关联的方案。",
   "reference_input": {
     "gaps": "原 9/15 核自旋完整网络与取向映射未整理；单个三自旋 OTOC 不能唯一反演两个 C–H 耦合。",
     "items": [
@@ -25,7 +30,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "应用电路分别为 9/15 核自旋；不等于 Quantum Echoes 大尺度随机基准",
+  "research": {
+    "application": "生物医药",
+    "gap": "三自旋回波主要限制两个异核耦合的组合。直接套用格林函数的宇称方案前，要先证明新信号能对原来的不可辨方向产生响应。",
+    "pilot": {
+      "download": false,
+      "scope": "在三自旋模型中比较反向耦合扰动下的 OTOC 与两个局域自关联。只算理想曲线。"
+    },
+    "relation": "方法迁移",
+    "setup": "按 C、H₁、H₂ 顺序写 Pauli 串。H=(2π/4000)[2(237.27+δ)ZZI/9+2(−129.40−δ)ZIZ/9−2753.91(IXX−IYY)] rad/ms，δ=0、±10、±30 Hz。每 0.1 ms 采一次直至 2 ms。原回波取 Re Tr[(XII · IZI(t))²]/8，另测 IXI、IIX 的无限温自关联 Tr[A A(t)]/8。",
+    "source": "P28",
+    "test": "用 0 和 ±10 Hz 计算灵敏度矩阵，选定一组额外基旋转后锁定。对 ±30 Hz 用 8 维精确传播与独立似然拟合，比较等总次数的原回波和组合方案。拟合时允许两个原始未缩放的耦合各自偏离名义值 ±50 Hz，不能把反向扫描约束写进拟合。"
+  },
+  "scale": "3 个核自旋、5 档频率偏移，以 0.1 ms 步长观测至 2 ms。",
   "sources": [
     {
       "access_level": "full_text",
@@ -53,17 +70,33 @@
       "type": "机构技术说明",
       "url": "https://research.google/blog/a-verifiable-quantum-advantage/",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 2,
+      "doi": "10.22331/q-2026-10-22-2245",
+      "evidence_url": "https://arxiv.org/abs/2509.03288v4",
+      "first_author": "Yi",
+      "id": "P28",
+      "journal": "Quantum",
+      "locator": "第 2–5 页",
+      "published_online": "2026-10-22",
+      "supports": "论文利用对称性与特定淬火恢复两点关联的实部和虚部。费米子例子用到粒子数宇称，需检验初态扇区和算符变换，才可将辅助位开销从对照中扣除。",
+      "title": "A Symmetry-Enabled Direct Quantum Protocol for Many-Body Green's Functions",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.22331/q-2026-10-22-2245",
+      "year": 2026
     }
   ],
-  "subdomain": "谱学反演与分子结构",
-  "system": "液晶中部分取向的标记甲苯与 3′,5′-二甲基联苯",
+  "subdomain": "NMR 与构象反演",
+  "system": "部分取向 3′,5′-二甲基联苯的 C、H1、H2 核自旋子系统",
   "tags": [
+    "联苯",
     "NMR",
-    "Quantum Echoes",
-    "结构反演",
-    "甲苯"
+    "核自旋回波",
+    "构象反演"
   ],
-  "title": "NMR 多体回波反演分子几何：把量子信号接回实验结构",
+  "title": "联苯构象反演中，哪次额外的核自旋测量能拆开两个耦合？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -71,5 +104,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

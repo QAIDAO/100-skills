@@ -77,9 +77,15 @@ Pull Requests run two workflow tiers:
 
 ## Editing Problems & Rebuilding Pages
 
-For scoped bounty tests, `BENCHMARK.md` contains the protocol and `input.json` the data or manifest. The `benchmark` field in `problem.json` pins the question and input SHA-256. Its `acceptance_gates` apply only to the test.
+For scoped bounty tests, `BENCHMARK.md` contains the protocol and `input.json` the data or manifest. The `benchmark` field in `problem.json` pins the question and input SHA-256. A record with `archived_version` retains an earlier test and its own gates. Use the top-level `acceptance_gates` for the current research question. Check the interactive platform for availability.
 
-The public source of truth lives under `problems/<domain>/<id>/`: `problem.json` (including `track` and optional `acceptance_gates`), `BACKGROUND.md`, `REFERENCE.md`, and `*.svg`. Do **not** edit generated `PROBLEM.md`, `INDEX.md`, `release/promo/index.html`, or `release/showcase/index.html` by hand.
+The public sources under `problems/<domain>/<id>/` include `problem.json`, `BACKGROUND.md`, `REFERENCE.md` and `*.svg`. The build generates `PROBLEM.md`, `INDEX.md`, [the research index](problems/RESEARCH.md) and both HTML catalogs.
+
+For `research` entries, point `source` at the published DOI record in `sources`. Include the online publication date, the evidence consulted and a narrow statement of what the source supports. Record the application, the relationship to the paper, the open question, the input and the held-out comparison separately. Document any [CPU control](starters/benchmarks/README.md) and its limits. Report the problem version, the inputs actually used and which answers were already known when choosing parameters.
+
+Use `scale` for the model size, grid or sample count and `tags` for searchable terms. Include `first_author`, `author_count` and `access_level` in the paper record. Identify the version and page or section with `evidence_url` and `locator`. Omit those two fields for abstract-only evidence.
+
+Register new controls in [solvers.json](starters/benchmarks/solvers.json). Record sources, byte counts and SHA-256 hashes for data files in [inputs.json](starters/benchmarks/inputs.json). Run `mise run calibrations` with `BENCHMARK_INPUT_DIR` set for tests that require downloaded data.
 
 1. Edit the source files and increment `version` in `problem.json`.
 2. Regenerate and verify all derived artifacts (or run `mise run build && mise run check`):

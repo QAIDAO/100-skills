@@ -11,7 +11,7 @@
 
 **图 2 · 计算与验证路径。** VQE/ADAPT 或采样子空间求解指定几何的相关电子问题。**证据边界：** 局部气相电子势垒不能直接给出电解液中的反应速率、电池循环寿命或催化效果。
 
-图解依据：[R1 · Computational Investigations of the Lithium Superoxide Dimer Rearrangement on Noisy Quantum Devices](https://arxiv.org/abs/1906.10675)；[R2 · Quantum simulation of molecular response properties](https://arxiv.org/abs/2301.06260)。解释性连线与图形布局由本库整理，未复制论文原图。
+图解依据为 [R1 · Li₂O₄ 重排研究](https://arxiv.org/abs/1906.10675)与 [R2 · 官方补充材料](https://doi.org/10.1021/acs.jpca.0c09530.s001)。解释性连线与图形布局由本库整理，未复制论文原图。
 
 [机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
 <!-- VISUALS:END -->
@@ -32,15 +32,15 @@
 
 ## 文献证据解读
 
-[R1] 支持一个真实的早期分子化学演示，同时记录了硬件不准确的事实。采用变分线路并不保证缓解后的实验估计仍是严格上界。[R2] 可作为以后扩展响应性质的方法参考，未在此证明Li₂O₄动力学。
+[R1] 报告了早期分子化学演示与硬件偏差。误差缓解后的实验估计未必仍是严格变分上界。[R2] 第 3 页的 TS 有两个重合氧原子。题库按反应物的氧编号试验 O3.z 改号，保留原件供逐分量复核。
 
 ## 试点输入与执行建议
 
-先获取几何、基组、活性轨道和粒子/自旋标签；用独立 CASCI 生成 R、TS、P 参考；再扩展到PDF规定的11点。比较逐点冷启动与跨几何参数迁移，保持总shots、优化重启和经典后处理预算一致。输出 profile.csv、轨道跟踪、每点 S²、原始计数及失败点。
+保留原始 R、P，单列候选 TS*。在 6-311++G(d,p) 下用规范 RHF 轨道做 CASCI，与 SI 的 S1、S2、S5 表对照。在额外路径点比较逐点冷启动与跨几何参数迁移，保持总测量、重启和经典后处理预算一致。输出轨道跟踪、每点 S²、原始计数及失败点。
 
 ## 验收与停止条件
 
-PDF建议同冻结空间相对能MAE与TS势垒误差均≤1 mHartree，是拟定比赛门槛。正式试点前应校准参考收敛并锁定。若轨道交换导致错误态、TS连接关系不明，或扩大空间改变路径排序，应停止性能排名并修正模型。
+用 TS* 复算三套轨道窗口，若与表值吻合，说明改号假设与这些单点相容。若轨道交换导致错误态、候选几何与端点连接关系不明，或扩大空间改变路径排序，需分别报告这些限制。单点吻合无法证明实际使用的输入，也不能替代频率与 IRC 验证。
 
 ## 资源与可迁移边界
 
@@ -52,10 +52,10 @@ PDF CAS(6,6) 的 M_s=0 行列式数为400，可在经典机精确对照；该小
 
 **边界：**局部气相电子势垒不能直接给出电解液中的反应速率、电池循环寿命或催化效果。
 
-**下一步建议：**取得并校验文献 R/TS/P 坐标与轨道，再冻结小空间曲线。
+**下一步建议**　冻结 R、P 和 TS* 三组输入的轨道选择规则，再检查候选几何的驻点性质。
 
 ## 文献与访问深度
 
 - [R1] [Computational Investigations of the Lithium Superoxide Dimer Rearrangement on Noisy Quantum Devices](https://arxiv.org/abs/1906.10675)，2019，预印本。访问：`abstract`。支持：有限活性空间、模拟器与实机差异；预印本2019，关联期刊 DOI 10.1021/acs.jpca.0c09530。
 
-- [R2] [Quantum simulation of molecular response properties](https://arxiv.org/abs/2301.06260)，2023，预印本。访问：`abstract`。支持：qLR/qEOM 响应方法及无噪模拟；不支持本题甲醛反演已在硬件完成。
+- [R2] [Li₂O₄ 官方补充材料](https://doi.org/10.1021/acs.jpca.0c09530.s001)，2021。第 3 页列几何，表 S1、S2、S5 给出单点核对依据。

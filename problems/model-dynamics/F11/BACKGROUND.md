@@ -9,7 +9,9 @@
 
 ![F11 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** QPU 计算小 Anderson 杂质模型的态与响应；经典 DFT、降维、DMFT 自洽与重建材料谱。。**证据边界：** 整个晶体并未上 QPU；单站单带、浴离散与自洽误差限制；2026非新的CCOC全流程复现。
+**图 2 · 计算与验证路径。** QPU 计算小 Anderson 杂质模型的态与响应；经典 DFT、降维、DMFT 自洽与重建材料谱。
+
+**证据边界**　整个晶体并未上 QPU；单站单带、浴离散与自洽误差限制；2026非新的CCOC全流程复现。
 
 图解依据：[R1 · Dynamical mean field theory for real materials on a quantum computer](https://www.nature.com/articles/s41524-025-01772-6)；[R2 · Dynamical Mean Field Theory for Real Materials on a Quantum Computer](https://arxiv.org/html/2404.09527v1)；[R3 · Efficient Quantum Implementation of Dynamical Mean Field Theory for Correlated Materials](https://arxiv.org/html/2508.05738v4)。解释性连线与图形布局由本库整理，未复制论文原图。
 

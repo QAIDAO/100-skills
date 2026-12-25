@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出体系的求解器相互作用能误差 ≤0.5 kcal/mol，且 6→8 Å 漂移 ≤1 kcal/mol 才支持在此体系截到 6 Å。两项单独判定。",
+    "physical_checks": "列出封端、电荷、基组重叠修正及片段能量装配方式。无法精确解全部片段时限定结论到共同可解的子集。",
+    "resource_ledger": "每个半径列片段数、浴轨道数、最大量子线路宽度、总采样数、最大对角化维数和并行墙钟。计入三体系成本。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "EWF-CCSD、同轨道经典选态CI；DMET-VQE/CCSD对应分片基线",
-  "decision": "决定哪些结合口袋片段值得高精度处理，以及混合基础设施是否产生净收益。",
+  "classical_baseline": "固定浴的精确片段求解与无环境计算",
+  "decision": "决定扩大局部环境和增加片段求解预算哪一项更可能降低当前误差。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B07",
-  "observable": "片段能量、静态结合能、嵌入与基组收敛",
+  "observable": "复合物减两单体的相互作用能与环境半径漂移",
   "original_target_status": "incomplete",
-  "quantum_role": "EWF嵌入→片段QPU采样→超算TrimSQD→能量合并",
+  "quantum_role": "在相同嵌入浴上以 SQD 替换小片段的精确求解。",
   "reference_input": {
     "gaps": "作者含水体系（11608/12635 原子）、EWF 片段与 bath、积分均未公开。",
     "items": [
@@ -32,7 +37,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "整体11608/12635原子；两台156比特设备中最多用94比特；并非万原子直接映射QPU",
+  "research": {
+    "application": "生物医药",
+    "gap": "扩大整个体系的原子数不会自动减小局部嵌入误差。片段划分与子空间求解可能恰好在一个口袋里抵消。",
+    "relation": "方法迁移",
+    "setup": "在 3PTB 与 4W57 分别固定配体、质子化和邻近原子。按距配体重原子的最近距离取 4、6、8 Å 内完整残基，固定外部点电荷方案。每个半径对复合物及两单体使用相同几何、基组与切分规则。",
+    "source": "P30",
+    "test": "用 3PTB 选浴轨道阈值和 SQD 预算。留出 4W57，分别比较 SQD 与同浴精确小片段求解的三项差值、6→8 Å 的环境漂移和无环境基线。"
+  },
+  "scale": "2 个复合物，各取 4、6、8 Å 三层完整残基。",
   "sources": [
     {
       "access_level": "full_text",
@@ -60,25 +73,41 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2405.05068",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1063/5.0338676",
+      "evidence_url": "https://arxiv.org/abs/2511.22158v4",
+      "first_author": "Patra",
+      "id": "P30",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 9、14 页",
+      "published_online": "2026-10-19",
+      "supports": "作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。",
+      "title": "Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0338676",
+      "year": 2026
     }
   ],
-  "subdomain": "药物结合 / 异构高性能计算",
-  "system": "T4溶菌酶与胰蛋白酶复合体；相关子例为凝血酶和5个配体",
+  "subdomain": "蛋白质与配体 / 片段嵌入",
+  "system": "3PTB 和 4W57 蛋白口袋中的配体、残基壳层与外部电场",
   "tags": [
-    "EWF",
-    "DMET",
-    "蛋白配体",
-    "超算"
+    "蛋白口袋",
+    "片段嵌入",
+    "3PTB",
+    "4W57",
+    "相互作用能"
   ],
-  "title": "蛋白—配体嵌入：万原子规模与凝血酶分片",
+  "title": "口袋外多保留一层环境，会改变蛋白与配体的相互作用能吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
       "SQD",
-      "振幅估计/采样",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

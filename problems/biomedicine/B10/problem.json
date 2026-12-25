@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "独立计分与 Pauli 能量最大差 ≤10⁻⁸。分别报最低能位串和合法最低能接触图集合的命中率。相对最佳对照的配对差 95% 下界超过 5 个百分点才记结构获益。",
+    "physical_checks": "只有惩罚、解码、拟设及风险日程均匹配才称原方法复算。按接触图去重仍不能证明三维构象唯一。保留镜像、非法低能串和未解码记录。",
+    "resource_ledger": "每个初值最多 250 次训练目标评估，每次及最终独立读出各 512 次制备。记录每轮 CVaR 尾部的有效样本数。按原始提议总数另匹配经典退火。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同目标QUBO/HUBO的精确MILP、CP-SAT或分支定界求解（小实例证明全局最优，大实例报告同墙钟时间预算下的最优间隙），同预算模拟退火与随机采样；结构预测用途另对照MD/Rosetta/AlphaFold",
-  "decision": "评估量子优化是否能为短肽提供高质量候选构象，而非替代成熟蛋白结构预测。",
+  "classical_baseline": "全枚举、分层均匀抽样与模拟退火",
+  "decision": "判断优化器偏好的是有意义的接触拓扑还是编码简并，不外推到溶液中肽的稳定构象。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B10",
-  "observable": "格点能量、合法构象率、低能命中率、重建后RMSD与多样性",
+  "observable": "合法位串率、接触图简并度和结构命中率",
   "original_target_status": "incomplete",
-  "quantum_role": "变分优化/QAOA编码格点转向与接触势",
+  "quantum_role": "在固定哈密顿量上比较自适应尾部风险目标、固定目标与均值能量 QAOA 的采样分布。",
   "reference_input": {
     "gaps": "10 残基血管紧张素的 22 比特模型输入未整理。",
     "items": [
@@ -26,7 +31,19 @@
     ],
     "kind": "public"
   },
-  "scale": "2021工作7残基用9比特硬件；10残基22比特为模拟；不是真实蛋白全原子动力学",
+  "research": {
+    "application": "生物医药",
+    "gap": "更常命中最低能位串，可能只因某种接触图拥有更多重复编码。需要先核对论文与教程的模型和成功定义，再按接触图而非读出串去重。",
+    "pilot": {
+      "download": true,
+      "scope": "从公开教程的输出读取 77 项算符，穷举 512 种编码，比较最低能串、合法构象和接触图的计数。"
+    },
+    "relation": "直接延伸",
+    "setup": "用公开 APRLRFY 九比特模型和原惩罚，穷举 512 个位串，独立解码、自交检查并按非相邻接触矩阵分组。记录每类编码数和最低能。",
+    "source": "P01",
+    "test": "用 10 个初值选优化预算，另留 30 个配对初值。固定 77 项算符，比较自适应 CVaR、固定 CVaR、均值能量 QAOA 和模拟退火。对照还须报告均匀位串、均匀合法接触图基线。"
+  },
+  "scale": "9 比特，穷举 512 个位串并按接触图归类。",
   "sources": [
     {
       "access_level": "full_text",
@@ -54,17 +71,31 @@
       "type": "期刊论文",
       "url": "https://doi.org/10.1038/s41586-021-03819-2",
       "year": 2021
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 2,
+      "doi": "10.1002/qua.70362",
+      "first_author": "Yu",
+      "id": "P01",
+      "journal": "International Journal of Quantum Chemistry",
+      "published_online": "2026-12-24",
+      "supports": "论文在包括 APRLRFY 的短肽格点测试中比较了自适应 CVaR、固定尾部风险目标和多种变分优化器，报告最低能命中概率的改善。",
+      "title": "Adaptive CVaR‐VQE With Riemannian Manifold Optimization for Protein Conformational Energy Optimization",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/qua.70362",
+      "year": 2026
     }
   ],
   "subdomain": "肽药 / 构象采样",
-  "system": "7残基神经肽与10残基血管紧张素的简化格点模型；相关QAOA短肽采样",
+  "system": "已发表的 APRLRFY 九比特无侧链格点模型",
   "tags": [
-    "蛋白折叠",
-    "短肽",
-    "QAOA",
-    "负结果"
+    "短肽折叠",
+    "接触图",
+    "APRLRFY",
+    "CVaR"
   ],
-  "title": "短肽构象：量子优化的正例与负例",
+  "title": "短肽格点模型里，最低能命中率提高后，接触图也更准确吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -73,5 +104,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

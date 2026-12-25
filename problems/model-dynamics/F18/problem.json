@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "以同次参考谱最强对角峰积分模长归一，留出交叉峰复误差 ≤0.03。以重复采样估计记忆检验的假阳性率，95% 上界须 ≤0.05。",
+    "physical_checks": "保留重相位路径、旋转参考频率及 FFT 方向。检查赝模截断和脉冲时序，正性只用于物理密度，不施加给中间的光学算符。",
+    "resource_ledger": "逐等待时间列脉冲路径数、辅助模维数、相位循环、读出与误报校准所需样本，比较 HEOM 或稀疏传播。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "同Hamiltonian主方程/HEOM；有结构振电模型的MCTDH；编译一致的无噪声线路",
-  "decision": "判断二维谱交叉峰和线形变化源于直接耦合、共同环境还是人口转移，以选择有效材料动力学模型。",
+  "classical_baseline": "稀疏 Liouville 传播与 HEOM",
+  "decision": "为生物色素传能实验挑选等待时间。若两机制在该窗口不可分，给出对应的成对反例。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F18",
-  "observable": "三阶R(t₃,t₂,t₁)、二维谱交叉峰、等待时间依赖、谱扩散",
+  "observable": "三阶二维响应的交叉峰复积分、直接布居和记忆误报率",
   "original_target_status": "incomplete",
-  "quantum_role": "量子候选电路实现多次光场作用、环境辅助演化与多时关联；经典端合并路径并生成频率谱。",
+  "quantum_role": "以辅助环境线路计算多时响应，分别测相位路径。",
   "reference_input": {
     "gaps": "原文二维非线性谱的逐点收敛数据未公开。",
     "items": [
@@ -20,7 +25,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "2024二聚体示例2系统+2赝模+1响应辅助+1碰撞辅助=6比特电路模拟；2026独立12比特链硬件",
+  "research": {
+    "application": "生物医药",
+    "gap": "短时回流会被有限采样伪造。二维谱既受热库记忆也受电子耦合影响，需要测试交叉峰能否区分两种来源。",
+    "pilot": {
+      "download": false,
+      "scope": "在固定峰窗计算 Markov 与每个赝模 2、3、4 级的光谱积分及独立布居。低截断只作诊断，未证明环境截断收敛。"
+    },
+    "relation": "方法迁移",
+    "setup": "两个二能级色素取 H=Σεᵢnᵢ+J(σ₁⁺σ₂⁻+h.c.)，nᵢ=σᵢ⁺σᵢ⁻。ε₁=1.55、ε₂=1.46、Γ=0.05908、Ω=0.1、J=0 或 −0.01，单位 eV。Markov 支路每站跳跃 √(Γ/4)Zᵢ。记忆支路每站一个零频真空赝模，加 √(ΓΩ/2)nᵢ(aᵢ+aᵢ†)，跳跃 √(2Ω)aᵢ。主方程中生成元整体除以 ℏ=0.6582119569 eV·fs。两跃迁偶极平行、等长，电子基态起步。",
+    "source": "P20",
+    "test": "等待时间 t₂=0、10、20 fs 定峰窗，40、80 fs 留出。取 −i(GSB+SE−ESA) 重相位响应，t₁、t₃ 各从 0 到 110 fs，间隔 10 fs。以 1.505 eV 旋转，两轴各补零到 36 点，第一轴负号、第三轴正号做未归一变换后除 144。默认在各 εᵢ 最近格点周围取 3×3 窗，按能量网格面积求复积分。另由单独激发色素 1 的初态读色素 2 布居。"
+  },
+  "scale": "两个二能级色素，交叉比较两种耦合和两种环境。",
   "sources": [
     {
       "access_level": "full_text",
@@ -61,16 +78,33 @@
       "type": "期刊论文",
       "url": "https://quantum-journal.org/papers/q-2025-08-07-1822/",
       "year": 2025
+    },
+    {
+      "access_level": "data_note",
+      "author_count": 1,
+      "doi": "10.1088/1402-4896/aebfd9",
+      "evidence_url": "https://iopscience.iop.org/article/10.1088/1402-4896/aebfd9",
+      "first_author": "Iqbal Tomal",
+      "id": "P20",
+      "journal": "Physica Scripta",
+      "locator": "数据可用性声明",
+      "published_online": "2026-11-17",
+      "supports": "论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。",
+      "title": "Benchmarking non-Markovianity measures in digital quantum simulation of open quantum systems",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/1402-4896/aebfd9",
+      "year": 2026
     }
   ],
-  "subdomain": "多维光谱与光功能材料",
-  "system": "两个色团激子模型及有限记忆赝模环境；独立XXZ硬件响应作为方法旁证",
+  "subdomain": "生物色素与二维光谱",
+  "system": "生物色素二聚体的激子模型与 Markov 或有限记忆环境",
   "tags": [
+    "生物色素",
     "二维光谱",
-    "非线性响应",
+    "交叉峰",
     "环境记忆"
   ],
-  "title": "非线性二维光谱：用多时响应区分耦合、记忆与人口转移",
+  "title": "生物色素二聚体的二维谱交叉峰，能区分环境记忆和布居转移吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -78,5 +112,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

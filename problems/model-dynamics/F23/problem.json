@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "各 q 的总权重相对误差 ≤3%，累计权重 10% 和 90% 能量分位偏差均 ≤0.1J。分别报告与精确有限窗及无限时间参考的差。",
+    "physical_checks": "核对静态结构因子、零动量极限和首矩。不得把负频泄漏截掉再归一，有限链离散峰不直接称为连续谱。",
+    "resource_ledger": "按距离和时间列线路、测量分配、总样本与 MPS 的键维增长、峰值内存，计入校正训练。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "Bethe ansatz 与两自旋子解析结果、t-DMRG/MPS 时间演化、精确对角化、线性自旋波；实验侧为 ISIS MAPS 谱仪的 KCuF₃ 非弹性中子散射数据",
-  "decision": "判断量子处理器算出的动态结构因子能否在峰位、线宽与谱权重上达到与中子实验对照的精度，从而决定把量子模拟用于中子谱解析时，应先投向哪些经典张量网络难以处理的模型（长程、梯子、二维）。",
+  "classical_baseline": "Lehmann、Lanczos、不同键维的 MPS",
+  "decision": "判断哪些动量需要更长演化才能和 KCuF₃ 中子数据比较。实验比对另需独立的 J、温度及分辨函数。",
   "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F23",
-  "observable": "动态结构因子 S(q,ω)、q=π 与 q=π/2 处的峰位与线宽、谱权重、量子 Fisher 信息",
+  "observable": "两个动量的静态谱重及谱带能量分位点",
   "original_target_status": null,
-  "quantum_role": "Heisenberg 链参数→绝热态制备线路→在单个格点施加局域扰动，再做 Trotter 时间演化，测推迟格林函数→经典傅里叶变换得 S(q,ω)→与非弹性中子散射谱按 MSE、SSIM、量子 Fisher 信息比较",
+  "quantum_role": "测短时自旋关联，评估能否修正低键维 MPS 的谱。",
   "reference_input": {
     "gaps": "论文未随文公开量子线路、硬件原始计数与所用实验谱的数字化数据；交换常数 J 与实验谱的能量归一化需自行从 Lake 等原文取得。",
     "items": [
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "IBM Heron 上最多 50 比特、20–30 个一阶 Trotter 步；链间耦合未进入模型；同规模 MPS 仍可模拟",
+  "research": {
+    "application": "材料计算",
+    "gap": "局域关联误差小，沿整链求和后仍可能掩盖弱谱边。需要在相同时间窗和展宽下比较量子读出及低键维张量网络。",
+    "pilot": {
+      "download": false,
+      "scope": "用定磁化扇区的基态与 Lanczos 方法，核对两个动量的静态权重及高斯展宽后的分位数。"
+    },
+    "relation": "方法迁移",
+    "setup": "从 L=8、12、16 周期反铁磁链开始，H=JΣSᵢ·Sᵢ₊₁，J=1，S=σ/2。基态作用 Oq=Σexp(iqj)Sⱼᶻ/√L，取 q=π 和 π/2。正频谱用标准差 0.1J 的高斯核。",
+    "source": "P44",
+    "test": "用 L=8 选时间窗与 MPS 键维，留出另两尺寸。比较短时量子关联、原 MPS 及量子数据校正的 MPS，与独立 Lehmann 或 Lanczos 谱同卷积对照。"
+  },
+  "scale": "8、12、16 自旋的周期链，动量取 π 和 π/2。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +62,33 @@
       "type": "期刊论文；Phys. Rev. Lett. 111, 137205",
       "url": "https://doi.org/10.1103/PhysRevLett.111.137205",
       "year": 2013
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1103/qq2m-v44w",
+      "evidence_url": "https://arxiv.org/abs/2511.23438v2",
+      "first_author": "Mandrà",
+      "id": "P44",
+      "journal": "PRX Quantum",
+      "locator": "第 11–12 页",
+      "published_online": "2026-09-08",
+      "supports": "作者用保真度信息修正有限键维 MPS 对二维自旋系统磁化与关联的估计。图中部分误差来自外推，迁移到其他观测量时仍需独立参照。",
+      "title": "A Heuristic for Matrix Product State Simulation of Out-of-Equilibrium Dynamics of Two-Dimensional Quantum Spin Systems",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/qq2m-v44w",
+      "year": 2026
     }
   ],
   "subdomain": "量子磁性 / 中子散射",
-  "system": "准一维反铁磁体 KCuF₃ 的 S=1/2 Heisenberg 链（Luttinger 液体、自旋子连续谱）；扩展到含次近邻与强各向异性的 XXZ 链（对应奈尔温度以上的 CsCoX₃）",
+  "system": "KCuF₃ 的自旋 1/2 反铁磁 Heisenberg 链模型",
   "tags": [
-    "量子磁性",
-    "中子散射",
+    "KCuF₃",
+    "自旋子",
     "动态结构因子",
-    "Heisenberg 链"
+    "反铁磁链"
   ],
-  "title": "KCuF₃ 中子散射谱：用量子处理器计算动态结构因子并与实验对照",
+  "title": "KCuF₃ 链模型的自旋子谱带能从短时间量子数据中辨认吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
@@ -63,5 +96,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

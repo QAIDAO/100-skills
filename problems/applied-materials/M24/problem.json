@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两组在三档留出半宽的能量宽度相对误差 ≤5%，组间差超过 10% 时保序。给出删除通道引起的最大排序变化。",
+    "physical_checks": "以耦合加权的终态向量和未耦合终态哈密顿量构造相关，不将全矩阵的相干复现时间当寿命。迁移 CdSe 须另交真实矩阵元、终态和展宽依据。",
+    "resource_ledger": "列态制备归一因子、最长实时间、每个时间点的测量数和精确求和成本。把参数模型与原子级计算分开。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "原子赝势加组态相互作用；GW/BSE、EOM-CC、TDDFT；含时 DFT 加非绝热分子动力学；TD-DMRG、Krylov 方法",
-  "decision": "判断电子—空穴关联是否主导俄歇速率，从而决定抑制俄歇损耗应优先调控核壳结构、尺寸还是表面。",
+  "classical_baseline": "有限通道解析求和",
+  "decision": "决定需要补足的是终态窗口还是耦合精度，不把四通道测试当作量子点实测寿命。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M24",
-  "observable": "多激子能谱、俄歇复合速率与寿命（双激子约数十皮秒量级）、电子—空穴关联对速率的贡献",
+  "observable": "展宽损耗的能量宽度和通道截断引起的排序变化",
   "original_target_status": null,
-  "quantum_role": "用多态子空间或 QPE 求小量子点模型的多激子态，再用数字哈密顿量模拟估计俄歇耦合与速率（提案）",
+  "quantum_role": "制备耦合加权终态，测实时间相关函数的展宽积分。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "数百到数千原子的纳米晶需有效模型或嵌入；可精确处理的是小团簇或截断的多激子子空间",
+  "research": {
+    "application": "材料计算",
+    "gap": "束缚能主要约束初态。俄歇损耗还受终态密度和库仑矩阵元支配，截掉弱通道可能改变排序。",
+    "pilot": {
+      "download": false,
+      "scope": "核对四个离散通道对线宽的贡献，并与只保留两个最近通道的近似比较。"
+    },
+    "relation": "方法迁移",
+    "setup": "用可解析的量子点通道模型校准。双激子能量置零，四个终态失谐为 (−40,−10,20,60) meV，A、B 两组耦合分别取 (1,3,1,1) 和 (2,1,3,2) meV。把初态与四态相连，其余非对角元为零。",
+    "source": "P02",
+    "test": "用半宽 20 meV 定时间网格，在 5、10、40 meV 留出。以量子时间相关估计展宽损耗，跟同参数 2Σ|Vᵢ|²η/(δᵢ²+η²) 的能量宽度比较，另删去绝对失谐最大的两态。"
+  },
+  "scale": "一个双激子初态、4 个终态，比较两组耦合参数。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,24 +62,39 @@
       "type": "期刊论文；Phys. Rev. Lett. 91, 056404；White Rose 仓库全文",
       "url": "https://eprints.whiterose.ac.uk/75645/",
       "year": 2003
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/hhxc-qm52",
+      "evidence_url": "https://arxiv.org/abs/2607.19467v1",
+      "first_author": "Hirsch",
+      "id": "P02",
+      "journal": "Physical Review Letters",
+      "locator": "第 1、5、21 页",
+      "published_online": "2026-12-18",
+      "supports": "作者提出用六角光晶格中的偶极费米子模拟半导体激子。调制谱和显微读出分别约束激发能与空间结构。调制分析假定每个原胞采用相同的驱动。",
+      "title": "Quantum simulation of semiconductor excitons in ultracold dipolar Fermi gases",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/hhxc-qm52",
+      "year": 2026
     }
   ],
   "subdomain": "光电材料 / 纳米晶",
-  "system": "CdSe 等胶体量子点中的双激子、三激子态及其俄歇复合；Si、CdSe 小团簇的多激子产生与复合",
+  "system": "双激子到四个终态的可解析损耗模型，应用对象为胶体量子点",
   "tags": [
-    "量子点",
-    "多激子",
-    "俄歇复合",
-    "仅文献"
+    "胶体量子点",
+    "俄歇损耗",
+    "双激子",
+    "通道耦合"
   ],
-  "title": "量子点多激子与俄歇复合：决定发光与光伏效率的损耗通道",
+  "title": "胶体量子点的双激子能量算准后，俄歇损耗的排序还会错吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
     "methods": [
-      "QPE",
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

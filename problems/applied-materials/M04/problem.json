@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两种展宽下，100 批窗积分的均方根误差均 ≤0.005。100 批独立试验中，无预峰误报率 ≤5%、弱预峰检出率 ≥90%。判阳性须校正后面积的单侧 95% 下界大于零。",
+    "physical_checks": "检查零时刻总权重、时间窗加倍、能量零点和非负谱。校准谱只检验读出。材料结论须另有两种结构、同一能量标定和独立氧化态证据。报告二项比例区间。不能由 100 批的经验达标率保证总体也达标。",
+    "resource_ledger": "令 ℏ=1，时间网格 0–40 eV⁻¹、间隔 0.1 eV⁻¹。每批实虚部合计 2¹⁸ shots，记录总演化时长、最深线路与偶极态制备成功率。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "TDDFT/ΔSCF作低成本参照；RAS/多参考响应和适当张量网络作强参照",
-  "decision": "判断充电后的谱变化来自氧空穴、O–O成键还是过渡金属电子重排，选择后续原位实验。",
+  "classical_baseline": "解析洛伦兹谱和同模型经典核空穴响应",
+  "decision": "确定在给定展宽下多弱的预峰仍可检出，决定是否值得追加材料模型的长时间演化。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M04",
-  "observable": "XAS截面σ(ω)、峰位、相对强度、谱权重和机理判别置信度",
+  "observable": "扣除主峰泄漏后的预峰面积、误报率与检出率",
   "original_target_status": "incomplete",
-  "quantum_role": "制备偶极激发态并时间演化，测相关函数，经典傅里叶变换得展宽谱",
+  "quantum_role": "比较均匀与非均匀时间采样的吸收谱读出，单独计量制备成本。",
   "reference_input": {
     "gaps": "7 原子坐标、去锂选择、簇电荷/自旋、AVAS 阈值、积分与偶极矩阵均未公开。",
     "items": [
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "CAS(22e,18o)是局域活性空间；100为工作逻辑比特，绝非现有100物理比特即可执行",
+  "research": {
+    "application": "材料计算",
+    "gap": "峰位偏移小，不能保证弱预峰的面积也足够准确。正极氧化态判断需要把预峰与展宽或能量漂移造成的主峰泄漏区分开。",
+    "pilot": {
+      "download": false,
+      "scope": "用双线谱模拟二元读出和两种时间抽样，按每组 100 批报告误报、检出和积分误差。未模拟实际电池。"
+    },
+    "relation": "直接延伸",
+    "setup": "先用题库指定的双线校准谱，主峰 0 eV、预峰 −1.2 eV，预峰权重为 0、0.03、0.10，归一总权重为 1。洛伦兹半宽取 0.2、0.4 eV。再对一套公开或自建的 Li₄Mn₂O 核空穴模型复用协议。校准时 C(t)=1−w+w exp(i1.2t)，实虚部各测 ±1，期望为对应分量。谱为 Re∫₀^∞ exp[(iE−η)t]C(t)dt/π，指数时间权重正比于 exp(−ηt)。",
+    "source": "P24",
+    "test": "以 0.10 权重选采样分配，留出 0 与 0.03。在相同次数下比较均匀与指数时间抽样。对 [−1.6,−0.8] eV 积分，先扣除同线宽纯主峰泄漏。与解析谱或同积分经典响应比较。"
+  },
+  "scale": "双线谱校准，3 个预峰权重与 2 种洛伦兹半宽交叉。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,21 +62,40 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2405.11015",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.22331/q-2026-11-10-2265",
+      "evidence_url": "https://arxiv.org/abs/2506.15784v3",
+      "first_author": "Fomichev",
+      "id": "P24",
+      "journal": "Quantum",
+      "locator": "第 8–10 页",
+      "published_online": "2026-11-10",
+      "supports": "研究用压缩双因子分解和非均匀时间采样降低电池材料 XAS 的模拟成本。作者把 Trotter 误差分析集中在峰位，明确把峰强误差控制留作后续工作。",
+      "title": "Fast simulations of X-ray absorption spectroscopy for battery materials on a quantum computer",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.22331/q-2026-11-10-2265",
+      "year": 2026
     }
   ],
   "subdomain": "电池谱学与退化",
-  "system": "富锂锰氧化物中的Li₄Mn₂O局域团簇与氧K边",
+  "system": "双峰校准谱与富锂正极 Li₄Mn₂O 局域簇的氧 K 边",
   "tags": [
-    "电池谱学与退化",
-    "资源估算"
+    "富锂正极",
+    "氧K边",
+    "弱预峰",
+    "核空穴"
   ],
-  "title": "富锂正极 XAS：用氧 K 边指纹区分氧化还原与结构退化",
+  "title": "富锂正极氧 K 边的弱预峰会被量子时间采样抹掉吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "动力学/模拟"
+      "动力学/模拟",
+      "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

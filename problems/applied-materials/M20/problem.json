@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出双差相对 CASCI 误差 ≤1 kcal/mol，加入外部相关后若变号则不判稳定化方向。两条单差也须逐点提交。",
+    "physical_checks": "检查电荷、自旋、最近 C–O 距离与活性空间重叠。单列幽灵基组或一致基组校正，刚性角扫描不能证明动力学稳定。",
+    "resource_ledger": "八套电子问题共享总测量预算，列笼环境处理、活性轨道数、测量组、制态重试和高层对照开销。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "SHCI、CASSCF/MRCI与多层嵌入及经典核动力学；环境结构误差独立评估",
-  "decision": "判断限域分子稳定性问题是否值得高层电子结构校正，以及容错成本是否可承受。",
+  "classical_baseline": "同空间 CASCI、含外部关联的多参考计算",
+  "decision": "判断哪种构型值得继续做全几何优化、频率和开环路径验证。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M20",
-  "observable": "固定模型相对电子能、模型偏差与计算成本；材料稳定性仍需额外动力学证据",
+  "observable": "四个角度的笼内外构型能量双差",
   "original_target_status": "incomplete",
-  "quantum_role": "双因子化或双平面波QPE资源估算，为经典稳定性模型提供电子能校正",
+  "quantum_role": "在同源活性空间比较量子能量和外部关联修正。",
   "reference_input": {
     "gaps": "同一笼内 bent 构型与过渡态坐标未公开，无法直接组装相对能。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "public"
   },
-  "scale": "小嵌入空间到百轨道资源模型；逻辑比特与纠错物理比特分层，未运行容错硬件",
+  "research": {
+    "application": "材料计算",
+    "gap": "单一限域构型即使解得很准，也缺少区分差异稳定化与共同偏移的对照。必须使笼内外两条能量差可相减。",
+    "relation": "方法迁移",
+    "setup": "从公开 cyclic O₃@C₆₀ 坐标出发，固定碳笼、氧质心和两条 O–O 距离。以同一平面和角平分线将夹角设为原角、80°、100°、116°。移除笼生成完全相同的四个自由片段几何。",
+    "source": "P33",
+    "test": "在原角和 80° 选活性空间，留出 100°、116°。对各角相对原角作笼内减笼外双差。对照量子解与同空间 CASCI、含外部相关的经典方法。"
+  },
+  "scale": "4 个 O–O–O 夹角，每个构型分别计算笼内和自由分子。",
   "sources": [
     {
       "access_level": "full_text",
@@ -62,22 +75,40 @@
       "type": "期刊论文",
       "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/ja203428x_si_001.pdf",
       "year": 2011
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1021/acs.jpca.6c02624",
+      "evidence_url": "https://arxiv.org/abs/2504.02340v3",
+      "first_author": "Zheng",
+      "id": "P33",
+      "journal": "The Journal of Physical Chemistry A",
+      "locator": "第 9–11 页",
+      "published_online": "2026-10-07",
+      "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
+      "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jpca.6c02624",
+      "year": 2026
     }
   ],
   "subdomain": "限域分子与亚稳材料",
-  "system": "富勒烯环境中的环状/开链臭氧及局域嵌入模型",
+  "system": "C₆₀ 笼内外共用几何的臭氧角度扫描",
   "tags": [
-    "限域稳定性",
-    "亚稳分子",
-    "QPE"
+    "臭氧",
+    "富勒烯",
+    "限域效应",
+    "O₃@C₆₀"
   ],
-  "title": "富勒烯限域环状臭氧：分子稳定性与容错计算可行性",
+  "title": "富勒烯笼改变的是臭氧的构型能差，还是两种构型共同的能量零点？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "QPE"
+      "QPE",
+      "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

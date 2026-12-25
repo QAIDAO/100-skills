@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "同一四位点激子哈密顿量与冻结噪声轨迹下，量子线路位点布居相对细网格精确经典演化的最大绝对误差 ≤ 1e-10（无噪线路合成）或离散加统计联合误差 ≤ 0.002（步长细化与有限采样实验）。",
-    "physical_checks": "每条轨迹四位点总激发数守恒（∑P_i(t)=1，泄漏 ≤ 1e-12）；显式检验时间步细化收敛（如 Δt=10 μs→5 μs→2.5 μs 布居差 ≤ 0.002），不得靠增大 shots 掩盖 Trotter/中点时间离散偏差；区分高温对称经典噪声（等效 30000 K NMR 模型）与低温量子细致平衡耗散。",
-    "resource_ledger": "分别上报逻辑比特数（2 比特或含环境的扩展比特数）、每时点单线路 CX 门数与电路深度、轨迹总数 M、每时点每轨迹测量 shots，以及经典预计算幺正矩阵与 KAK 编译的 CPU 时间（不得将经典预对角化后的短线路合成冒充未知大规模动力学加速）。"
+    "accuracy_target": "5→2.5 μs 的平均布居变化 ≤0.002、回流量变化 ≤0.01。用至少 100 次无记忆对照检验误报率 ≤5%，通过后才解释有色噪声。",
+    "physical_checks": "每步检查迹、正性与总激发数。步长比较要复用连续噪声路径，独立噪声对照在各网格单独生成。固定态对的回流只是优化后 BLP 量的下界。",
+    "resource_ledger": "固定每个时间点的总制备数，列两个初态、层析基、轨迹抽样、线路合成和经典密度矩阵重建。按整条轨迹重采样。"
   },
   "area": "biomedicine",
-  "classical_baseline": "HEOM、Redfield/Lindblad适用区间、张量网络及同模型精确演化",
-  "decision": "检验色素间耦合、能级排列和环境噪声如何改变能量到达反应中心的效率。",
+  "classical_baseline": "逐轨迹精确中点传播和无记忆对照",
+  "decision": "判断是否需要保留有色噪声来解释此模型的转移，避免把高温 NMR 时间当成生理时间。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B14",
-  "observable": "时间依赖位点布居、转移概率、到达率、相干与损耗",
+  "observable": "两初态约化迹距离的正增量总和、位点 4 平均布居",
   "original_target_status": "incomplete",
-  "quantum_role": "把激子哈密顿量映射到NMR/光子网络，以可控噪声表示环境",
+  "quantum_role": "从两比特线路读出两组约化态，用独立噪声校准回流误报。",
   "reference_input": {
     "items": [
       {
@@ -24,7 +24,19 @@
     ],
     "kind": "public"
   },
-  "scale": "2018 NMR实验以2比特表示4个单激发态；不是全叶绿素电子结构或完整光合作用",
+  "research": {
+    "application": "生物医药",
+    "gap": "单个位点布居回升也可能来自系统内部的相干交换。有限采样还会给本来单调的迹距离曲线制造正增量。",
+    "pilot": {
+      "download": false,
+      "scope": "复用热身题的四位点哈密顿量，比较幺正和 Markov 局域退相干下的布居峰与迹距离回流。未重算有色噪声轨迹。"
+    },
+    "relation": "方法迁移",
+    "setup": "用 starter 的四位点哈密顿量，先跑无噪声和 Lᵢ=√γ |i⟩⟨i| 的 Markov 对照，γ=0.1、5 ms⁻¹。接着用其 500 条高温噪声轨迹，分别报告 literal_rank2 和 independent_rank3。位点 1、2 的两个纯态在同组噪声下传播，先做系综平均，再算 D(t)=‖ρ₁−ρ₂‖₁/2。另逐时间步独立采样同协方差高斯噪声。",
+    "source": "P20",
+    "test": "前 250 条轨迹定回流阈值，后 250 条固定。比较中点传播和两比特分解，步长 10、5、2.5 μs。统一在 0–12 ms 每 0.1 ms 读一次，报告 Σmax(0,ΔD) 及位点 1 起态的位点 4 梯形平均布居。"
+  },
+  "scale": "4 个位点，500 条高温噪声轨迹和两档 Markov 退相干率。",
   "sources": [
     {
       "access_level": "full_text",
@@ -43,17 +55,33 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41534-024-00824-x",
       "year": 2024
+    },
+    {
+      "access_level": "data_note",
+      "author_count": 1,
+      "doi": "10.1088/1402-4896/aebfd9",
+      "evidence_url": "https://iopscience.iop.org/article/10.1088/1402-4896/aebfd9",
+      "first_author": "Iqbal Tomal",
+      "id": "P20",
+      "journal": "Physica Scripta",
+      "locator": "数据可用性声明",
+      "published_online": "2026-11-17",
+      "supports": "论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。",
+      "title": "Benchmarking non-Markovianity measures in digital quantum simulation of open quantum systems",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/1402-4896/aebfd9",
+      "year": 2026
     }
   ],
   "subdomain": "光生物学 / 生物启发材料",
-  "system": "四色素Frenkel激子模型与FMO启发的光子网络；跨到人工捕光材料",
+  "system": "四色素 Frenkel 激子与高温噪声轨迹",
   "tags": [
-    "FMO",
-    "激子",
-    "光合作用",
-    "开放系统"
+    "捕光色素",
+    "环境记忆",
+    "非马尔可夫",
+    "布居回升"
   ],
-  "title": "光合能量传递：色素网络与环境辅助输运",
+  "title": "四色素捕光模型里的布居回升，能证明环境有记忆吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "热身",
@@ -66,5 +94,5 @@
       "runtime": "笔记本约 15 秒（--all 全量 12 万前缀合成约 2 分钟）"
     }
   },
-  "version": 4
+  "version": 5
 }

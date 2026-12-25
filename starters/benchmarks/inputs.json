@@ -1,0 +1,99 @@
+{
+  "B02": {
+    "input.json": {
+      "bytes": 1615,
+      "path": "problems/biomedicine/B02/input.json",
+      "sha256": "27f8eaf24d687a53b0a7033f9074bbc1bae41d1664a2f72024417bcc9754148e"
+    }
+  },
+  "B04": {
+    "h1e_Fe2S2_MO.npy": {
+      "bytes": 3328,
+      "sha256": "aa9bfdb1d15613359bcbd722f4e32a900e474a11a7467c6ed9be563ec26457bb",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h1e_Fe2S2_MO.npy"
+    },
+    "h2e_Fe2S2_MO.npy": {
+      "bytes": 1280128,
+      "sha256": "b7c78739828ecdab69cb35be2308fcd9d8b48efa9dc4be25447d3d42f36020ad",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h2e_Fe2S2_MO.npy"
+    },
+    "input.json": {
+      "bytes": 77875,
+      "path": "problems/biomedicine/B04/input.json",
+      "sha256": "75cccba8713f0f609b767aafb8774d25489df9fafe0e72b689789a9b4575449a"
+    }
+  },
+  "B10": {
+    "protein_folding.ipynb": {
+      "bytes": 145745,
+      "sha256": "152acf5d0bd38624d3092dadb1611d7200ee27f27776be46067fc97a779fec30",
+      "url": "https://raw.githubusercontent.com/qiskit-community/quantum-protein-folding/73fb4500d6f21e2be496025bafae7222474ff53d/docs/protein_folding.ipynb"
+    }
+  },
+  "B11": {
+    "TACE-AS.npz": {
+      "bytes": 214179,
+      "sha256": "dfaa53bfaeb0b313d7b44d36f17ebba6805c18047d637ac39603eb2d8c51af4f",
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS.npz"
+    },
+    "TACE-AS_A.npz": {
+      "bytes": 1268,
+      "sha256": "7cb9623c1d6c596d05573a9f10a87be9caf6df885468fbb2c32bffa211b3b9df",
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS_A.npz"
+    }
+  },
+  "B20": {
+    "Q_matrix_nparray_3b7eL_71_variables.pkl": {
+      "bytes": 40480,
+      "sha256": "98c7c3b21418910c318c3a6948077d8b33a7b981ced2496ff3fe3023e438b6f6",
+      "url": "https://raw.githubusercontent.com/qctrl/notebooks-public/073f0a4dfd7e8fdc5ce2d9878aaa83553e1b9a08/fire-opal/apply/resources/Q_matrix_nparray_3b7eL_71_variables.pkl"
+    }
+  },
+  "B32": {
+    "cu2o2_hamiltonians.json": {
+      "bytes": 55690,
+      "path": "solutions/B32/qaidao-cu2o2-ed-vqe-spin/data/cu2o2_hamiltonians.json",
+      "sha256": "474023853f69fe73aa6622fcda716e268f1cc2dc98e3b7941dc75a06ad6f2278"
+    }
+  },
+  "C01": {
+    "jp0c09530_si_001.pdf": {
+      "bytes": 366598,
+      "sha256": "6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4",
+      "url": "https://ndownloader.figshare.com/files/26640581"
+    }
+  },
+  "C13": {
+    "mk01.json": {
+      "bytes": 5757,
+      "sha256": "93fba8a6540d9c207f6dc1276cc840c06852f144a8e1a80b291f2e372980b140",
+      "url": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/ac4c3402312bfbeafcf4472d78be567d4e6b46ab/brandimarte/mk01.json"
+    }
+  },
+  "F10": {
+    "F10-modes.json": {
+      "bytes": 2290,
+      "path": "starters/benchmarks/F10-modes.json",
+      "sha256": "b94e364ff58a97d74443cb186b9aa205e3b805ca136f8154d728573a2be5cac6"
+    }
+  },
+  "F17": {
+    "electron-molecule-rmatrix-vqe-v1.0.0.zip": {
+      "bytes": 96388,
+      "sha256": "69e45accfe0341565b83f711bc16f44d088ea889df996bfd570ed71cf8637fa8",
+      "url": "https://zenodo.org/api/records/20140843/files/dariopicozzi/electron-molecule-rmatrix-vqe-v1.0.0.zip/content"
+    }
+  },
+  "M06": {
+    "data.zip": {
+      "bytes": 39133058,
+      "extract": {
+        "bytes": 11931,
+        "path": "starters/benchmarks/M06-coefficients.json",
+        "sha256": "86dc31b6a0f36ecb77e18e0a7c5c5d8c377257e12cd0443316b37a551b175802"
+      },
+      "sha256": "e5e1fa81e2373008d062b74e198bbedf74feec4cf45e1e6f14bb420040874351",
+      "url": "https://data.fz-juelich.de/api/access/datafile/37080"
+    }
+  }
+}

@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "归一化集体横向磁化模长误差 ≤0.02。把占总正频权重 ≥1% 的最低分辨峰定义为探针阈值，定位误差 ≤0.05 EW；分辨不足则报区间。",
+    "physical_checks": "注明角频率、正负频率和零频剔除规则。查总 Sᶻ 守恒，分开最亮峰、最低可见峰与基态到首个不同能级的能隙。对角系综按能量与总 Sᶻ 共同分块。定义正频为 E终>E初+10⁻⁹ EW，按频差 10⁻⁹ EW 合并同一谱线。简并子空间保留相干项。按升序以组内首个频率为准并线，权重先合并再归一。",
+    "resource_ledger": "分别核算直接 X/Y 和受控演化所需的最长相干时间、重复数与探针开销，与 ED、平均场对照。用 τ≤8 观察序参量，另列测频所需的演化时间与窗函数。不能只靠补零提高物理分辨率。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "同初态/分布/耗散的平均场动力学与Lax分析；有限尺寸精确解用于量子涨落",
-  "decision": "判断给定淬火和初态是否使配对序参量消失、保持或振荡，并避免把谱峰移动直接等同配对增强。",
+  "classical_baseline": "ED 对角系综、平均场动力学",
+  "decision": "确定哪些初态需要独立测谱。有限配对体系的探针阈值不能直接换算晶体临界温度。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F19",
-  "observable": "ΔBCS(t)、淬火动态相边界、谱隙ΔSG及其人口依赖",
+  "observable": "集体横向磁化、正频谱权重与最低可见激发",
   "original_target_status": "incomplete",
-  "quantum_role": "Sr内部态编码Cooper对占据，腔光子介导有效相互作用，泄漏光连续读出集体配对序参量。",
+  "quantum_role": "用集体读出跟踪序参量，用 Ramsey 干涉独立测频谱。",
   "reference_input": {
     "gaps": "冷原子实验的 ¹⁰⁵–¹⁰⁶ 原子参数与读出校准未整理。",
     "items": [
@@ -25,7 +30,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "约10⁵–10⁶个⁸⁸Sr原子的集合模拟；原子数不是通用逻辑比特数；后续利用三个内部态",
+  "research": {
+    "application": "材料计算",
+    "gap": "配对相干的时间信号与增加一个激发所需的能量一般不同。有限尺寸和制备态布居还会移动 Ramsey 谱中最亮的峰。",
+    "pilot": {
+      "download": false,
+      "scope": "按总 Sᶻ 分块精确演化，给出六条轨迹、基态能隙、S⁺ 正频谱的最低可见峰与最亮峰。未模拟有限时长的 Ramsey 读出。"
+    },
+    "relation": "方法迁移",
+    "setup": "取 N=8、ℏ=1，H=χ S⁺S⁻+ΣᵢωᵢSᶻᵢ。Sᵢ=σᵢ/2，S⁺=Σᵢ(Sˣᵢ+iSʸᵢ)，ωᵢ/EW 等距含端点 [−0.5,0.5]，χN/EW=0.228915662651、0.8、1.44578313253。初态为全 X 正向或只把最低频自旋改为 X 负向。每 0.5 取 τ=EW t 从 0 到 8，记录 g=2|⟨S⁻⟩|/N。",
+    "source": "P42",
+    "test": "两端比值校准，留出 0.8，再对单自旋反转初态复测。以能量本征基的对角系综求正频 Lehmann 权重，对照 Ramsey 谱和平均场轨迹。"
+  },
+  "scale": "8 个自旋、3 档耦合、2 个初态，每条轨迹 17 个时间点。",
   "sources": [
     {
       "access_level": "full_text",
@@ -56,16 +73,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/html/2408.12640v1",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 3,
+      "doi": "10.1103/2kdj-6pdz",
+      "evidence_url": "https://arxiv.org/abs/2601.18839v3",
+      "first_author": "Catalá",
+      "id": "P42",
+      "journal": "Physical Review A",
+      "locator": "第 5、7 页",
+      "published_online": "2026-09-11",
+      "supports": "作者在极化子模型中用受控演化和 Ramsey 干涉测量两种演化的重叠，再对时间信号做傅里叶变换提取谱。题库把干涉测谱方法迁移到配对淬火，探针和初态均有变化。",
+      "title": "Quantum computing demonstration of the polaron-molecule transition on a noisy intermediate-scale quantum device",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/2kdj-6pdz",
+      "year": 2026
     }
   ],
   "subdomain": "超导机制与非平衡材料",
-  "system": "BCS/Richardson–Gaudin有效模型的原子腔量子模拟，非真实晶体从头算",
+  "system": "八个赝自旋的 BCS 配对淬火模型",
   "tags": [
-    "BCS",
-    "淬火动力学",
-    "配对能隙"
+    "超导配对",
+    "集体振荡",
+    "谱隙",
+    "序参量"
   ],
-  "title": "BCS 非平衡配对：腔中原子模拟淬火相图与两种能隙",
+  "title": "超导配对模型中，集体序参量振荡能代替谱隙测量吗？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -73,5 +107,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

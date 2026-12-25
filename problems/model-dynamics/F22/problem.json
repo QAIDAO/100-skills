@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "可分辨强峰的位置误差 ≤0.02 meV，强度相对总谱重误差 ≤0.03。J、D 的联合区间须覆盖真值，D 的符号在非零点可分。",
+    "physical_checks": "核对各向同性极限的总自旋多重度、强度和规则及暗态。按简并子空间合并跃迁，区分谱分辨率和 Trotter 误差。",
+    "resource_ledger": "记录制备、时间点、两个方向及多步长外推的全部开销，给出联合测隙与独立逐态估能的预算差。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "CASSCF/NEVPT2 提取各向异性交换；DMRG、选定 CI；巨自旋近似与精确对角化",
-  "decision": "判断哪些配体与金属组合能给出大磁各向异性与可控交换，从而指导高温分子磁存储与分子量子比特设计。",
+  "classical_baseline": "九维精确谱和联合拟合",
+  "decision": "确定分子磁体中子散射实验需要的偏振通道。模型参数到真实分子的映射另行验证。",
   "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F22",
-  "observable": "交换常数 J、零场分裂 D、自旋激发谱与非弹性中子散射截面",
+  "observable": "偏振分辨能隙与谱重、J 和 D 的联合区间",
   "original_target_status": null,
-  "quantum_role": "两条路线：在量子硬件上模拟自旋哈密顿量的动力学关联与中子散射截面（已有真机演示）；用嵌入加 QPE 或 VQE 从电子结构直接求 J 与 D（提案）",
+  "quantum_role": "用原始及压缩时间演化线路测量分子磁体的偏振关联，核对谱线和参数反演。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 Q1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "自旋哈密顿量的希尔伯特空间随磁中心数指数增长；从头计算各向异性交换需要多中心多参考活性空间",
+  "research": {
+    "application": "材料计算",
+    "gap": "量子线路压缩可以保住强峰，仍可能改变弱峰强度或偏振。若只拟合强峰，交换耦合和零场分裂产生的移动可能互相补偿。",
+    "pilot": {
+      "download": false,
+      "scope": "对两个自旋 1 的二聚体做精确对角化，求各向异性改变时的未展宽峰位和偏振强度。"
+    },
+    "relation": "方法迁移",
+    "setup": "取两个 S=1 离子，H=J S₁·S₂+DΣ(Sᶻᵢ)²，J=1 meV，D/J=−0.2、0、0.2。测零温反对称探针 S₁ᵅ−S₂ᵅ 的 x、z 分量，能量高斯展宽标准差 0.05 meV。无量纲时间 t·meV/ℏ 取 0 至 120，间隔 0.5。强峰至少占该偏振总权重 10%，相隔不足两倍展宽标准差的峰合并。",
+    "source": "P03",
+    "test": "在 D=0 和负值上选一阶 Trotter 步长与线路压缩深度。正值留出，比较 ED、原线路与等时长压缩线路。分别用单一最强峰、单偏振全谱、双偏振全谱反演 J 与 D。"
+  },
+  "scale": "两个自旋为 1 的离子，9 维空间，3 档各向异性。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,25 +62,40 @@
       "type": "预印本；期刊版 New J. Phys.",
       "url": "https://arxiv.org/abs/1306.4276",
       "year": 2013
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/5w8p-rc1z",
+      "evidence_url": "https://arxiv.org/abs/2512.02516v2",
+      "first_author": "Hung",
+      "id": "P03",
+      "journal": "APS Open Science",
+      "locator": "第 9、17 页",
+      "published_online": "2026-12-18",
+      "supports": "作者在 IBM Torino 上用原生分数角门和张量网络压缩测 Ising 激发谱。不同初态有助于激发弱信号。边界条件对照中，主峰近似稳定，弱谱线仍有差异。",
+      "title": "Improved Ising meson spectroscopy simulation on a noisy digital quantum device",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/5w8p-rc1z",
+      "year": 2026
     }
   ],
   "subdomain": "分子磁性 / 自旋哈密顿量",
-  "system": "多核过渡金属与镧系单分子磁体；现有量子模拟以自旋二聚体、三聚体原型模型为例",
+  "system": "具有轴向各向异性的两个 S=1 磁性离子",
   "tags": [
     "分子磁体",
-    "磁各向异性",
-    "中子散射",
-    "真机演示"
+    "零场分裂",
+    "交换耦合",
+    "反对称探针"
   ],
-  "title": "分子磁体：交换耦合、磁各向异性与自旋激发",
+  "title": "分子磁体的交换耦合和零场分裂能从同一组谱线拆开吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
       "VQE",
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

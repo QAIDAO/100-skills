@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两档留出最低能偏差 ≤0.05 meV，逆参与率相对误差 ≤10%，亮态投影绝对误差 ≤0.02。能级相同时仍应分辨局域化差异。",
+    "physical_checks": "检查周期邻居不重计、归一及 V=0 时逆参与率 1/L²。两种 L 是两个有限模型，不能直接当作连续极限或测得的扭角。",
+    "resource_ledger": "报告格点编码、势能相位装载、动能实现、参与率的副本或抽样代价，比较稀疏经典基线。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "第一性原理 GW-BSE；Wannier 紧束缚加 BSE；EOM-CC、CI；ED 与 DMRG 动力学",
-  "decision": "判断层间激子能否被莫尔势局域成可控的量子发光体，从而决定异质结的扭转角与材料组合。",
+  "classical_baseline": "同网格 ED 与均匀能移模型",
+  "decision": "为异质结选出能区分均匀红移和局域化的第二个观测量。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M25",
-  "observable": "层间激子能量与莫尔势调制（报告约 100 meV 量级）、振子强度与辐射寿命、带电激子结合能",
+  "observable": "基态红移、逆参与率与均匀亮态投影",
   "original_target_status": null,
-  "quantum_role": "在莫尔超胞有效模型上用多态子空间或 QPE 求多激子、带电激子束缚态，用实时相关函数算法估计光学响应（提案）",
+  "quantum_role": "制备质心低能态，测实空间概率和亮态重叠。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "莫尔超胞含数千原子，第一性原理需在 k 点网格上插值；多激子与带电激子超出单粒子近似",
+  "research": {
+    "application": "材料计算",
+    "gap": "相同的红移可以来自均匀带隙变化或实空间束缚。仅用最低激发能无法区分这两种解释。",
+    "pilot": {
+      "download": false,
+      "scope": "精确求解三角超晶格上的单粒子模型，比较同能量平移下的局域化与亮态重叠。"
+    },
+    "relation": "方法迁移",
+    "setup": "以周期三角网格模拟层间激子质心。格点 u,v=0…L−1，六邻接跃迁 −1 meV，方向为 ±(1,0)、±(0,1)、±(1,−1)。在位势为 −V[cos(2πu/L)+cos(2πv/L)+cos(2π(u+v)/L)]。",
+    "source": "P02",
+    "test": "用 L=6、V=0 和 2 meV 定线路，留出 L=8、V=1 和 4 meV。以同网格 ED 为准，另给 V=0 加常数以匹配每个最低能级，比较逆参与率 Σ|ψ|⁴ 和均匀亮态投影。"
+  },
+  "scale": "周期三角网格，6×6 上定参数，8×8 上检验。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,24 +62,40 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2108.01933",
       "year": 2021
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/hhxc-qm52",
+      "evidence_url": "https://arxiv.org/abs/2607.19467v1",
+      "first_author": "Hirsch",
+      "id": "P02",
+      "journal": "Physical Review Letters",
+      "locator": "第 1、5、21 页",
+      "published_online": "2026-12-18",
+      "supports": "作者提出用六角光晶格中的偶极费米子模拟半导体激子。调制谱和显微读出分别约束激发能与空间结构。调制分析假定每个原胞采用相同的驱动。",
+      "title": "Quantum simulation of semiconductor excitons in ultracold dipolar Fermi gases",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/hhxc-qm52",
+      "year": 2026
     }
   ],
   "subdomain": "二维材料 / 激子",
-  "system": "扭转 MoSe₂/WSe₂、WSe₂/MoS₂ 等过渡金属二硫族异质结中的层间激子、带电激子与多激子束缚态",
+  "system": "过渡金属硫族化合物异质结层间激子的三角格点质心模型",
   "tags": [
-    "二维异质结",
+    "莫尔势",
     "层间激子",
-    "莫尔",
-    "仅文献"
+    "局域化",
+    "逆参与率"
   ],
-  "title": "二维异质结层间激子：莫尔势中的束缚态与光学响应",
+  "title": "莫尔势增强后，层间激子的谱线移动能否证明波函数更局域？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
     "methods": [
-      "QPE",
+      "VQE",
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

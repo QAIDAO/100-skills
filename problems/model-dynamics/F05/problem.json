@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两小链各时刻分布总变差 ≤0.03，均值绝对误差 ≤0.05 个自旋。长链仅在不同时间窗、尺寸和弱扰动下指数区间稳定且能排除竞争标度时分类。",
+    "physical_checks": "验证总磁化、首时刻与 Δ=0 自由费米极限。强畴壁和线性响应各自拟合，公开 49 项直方图缺分箱坐标时保留标签不确定性。",
+    "resource_ledger": "按时间和初态报采样、线路深度及噪声放大量。按截断误差列 TEBD 键维、工时和可达时间。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "tDMRG、TEBD、精确对角化、流体力学标度",
-  "decision": "建立关联磁体自旋传输机制的判据，避免仅靠一个指数拟合判相。",
+  "classical_baseline": "ED、TEBD、自由费米子解与流体力学标度",
+  "decision": "确定自旋输运实验下一步应延长相干时间还是改变初态。短链数据只验收测量协议。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F05",
-  "observable": "畴壁松弛、自旋密度、极化转移全计数统计",
+  "observable": "右半链转移分布、均值和随时间变化的输运指数",
   "original_target_status": "incomplete",
-  "quantum_role": "冷原子 Heisenberg 链或超导模拟器实现实时自旋演化。",
+  "quantum_role": "在受控自旋链上实现实时间演化和全计数读出。",
   "reference_input": {
     "gaps": "数据未给分箱坐标与分物种分布，作者统计量无法精确复现；50 站完整传播尚无参照。",
     "items": [
@@ -26,7 +31,19 @@
     ],
     "kind": "substitute"
   },
-  "scale": "KPZ 冷原子工作最多约 50 自旋；各平台和几何不能直接拼接",
+  "research": {
+    "application": "材料计算",
+    "gap": "不同微观动力学都能在短时间内产生相近的增长指数。要把磁性链的异常输运和初态效应分开，需要同时检验转移分布与尺寸漂移。",
+    "pilot": {
+      "download": false,
+      "scope": "按磁量子数守恒传播畴壁初态，返回 40 组转移计数分布与均值。"
+    },
+    "relation": "方法迁移",
+    "setup": "开链 H=Σ(SˣSˣ+SʸSʸ+ΔSᶻSᶻ)，S=σ/2，Δ=0.5、1、1.5。L=8、12 从左全上右全下出发，Jt=0、0.5、1、2、4，测右半链向上数的完整分布。",
+    "source": "P09",
+    "test": "用 8 站 ED 校准，12 站留出，和 TEBD 比较。再以弱畴壁和无限温微扰做大链检验，逐个去除最早时间段并截断边界反射后的数据。"
+  },
+  "scale": "8 和 12 自旋开链，分别取三种各向异性参数。",
   "sources": [
     {
       "access_level": "abstract",
@@ -54,17 +71,33 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41467-024-52082-2",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/t6d5-s6l2",
+      "evidence_url": "https://arxiv.org/abs/2602.09098v1",
+      "first_author": "Wang",
+      "id": "P09",
+      "journal": "Physical Review B",
+      "locator": "第 19、22 页",
+      "published_online": "2026-12-08",
+      "supports": "作者用无限温 tDMRG 和广义流体力学研究可积随机线路。靠近对偶幺正点时，弹道成分与超扩散波包可同时出现。只拟合一个指数可能忽略另一支。",
+      "title": "Anomalous spin transport in integrable random quantum circuits",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/t6d5-s6l2",
+      "year": 2026
     }
   ],
   "subdomain": "量子磁性与输运",
-  "system": "一维 Heisenberg/XXZ 链、对照二维耦合或梯形结构",
+  "system": "一维自旋 1/2 XXZ 开链及强、弱畴壁初态",
   "tags": [
-    "自旋输运",
-    "KPZ",
-    "Heisenberg",
-    "非平衡"
+    "自旋超扩散",
+    "XXZ",
+    "畴壁",
+    "输运指数"
   ],
-  "title": "非平衡自旋输运：检验扩散、超扩散与初态依赖",
+  "title": "自旋链里的超扩散信号能否经受初态和时间窗变化？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -72,5 +105,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

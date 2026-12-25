@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出点投影能量误差含统计半宽 ≤1.6 mHa，所选态与同预算最佳态的绝对误差差距 ≤0.5 mHa。未达标时给最先失败的环节。",
+    "physical_checks": "检查自旋污染、时间步与行者数收敛。保留复比值协方差、截尾前后差和异常行者，分离约束偏差与读出偏差。在小体系补充对 FCI 的重叠模方作为事后诊断，不参与选态。",
+    "resource_ledger": "逐行者列重叠调用、测量复用、预训练和重采样成本。与相近制备成本的多行列式经典试探态比较。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "HF/CASSCF/selected-CI/DMRG试探态AFQMC、FCI及耦合簇",
-  "decision": "判断复杂关联体系的 AFQMC 偏差是否值得引入量子试探态而非改进经典试探态。",
+  "classical_baseline": "FCI 及经典多行列式试探态",
+  "decision": "选出值得拿到周期金刚石小胞再验证的选态指标。氢簇上的排序只能作先导测试。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F12",
-  "observable": "基态/原子化能、试探态约束偏差、重叠估计成本",
+  "observable": "投影能量偏差、重叠比值的尾部与试探态选择损失",
   "original_target_status": "incomplete",
-  "quantum_role": "量子电路提供试探波函数重叠信息；随机行走和大空间相关处理主要在经典端。",
+  "quantum_role": "量子线路制备试探态并估计重叠，经典端执行 ph-AFQMC 随机行走。",
   "reference_input": {
     "gaps": "周期金刚石小模型的输入未整理。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "2022最多16量子比特辅助最多120轨道的经典计算；二者绝非同一规模",
+  "research": {
+    "application": "材料计算",
+    "gap": "小分子上可用精确态评估保真度。扩展到固体时真值不可得，量子测量噪声还会通过近零重叠的分母放大，改变候选优劣。",
+    "relation": "方法迁移",
+    "setup": "用正方形 H₄、STO-3G、四电子、Sᶻ=0，在边长 1.0、1.23、1.6、2.0 Å 比较单行列式、UCCSD 与按同参数量截断的自适应试探态。固定积分顺序和相位。",
+    "source": "P11",
+    "test": "在前两点用试探能量、方差、分母尾部风险分别选态。后两点以 FCI 核对 ph-AFQMC，精确重叠和有限测量各跑一遍，共用辅助场并保留配对轨迹。"
+  },
+  "scale": "4 电子方形氢簇，4 个边长，比较 3 类试探态。",
   "sources": [
     {
       "access_level": "full_text",
@@ -54,23 +67,40 @@
       "type": "机构技术说明",
       "url": "https://quantumai.google/cirq/experiments/qcqmc",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 8,
+      "doi": "10.1021/acs.jctc.6c01211",
+      "evidence_url": "https://arxiv.org/abs/2605.02056v3",
+      "first_author": "Rofougaran",
+      "id": "P11",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 10–11 页",
+      "published_online": "2026-11-30",
+      "supports": "H₁₀ 链键长为 1.4 Å 时，ADAPT-UCCSD 增加算符能继续降低变分能量，但超过某一点后 ph-AFQMC 的能量误差反而增大。图 4 展示了这种非单调性。",
+      "title": "Benchmarking Quantum Trial Wave Functions for Phaseless Auxiliary-Field Quantum Monte Carlo",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01211",
+      "year": 2026
     }
   ],
   "subdomain": "多电子求解与混合算法",
-  "system": "H₄等分子及周期金刚石小模型的电子结构示范",
+  "system": "方形 H₄ 强关联校准，扩展对象为周期金刚石小胞",
   "tags": [
     "AFQMC",
-    "试探波函数",
-    "经典影子",
-    "金刚石"
+    "试探态",
+    "正方形H4",
+    "强关联"
   ],
-  "title": "量子辅助 AFQMC：用小量子试探态减少大基组约束偏差",
+  "title": "强关联材料的 AFQMC 试探态应该按什么指标挑选？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
     "methods": [
+      "VQE",
       "振幅估计/采样"
     ]
   },
-  "version": 3
+  "version": 4
 }

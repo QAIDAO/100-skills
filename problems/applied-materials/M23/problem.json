@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "四点相对能误差均 ≤1 kcal/mol，沿 S 指向 Li 的偶极分量误差均 ≤0.1 D。若精确参照绝对值大于 0.1 D，方向也须一致。",
+    "physical_checks": "用一体密度重建电子项并加核贡献，平移坐标核对中性体系总偶极不变。三点 LiH 不计入含硫验证。",
+    "resource_ledger": "分列能量和偶极分配的 shots、共享测量的协方差、有效轨道数、制态门数及精确基线耗时。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同基组同冻结核FCI、RHF和CCSD；扩展至自由基时需SCI/DMRG与溶剂化基线",
-  "decision": "先验证局部断键和电荷分布接口，再判断真实多硫开壳层物种是否存在值得量子求解的困难。",
+  "classical_baseline": "同空间与扩大空间 CASCI",
+  "decision": "判断是否需要把偶极作为独立收敛指标，不能由孤立分子评价电池循环性能。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M23",
-  "observable": "单键断裂曲线、偶极矩、电荷与静电性质",
+  "observable": "相对能和 Li–S 轴向总偶极",
   "original_target_status": "incomplete",
-  "quantum_role": "VQE/q-UCCSD求基态与1-RDM，计算断键能和静电性质",
+  "quantum_role": "用同一套 VQE 线路测能量与一体密度，重建电子偶极。",
   "reference_input": {
     "gaps": "原 LiSH、Li₂S、H₂S 的几何、活性空间与积分未取得；LiH 只是方法接口验证，不能代替含硫体系。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "含硫分子在经典模拟器运行；LiSH为15比特、Li2S最高21比特；实机对象为缩小LiH模型",
+  "research": {
+    "application": "材料计算",
+    "gap": "小分子的能量和偶极都容易精确复算。到了锂硫中间体，拉伸时电荷重新分配可能早于能量出现明显误差。",
+    "relation": "方法迁移",
+    "setup": "先按参照复算 1.45、2、3 Å 的 LiH。以新建中性单重态 LiSH 为目标，提交平衡几何、S–H 键与夹角，固定后二者，仅拉伸 Li–S 至平衡值的 1、1.25、1.5、2 倍。",
+    "source": "P13",
+    "test": "用 LiH 定优化器和测量策略，整条 LiSH 曲线留出。采用含硫孤对及 Li–S 成键反键的同一轨道规则，对照 VQE、同空间 CASCI 和扩大空间的偶极。"
+  },
+  "scale": "以 LiH 的 3 个键长校准，检验 LiSH 的 4 个 Li–S 距离。",
   "sources": [
     {
       "access_level": "full_text",
@@ -46,17 +59,33 @@
       "type": "期刊论文",
       "url": "https://www.pnnl.gov/publications/direct-observation-sulfur-radicals-reaction-media-lithium-sulfur-batteries",
       "year": 2015
+    },
+    {
+      "access_level": "earlier_text",
+      "author_count": 4,
+      "doi": "10.1002/jcc.70586",
+      "evidence_url": "https://arxiv.org/abs/2608.06415v1",
+      "first_author": "Park",
+      "id": "P13",
+      "journal": "Journal of Computational Chemistry",
+      "locator": "第 6–7 页",
+      "published_online": "2026-11-25",
+      "supports": "出版摘要报告了水分子的独立验证和 RHF 制态对照。同一组作者的早期稿题名不同，式 (13) 用批次最低能与轨道占据共同判断收敛。来自同一读出池的重抽样不能记成新的制态。",
+      "title": "Hardware‐Assisted Sample‐Based Quantum Diagonalization for Molecular Potential‐Energy Curves",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1002/jcc.70586",
+      "year": 2026
     }
   ],
   "subdomain": "电池活性物种电子结构",
-  "system": "孤立LiH、H2S、LiSH、Li2S的单键伸长模型",
+  "system": "LiH 校准曲线及 LiSH 的固定夹角拉伸",
   "tags": [
-    "锂硫",
-    "VQE",
-    "断键",
-    "偶极矩"
+    "LiSH",
+    "偶极曲线",
+    "LiH",
+    "含硫分子"
   ],
-  "title": "锂硫产物断键：能量与偶极矩的量子算法基准",
+  "title": "LiH 上能量收敛的线路能保住含硫分子的偶极曲线吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
@@ -64,5 +93,5 @@
       "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

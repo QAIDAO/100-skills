@@ -9,7 +9,9 @@
 
 ![F07 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 离子内部两能级表示电子态，两运动模表示选定核振动。。**证据边界：** 不能据少模式布居曲线证明反应产率或真实体系全部自由度准确。
+**图 2 · 计算与验证路径。** 离子内部两能级表示电子态，两运动模表示选定核振动。
+
+**证据边界**　不能据少模式布居曲线证明反应产率或真实体系全部自由度准确。
 
 图解依据：[R1 · Direct observation of geometric-phase interference in dynamics around a conical intersection](https://www.nature.com/articles/s41557-023-01300-3)；[R2 · Quantum simulation of conical intersections using trapped ions](https://www.nature.com/articles/s41557-023-01303-0)；[R3 · Experimental Quantum Simulation of Chemical Dynamics](https://arxiv.org/html/2409.04044v2)。解释性连线与图形布局由本库整理，未复制论文原图。
 

@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "各空间 E(TS*)−E(R) 与 E(P)−E(R) 的求解误差均 ≤1 mHa。另报跨空间、跨几何的差，任一项能改变排序时停止作稳健判断。",
+    "physical_checks": "查核间距、S²、自然占据和轨道重叠。复现 SI 单点只能支持该假设，确认为势垒还需同一势能面上优化、一条相关虚频及双向 IRC 连接。",
+    "resource_ledger": "记录每个几何的样本、去重行列式、子空间维数和筛选工时。对照同一空间的直接 CASCI 及独立逐点采样。"
+  },
   "area": "extensions",
-  "classical_baseline": "同空间 CASCI；扩大空间的多参考方法；经典 selected-CI",
-  "decision": "判断求解器能否稳定分辨局部重排的反应物、过渡态和产物能差。",
+  "classical_baseline": "三套轨道选择的 CASCI",
+  "decision": "决定是否值得沿该几何继续做电池局部反应路径。未经鞍点验证的数值只称候选几何能差。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C01",
-  "observable": "相对电子能、电子势垒、反应能、自旋与自然占据",
+  "observable": "候选几何能差、反应能与轨道跟踪敏感性",
   "original_target_status": "incomplete",
-  "quantum_role": "VQE/ADAPT 或采样子空间求解指定几何的相关电子问题",
+  "quantum_role": "用多态量子样本和经典子空间求解比较同一组几何。",
   "reference_input": {
-    "gaps": "SI 中过渡态的 O2/O3 坐标完全重合，过渡态不能直接使用。",
+    "gaps": "原 SI 的 TS 坐标重合。推定的 TS* 只作固定几何对照，没有证实作者实际输入，亦未独立验证虚频或 IRC。",
     "items": [
       {
         "label": "几何",
@@ -22,11 +27,29 @@
         "origin": "原文",
         "url": "https://doi.org/10.1021/acs.jpca.0c09530",
         "value": "气相中性单重态，6-311++G(d,p)，作者指定 CAS(2,2) 与 CAS(4,3)"
+      },
+      {
+        "label": "SI 原件",
+        "origin": "原文",
+        "url": "https://doi.org/10.1021/acs.jpca.0c09530.s001",
+        "value": "PDF SHA-256 6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4。保留原件，仅在派生副本中试验改号。"
       }
     ],
     "kind": "public"
   },
-  "scale": "论文为受限活性空间；扩展基准可考察 CAS(6,6)/CAS(8,8) 与12/16系统比特，非原论文参数",
+  "research": {
+    "application": "材料计算",
+    "gap": "LiO₂ 小分子的多态采样结果不能解答二聚体势垒。原 SI 的两个过渡态氧坐标重合，需要把坐标假设、活性空间和量子求解误差分开。",
+    "pilot": {
+      "download": true,
+      "scope": "由原 SI 生成 TS* 坐标假设及扰动，用 PySCF 计算 15 个固定几何与活性空间组合。另需 pdftotext，未核验虚频或 IRC。"
+    },
+    "relation": "方法迁移",
+    "setup": "R、P 使用 SI 原件。另建候选 TS*，仅把第 3 页 O3.z 从 +0.7057588373 改为 −0.7057588373 Å，保持其余 17 个分量；O2–O3 应为 1.4115176746 Å。沿用中性单重态和 6-311++G(d,p)。TS* 是推定修正。先用规范 RHF 轨道按能量从零编号，HOMO 为 18，再检查态连续性。",
+    "source": "P15",
+    "test": "在 R、P 选采样与轨道跟踪规则，再算 TS* 和沿 O3.z ±0.02 Å 的两个扰动点。与含 HOMO/LUMO 或 HOMO−6/LUMO 的两套 CAS(2,2) 及三轨道 CAS(4,3) 的 CASCI 比较。"
+  },
+  "scale": "反应物、产物和一个推定的过渡态坐标，均为六原子中性单重态。",
   "sources": [
     {
       "access_level": "abstract",
@@ -38,31 +61,46 @@
       "year": 2019
     },
     {
-      "access_level": "abstract",
+      "access_level": "full_text",
+      "doi": "10.1021/acs.jpca.0c09530.s001",
       "id": "R2",
-      "supports": "qLR/qEOM 响应方法及无噪模拟；不支持本题甲醛反演已在硬件完成",
-      "title": "Quantum simulation of molecular response properties",
-      "type": "预印本",
-      "url": "https://arxiv.org/abs/2301.06260",
-      "year": 2023
+      "supports": "第 3 页原始几何和表 S1、S2、S5。O3.z 改号是假设，原件没有这项修正。",
+      "title": "Supporting Information for Computational Investigations of the Lithium Superoxide Dimer Rearrangement on Noisy Quantum Devices",
+      "type": "补充材料",
+      "url": "https://doi.org/10.1021/acs.jpca.0c09530.s001",
+      "year": 2021
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/acs.jctc.6c01125",
+      "first_author": "Ham",
+      "id": "P15",
+      "journal": "Journal of Chemical Theory and Computation",
+      "published_online": "2026-11-24",
+      "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
+      "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01125",
+      "year": 2026
     }
   ],
   "subdomain": "电池与电化学",
   "system": "气相 (LiO₂)₂ / Li₂O₄，六原子局部模型",
   "tags": [
-    "VQE",
-    "电池",
-    "反应势垒"
+    "锂氧电池",
+    "Li₂O₄",
+    "过渡态",
+    "轨道选择"
   ],
-  "title": "Li₂O₄ 重排：电池局部反应曲线与跨几何态跟踪",
+  "title": "电池中 Li₂O₄ 重排的能差，对过渡态坐标和轨道选择有多敏感？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
       "VQE",
-      "SQD",
-      "振幅估计/采样"
+      "SQD"
     ]
   },
-  "version": 4
+  "version": 5
 }

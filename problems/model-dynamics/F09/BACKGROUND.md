@@ -9,7 +9,9 @@
 
 ![F09 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 超导 QPU 计算给定核自旋 Hamiltonian 的 OTOC，经典优化几何参数。。**证据边界：** 已知简单分子验证、误差缓解和液晶取向模型限制；未证明药物结构解析优势。
+**图 2 · 计算与验证路径。** 超导 QPU 计算给定核自旋 Hamiltonian 的 OTOC，经典优化几何参数。
+
+**证据边界**　已知简单分子验证、误差缓解和液晶取向模型限制；未证明药物结构解析优势。
 
 图解依据：[R1 · Quantum computation of molecular geometry via many-body nuclear spin echoes](https://arxiv.org/html/2510.19550v1)；[R2 · Digital quantum simulation of NMR experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC10656062/)；[R3 · A verifiable quantum advantage](https://research.google/blog/a-verifiable-quantum-advantage/)。解释性连线与图形布局由本库整理，未复制论文原图。
 

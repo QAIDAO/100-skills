@@ -9,7 +9,9 @@
 
 ![F02 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 光晶格费米子模拟，测压缩率与动量相关调制谱。。**证据边界：** 不能从赝能隙推出超导配对已实现；谱学探针响应不是无模型的单粒子谱。
+**图 2 · 计算与验证路径。** 光晶格费米子模拟，测压缩率与动量相关调制谱。
+
+**证据边界**　不能从赝能隙推出超导配对已实现；谱学探针响应不是无模型的单粒子谱。
 
 图解依据：[R1 · Pseudogap in a Fermi-Hubbard quantum simulator](https://arxiv.org/html/2509.18075v1)；[R2 · Observation of emergent scaling of spin-charge correlations at the onset of the pseudogap](https://arxiv.org/abs/2412.17801)。解释性连线与图形布局由本库整理，未复制论文原图。
 

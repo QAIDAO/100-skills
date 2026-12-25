@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "候选态全空间残差 ≤0.01 eV，每自旋合谱相对 ED 的积分绝对差 ≤0.05，±0.5 eV 窗内谱重偏差 ≤0.01。",
+    "physical_checks": "核对模序的费米符号、加减权重和前三个矩。不得用有限频窗重新归一。分别报告未收敛态与非因果自能。",
+    "resource_ledger": "比较每扩一组响应算符增加的电路、矩阵元、经典条件数和总时间，与全扇区 ED 和 Lanczos 同精度对照。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "同 Hamiltonian ED/CT-QMC/DMRG 杂质求解、DFT+DMFT、ARPES",
-  "decision": "判断局域电子关联能否解释 CCOC 低能谱，并量化替换经典杂质求解器的误差。",
+  "classical_baseline": "分扇区 ED、Lanczos",
+  "decision": "决定先改进源态还是扩充响应算符。完整 DMFT 和光电子谱对照仍需独立的降维模型与自洽数据。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F11",
-  "observable": "杂质格林函数、自能、单粒子谱 A(k,ω)",
+  "observable": "杂质加减粒子谱、低能谱重与源态残差",
   "original_target_status": "incomplete",
-  "quantum_role": "QPU 计算小 Anderson 杂质模型的态与响应；经典 DFT、降维、DMFT 自洽与重建材料谱。",
+  "quantum_role": "交叉切换量子基态制备和压缩响应求解两个环节。",
   "reference_input": {
     "gaps": "未舍入参数、原 qEOM 系数、DFT/Wannier/cRPA 与自洽 DMFT 数据未公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "2025 最多14比特=1杂质轨道+6浴轨道的自旋轨道编码；2026独立方法为8数据比特+1辅助",
+  "research": {
+    "application": "材料计算",
+    "gap": "两位点求解器的误差缓解未必能修复七轨道模型的谱。已有计算提示响应子空间丢掉了权重，仍需在重新制备的态上验证。",
+    "relation": "方法迁移",
+    "setup": "按 Ca₂CuO₂Cl₂ 参照的七站链、U=3.232 eV 和已舍入参数重建。用 η=0.1 eV、−10 至 15 eV 共 501 点，分别求每个自旋的加粒子和去粒子谱。",
+    "source": "P06",
+    "test": "交叉组合 ED 或量子候选基态与完整或压缩响应，保留四套谱。用加粒子支选算符池，冻结后预测去粒子支。用每支同一源态能量作锚点。"
+  },
+  "scale": "七站链，−10 至 15 eV 间取 501 个频率点。",
   "sources": [
     {
       "access_level": "search_excerpt",
@@ -54,25 +67,39 @@
       "type": "预印本",
       "url": "https://arxiv.org/html/2508.05738v4",
       "year": 2026
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 2,
+      "doi": "10.1142/s0217984926410071",
+      "first_author": "Kim",
+      "id": "P06",
+      "journal": "Modern Physics Letters B",
+      "published_online": "2026-12-14",
+      "supports": "作者在两位点 DMFT 中比较 VQD 与子空间搜索求解粒子及空穴态，分别检验读出校正、后选择和双副本蒸馏。",
+      "title": "Benchmarking Hybrid Quantum-Classical Impurity Solvers for Two-Site Dynamical Mean-Field Theory",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1142/s0217984926410071",
+      "year": 2026
     }
   ],
   "subdomain": "周期强关联材料与嵌入",
   "system": "Ca₂CuO₂Cl₂ 铜氧氯化物的有效单带；单杂质加离散浴",
   "tags": [
-    "CCOC",
-    "Ca2CuO2Cl2",
-    "DMFT",
-    "格林函数",
-    "ARPES"
+    "铜氧氯化物",
+    "杂质谱",
+    "响应空间",
+    "Ca₂CuO₂Cl₂"
   ],
-  "title": "Ca₂CuO₂Cl₂ 真实晶体的量子 DMFT：杂质谱与 ARPES 对照",
+  "title": "铜氧氯化物的杂质谱误差主要来自态制备还是响应空间？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
     "methods": [
+      "VQE",
       "动力学/模拟",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

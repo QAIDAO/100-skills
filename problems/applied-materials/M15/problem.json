@@ -1,18 +1,18 @@
 {
   "acceptance_gates": {
-    "accuracy_target": "小活性空间显式 QPE 电路验证须使单端点能量众数/估计值相对同空间精确 FCI 偏差 ≤ 1.0 mHa、派生反应电子能差偏差 ≤ 1.0 kcal/mol；全电子或扩基组容错资源估算须将块编码近似与相位量化合成误差控制在 ≤ 1.6 mHa。",
-    "physical_checks": "核验化学反应式两端原子、总电子数与总电荷严格守恒，检查波函数粒子数与 ⟨S²⟩ 扇区无泄漏；检查活性空间边界是否切开简并分子轨道组（如 PF₆⁻ 简并前线轨道），并对照 STO-3G→cc-pVDZ/cc-pVTZ 基组与溶剂化修正量级，避免将小基组气相离子解离能当作溶液还原电势。",
-    "resource_ledger": "显式电路模拟须上报系统比特与相位寄存器位数（如 8/11/14 位对照）、受控演化门数（CX/单比特旋转）、电路深度、初态重叠成功率与总 shots；容错规划须上报全电子空间轨道数、块编码 λ、逻辑量子比特总数、Toffoli/T 门数及魔法态工厂假设。"
+    "accuracy_target": "各端点误差 ≤1 mHa，解离能误差 ≤1 kcal/mol。更换 Trotter 项序后仍达标才称稳定，报告达到目标的最浅组合。",
+    "physical_checks": "核对电荷、总原子数、电子数及简并轨道是否被切开。检查相位折叠和初态重叠，区分同空间精度与基组、溶剂漂移。",
+    "resource_ledger": "按三个端点合计受控演化时长，报告制态、相位位数、受控门、成功概率和重试数。另列精确经典基线。"
   },
   "area": "applied-materials",
-  "classical_baseline": "DFT溶剂化/反应网络与基组收敛阶梯；在同一活性空间或全电子截断哈密顿量上，必须对照CCSD(T)以及DMRG、选态CI（SCI/SHCI）或AFQMC强关联基线",
-  "decision": "判断溶剂/添加剂的竞争电子反应是否值得高层校正，以及未来硬件的实际吞吐能否承担筛选。",
+  "classical_baseline": "同空间 FCI",
+  "decision": "判断不同电荷态能否共享精度策略，气相解离能不能直接用作电解液还原电位。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M15",
-  "observable": "还原/电离相关能差、候选断键势垒；最终SEI与循环性能须另建模型",
+  "observable": "带符号单端点误差、气相解离能与误差抵消",
   "original_target_status": "incomplete",
-  "quantum_role": "双因子化QPE电子能核，结合纠错、魔法态工厂与架构并行成本",
+  "quantum_role": "用不同相位位数和 Trotter 阶数估计三个独立哈密顿量的能量。",
   "reference_input": {
     "gaps": "原积分、分子轨道与还原态/断键过渡态数据未公开。",
     "items": [
@@ -31,7 +31,15 @@
     ],
     "kind": "public"
   },
-  "scale": "原文包含全部电子（含芯），非小活性空间；不同高斯基组到逻辑电路和光子fusion-based架构逐级预算",
+  "research": {
+    "application": "材料计算",
+    "gap": "同一个哈密顿量的能隙可能出现误差抵消。电解液盐解离涉及三个不同哈密顿量，不能直接沿用这一结论。",
+    "relation": "方法迁移",
+    "setup": "按公开几何固定 LiPF₆、PF₆⁻ 及孤立 Li⁺。定义气相 ΔE=E(Li⁺)+E(PF₆⁻)−E(LiPF₆)，先复建参照的小空间，在每个端点保存未截断矩阵与常数项。",
+    "source": "P05",
+    "test": "在中性盐校准步长后冻结给两种离子。对 8、11、14 位相位寄存器比较一阶与对称二阶演化，逐端点用同空间 FCI 校验，列实际带符号误差及绝对值和。"
+  },
+  "scale": "LiPF₆、PF₆⁻、Li⁺ 三个气相端点共同确定解离能。",
   "sources": [
     {
       "access_level": "full_text",
@@ -50,15 +58,33 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2204.11890",
       "year": 2022
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.22331/q-2026-12-16-2304",
+      "evidence_url": "https://arxiv.org/abs/2605.00745v3",
+      "first_author": "Bay-Smidt",
+      "id": "P05",
+      "journal": "Quantum",
+      "locator": "第 13、15 页",
+      "published_online": "2026-12-16",
+      "supports": "纳米石墨烯 π 电子模型的相邻低能态可出现 Trotter 误差抵消。作者指出这不适用于任意能级对。主要检验固定核构型的垂直激发，部分大体系开销来自外推。",
+      "title": "Quantum simulation of nanographenes and Trotter error cancellation",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.22331/q-2026-12-16-2304",
+      "year": 2026
     }
   ],
   "subdomain": "电解液与界面反应",
-  "system": "EC、FEC、PF₆⁻及其含Li变体LEC、LFEC、LiPF₆、LREC",
+  "system": "气相 LiPF₆ 及其 Li⁺、PF₆⁻ 两个离子端点",
   "tags": [
-    "电解液与界面反应",
-    "资源估算"
+    "LiPF₆",
+    "电解液盐",
+    "解离能",
+    "相位误差"
   ],
-  "title": "锂电电解液分子：还原稳定性与 SEI 初始反应的容错规划",
+  "title": "电解液盐 LiPF₆ 解离时，三个端点的相位误差真能抵消吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
@@ -66,5 +92,5 @@
       "QPE"
     ]
   },
-  "version": 4
+  "version": 5
 }

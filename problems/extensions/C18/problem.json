@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "有鞍点时两支相对势垒误差各 ≤1 kcal/mol。报告失稳力时定位区间宽 ≤0.1 nN；未包围失稳只给上下界。",
+    "physical_checks": "核对外力做功符号和单位、驻点虚频、双向连接及反应物最小曲率。优化器失败不等同势垒消失，等价路径应按对称性合并。",
+    "resource_ledger": "逐力点报所有优化迭代、梯度和 Hessian 成本，计入换根重算及分支追踪。对照纯经典路径的总用时。"
+  },
   "area": "extensions",
-  "classical_baseline": "COGEF 与 EFEI 力修正势能面；CC 层级、DMRG、选定 CI；结合 ASE 的力化学工具链",
-  "decision": "判断外力是否改变反应分支或使不同周环路径胜出，从而指导自修复与应力响应高分子的力敏基团设计。",
+  "classical_baseline": "同空间 CASCI、独立 CASSCF 路径与中心差分",
+  "decision": "确定力敏单元是否有可分辨的优先开环方向。真实聚合物的加载速率和链构象需另行建模。",
   "domain": "交叉方向与算法",
   "has_reference": false,
   "id": "C18",
-  "observable": "力修正势能面上的势垒随力的变化、断键点位置、力致反应分支比",
+  "observable": "恒力修正的两条开环势垒、最小曲率与失稳区间",
   "original_target_status": null,
-  "quantum_role": "在力修正的几何上，用嵌入加 QPE 或小规模 VQE/SQD 求多参考断键区的电子能，几何搜索与力学模型留在经典端（提案）",
+  "quantum_role": "在受力路径上用 SQD 估计多参考能量和梯度，几何搜索在经典端完成。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "力敏基团为小分子尺度；断键区多参考特征强，力修正方法选择本身会改变路径",
+  "research": {
+    "application": "材料计算",
+    "gap": "短时轨迹能跟随核力，不保证在外力作用下仍能定位接近消失的鞍点。拉伸方向、电子根切换和力噪声都可能改变反应分支。",
+    "relation": "方法迁移",
+    "setup": "以 trans-3,4-二甲基环丁烯的两条开环方向作力敏单元。用两个甲基碳的间距 R 定义恒力势 E−FR，F=0、0.5、1.0、1.5 nN。统一构象、原子编号和轨道跟踪，先在小活性空间核对能量及力。",
+    "source": "P32",
+    "test": "零力和 0.5 nN 选 SQD 子空间及收敛阈值，留出高力两点。与同轨道 CASCI、独立 CASSCF 路径和中心差分力比较；若发现失稳，二分细化力区间。"
+  },
+  "scale": "两条开环方向，外力取 0、0.5、1.0、1.5 nN。",
   "sources": [
     {
       "access_level": "abstract",
@@ -45,25 +58,38 @@
       "type": "软件；v1.0.1，GNU 许可",
       "url": "https://pypi.org/project/OpenMechanochem",
       "year": 2021
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/jacs.6c12123",
+      "first_author": "Kumar",
+      "id": "P32",
+      "journal": "Journal of the American Chemical Society",
+      "published_online": "2026-10-12",
+      "supports": "研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。",
+      "title": "Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/jacs.6c12123",
+      "year": 2026
     }
   ],
   "subdomain": "力化学 / 断键反应",
-  "system": "力敏基团（如环丁烯开环等周环反应）在外加拉力下的势能面，以及势垒消失的断键点",
+  "system": "trans-3,4-二甲基环丁烯力敏单元的恒力开环",
   "tags": [
-    "力化学",
-    "断键",
-    "周环反应",
-    "仅文献"
+    "力敏聚合物",
+    "环丁烯",
+    "开环反应",
+    "恒力势"
   ],
-  "title": "力化学：外力下的断键势垒与反应分支",
+  "title": "力敏聚合物的断键次序会因量子力误差而翻转吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "QPE",
       "VQE",
       "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

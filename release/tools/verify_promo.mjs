@@ -3,6 +3,7 @@
 // 写出 <输出目录>/checks.json 与各宽度截图；任一检查失败时退出码为 1。
 import fs from 'node:fs';
 import {verifyEvent} from './verify_event.mjs';
+import {verifyResearch} from './verify_research.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -90,6 +91,7 @@ for (const kw of ['VQE', 'QPE', 'SQD', '动力学', '振幅估计', '量子退�
 await page.locator('#q').fill('');
 
 // 难度与背景筛选
+await verifyResearch(page, data, check, false);
 const levelOf = Object.fromEntries(data.map(p => [p.id, p.track.level]));
 for (const [level, n] of tally(p => p.track.level)) {
   await page.locator(`[data-level-filter="${level}"]`).click();

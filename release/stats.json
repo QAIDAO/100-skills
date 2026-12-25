@@ -40,19 +40,48 @@
     "进阶": 60
   },
   "methods": {
-    "QPE": 24,
-    "SQD": 13,
-    "VQE": 35,
-    "动力学/模拟": 38,
-    "振幅估计/采样": 14,
-    "线性求解/QLSA": 2,
-    "量子嵌入/混合": 16,
+    "QPE": 16,
+    "SQD": 16,
+    "VQE": 38,
+    "动力学/模拟": 39,
+    "振幅估计/采样": 11,
+    "线性求解/QLSA": 3,
+    "量子嵌入/混合": 17,
     "量子退火/QAOA": 10
   },
   "reference_inputs": {
     "public": 32,
     "self_build": 39,
     "substitute": 29
+  },
+  "research": {
+    "applications": {
+      "材料计算": 59,
+      "生物医药": 38
+    },
+    "evidence": {
+      "abstract": 6,
+      "author_text": 37,
+      "data_note": 1,
+      "earlier_text": 1,
+      "published_text": 3
+    },
+    "local_calibrations": 45,
+    "offline_calibrations": 38,
+    "papers": 48,
+    "problems": 97,
+    "publication_types": {
+      "会议论文": 1,
+      "期刊论文": 47
+    },
+    "relations": {
+      "方法迁移": 87,
+      "直接延伸": 10
+    },
+    "window": [
+      "2026-08-25",
+      "2026-12-25"
+    ]
   },
   "total_problems": 100,
   "with_reference": 75,

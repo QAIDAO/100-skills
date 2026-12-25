@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "能量误差 ≤0.01t，局域布居误差 ≤0.02，相关量误差 ≤0.05。最高声子占据从 4 增到 6 后任一项超标则先报截断未收敛。另核对 p 的绝对误差 ≤0.01。仅在同成功率和同能量精度下计入制态后总成本仍降低才称获益。",
+    "physical_checks": "无缺陷时有限环的对称基态应给各站 1/4 布居，不能把条件晶格畸变等同于自发破缺。另查变换后算符和截断边缘权重。",
+    "resource_ledger": "每组列声子维数、相干态投影损失、位移门与反算、受控演化和重试。1−(1−p)ⁿ 只是理想投影的成功率上限，另计相位误读。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "含激发态几何弛豫的杂化 TDDFT；GW/BSE 加密度泛函微扰的激子极化子方法；量子缺陷嵌入；非绝热分子动力学",
-  "decision": "判断自陷激子的发光与损耗由哪些局域结构决定，从而指导宽谱白光发射体与低损耗光伏材料的组分设计。",
+  "classical_baseline": "固定声子截断 ED 与关耦合对照",
+  "decision": "确定在无铅钙钛矿的简化模型中，哪些缺陷强度和电子声子耦合值得增加制态开销。未经材料参数标定，不给出真实陷阱深度。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M27",
-  "observable": "自陷激子局域化能与发光斯托克斯位移、陷阱态能级、非辐射复合通道",
+  "observable": "基态重叠模方、给定成功率的总成本、缺陷位布居和密度位移关联",
   "original_target_status": null,
-  "quantum_role": "对局域的激子—晶格难核做嵌入，用多态子空间或 QPE 求局域态，必要时把电子与核坐标联合编码（提案）",
+  "quantum_role": "用有条件的声子位移预制 QPE 初态，检验重试成本能否抵消额外的门数。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "自陷激子需大超胞与晶格弛豫；可交给量子求解的是嵌入后的局域难核",
+  "research": {
+    "application": "材料计算",
+    "gap": "单电子与局域振动耦合时，位移初态可提高强耦合区的基态重叠。若电子还受静态缺陷束缚，均匀的电子振幅和过低的振动截断都可能改变结论。",
+    "pilot": {
+      "download": false,
+      "scope": "精确比较真空与位移初态的重叠、局域布居和关联。每站最多 4 或 6 个声子，重试次数采用理想投影假设。"
+    },
+    "relation": "直接延伸",
+    "setup": "采用四位点周期 Holstein 环，单激发最近邻跃迁 −t，ℏω=t，不计常数零点能，每站一个局域模，耦合 g nᵢ(bᵢ+bᵢ†)。只在 0 号位加 −Vn₀，V/t=0、0.5，g/t=0、0.5、1、1.5。两种初态均取 4 个电子位置等幅叠加。一种的声子全为真空，另一种把电子所在站制成振幅 −g/(ℏω) 的相干态，投影到同一截断并归一。",
+    "source": "P34",
+    "test": "以 g/t=0、0.5 的四点定规则，其余四点留出。用 ED 计算两种初态的基态重叠模方 p，给出使至少命中一次的概率达到 95% 的最少独立制备次数。比较能量、0 号位布居与 Σᵢ⟨nᵢ(bᵢ+bᵢ†)⟩。关缺陷和关耦合分别对照。"
+  },
+  "scale": "四位点环，每站一个局域模，4 档耦合、2 档缺陷势、2 种初态。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +62,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2410.20654",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1088/2058-9565/aea43f",
+      "evidence_url": "https://arxiv.org/abs/2512.16879v1",
+      "first_author": "Adhikary",
+      "id": "P34",
+      "journal": "Quantum Science and Technology",
+      "locator": "第 2–3 页",
+      "published_online": "2026-10-06",
+      "supports": "作者对单电子 Holstein 模型用电子位置控制声子位移。式 (6)、(9) 给出强耦合振幅和试探态，式 (10) 另给变分选择。初态重叠提高可减少理想相位估计重试次数。",
+      "title": "Advantage of warm starts for electron–phonon systems on quantum computers",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1088/2058-9565/aea43f",
+      "year": 2026
     }
   ],
-  "subdomain": "光电材料 / 钙钛矿",
-  "system": "Cs₄SnBr₆、Cs₂AgInCl₆、Cs₂AgBiBr₆ 等无铅卤化物钙钛矿中的自陷激子、极化子与缺陷陷阱态",
+  "subdomain": "光电材料 / 电子声子耦合",
+  "system": "无铅钙钛矿局域激发的四站 Holstein 模型",
   "tags": [
-    "钙钛矿",
-    "自陷激子",
-    "缺陷",
-    "仅文献"
+    "Holstein",
+    "声子位移",
+    "初态重叠",
+    "缺陷极化子"
   ],
-  "title": "卤化物钙钛矿：自陷激子与缺陷的局域化和非辐射通道",
+  "title": "Holstein 模型有缺陷时，声子位移能降低 QPE 成本吗？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
@@ -64,5 +97,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

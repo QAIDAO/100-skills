@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "晚时四态布居最大误差 ≤0.02，供体布居的时间平均误差 ≤0.01。无收敛的全模参照时只能报告同模求解误差，不能称删模无损。",
+    "physical_checks": "按初态做相同坐标变换，检查归一、最高 Fock 层布居、时间步减半与键维加倍。保留提前停止的时间点。",
+    "resource_ledger": "列每模截断、位移变换门数、辅助位和测量时间点，对照 MPS 的最大键维、丢弃权重与内存。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "MCTDH/ML-MCTDH、张量网络传播、严格小模型波包动力学及适用半经典方法",
-  "decision": "判断分子堆积与界面耦合如何影响激子转化和电荷分离，筛选后续超快谱实验。",
+  "classical_baseline": "MPS 或多层 MCTDH",
+  "decision": "确定哪些模式组合值得继续推到 100 fs，不把短时供体衰减当作器件效率。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M14",
-  "observable": "态布居Pα(t)、三重态对/CT形成、相关函数和100 fs内短时动力学",
+  "observable": "四态布居、供体平均布居和删模漂移",
   "original_target_status": "incomplete",
-  "quantum_role": "实空间编码多电子态与核模式，用乘积公式实现耦合时间演化",
+  "quantum_role": "在原表象与位移表象分别演化同一电子振动模型。",
   "reference_input": {
     "gaps": "完整 100 fs 传播与模截断误差尚无参照结果。",
     "items": [
@@ -31,7 +36,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "v3二聚体6态21模/154比特；界面4态246模/1053比特；均为振电离散编码而非原子数",
+  "research": {
+    "application": "材料计算",
+    "gap": "改变表象能改善截断成本的渐近行为，但弱耦合振动模的累积相位也可能影响晚时布居。仅看短时转移不足以挑模。",
+    "relation": "方法迁移",
+    "setup": "用公开四态、246 模的非零耦合表，D 态和全模真空起步。分别按耦合矩阵 Frobenius 范数与其平方除以频率排序，保留 16、32、64 模并固定电子态定义。",
+    "source": "P12",
+    "test": "在 0–10 fs 选择模式和局域维数，在 10–30 fs 留出。比较原坐标与位移变换下的量子传播，参照为同一模型的收敛 MPS 或多层 MCTDH。先同模比较，再看全模漂移。"
+  },
+  "scale": "4 个电子态、246 个振动模，分别保留 16、32 和 64 模。",
   "sources": [
     {
       "access_level": "abstract",
@@ -59,15 +72,33 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2301.05752",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 2,
+      "doi": "10.1103/c233-6588",
+      "evidence_url": "https://arxiv.org/abs/2601.17732v1",
+      "first_author": "Apel",
+      "id": "P12",
+      "journal": "Physical Review Research",
+      "locator": "第 1、7、26 页",
+      "published_online": "2026-11-25",
+      "supports": "作者借极化子变换把 Hubbard–Holstein 模拟对玻色截断的复杂度依赖降到多对数。文中分别核算编码、演化和反算，截断本身造成的物理误差仍需检查。",
+      "title": "Quantum fast-forwarding fermion-boson interactions via the polaron transform",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/c233-6588",
+      "year": 2026
     }
   ],
   "subdomain": "光伏与光化学材料",
-  "system": "蒽二聚体激子/三重态过程；蒽–富勒烯界面电荷转移",
+  "system": "蒽与富勒烯界面的四态、246 振动模哈密顿量",
   "tags": [
-    "光伏与光化学材料",
-    "资源估算"
+    "蒽与富勒烯",
+    "光伏界面",
+    "电荷转移",
+    "振动模筛选"
   ],
-  "title": "有机光伏单重态裂分与界面电荷转移：高维振电动力学",
+  "title": "蒽与富勒烯界面的 246 个振动模，删掉哪些会改变电荷转移？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
@@ -75,5 +106,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

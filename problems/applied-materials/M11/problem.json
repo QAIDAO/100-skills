@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "后两例的求解器差值 ≤1 kcal/mol，浴漂移和同级分片差各 ≤1 kcal/mol，三项分别判定。若缺未分片基线不得对总误差封顶。",
+    "physical_checks": "保留阴离子其余坐标，禁止扣除中性原子能。用一体密度及累积量装配，禁止相加片段本征值。固定核电子能不能区分氢同位素。",
+    "resource_ledger": "按两侧记录片段数、最大宽度、BNO 阈值、累计样本和每批对角化成本，单列环境生成与未分片基线。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "相同EWF的FCI/TCI/CCSD；未分片CCSD与DLPNO-CCSD(T)；同任务HCI",
-  "decision": "判断氚局域化学形态计算是否足以支持回收热力学，而不是仅证明片段解得准。",
+  "classical_baseline": "同浴精确片段解与不分片计算",
+  "decision": "判断继续增加量子采样能否实质改善结合能，或应先改变分片与环境表示。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M11",
-  "observable": "同参考构象相对能ΔE、固定几何氚电子结合能和模型误差",
+  "observable": "垂直结合能、浴截断漂移与片段装配偏差",
   "original_target_status": "incomplete",
-  "quantum_role": "EWF分片，较大片段由QPU采样+ext-SQD，经典重构总能与RDM",
+  "quantum_role": "将量子采样用于嵌入片段，经典端用密度矩阵装配能量。",
   "reference_input": {
     "gaps": "SI 没有笛卡尔坐标，也没有片段积分或 HDF5 输入。",
     "items": [
@@ -20,7 +25,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "九个构型；中性团簇21原子，另有22/23原子带电配对；13–33轨道片段不等于整块熔盐",
+  "research": {
+    "application": "材料计算",
+    "gap": "片段求解能达到高精度也不保证装配后的能量差可靠。带电参照和中性体系的浴截断误差可能不同。",
+    "relation": "方法迁移",
+    "setup": "为三个独立构象冻结 Li₆Be₃F₁₃T 与原位去掉 T⁺ 的阴离子，均为 148 电子单重态。沿用 6-31+G(d)，保存 IAO 分片、浴轨道、投影权重和能量常数。原坐标缺失时须注明派生构型。",
+    "source": "P30",
+    "test": "用第一构象选样本恢复规则。后两例依次比较 EWF-SQD 与同浴精确小片段求解、浴阈值 10⁻⁴ 与 10⁻⁵、分片与未分片同级 CCSD。以中性减阴离子报告三类差值。"
+  },
+  "scale": "3 个构象各取一对等电子体系，每个体系 148 个电子。",
   "sources": [
     {
       "access_level": "full_text",
@@ -39,23 +52,40 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2405.05068",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1063/5.0338676",
+      "evidence_url": "https://arxiv.org/abs/2511.22158v4",
+      "first_author": "Patra",
+      "id": "P30",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 9、14 页",
+      "published_online": "2026-10-19",
+      "supports": "作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。",
+      "title": "Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0338676",
+      "year": 2026
     }
   ],
   "subdomain": "熔盐与聚变材料",
-  "system": "2LiF–BeF₂熔盐AIMD抽取的中性、含F⁻和含氚团簇",
+  "system": "FLiBe 熔盐中带氢同位素与去质子的成对团簇",
   "tags": [
-    "熔盐与聚变材料",
-    "硬件演示"
+    "FLiBe",
+    "熔盐",
+    "片段嵌入",
+    "结合能"
   ],
-  "title": "聚变包层 FLiBe：氚结合能与分片误差的严格拆分",
+  "title": "FLiBe 团簇的结合能偏差来自片段求解还是环境截断？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
       "SQD",
-      "振幅估计/采样",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

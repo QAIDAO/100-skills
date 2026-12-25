@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "逆映射后最优分必须为 −117，逐个列出最优简并集。报告保留集合与原集合可达到的最大 F1 之差，超过 0.02 判有结构损失。",
+    "physical_checks": "检查原有二次作用、冲突和逆映射，不能用最大基数代替原打分。重标号只测算法稳定性，不能充当独立生物样本。",
+    "resource_ledger": "分开化简、量子调用、还原与精确验算，按全部读出计可行率及首次命中时间。"
+  },
   "area": "extensions",
-  "classical_baseline": "同目标BQM/QUBO的精确MILP、CP-SAT或分支定界求解，以及同墙钟时间预算下的副本交换蒙特卡洛（REMC）/模拟退火；应用层另对照RNA二级结构/假结专用预测软件与实验结构",
-  "decision": "判断量子退火是否能为RNA构象候选提供有效增量，避免投资错误的能量模型。",
+  "classical_baseline": "独立集枚举与原目标分支定界",
+  "decision": "确定固定图上的失败源于求解、化简还是代理分数。该审计不用于设计新序列。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C08",
-  "observable": "碱基配对F1、假结正确率、物理可行率、达到指定质量的总时间",
+  "observable": "图目标最优分、独立集保留率及固定参考的配对 F1",
   "original_target_status": "incomplete",
-  "quantum_role": "量子退火抽样茎组合，经典前处理/后处理负责编码和约束",
+  "quantum_role": "比较经典图化简前后硬约束采样的表现，验证逆映射。",
   "reference_input": {
     "gaps": "作者代码引用的 test_sets/pseudobase_data_clean.csv 未随仓库公开。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "public"
   },
-  "scale": "2022硬件小实例；2026再评估研究用经典模拟退火分析较长序列",
+  "research": {
+    "application": "生物医药",
+    "gap": "保留最优目标值的化简未必保留最接近实验参考的候选。现有固定实例已经出现最优分与配对 F1 不一致，适合把搜索损失与打分偏差拆开。",
+    "relation": "方法迁移",
+    "setup": "仅使用已发布的 PKB00176 固定 18 顶点冲突图和原权重，保留 80 个可行集。以匿名顶点编号处理，不引入新序列。参考 11 对标签仅在最终审计时揭示。",
+    "source": "P43",
+    "test": "先枚举所有独立集和原二次目标。用固定编号调化简预算，再留出 20 次随机重标号和反向遍历。与未化简的硬约束采样、精确枚举及经典分支定界比较。"
+  },
+  "scale": "固定 18 个顶点和 80 个可行集，用 11 对已知标签审计。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,17 +58,33 @@
       "type": "期刊论文",
       "url": "https://pubs.acs.org/doi/10.1021/acs.jpcb.5c07902",
       "year": 2026
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 11,
+      "doi": "10.1103/nh3b-1wv5",
+      "evidence_url": "https://arxiv.org/abs/2503.12551v3",
+      "first_author": "Schuetz",
+      "id": "P43",
+      "journal": "Physical Review Research",
+      "locator": "第 4、6–7 页",
+      "published_online": "2026-09-10",
+      "supports": "qReduMIS 用低能样本的一点边缘概率辅助经典图化简。某个顶点被选中的机会和一次采到整个最大独立集的概率不同，需分别计量。",
+      "title": "Quantum-informed reduction algorithm for the maximum independent set problem",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/nh3b-1wv5",
+      "year": 2026
     }
   ],
   "subdomain": "RNA与离散优化",
-  "system": "茎选择的BQM/QUBO RNA二级结构与假结模型",
+  "system": "PKB00176 既有结构的固定冲突图及参考配对标签",
   "tags": [
-    "RNA",
-    "量子退火",
-    "QUBO",
-    "负面证据"
+    "RNA假结",
+    "冲突图",
+    "PKB00176",
+    "最大权独立集"
   ],
-  "title": "RNA 二级结构与假结：退火编码的成功与规模失效",
+  "title": "RNA 假结评分的最优解偏离参考结构，图化简会放大偏差吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -63,5 +92,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

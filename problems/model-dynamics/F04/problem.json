@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "各环期望值绝对误差 ≤0.05。对 ED 可分且局域统计重叠的态对，等样本错误率下降至少 10 个百分点才推荐增加环路。没有此类态对须报告。",
+    "physical_checks": "逐环验证与哈密顿量的对易关系，区分开边界弦、局域通量与非收缩环。另做随机读出翻转，检查纠错有没有强加目标扇区。",
+    "resource_ledger": "给出每条弦的权重、基旋转、重复次数和同时置信区间。与同测量预算的局域方案及张量网络比较。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "ED、DMRG、张量网络、可解 Kitaev 极限",
-  "decision": "排除普通无序态，辨识候选磁体模型是否具备分数量子激发和拓扑结构。",
+  "classical_baseline": "同晶格 ED 与张量网络",
+  "decision": "决定下一轮受挫磁体模拟是否值得为环路测量付费。不同晶格的拓扑相不能直接等同。",
   "domain": "材料模型与动力学",
   "has_reference": true,
   "id": "F04",
-  "observable": "非局域弦算符、局域序、拓扑不变量",
+  "observable": "局域键关联、六边形通量、环路期望与判别误差",
   "original_target_status": "incomplete",
-  "quantum_role": "2021 原生 Rydberg blockade 模拟；2025 可重排中性原子的门式费米编码。",
+  "quantum_role": "在同一态上比较局域与非局域量子读出，评估测量代价。",
   "reference_input": {
     "gaps": "原 72 数据比特 + 32 辅助比特硬件反馈实验的线路与数据未公开。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "2021 为 219 原子；2025 是不同数字架构，二者尺度不能相加",
+  "research": {
+    "application": "材料计算",
+    "gap": "局域关联与候选波函数相容，仍可能有多个解释。可在具有守恒通量的 Kitaev 模型中检验测量能否排除局域相似的混态，再评估向 kagome 阵列迁移的条件。",
+    "relation": "方法迁移",
+    "setup": "沿用 18 自旋圆柱和 24 条键。取 Jx=Jy=1，Jz=0.5、1、2.5，记录完整六边形坐标。比较低能态、其 Z 基完全退相干态和局域 Z 翻转后的态。",
+    "source": "P08",
+    "test": "在 Jz=1 选择局域键、完整六边形通量及一条闭合环。冻结测量集后对两个留出耦合，用 ED 比较只读局域量与加入环路的分类错误率。"
+  },
+  "scale": "18 个自旋、24 条键的圆柱，比较三档 z 方向耦合。",
   "sources": [
     {
       "access_level": "abstract",
@@ -53,17 +66,33 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2201.04034",
       "year": 2022
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 13,
+      "doi": "10.1103/wl5y-j61f",
+      "evidence_url": "https://arxiv.org/abs/2602.14323v3",
+      "first_author": "Bornet",
+      "id": "P08",
+      "journal": "Physical Review Letters",
+      "locator": "第 1、5、13 页",
+      "published_online": "2026-12-09",
+      "supports": "作者在 114 个 Rydberg 原子的 kagome 阵列中测关联及扰动响应，检验 Dirac 自旋液体候选态。边缘和体内的关联不同，有限尺寸限制了相的判别。",
+      "title": "Dirac spin liquid candidate in a Rydberg quantum simulator",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/wl5y-j61f",
+      "year": 2026
     }
   ],
   "subdomain": "受挫磁性与拓扑",
-  "system": "kagome 链接阵列的约束模型及 Kitaev 蜂窝模型",
+  "system": "18 自旋 Kitaev 圆柱，kagome 阵列仅为实验动机",
   "tags": [
-    "自旋液体",
-    "Rydberg",
+    "受挫磁体",
+    "六边形通量",
     "Kitaev",
-    "拓扑"
+    "非局域关联"
   ],
-  "title": "受挫磁性与自旋液体：用弦算符及拓扑响应辨识量子态",
+  "title": "短程磁关联相似时，哪条非局域测量能识别受挫磁体的低能态？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -71,5 +100,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

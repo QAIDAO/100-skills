@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "四个留出集合的有效样本数 (Σw)²/Σw² 均 ≥10，且双差相对 CASCI 的绝对误差 ≤0.5 kcal/mol。任一集合重叠不足则不判排序。",
+    "physical_checks": "检查每条轨迹的最大归一化权重、分块稳定性及电荷守恒。只用晶体单点时只交垂直能量修正，不报自由能。",
+    "resource_ledger": "四个集合共享固定总 shots，比较均分与按先导方差分配。列构象生成、嵌入、对角化及按连续时间块重抽样的成本。"
+  },
   "area": "biomedicine",
-  "classical_baseline": "同数据HCI、RHF、MM-FEP；需要相同扩展策略及总成本",
-  "decision": "检验替换一个氢键供体/受体后，能否更可靠决定优先合成哪一个类似物。",
+  "classical_baseline": "同空间 CASCI 修正与未修正的低层级轨迹",
+  "decision": "判断下一批计算应优先补充溶剂采样还是提高局部电子能精度。",
   "domain": "生物医药",
   "has_reference": true,
   "id": "B06",
-  "observable": "相对结合自由能ΔΔG，统计误差及与实验偏差",
+  "observable": "两配体在结合态与水相的自由能修正双差、重加权有效样本数",
   "original_target_status": "incomplete",
-  "quantum_role": "AMBER/QUICK→QM/MM book-ending→LUCJ采样→SQD/extSQD→MBAR",
+  "quantum_role": "用量子样本选态，逐帧计算高低层能量差 ΔU，经典端配对重加权。",
   "reference_input": {
     "gaps": "积分、能量 offset 与 bookending 采样数据未公开，作者接口按请求提供。",
     "items": [
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "活性空间26电子、18或19空间轨道；全蛋白/水由经典采样",
+  "research": {
+    "application": "生物医药",
+    "gap": "环境中的梯度和能量波动吻合，并不能保证指数重加权稳定。结合态与溶剂态的罕见大权重都可能反转配体排序。",
+    "relation": "方法迁移",
+    "setup": "以 5TMN 的 0PJ 和 6TMN 的 0PI 为起点，各建结合态与水溶液两条低层级轨迹。每条冻结至少 40 个去相关构象。先固定质子化、QM 边界和温度 298 K，再在小片段上同时算 SQD 与同空间 CASCI。定义 ΔU=高层片段嵌入能−原轨迹中同一片段的低层贡献。冻结同一差分定义，避免环境项重复计入。",
+    "source": "P19",
+    "test": "前半段定选态和采样，后半段分别计算 −kBT ln〈exp(−ΔU/kBT)〉。先作结合态减水相，再作 0PI 减 0PJ。与 CASCI 修正及不加修正的结果对照。"
+  },
+  "scale": "2 个配体各取结合态和水溶液轨迹，每条至少 40 个去相关构象。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,25 +58,41 @@
       "type": "期刊论文",
       "url": "https://arxiv.org/abs/2405.05068",
       "year": 2025
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 7,
+      "doi": "10.1021/acs.jctc.6c01546",
+      "evidence_url": "https://arxiv.org/abs/2607.28548v1",
+      "first_author": "Das",
+      "id": "P19",
+      "journal": "Journal of Chemical Theory and Computation",
+      "locator": "第 7、13、32 页",
+      "published_online": "2026-11-18",
+      "supports": "作者在 STO-3G 下将 SQD 与解析梯度接入 QM/MM 动力学，逐点对照 FCI 能量与核力。所需采样批量依赖体系，单个分子的收敛结果不足以确定其他体系的预算。",
+      "title": "Quantum Computing-Enabled Ab Initio Molecular Dynamics Simulations",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/acs.jctc.6c01546",
+      "year": 2026
     }
   ],
   "subdomain": "先导优化 / 结合自由能",
-  "system": "Thermolysin与0PJ/0PI两个抑制剂；氮/氧替换导致氢键差异",
+  "system": "Thermolysin 抑制剂 0PJ 和 0PI 的结合态与溶剂态",
   "tags": [
-    "FEP",
     "Thermolysin",
-    "SQD",
-    "自由能"
+    "自由能",
+    "热溶素",
+    "FEP",
+    "重加权"
   ],
-  "title": "Thermolysin：量子修正相对结合自由能",
+  "title": "Thermolysin 配体换一个杂原子后，少数构象会不会主导自由能修正？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
       "SQD",
-      "振幅估计/采样",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -9,7 +9,9 @@
 
 ![F03 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 锂-6 原子构成模拟量子实验，Bragg 散射读取磁结构因子。。**证据边界：** 单带三维模型与层状铜氧化物不同；大尺度不等同工业模拟优势。
+**图 2 · 计算与验证路径。** 锂-6 原子构成模拟量子实验，Bragg 散射读取磁结构因子。
+
+**证据边界**　单带三维模型与层状铜氧化物不同；大尺度不等同工业模拟优势。
 
 图解依据：[R1 · Antiferromagnetic phase transition in a 3D fermionic Hubbard model](https://www.nature.com/articles/s41586-024-07689-2)；[R2 · Observation of the antiferromagnetic phase transition in the fermionic Hubbard model](https://arxiv.org/abs/2402.14605)；[R3 · Observation of antiferromagnetic correlations in the Hubbard model with ultracold atoms](https://www.nature.com/articles/nature14223)。解释性连线与图形布局由本库整理，未复制论文原图。
 

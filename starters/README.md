@@ -1,5 +1,7 @@
 # 入门轨道
 
+已有环境时，运行 `python -B starters/benchmarks` 可列出[研究题本地校准程序](benchmarks/README.md)。这些程序和下面的 5 道热身题共用同一份依赖。热身脚本核对原有参照，研究题的留出条件和阈值请按最新版题面执行。
+
 先看 [第一个 30 分钟](FIRST-30-MIN.md)。同一道 C07 可以只交热身、继续完整复现或 [报告故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。无需 fork。无账号可用 [离线模板](REPORT.md)。下文也提供 B16 化学例子。
 
 ## 1. 装环境（一次）
@@ -75,7 +77,7 @@ python3 -I release/tools/new_solution.py B16 alice-shot-budget --author "王小�
 
 ## 难度分级
 
-每道题的 `PROBLEM.md` 开头都标了难度和背景，分级标准如下。分级由维护者按现有参照判断，觉得不准欢迎开 issue。
+每道题的 `PROBLEM.md` 开头都标了难度和背景。难度描述从原案例起步的条件。热身只需要复算指定数字，完整研究题还要独立完成留出实验、误差与资源评估。
 
 | 难度 | 含义 | 题数 |
 |---|---|---|

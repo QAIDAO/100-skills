@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "组合后的 ΔΔG‡ 与全量精算的偏差 ≤0.3 kcal/mol，且全量值绝对值大于 0.3 kcal/mol 时须保号。给出遗漏单个构象的最坏影响。",
+    "physical_checks": "核对路径连接、简并计数、标准态及自旋。无频率时仅做电子能灵敏度分析，不能报对映体过量。",
+    "resource_ledger": "固定两个精算名额，分列候选搜索、活性空间准备、逻辑测量、拒绝次数及全量经典验证费用。高层参照不得参与选点。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "同一小空间精确对角化、未编码物理电路和经典高层能量校正",
-  "decision": "在庞大催化网络中找到对对映选择性敏感且经典诊断困难的构型，避免无差别上QPU。",
+  "classical_baseline": "全量高层经典能量、统一 DFT 排序与随机选点",
+  "decision": "决定按能量还是按不确定度分配下一批高精度计算名额。",
   "domain": "应用材料",
   "has_reference": false,
   "id": "M13",
-  "observable": "选定构型基态能和性质；最终所需为竞争对映路径ΔΔG‡",
+  "observable": "加权势垒差 ΔΔG‡ 及对漏掉构象的敏感性",
   "original_target_status": null,
-  "quantum_role": "AutoRXN/AutoCAS筛选→逻辑态制备与误差检测→classical shadows性质估计",
+  "quantum_role": "把有限的高精度 QPE 预算分配给影响选择性的局部电子能。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,15 @@
     ],
     "kind": "self_build"
   },
-  "scale": "经典网络3150构型/2227基元步；演示量子核心约简为两逻辑比特，不是整个网络量子计算",
+  "research": {
+    "application": "材料计算",
+    "gap": "压低单个驻点的误差未必改变对映选择性。少数遗漏的过渡构象可能比已选构型的能量修正更重要。",
+    "relation": "方法迁移",
+    "setup": "为苯乙酮和 P–N–N–P 铁体系建立两条对映路径，每侧至少三个可区分的过渡构象，共用反应物参照。冻结坐标、频率、统计权重和同级热校正。先用统一 DFT 排序。",
+    "source": "P26",
+    "test": "只允许优先精算两个构象。比较按最低势垒、按对两侧差值的敏感度和分层随机选点。其余构象的同空间高精度能量仅用于评分。用 298 K 的 −RT ln Σgᵢexp(−Gᵢ‡/RT) 分别汇总两侧。"
+  },
+  "scale": "两条对映路径，每侧至少 3 个过渡构象与一个共同反应物参照。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,21 +58,39 @@
       "type": "期刊论文",
       "url": "https://www.nature.com/articles/s41467-023-37587-6",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1103/863w-jxzp",
+      "evidence_url": "https://arxiv.org/abs/2603.22778v3",
+      "first_author": "Kanasugi",
+      "id": "P26",
+      "journal": "PRX Quantum",
+      "locator": "第 1–3 页",
+      "published_online": "2026-10-28",
+      "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
+      "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/863w-jxzp",
+      "year": 2026
     }
   ],
-  "subdomain": "催化自动化与逻辑量子计算",
-  "system": "苯乙酮与P–N–N–P铁催化体系",
+  "subdomain": "手性催化与对映选择性",
+  "system": "苯乙酮在 P–N–N–P 铁催化体系下的两条对映路径",
   "tags": [
-    "催化自动化与逻辑量子计算",
-    "硬件演示"
+    "手性铁催化",
+    "对映选择性",
+    "过渡构象",
+    "热校正"
   ],
-  "title": "手性铁催化的 HPC＋逻辑比特流程：识别值得量子计算的少数构型",
+  "title": "手性铁催化的两条竞争路径，哪些构型最值得精算？",
   "track": {
     "background": "量子化学",
     "level": "前沿",
     "methods": [
-      "振幅估计/采样"
+      "QPE"
     ]
   },
-  "version": 3
+  "version": 4
 }

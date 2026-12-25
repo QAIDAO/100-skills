@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "权重 ≥5% 的可分辨跃迁位置偏差 ≤3.3 cm⁻¹，残量绝对误差 ≤0.02。矩阵精度引起的漂移和与出版值的偏差另列。",
+    "physical_checks": "核对能量原点、原子单位、全局相位和取整。由自相关得到的是本征能量及重叠，报告跃迁时需明确做差或指定偶极算符。",
+    "resource_ledger": "列直接酉合成、分步传播、复信号测量及经典预对角化的全成本，禁止把预先算出的谱当作盲测输入。"
+  },
   "area": "extensions",
-  "classical_baseline": "DVR、split-operator/FFT、Krylov、MCTDH；热效应用路径积分",
-  "decision": "识别何时必须显式处理核量子运动，为氢键材料与质子转移模型提供校验。",
+  "classical_baseline": "直接对角化与独立矩阵指数",
+  "decision": "决定氢键材料的下一步工作应增加测量时间还是取得原始势能网格。八维传播只验证离散问题。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C06",
-  "observable": "质子空间概率、时间相关函数、非谐振动峰",
+  "observable": "复自相关、谱残量和可分辨的能级差",
   "original_target_status": "incomplete",
-  "quantum_role": "离散核坐标映射与量子逻辑演化；与电子结构计算串接",
+  "quantum_role": "比较离散传播的直接合成与分步演化，盲测复信号读出。",
   "reference_input": {
     "gaps": "128 点势能面、DAF 与精确坐标未公开；公开矩阵与出版版约 800 cm⁻¹ 的叙述不一致。",
     "items": [
@@ -20,7 +25,15 @@
     ],
     "kind": "public"
   },
-  "scale": "少量逻辑自由度映射至离子阱；不是完整氢键网络与电子共同从头模拟",
+  "research": {
+    "application": "材料计算",
+    "gap": "用电子力更新核轨迹与从给定核矩阵恢复光谱是两个步骤。公开小矩阵和出版叙述存在差异，先确定矩阵本身能支持哪些谱线。",
+    "relation": "方法迁移",
+    "setup": "锁定 arXiv v2 的 8×8 Hamiltonian 及单位，从 |x₁⟩、|x₂⟩ 求复自相关。用 0 至 16384 fs 的等距序列，按谱宽选择无混叠步长。另保留旧版 16 个稀疏检查点。",
+    "source": "P32",
+    "test": "第一初态选读出和窗函数，第二初态锁定后盲恢复。与矩阵对角化的能量差和残量比较，同时给出仅用 16 点的混叠反例。"
+  },
+  "scale": "8 维哈密顿量，两个初态，最长传播时间 16,384 fs。",
   "sources": [
     {
       "access_level": "abstract",
@@ -39,17 +52,31 @@
       "type": "预印本",
       "url": "https://arxiv.org/abs/2306.01671",
       "year": 2023
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 4,
+      "doi": "10.1021/jacs.6c12123",
+      "first_author": "Kumar",
+      "id": "P32",
+      "journal": "Journal of the American Chemical Society",
+      "published_online": "2026-10-12",
+      "supports": "研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。",
+      "title": "Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1021/jacs.6c12123",
+      "year": 2026
     }
   ],
   "subdomain": "核量子与跨尺度",
-  "system": "固定核骨架下的约化维数共享质子势能模型",
+  "system": "氢键中共享质子的八维离散核哈密顿量",
   "tags": [
-    "核量子",
-    "质子转移",
-    "振动谱",
-    "离子阱"
+    "共享质子",
+    "振动光谱",
+    "自相关",
+    "传播误差"
   ],
-  "title": "共享质子波包与非谐振动谱：核量子效应的硬件原型",
+  "title": "共享质子的振动峰偏差来自量子传播还是输入势能？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "进阶",
@@ -57,5 +84,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

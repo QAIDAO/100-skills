@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出点相对能最大误差 ≤0.05 eV，最小能隙位置与参照相差不超过一个网格。参照本身无局部峰时须明确报告。",
+    "physical_checks": "用态重叠与局域自旋区分换根和真正的交叉，检查轨道投影及反向扫描。单个 Pt 簇无从比较 Pt–Co 合金或周期表面活性。",
+    "resource_ledger": "固定两态每个几何的总算符池评估次数，记录筛选、梯度、重叠测量和路由后门深，含未改善 HF 的尝试。"
+  },
   "area": "applied-materials",
-  "classical_baseline": "周期DFT/NEB、同空间FCI/CASSCF、扩大空间的DMRG或选定CI",
-  "decision": "判断Pt覆盖层和Co环境如何影响局部氧解离，定位值得继续实验的催化构型。",
+  "classical_baseline": "小空间 CASCI 及较大空间 DMRG 抽查",
+  "decision": "判断哪段吸附坐标需要多态处理，仅据此选择后续周期表面的取点。",
   "domain": "应用材料",
   "has_reference": true,
   "id": "M03",
-  "observable": "ΔE解离、ΔE‡、局域磁性及轨道占据",
+  "observable": "氧解离扫描的相对能、最小能隙位置与反键占据",
   "original_target_status": "incomplete",
-  "quantum_role": "AVAS区域嵌入+ADAPT-VQE/RDM测量+经典NEVPT2",
+  "quantum_role": "比较逐态 VQE 与两态等权的自适应制态。",
   "reference_input": {
     "gaps": "原 Pt(111)/Pt 包覆 Co 周期表面的反应物、过渡态、产物与嵌入输入未公开；单个 Pt₅O₂ 簇不能代替表面势垒。",
     "items": [
@@ -25,7 +30,15 @@
     ],
     "kind": "substitute"
   },
-  "scale": "Pt活性空间(2e,3o)/6比特；Pt/Co(4e,4o)/8比特；晶片与片段由经典处理",
+  "research": {
+    "application": "材料计算",
+    "gap": "其他表面的多态算法能较好处理交叉。铂簇中吸附态与解离态可能互换身份，单点基态能量无法检验这种交换。",
+    "relation": "方法迁移",
+    "setup": "沿用公开 Pt₅O₂ 七原子坐标，固定 O₂ 中心、轴向和 Pt 原子。取原 O–O 距离及增加 0.2、0.4、0.6、0.8、1.0 Å 的六个点，固定 ECP，在原 26e18o 内记录一个含氧 π* 的小空间投影。",
+    "source": "P48",
+    "test": "用首尾点冻结算符池。在四个内点比较独立 VQE、两态等权 ADAPT 和同轨道 CASCI，跟踪最低两根同自旋态及氧反键占据。再用较大空间 DMRG 抽查最小能隙点。"
+  },
+  "scale": "七原子簇，6 个 O–O 距离，在 26e18o 内构建小空间。",
   "sources": [
     {
       "access_level": "full_text",
@@ -44,22 +57,39 @@
       "type": "期刊论文",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38315092/",
       "year": 2024
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 4,
+      "doi": "10.1063/5.0339816",
+      "evidence_url": "https://arxiv.org/abs/2604.17925v1",
+      "first_author": "Larsson",
+      "id": "P48",
+      "journal": "The Journal of Chemical Physics",
+      "locator": "第 12–13、16 页",
+      "published_online": "2026-08-25",
+      "supports": "Rh 掺杂 TiO₂ 吸附 NO 的嵌入模型存在多个态交叉。作者在固定轨道下测试态平均算法，发现交叉附近误差和初始化相关，扩大拟设仍可能遇到优化困难。",
+      "title": "State-averaged quantum algorithms for multiconfigurational surface chemistry: A benchmark on Rh@TiO2(110)",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1063/5.0339816",
+      "year": 2026
     }
   ],
   "subdomain": "电催化与燃料电池",
-  "system": "Pt(111)与Pt包覆Co表面的O₂→2O局部解离步骤",
+  "system": "Pt₅O₂ 七原子团簇的固定几何拉伸路径",
   "tags": [
-    "电催化与燃料电池",
-    "硬件演示"
+    "铂团簇",
+    "氧活化",
+    "态平均",
+    "Pt₅O₂"
   ],
-  "title": "Pt/Pt–Co 燃料电池催化：氧分子解离的嵌入量子化学",
+  "title": "铂团簇上拉长 O₂ 时，态平均会改变对扫描峰位的判断吗？",
   "track": {
     "background": "量子化学",
     "level": "进阶",
     "methods": [
-      "VQE",
-      "量子嵌入/混合"
+      "VQE"
     ]
   },
-  "version": 3
+  "version": 4
 }

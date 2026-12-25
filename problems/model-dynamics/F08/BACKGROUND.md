@@ -9,7 +9,9 @@
 
 ![F08 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 两种镱离子共享运动模；一离子编码供受体，两模耗散由另一离子冷却工程化实现。。**证据边界：** 模型转移率不是宏观器件效率；工程化 Markov 热库不能默认表示任意分子环境。
+**图 2 · 计算与验证路径。** 两种镱离子共享运动模；一离子编码供受体，两模耗散由另一离子冷却工程化实现。
+
+**证据边界**　模型转移率不是宏观器件效率；工程化 Markov 热库不能默认表示任意分子环境。
 
 图解依据：[R1 · Quantum simulation of charge and exciton transfer in multi-mode models using engineered reservoirs](https://www.nature.com/articles/s41467-025-67116-6)；[R2 · Trapped-Ion Quantum Simulation of Electron Transfer Models with Tunable Dissipation](https://arxiv.org/abs/2405.10368)。解释性连线与图形布局由本库整理，未复制论文原图。
 

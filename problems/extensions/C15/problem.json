@@ -1,13 +1,18 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "留出网格区域均值绝对误差 ≤0.01，经典离散误差另列。只有总误差区间与 0.40 的无量纲阈值分离时才判高低。",
+    "physical_checks": "查最大值原理、相对残差、边界贡献与插值权重归一。给出恢复有符号振幅线性和及温度范数的步骤，不能借用参考范数。",
+    "resource_ledger": "计入右端装载、预条件、优化、电路采样和尺度估计。与一次多重网格及一次伴随区域求解比较。"
+  },
   "area": "extensions",
-  "classical_baseline": "同网格稀疏直接法、共轭梯度/预条件法、多重网格；解析解与网格收敛",
-  "decision": "检验热传导离散线性子问题是否存在值得量子求解的可测输出。",
+  "classical_baseline": "同网格稀疏解、多重网格、连续分离变量解",
+  "decision": "判断在给定误差下是否值得只读工作区。阈值是判别练习，实际基板需热源、边界热阻及材料参数。",
   "domain": "交叉方向与算法",
   "has_reference": true,
   "id": "C15",
-  "observable": "离散线性系统残差、归一化温度态误差、重建温度或区域热量误差",
+  "observable": "工作区平均温度、尺度误差、网格误差及阈值判定",
   "original_target_status": "incomplete",
-  "quantum_role": "经典网格和边界条件→矩阵编码→VQLS参数电路/经典优化→测量与温度尺度恢复",
+  "quantum_role": "从量子线性求解器读出有符号的区域线性泛函并恢复尺度。",
   "reference_input": {
     "items": [
       {
@@ -24,7 +29,19 @@
     ],
     "kind": "public"
   },
-  "scale": "2022预印本的一维/二维状态向量模拟；不把网格点数等同硬件比特数",
+  "research": {
+    "application": "材料计算",
+    "gap": "量子求解后读出全场的代价可能超过求解本身。芯片散热只问一个区域的均温是否越限，用重叠测量提取这个量还需恢复解的尺度。",
+    "pilot": {
+      "download": false,
+      "scope": "用原方程和伴随方程核对局部平均温度，另以连续解的级数估计离散误差。"
+    },
+    "relation": "方法迁移",
+    "setup": "沿用单位方形、右边界 1 其余 0、常导热、五点差分。n=4、8、16、32 个内点每边。测 [0.50,0.85]×[0.25,0.75] 内的面积平均温度，按含边界节点的双线性插值积分。四个角点置零，常热导率取 1，域内无热源。",
+    "source": "P40",
+    "test": "在 4、8 选预条件器和读出，留出 16、32，比较区域重叠估计、全场重建、稀疏直接解与连续分离变量解。用同网格真值独立检查尺度。"
+  },
+  "scale": "4×4、8×8、16×16、32×32 四组内点网格。",
   "sources": [
     {
       "access_level": "abstract",
@@ -52,17 +69,33 @@
       "type": "期刊论文",
       "url": "https://pubmed.ncbi.nlm.nih.gov/36858840/",
       "year": 2023
+    },
+    {
+      "access_level": "author_text",
+      "author_count": 6,
+      "doi": "10.1103/xysy-q3fp",
+      "evidence_url": "https://arxiv.org/abs/2512.03758v2",
+      "first_author": "Jennings",
+      "id": "P40",
+      "journal": "PRX Quantum",
+      "locator": "第 4、7–8 页",
+      "published_online": "2026-09-18",
+      "supports": "作者分析非线性流体计算中的条件数、历史态归一化与可观测量读出。边界阻力和部分体内量的读出代价不同，估算总成本时必须先指定输出。",
+      "title": "End-to-End Quantum Algorithm for Nonlinear Fluid Dynamics with Bounded Quantum Advantage",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1103/xysy-q3fp",
+      "year": 2026
     }
   ],
-  "subdomain": "热传导经典方程",
-  "system": "有限差分离散的一维与二维热传导方程；经典连续介质温度场",
+  "subdomain": "材料热输运",
+  "system": "单位正方形基板的二维稳态热传导与内部工作区",
   "tags": [
-    "热传导经典方程",
-    "VQLS",
-    "有限差分",
-    "量子线性求解"
+    "芯片基板",
+    "热传导",
+    "局部平均温度",
+    "线性系统"
   ],
-  "title": "一二维热传导：离散拉普拉斯的量子线性求解",
+  "title": "芯片基板热传导只关心局部平均温度时，量子线性求解还需要读出全场吗？",
   "track": {
     "background": "优化与算法",
     "level": "进阶",
@@ -70,5 +103,5 @@
       "线性求解/QLSA"
     ]
   },
-  "version": 4
+  "version": 5
 }

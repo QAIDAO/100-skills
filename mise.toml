@@ -48,6 +48,14 @@ for script in starters/*/run.py; do
 done
 """
 
+[tasks.calibrations]
+description = "校验研究题的小规模计算。默认离线，设置 BENCHMARK_INPUT_DIR 可追加公开数据测试"
+run = """
+set -eu
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+python -B -m unittest discover -v -s starters/benchmarks
+"""
+
 [tasks.tidy]
 description = "只读检查公开白名单目录内是否存在误提交超大文件、字节码或断链"
 run = [

@@ -9,7 +9,9 @@
 
 ![F06 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 量子电路拟表示电子关联；声子重整化经典优化；另一支提案为原生电子—机械振动模拟。。**证据边界：** 不是已完成通用 QPU Peierls 实验；基态结果不能直接外推非平衡动力学。
+**图 2 · 计算与验证路径。** 量子电路拟表示电子关联；声子重整化经典优化；另一支提案为原生电子—机械振动模拟。
+
+**证据边界**　不是已完成通用 QPU Peierls 实验；基态结果不能直接外推非平衡动力学。
 
 图解依据：[R1 · A hybrid quantum-classical method for electron-phonon systems](https://www.nature.com/articles/s42005-023-01353-3)；[R2 · Steady-state Peierls transition in nanotube quantum simulator](https://www.nature.com/articles/s41534-022-00675-4)。解释性连线与图形布局由本库整理，未复制论文原图。
 

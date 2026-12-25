@@ -1,15 +1,20 @@
 {
+  "acceptance_gates": {
+    "accuracy_target": "两启动点收敛后 |ΔZ|≤0.02，按正支外推至 Z=0 的 Uc 与两位点解相差 ≤0.1。超出迭代预算的点标未收敛。",
+    "physical_checks": "检查粒子空穴镜像、总谱重与因果性。跟踪 V新−V 的符号和固定点稳定性，不能把 V=0 的平凡解当作唯一解。",
+    "resource_ledger": "分别核算无缓解、读出校正、后选择及双副本方案的总制备数、有效样本和自洽轮数。与两轨道 ED 的总时间并排报告。"
+  },
   "area": "model-dynamics",
-  "classical_baseline": "相同二站杂质 ED、经典二站DMFT与增加浴数的求解",
-  "decision": "验证带噪声的杂质响应能否稳定驱动自洽，而不是只求解固定 Hamiltonian。",
+  "classical_baseline": "两位点 ED、自能斜率解析解",
+  "decision": "确定临界区何时应增加每轮测量，何时应更换求解器。临界值只属于两位点近似。",
   "domain": "材料模型与动力学",
   "has_reference": false,
   "id": "F13",
-  "observable": "局域格林函数、谱函数、自洽混成 V",
+  "observable": "准粒子权重 Z、杂化 V 的固定点与临界 U",
   "original_target_status": null,
-  "quantum_role": "五比特 NMR 中四数据比特表示自旋轨道，一探针比特辅助测量响应。",
+  "quantum_role": "在 DMFT 循环中求粒子及空穴能量和跃迁权重。",
   "reference_input": {
-    "gaps": "本题尚无本项目数值执行记录，原文也未随文公开可直接运行的机读输入包；解法需依据上述文献自建模型或参数，并在提交中写明来源与 SHA-256 哈希。",
+    "gaps": "这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。",
     "items": [
       {
         "label": "参考文献 R1",
@@ -26,7 +31,19 @@
     ],
     "kind": "self_build"
   },
-  "scale": "1杂质+1浴=4数据自旋轨道；加1探针共5个NMR比特",
+  "research": {
+    "application": "材料计算",
+    "gap": "单轮求解误差可以被自洽反馈放大，接近绝缘解时，极弱的跃迁也可能形成假的金属固定点。",
+    "pilot": {
+      "download": false,
+      "scope": "用杂质谱的逆矩复算 14 个参数点的 Z，核对解析式与稳定分支。未模拟含噪自洽迭代。"
+    },
+    "relation": "直接延伸",
+    "setup": "半填充 Bethe 晶格取跃迁二阶矩 1。杂质相互作用 U(n↑−1/2)(n↓−1/2)，浴能为零，杂化 V。由自能零频斜率得 Z，用 V新²=Z 更新。U=2、4、5.5、5.9、6、6.1、7。",
+    "source": "P06",
+    "test": "用 2 和 4 校准极点、读出与混合系数。固定后从 V=0.2、1 双向启动，对照每轮 ED 与解析 Z=36V²/(36V²+U²)。在临界区另以 0.05 间隔扫描。"
+  },
+  "scale": "一个杂质和一个浴轨道，7 个相互作用强度，含 U=6 附近的加密点。",
   "sources": [
     {
       "access_level": "full_text",
@@ -45,25 +62,39 @@
       "type": "期刊论文",
       "url": "https://doi.org/10.1103/PhysRevX.6.031045",
       "year": 2016
+    },
+    {
+      "access_level": "abstract",
+      "author_count": 2,
+      "doi": "10.1142/s0217984926410071",
+      "first_author": "Kim",
+      "id": "P06",
+      "journal": "Modern Physics Letters B",
+      "published_online": "2026-12-14",
+      "supports": "作者在两位点 DMFT 中比较 VQD 与子空间搜索求解粒子及空穴态，分别检验读出校正、后选择和双副本蒸馏。",
+      "title": "Benchmarking Hybrid Quantum-Classical Impurity Solvers for Two-Site Dynamical Mean-Field Theory",
+      "type": "期刊论文",
+      "url": "https://doi.org/10.1142/s0217984926410071",
+      "year": 2026
     }
   ],
   "subdomain": "强关联嵌入与自洽",
   "system": "半填充、无限配位 Bethe 晶格 Hubbard 模型的一杂质一浴近似",
   "tags": [
-    "Bethe",
-    "SIAM",
-    "DMFT",
-    "NMR",
-    "自洽"
+    "Mott转变",
+    "两位点DMFT",
+    "准粒子权重",
+    "读出噪声"
   ],
-  "title": "Bethe 晶格自洽 SIAM：五比特 NMR 验证 DMFT 反馈闭环",
+  "title": "两位点 DMFT 的读出噪声会把 Mott 转变推到哪里？",
   "track": {
     "background": "凝聚态与动力学",
     "level": "前沿",
     "methods": [
+      "VQE",
       "动力学/模拟",
       "量子嵌入/混合"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -9,7 +9,9 @@
 
 ![F13 量子与经典分工及证据边界](workflow.svg)
 
-**图 2 · 计算与验证路径。** 五比特 NMR 中四数据比特表示自旋轨道，一探针比特辅助测量响应。。**证据边界：** 不是有限维真实晶体；单浴强烈限制谱分辨率和临界参数；NMR平台不能直接外推通用QPU资源。
+**图 2 · 计算与验证路径。** 五比特 NMR 中四数据比特表示自旋轨道，一探针比特辅助测量响应。
+
+**证据边界**　不是有限维真实晶体；单浴强烈限制谱分辨率和临界参数；NMR平台不能直接外推通用QPU资源。
 
 图解依据：[R1 · Self-Consistent Determination of Single-Impurity Anderson Model Using Hybrid Quantum-Classical Approach on a Spin Quantum Simulator](https://arxiv.org/html/2410.07808v1)；[R2 · Hybrid Quantum-Classical Approach to Correlated Materials](https://doi.org/10.1103/PhysRevX.6.031045)。解释性连线与图形布局由本库整理，未复制论文原图。
 

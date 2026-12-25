@@ -4,6 +4,7 @@
 
 - **在线访问**：[qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/)（与 [双栏开放题库主页](https://qaidao.github.io/100-skills/) 双向互链，支持 `#case-<题号>` 深链直达任意案例弹窗）。
 - **[展示页源码](index.html)**：包含 100 道开放题机制图卡片、4 大领域（生物医药 31 / 应用材料 30 / 材料模型与动力学 23 / 交叉方向与算法 16）与 8 类量子方法族筛选、全文搜索、深浅色主题切换及研究实证详情。机制图外置于同目录 `visuals/`（每个入库文件远小于 1 MB），离线查看时请连同 `visuals/` 目录一并保存。
+- **[研究题索引](../../problems/RESEARCH.md)**：97 题可按材料计算、生物医药、直接延伸或方法迁移筛选。可用 DOI、研究对象和计算规模搜索，或点「本地校准」查看有 CPU 对照的 45 题。
 - **[文件校验值](manifest.json)**：记录 `index.html`、`preview.png` 与全部 171 张外置 SVG 机制图的 SHA-256 哈希。
 
 ## 证据口径与构建方式
