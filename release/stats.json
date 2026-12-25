@@ -50,8 +50,8 @@
     "量子退火/QAOA": 10
   },
   "reference_inputs": {
-    "public": 31,
-    "self_build": 40,
+    "public": 32,
+    "self_build": 39,
     "substitute": 29
   },
   "total_problems": 100,

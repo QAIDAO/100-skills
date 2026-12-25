@@ -601,7 +601,7 @@ function renderDetail(p) {
   fill(node, 'bg', p.track.background);
   fill(node, 'level', p.track.level);
   node.querySelector('.lvl').dataset.level = p.track.level;
-  fill(node, 'ref', p.has_reference ? '有参照记录' : '仅文献整理');
+  fill(node, 'ref', p.has_reference ? '有参照记录' : p.review_reference ? '统一输入' : '仅文献整理');
   if (p.has_reference) node.querySelector('.md-ref').classList.add('yes');
 
   const tagWrap = node.querySelector('[data-list="methods"]');
@@ -703,8 +703,8 @@ function renderDetail(p) {
   if (!hasEco) ecoSec.hidden = true;
 
   const ref = p.reference;
-  fill(node, 'ref_title', ref ? `本项目最新一轮研究：${ref.title}` : '本题暂无本项目的执行记录，从文献出发。');
-  fill(node, 'ref_summary', ref ? ref.summary : '题面里的文献来源和五段拆解就是起点。');
+  fill(node, 'ref_title', ref ? `本项目最新一轮研究：${ref.title}` : p.review_reference ? '统一基准输入与评审参照' : '本题暂无本项目的执行记录，从文献出发。');
+  fill(node, 'ref_summary', ref ? ref.summary : p.review_reference || '题面里的文献来源和五段拆解就是起点。');
 
   node.querySelector('[data-link="problem"]').href = `${REPO}/blob/main/problems/${p.area}/${p.id}/PROBLEM.md`;
   node.querySelector('[data-link="showcase"]').href = `${SHOWCASE}#case-${p.id}`;
@@ -878,7 +878,7 @@ def criteria_for(case: dict) -> list[list[str]]:
     return [
         ["模型对应", plain(f"说明所用模型或数据如何对应「{case['system']}」，列出简化与近似。")],
         ["可观测量", plain(f"报告「{case['observable']}」，附单位与不确定度。")],
-        ["经典对照", plain(f"在同一模型或数据上，与「{case['classical_baseline']}」中至少一种方法比较。")],
+        ["经典对照", case.get("comparison_rule") or plain(f"在同一模型或数据上，与「{case['classical_baseline']}」中至少一种方法比较。")],
         ["可复现", "提供代码、环境、随机种子、输入来源与哈希，以及计算资源和成本；用到 QPU 时注明设备与 shots。"],
         ["研发决策", plain(f"说明结果能否支撑「{case['decision']}」，以及还缺什么证据。")],
     ]
@@ -1112,6 +1112,8 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
                     "reference_input",
                 )
             }
+            if "review_reference" in data:
+                row["review_reference"] = data["review_reference"]
             if "benchmark" in data:
                 row["benchmark"] = dict(data["benchmark"], label=benchmark_label(path.parent, data))
             row["criteria"] = criteria_for(data)

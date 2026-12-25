@@ -195,7 +195,7 @@ def acceptance(case: dict) -> list[str]:
         "",
         f"1. **模型对应**：说明所用模型或数据如何对应「{case['system']}」，列出简化与近似。",
         f"2. **可观测量**：报告「{case['observable']}」，附单位与不确定度。",
-        f"3. **经典对照**：在同一模型或数据上，与「{case['classical_baseline']}」中至少一种方法比较。",
+        "3. **经典对照**：" + case.get("comparison_rule", f"在同一模型或数据上，与「{case['classical_baseline']}」中至少一种方法比较。"),
         "4. **可复现**：提供代码、环境、随机种子、输入来源与哈希，以及计算资源和成本；用到 QPU 时注明设备与 shots。",
         f"5. **研发决策**：说明结果能否支撑「{case['decision']}」，以及还缺什么证据。",
         "",
@@ -287,6 +287,32 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
             errors.append(
                 f"{where}/problem.json 的 acceptance_gates 须为包含非空字符串键 {tuple(k for k, _ in ACCEPTANCE_GATES)} 的对象"
             )
+    if "frozen_inputs" in case:
+        spec = case["frozen_inputs"]
+        folder = pdir / "inputs"
+        expected = {}
+        for point, digest in spec["points"].items():
+            if not re.fullmatch(r"R[0-9]{3}", point):
+                errors.append(f"{where}：非法输入编号")
+                continue
+            expected[f"{point}.sha256"] = digest
+            lines = []
+            for ext in ("xyz", "FCIDUMP", "orbitals.csv"):
+                f = folder / f"{point}.{ext}"
+                if f.is_file() and not f.is_symlink():
+                    lines.append(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n")
+            manifest = folder / f"{point}.sha256"
+            if len(lines) != 3 or not manifest.is_file() or manifest.read_bytes() != "".join(lines).encode():
+                errors.append(f"{where}：{point} 的三项输入与清单不一致")
+        total = folder / "SHA256SUMS"
+        rows = "".join(f"{v}  {k}\n" for k, v in sorted(expected.items()))
+        if not expected or not total.is_file() or total.read_bytes() != rows.encode():
+            errors.append(f"{where}：总清单不一致")
+        for name, digest in dict(expected, SHA256SUMS=spec["sha256"]).items():
+            f = folder / name
+            if not f.is_file() or f.is_symlink() or hashlib.sha256(f.read_bytes()).hexdigest() != digest:
+                errors.append(f"{where}：{name} SHA-256 校验失败")
+        errors += check_links(pdir / "INPUTS.md", root)
     if "benchmark" in case or (pdir / "BENCHMARK.md").exists():
         spec = case.get("benchmark")
         protocol = pdir / "BENCHMARK.md"
@@ -314,7 +340,9 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         return benchmark_md(case, protocol)
     track = case["track"]
     statement = ["| 环节 | 内容 |", "|---|---|"] + [f"| {name} | {cell(case.get(key))} |" for key, name in STATEMENT]
-    if not case["has_reference"]:
+    if case.get("review_reference"):
+        status = [case["review_reference"], "", "[读取统一输入及校验和](INPUTS.md)"]
+    elif not case["has_reference"]:
         status = ["本题暂无本项目的数值执行记录，下面只有文献整理。"]
     else:
         value = case.get("original_target_status")

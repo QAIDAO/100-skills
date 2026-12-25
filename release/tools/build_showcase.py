@@ -375,6 +375,8 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                     "milestones": ms_by_id.get(cid, []),
                 }
             )
+            if "review_reference" in data:
+                cases[-1]["review_reference"] = data["review_reference"]
             if "benchmark" in data:
                 cases[-1]["benchmark"] = dict(data["benchmark"], label=benchmark_label(pdir, data))
             area_count += 1
@@ -745,7 +747,7 @@ function render() {
     const v = visuals[c.id];
     const methods = (c.track?.methods || []).slice(0, 2);
     const extraTags = (c.tags || []).filter(t => !methods.includes(t)).slice(0, 2);
-    const refLabel = c.solutions?.length ? `示例解法 ${c.solutions.length}` : (c.has_reference ? '含现有参照' : '文献整理');
+    const refLabel = c.solutions?.length ? `示例解法 ${c.solutions.length}` : (c.has_reference ? '含现有参照' : c.review_reference ? '统一输入' : '文献整理');
     return `<button class="catalog-card" data-case="${c.id}" aria-label="查看 ${c.id} ${esc(c.title)}"><span class="case-art"><span class="case-number">${c.id} · ${esc(c.track.background)}</span><span class="case-level${c.track.level === '热身' ? ' warm' : ''}">${esc(c.track.level)}</span><img src="${esc(v.thumb)}" alt="${esc(v.title)}，概念示意" loading="lazy" width="509" height="306"><span class="case-art-caption"><span>${esc(v.labels[0] || '')}</span><span>机制示意 · 非实测</span></span></span><span class="case-content"><span class="case-domain">${esc(c.domain)} · ${esc(c.subdomain)}</span><strong class="case-title">${esc(c.title.split('：')[0])}</strong><span class="case-question">${esc(c.decision)}</span><span class="case-chips">${methods.map(m => `<span class="method-chip">${esc(m)}</span>`).join('')}${extraTags.map(t => `<span>${esc(t)}</span>`).join('')}</span><span class="case-foot"><span class="case-evidence">${esc(refLabel)}</span><span class="case-open">研究详情<i>↗</i></span></span></span></button>`;
   }).join('') : '<p class="empty">未找到匹配案例。试试其他关键词（如 VQE、QPE、动力学、M01），或重置筛选条件。</p>';
   document.getElementById('result-info').textContent = `找到 ${found.length} 道开放题 · 当前显示 ${Math.min(limit, found.length)} 道`;
@@ -819,6 +821,7 @@ function openCase(id) {
   const gatesHtml = c.acceptance_gates ? `<div class="boundary"><h3>${gateHeading}</h3><p><b>目标精度：</b>${esc(c.acceptance_gates.accuracy_target)}</p><p><b>物理与收敛检验：</b>${esc(c.acceptance_gates.physical_checks)}</p><p><b>资源账本：</b>${esc(c.acceptance_gates.resource_ledger)}</p></div>` : '';
   const refHtml = c.reference
     ? `<h3>本项目现有参照（${c.has_reference ? '经典计算与模拟记录' : '文献整理'}）</h3><p><b>${esc(c.reference.title)}</b></p><p>${esc(c.reference.summary)}</p><p><a href="${REPO}/blob/main/problems/${c.area}/${c.id}/REFERENCE.md" target="_blank" rel="noopener">阅读完整 REFERENCE.md ↗</a></p>`
+    : c.review_reference ? `<h3>统一基准输入与评审参照</h3><p>${esc(c.review_reference)}</p>`
     : `<h3>现有参照状态</h3><p>本题目前为文献整理，尚无本项目的本地数值执行记录；欢迎直接从公开文献与基准输入切入。</p>`;
   const starterLink = c.track?.starter
     ? `<p>可运行基准：<a href="${REPO}/tree/main/${esc(c.track.starter.path)}" target="_blank" rel="noopener">${esc(c.track.starter.path)}/run.py ↗</a>（${esc(c.track.starter.runtime || '')}）</p>`

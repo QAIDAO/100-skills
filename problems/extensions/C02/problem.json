@@ -2,19 +2,41 @@
   "acceptance_gates": {
     "accuracy_target": "以同一哈密顿量的单重态 CASCI 为参照。五个种子分别计算四个非锚点的相对能误差。每个种子的最大绝对误差均 ≤ 1.6 mHa 才算曲线达标。曲线达标后，生成式选态相对均匀随机线路和经典选态的 MAE 降幅须分别满足五种子均值 ≥ 0.10 mHa，且各至少 4 个种子严格改善。",
     "physical_checks": "每点 Nα = Nβ = 7，归一化平方误差 ≤ 10⁻⁸，‖S²ψ‖₂ ≤ 10⁻⁶，投影本征残差 ≤ 10⁻⁷ Ha。核对积分、冻结核常数、轨道顺序和状态。禁止将有限距离的能量升高当成渐近解离能。",
-    "resource_ledger": "每种子、每几何、每条采样路线共 100,000 shots，含训练、筛选、校准及丢弃。最终每种方法恰用 512 个行列式。统一评分必须同时提交 G、U、C 三路和 CASCI 参照，五个固定种子共 75 行，附原始计数、选态清单、资源及可重跑脚本。"
+    "resource_ledger": "每种子、每几何、每条采样路线共 100,000 shots，含训练、筛选、校准及丢弃。最终每种方法恰用 512 个行列式。统一评分必须同时提交 G、U、C 三路结果，评审统一回填 CASCI 参照，五个固定种子共 75 行，附原始计数、选态清单、资源及可重跑脚本。"
   },
   "area": "extensions",
   "classical_baseline": "逐点单重态 CASCI、等维经典选态 CI，并以相同算符池和采样预算的均匀随机线路对照",
+  "comparison_rule": "在同一套冻结积分上，必须同时提交生成式选态、均匀随机线路和经典选态的结果。评审按同一 CASCI 参照统一计算误差。",
   "decision": "在固定计算预算下，判断生成式选态能否比随机线路和经典选态更准确地描述 Sn–C 拉伸曲线",
   "domain": "交叉方向与算法",
+  "frozen_inputs": {
+    "points": {
+      "R215": "47a0ab1526fbee850f6d90d8474ef1341cb0c877d64f9373c6313bda13505319",
+      "R240": "ba730ebd0eda04fadad79c1d60a94117c7b0620ab390894d39ddc0caae8bbcdb",
+      "R270": "cc73ac66a93a4c0bd132eae05df7b023fdd2c4c14db04e03810c34df9ec21a14",
+      "R310": "0bce8e4f498a0b5894a743f73d76ab6145d213b867ee7f495cbc5bac97fc241f",
+      "R360": "07e0925d530bb107245f40e2cd55fe020e8b7bc461a70d2dfc9349e33ebeb595"
+    },
+    "sha256": "dde04f096417b8fd0207d2db9899a682b2afa8e544de0a6b139373f490521be4"
+  },
   "has_reference": false,
   "id": "C02",
   "observable": "相对能量曲线、逐点绝对误差、曲线平均与最大绝对误差（mHa），以及每种子的配对增益",
   "quantum_role": "生成式量子本征求解器（GQE）提出线路，由测量结果选出电子组态，再用量子选态组态相互作用（QSCI）进行经典子空间对角化",
   "reference_input": {
-    "gaps": "统一判定使用下文规定的理想化几何与活性空间。参赛者按规则生成输入，提交前冻结积分。论文中的单点、薄膜实验和拓展模型均不作为本题标准答案。",
+    "gaps": "题库独立构造了这五组输入。主评分只采用原始 FCIDUMP 和对应轨道顺序。更换几何、重新选轨道或使用真机的结果请另列。",
     "items": [
+      {
+        "label": "统一计算输入",
+        "origin": "参照",
+        "url": "https://github.com/QAIDAO/100-skills/tree/main/problems/extensions/C02/inputs",
+        "value": "Sn–C 距离为 2.15、2.40、2.70、3.10、3.60 Å。每点提供 XYZ、FCIDUMP、活性轨道系数和 SHA-256 清单。"
+      },
+      {
+        "label": "计算参照",
+        "origin": "参照",
+        "value": "评审已按五组冻结积分求得最低单重态 CASCI 能量。提交时留空参照和误差列，由评审回填。"
+      },
       {
         "label": "模型与方法依据",
         "origin": "原文",
@@ -26,10 +48,23 @@
         "origin": "原文",
         "url": "https://doi.org/10.1039/D5TC04167H",
         "value": "正丁基锡氧笼在 EUV 曝光下的化学变化。单锡模型只描述局部键的电子结构。"
+      },
+      {
+        "label": "作者公开代码与测量数据",
+        "origin": "原文",
+        "url": "https://github.com/KarimElgammal/gqe-qsci-euv-photoresists",
+        "value": "14 比特 SnO 的示例和真机计数，可用于了解 GQE 与 QSCI 流程。"
+      },
+      {
+        "label": "EUV 实验数据",
+        "origin": "原文",
+        "url": "https://doi.org/10.21942/uva.30651692.v1",
+        "value": "锡氧笼薄膜的曝光与放气实验，作为材料背景。"
       }
     ],
-    "kind": "self_build"
+    "kind": "public"
   },
+  "review_reference": "评审已按五组冻结积分求得最低单重态 CASCI 能量。提交时留空参照和误差列，由评审回填。",
   "scale": "中性单重态，14 个活性电子、11 个空间轨道，直接编码为 22 个自旋轨道。五个 Sn–C 距离。",
   "sources": [
     {
@@ -68,5 +103,5 @@
       "SQD"
     ]
   },
-  "version": 4
+  "version": 5
 }
