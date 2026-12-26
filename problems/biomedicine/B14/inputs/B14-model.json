@@ -1,0 +1,61 @@
+{
+  "id": "B14",
+  "model": "四位点激子模型与 Drude–Lorentz 对角噪声",
+  "source": {
+    "name": "B14-npjqi2018-SI.pdf",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41534-018-0102-2/MediaObjects/41534_2018_102_MOESM1_ESM.pdf",
+    "sha256": "6dc038627c74cfbfeee3c3934ff697bd1f35fe869c654f21f88e3727f823ba54",
+    "article": "Wang et al., Efficient quantum simulation of photosynthetic light harvesting, npj Quantum Information 4, 52 (2018)",
+    "doi": "https://doi.org/10.1038/s41534-018-0102-2",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "locator": "补充材料 S97、S98、S105–S107、S121 及第 7 节参数",
+    "adaptation": "按原式重写角频率约定并转录模型常数。轨迹、留出划分和对照设计由题面规定。"
+  },
+  "system": {
+    "basis": "单激发子空间，按位点 1 至 4 排列",
+    "units": "矩阵元素乘以 2π × 1000 后为 rad/s",
+    "H": [
+      [
+        650,
+        6.304,
+        0.8059,
+        0.237
+      ],
+      [
+        6.304,
+        645,
+        6.595,
+        0.8059
+      ],
+      [
+        0.8059,
+        6.595,
+        615,
+        6.304
+      ],
+      [
+        0.237,
+        0.8059,
+        6.304,
+        610
+      ]
+    ]
+  },
+  "noise": {
+    "units": "时间 s，角频率 rad/s，温度 K",
+    "hbar_J_s": 1.055e-34,
+    "k_B_J_per_K": 1.381e-23,
+    "temperature_K": 5e-05,
+    "lambda_over_pi": 20,
+    "gamma_over_pi": 90000,
+    "omega0_over_pi": 10,
+    "modes": 5000,
+    "spectrum": "β = ℏ/(k_B T)，ω_j = j ω₀，j 从 1 起。F_j 非负，F_j² = 2 λ γ ω₀ coth(β ω_j/2) / [ω_j (ω_j² + γ²)]。",
+    "process": "ξ_a(t) = √(2/π) Σ_j ω_j F_j cos(ω_j t + φ_aj)。各轨迹、各路和各谐波的相位独立均匀分布在 [0, 2π)，同一轨迹内的相位随时间保持不变。",
+    "site_diagonal": [
+      "(ξ₁, ξ₂, −ξ₂, −ξ₁)",
+      "四路独立的 ξ_a 减去同一时刻的四路平均值。"
+    ],
+    "convention": "将噪声加在角频率形式的 H 对角线上。γ 是谱截止频率，与题面另给的 Markov 退相干率分开。"
+  }
+}
