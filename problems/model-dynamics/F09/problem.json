@@ -34,8 +34,25 @@
     "application": "生物医药",
     "gap": "三自旋回波主要限制两个异核耦合的组合。直接套用格林函数的宇称方案前，要先证明新信号能对原来的不可辨方向产生响应。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 1e-12,
+          "label": "末档OTOC偏移",
+          "path": "rows/4/max_abs_change/0",
+          "value": 0.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "末档局域自关联偏移",
+          "path": "rows/4/max_abs_change/1",
+          "value": 0.00919266598978952
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "在三自旋模型中比较反向耦合扰动下的 OTOC 与两个局域自关联。只算理想曲线。"
+      "next": "将反向演化误差改为同模正反向偏差，考察回波失真能否与信息扩散分离。只出现于一种误差模型时须限缩结论。",
+      "origin": "题设模型",
+      "scope": "三自旋的理想反向演化，比较非时序关联函数与两条局域自关联。"
     },
     "relation": "方法迁移",
     "setup": "按 C、H₁、H₂ 顺序写 Pauli 串。H=(2π/4000)[2(237.27+δ)ZZI/9+2(−129.40−δ)ZIZ/9−2753.91(IXX−IYY)] rad/ms，δ=0、±10、±30 Hz。每 0.1 ms 采一次直至 2 ms。原回波取 Re Tr[(XII · IZI(t))²]/8，另测 IXI、IIX 的无限温自关联 Tr[A A(t)]/8。",
@@ -79,7 +96,7 @@
       "first_author": "Yi",
       "id": "P28",
       "journal": "Quantum",
-      "locator": "第 2–5 页",
+      "locator": "第 2–6 页",
       "published_online": "2026-10-22",
       "supports": "论文利用对称性与特定淬火恢复两点关联的实部和虚部。费米子例子用到粒子数宇称，需检验初态扇区和算符变换，才可将辅助位开销从对照中扣除。",
       "title": "A Symmetry-Enabled Direct Quantum Protocol for Many-Body Green's Functions",
@@ -104,5 +121,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

@@ -2,7 +2,7 @@
 
 # B31 · 细胞色素 c 氧化酶中，O–O 拉伸时哪条自旋支先变得有利？
 
-> 开放题 · 生物医药 · 生物能量 / 多金属酶 · 题面版本 v3 ·
+> 开放题 · 生物医药 · 生物能量 / 多金属酶 · 题面版本 v4 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / SQD
 
 ## 生物医药 · 方法迁移
@@ -34,6 +34,54 @@ Larsson 等 · The Journal of Chemical Physics · 2026-08-25 在线发表 · [�
 
 **对照与留出测试**　在两个端点冻结轨道投影及态平均权重，比较独立变分求解与共享轨道多态求解。以同空间自旋适配 CI 为对照，在四个内点计算带符号的自旋能差。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　先用双自旋交换模型检验变号。另附 2ZXW 派生截簇的六组 7e7o 积分和多重态结果。四重态 ROHF 轨道未做态平均，缺少沿路径连续的共同投影。
+
+```bash
+python -B starters/benchmarks B31 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首点能差/eV | -0.318 | 2e-07 |
+| 末点能差/eV | 0.282 | 2e-07 |
+
+### 扩展实验 · 只比较两条自旋支，会漏掉更低的态吗？
+
+**计算数据来源**　[PDB 2ZXW · A 链铁铜位点，派生截簇](https://www.rcsb.org/structure/2ZXW)
+
+**新增检验**　用 PDB 2ZXW 派生的中性铁铜截簇，沿桥氧方向对称改变 O–O 距离。每点在 7e7o 的 Mₛ=1/2 块取最低 48 根，按 S² 识别多重态。另做一阶约化密度矩阵和 ROHF 能量回算。
+
+**本地 CPU 结果**　四重态在六点都低于双重态，但六重态又低 0.49–1.61 meV。第一段相邻轨道重叠的最小奇异值仅 0.0288。最低支对模型与投影敏感，不能确定真实酶中的自旋交叉。
+
+```bash
+python -B starters/benchmarks B31 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首点四重态减双重态/eV | -0.0820768734273334 | 2e-07 |
+| 首段最小重叠奇异值 | 0.028774263695 | 2e-07 |
+| 次点最低态 S² | 8.74999999999998 | 2e-07 |
+| 次点四重态减最低态/eV | 0.000492929531466678 | 4.9293e-09 |
+| 末点四重态减双重态/eV | -0.00600422871433648 | 2e-07 |
+
+### 第二实现
+
+以角动量加法核对交换模型，再用不同磁量子数块的 Slater–Condon 矩阵分辨四个自旋分支。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B31 --check --second
+python -B starters/benchmarks B31 --check --challenge --second
+```
+
+**下一项检验**　把六重态也纳入态平均，在 1.30–1.50 Å 双向追踪局域自旋与子空间重叠。检验扩大空间后四重态与六重态的相对次序。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +91,7 @@ Larsson 等 · The Journal of Chemical Physics · 2026-08-25 在线发表 · [�
 | 参考文献 R1 | O-O bond splitting mechanism in cytochrome oxidase（2000） | [原文](https://pubmed.ncbi.nlm.nih.gov/11001098/) |
 | 参考文献 Q1 | Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers（2022） | [原文](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9499570/) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

@@ -34,6 +34,27 @@
   "research": {
     "application": "材料计算",
     "gap": "辅助自旋研究提醒我们区分模拟器观测与物理序参量。三维 Bragg 峰还受密度不均匀和观测窗影响，拟合误差条可能漏掉这两项。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "低侧临界密度",
+          "path": "0/nc",
+          "value": 0.926994051832639
+        },
+        {
+          "atol": 2e-07,
+          "label": "高侧临界密度",
+          "path": "12/nc",
+          "value": 1.0991202917274
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "以同一侧未参加拟合的点，检验加入一个仅改变宽度的参数能否同时修复两侧预测。若效果相反，不能把单一宽度解释为仪器展宽。",
+      "origin": "公开数据",
+      "scope": "用 46 个测量点检验临界拟合。每侧最近两点留出，比较固定与自由指数、背景和圆滑假设。"
+    },
     "relation": "方法迁移",
     "setup": "使用公开 46 个 n、Sπ 和 SEM，沿用图注两侧窗口。对距离临界密度的幂律加自由背景，分别固定 γ=1.396 和放开 γ。将未测的密度展宽 σₙ=0、0.002、0.005 作为敏感性假设，非零时用有限圆滑核 [δn²+σₙ²]^(−γ/2)。",
     "source": "P14",
@@ -76,7 +97,7 @@
       "first_author": "Julià-Farré",
       "id": "P14",
       "journal": "Physical Review Research",
-      "locator": "第 1、8–9 页",
+      "locator": "第 1、6、8–9 页",
       "published_online": "2026-11-24",
       "supports": "作者用自洽耦合的费米子与辅助自旋近似二维 Hubbard 系统。附录比较原辅助自旋哈密顿量和 Rydberg 阵列实现的体内准粒子权重，可与前一步模型近似分开检验。",
       "title": "Hybrid quantum-classical analog simulation of two-dimensional Fermi-Hubbard models with neutral atoms within an auxiliary-spin approximation",
@@ -101,5 +122,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

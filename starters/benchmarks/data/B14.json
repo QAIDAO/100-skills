@@ -1,0 +1,178 @@
+{
+  "id": "B14",
+  "source": "https://raw.githubusercontent.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json",
+  "tag": "v0.2.0",
+  "parent_sha256": "ea06297ae0bb63efebf8aee83f172cc01ae338c231f542faf3d4e9f58c242546",
+  "reported_code": "49e67b83045b5bb721a41345aa1d95621d474727+dirty",
+  "recipe": "按作者 v0.2.0 归档的 data.grids 分网格取 rows。每档将 per_seed.raw 及 per_seed.thr_plugin 的 1000 条估计分别求和及平方和，另取作者记录的状态真值、测量真值和报告偏差。作者数据生成时版本标记 dirty，因此核对限于公开记录。四位点模型另依热身题生成。",
+  "records": [
+    {
+      "grid": "A",
+      "step": 0.3,
+      "scale": 0.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.46399195394622167,
+      "measured": 0.463991953946222,
+      "raw": {
+        "total": 483.4175979828738,
+        "total_sq": 234.35668186482988,
+        "reported_bias_state": 0.0194256440366522,
+        "reported_bias_measured": 0.019425644036651868
+      },
+      "thr_plugin": {
+        "total": 431.145583446865,
+        "total_sq": 186.76803978948502,
+        "reported_bias_state": -0.03284637049935668,
+        "reported_bias_measured": -0.032846370499357014
+      }
+    },
+    {
+      "grid": "A",
+      "step": 0.3,
+      "scale": 0.5,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.26570356838715187,
+      "measured": 0.2625416678757897,
+      "raw": {
+        "total": 306.2652205836936,
+        "total_sq": 94.37198510432165,
+        "reported_bias_state": 0.040561652196541675,
+        "reported_bias_measured": 0.043723552707903846
+      },
+      "thr_plugin": {
+        "total": 239.82671309231677,
+        "total_sq": 58.29861494029197,
+        "reported_bias_state": -0.025876855294835105,
+        "reported_bias_measured": -0.022714954783472935
+      }
+    },
+    {
+      "grid": "A",
+      "step": 0.3,
+      "scale": 1.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.15180194805616148,
+      "measured": 0.14818213136070424,
+      "raw": {
+        "total": 209.00085391279322,
+        "total_sq": 44.21988093574352,
+        "reported_bias_state": 0.05719890585663173,
+        "reported_bias_measured": 0.06081872255208898
+      },
+      "thr_plugin": {
+        "total": 130.6810396708277,
+        "total_sq": 17.877402484562445,
+        "reported_bias_state": -0.02112090838533376,
+        "reported_bias_measured": -0.017501091689876513
+      }
+    },
+    {
+      "grid": "A",
+      "step": 0.3,
+      "scale": 2.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.07653902260191224,
+      "measured": 0.07276125368267972,
+      "raw": {
+        "total": 144.3992418423209,
+        "total_sq": 21.368844373072577,
+        "reported_bias_state": 0.06786021924040868,
+        "reported_bias_measured": 0.0716379881596412
+      },
+      "thr_plugin": {
+        "total": 62.19035666778928,
+        "total_sq": 4.2533877579924,
+        "reported_bias_state": -0.01434866593412295,
+        "reported_bias_measured": -0.010570897014890425
+      }
+    },
+    {
+      "grid": "B",
+      "step": 0.6,
+      "scale": 0.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.3823613654418049,
+      "measured": 0.3823613654418051,
+      "raw": {
+        "total": 385.56874719872746,
+        "total_sq": 149.3149021908448,
+        "reported_bias_state": 0.0032073817569225893,
+        "reported_bias_measured": 0.0032073817569223673
+      },
+      "thr_plugin": {
+        "total": 364.16968576856243,
+        "total_sq": 133.33128355734442,
+        "reported_bias_state": -0.018191679673242422,
+        "reported_bias_measured": -0.018191679673242644
+      }
+    },
+    {
+      "grid": "B",
+      "step": 0.6,
+      "scale": 0.5,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.30288583464342494,
+      "measured": 0.2987731730567946,
+      "raw": {
+        "total": 304.34826862726504,
+        "total_sq": 93.21627669581119,
+        "reported_bias_state": 0.0014624339838401612,
+        "reported_bias_measured": 0.0055750955704704785
+      },
+      "thr_plugin": {
+        "total": 279.60452651089014,
+        "total_sq": 78.89688630145224,
+        "reported_bias_state": -0.02328130813253476,
+        "reported_bias_measured": -0.019168646545904444
+      }
+    },
+    {
+      "grid": "B",
+      "step": 0.6,
+      "scale": 1.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.23944376699594638,
+      "measured": 0.23291181581681797,
+      "raw": {
+        "total": 244.01181466717267,
+        "total_sq": 60.14033537169303,
+        "reported_bias_state": 0.004568047671226316,
+        "reported_bias_measured": 0.011099998850354731
+      },
+      "thr_plugin": {
+        "total": 215.64456045735068,
+        "total_sq": 47.231650686659826,
+        "reported_bias_state": -0.023799206538595713,
+        "reported_bias_measured": -0.0172672553594673
+      }
+    },
+    {
+      "grid": "B",
+      "step": 0.6,
+      "scale": 2.0,
+      "shots": 4096,
+      "n": 1000,
+      "state": 0.1459404188182764,
+      "measured": 0.13794101290950983,
+      "raw": {
+        "total": 159.2325385333535,
+        "total_sq": 25.800021319990396,
+        "reported_bias_state": 0.0132921197150771,
+        "reported_bias_measured": 0.021291525623843677
+      },
+      "thr_plugin": {
+        "total": 125.0777975940955,
+        "total_sq": 16.116962685036547,
+        "reported_bias_state": -0.020862621224180894,
+        "reported_bias_measured": -0.012863215315414317
+      }
+    }
+  ]
+}

@@ -35,8 +35,25 @@
     "application": "材料计算",
     "gap": "多激发根能量可能同时接近正确值，边界振幅却因态混合而错配。为材料加工的等离子体模型提供截面前，要先检验内区的谱投影。",
     "pilot": {
-      "download": true,
-      "scope": "从公开积分重建内区双重态块，计算五个 Ritz 根、残差和指定探针权重，未恢复散射截面。"
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "最低内区根/Ha",
+          "path": "energies_Ha/0",
+          "value": -1.03622922058699
+        },
+        {
+          "atol": 2e-07,
+          "label": "首根探针权重",
+          "path": "spectral_weights/0",
+          "value": 0.762579421020403
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "在不移动内区根的情况下旋转边界探针，报告极点残量的变化。由此检验能量精度能否单独约束散射特征。",
+      "origin": "公开数据",
+      "scope": "六轨道内区积分按双重态投影计算五个 Ritz 根与权重。缺少外区通道匹配。"
     },
     "relation": "方法迁移",
     "setup": "用作者 Zenodo v1.0.0 的 data/1el_ints 和 data/2el_ints 重建 e + H₂，B₁ᵤ、S=1/2、M=−1/2。沿用作者五维试探空间与 10 a₀ 半径，分别保存投影矩阵和靶能。",
@@ -73,7 +90,7 @@
       "first_author": "Sundar",
       "id": "P07",
       "journal": "Journal of Chemical Theory and Computation",
-      "locator": "第 11 页",
+      "locator": "第 8–9、11 页",
       "published_online": "2026-12-11",
       "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
       "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
@@ -98,5 +115,5 @@
       "VQE"
     ]
   },
-  "version": 5
+  "version": 6
 }

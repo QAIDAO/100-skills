@@ -2,14 +2,14 @@
 
 # M12 · 半 Möbius 碳环的电子附着能量变化能从更少的量子样本中恢复吗？
 
-> 开放题 · 应用材料 · 新型分子材料与拓扑 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 新型分子材料与拓扑 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD
 
 ## 材料计算 · 方法迁移
 
 [Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks](https://doi.org/10.1021/acs.jctc.6c01125)
 
-Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · 出版摘要
+Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · [出版摘要与补充材料 · 补充材料第 12 页，表 S2](https://doi.org/10.1021/acs.jctc.6c01125.s001)
 
 **论文结果**　作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。
 
@@ -34,6 +34,33 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 
 **对照与留出测试**　在中性体系选微扰阈值，阴离子留出。每端固定 8、12、16 个行列式，比较 SQD 种子加微扰扩展、等维经典选态和均匀合法抽取，对照完整 CASCI。
 
+### 可复核实验 · 固定模型输入齐备
+
+**派生输入**　在同一组 54–57 号轨道上切换电子数，比较固定几何的垂直能量差。未优化阴离子。
+
+```bash
+python -B starters/benchmarks M12 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 阴离子减中性/eV | 0.876358627838648 | 2e-07 |
+| 阴离子维数 | 24 | 0 |
+
+### 第二实现
+
+由 PySCF 分别求中性与阴离子基态，并从阴离子向量读取维数。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks M12 --check --second
+```
+
+**下一项检验**　给中性与阴离子的采样池等量交换候选组态并恢复粒子数。若总样本数相同但能量差恶化，报告每个扇区的漏失权重。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 替代
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -44,7 +71,7 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 | 论文 | arXiv:2507.03516v4（含完整 SI） | [原文](https://arxiv.org/pdf/2507.03516v4) |
 | 参照所用模型 | singlet-vacuum.xyz 的 15 原子分子，STO-3G，冻结 54 个双占轨道；中性 4e4o、阴离子 5e4o | 参照 |
 
-**尚未公开或需注意：**原文 72 比特表面分子模型的积分未公开。
+**原案例的限制**　原文 72 比特表面分子模型的积分未公开。
 
 ## 什么算解
 

@@ -59,15 +59,30 @@
       "材料计算": 59,
       "生物医药": 38
     },
-    "evidence": {
-      "abstract": 6,
-      "author_text": 37,
-      "data_note": 1,
-      "earlier_text": 1,
-      "published_text": 3
+    "challenge_data_sources": 29,
+    "challenges": 62,
+    "checks": 453,
+    "controlled_papers": 44,
+    "coverage": {
+      "固定模型输入齐备": 68,
+      "部分输入": 29
     },
-    "local_calibrations": 45,
-    "offline_calibrations": 38,
+    "evidence": {
+      "abstract": 3,
+      "author_text": 37,
+      "earlier_text": 1,
+      "published_text": 4,
+      "records": 1,
+      "supplement": 2
+    },
+    "local_calibrations": 97,
+    "offline_calibrations": 97,
+    "paper_control_types": {
+      "公式检验": 18,
+      "同模型对照": 14,
+      "数据核算": 14
+    },
+    "paper_controls": 46,
     "papers": 48,
     "problems": 97,
     "publication_types": {
@@ -78,6 +93,8 @@
       "方法迁移": 87,
       "直接延伸": 10
     },
+    "second_calibrations": 41,
+    "second_challenges": 13,
     "window": [
       "2026-08-25",
       "2026-12-25"

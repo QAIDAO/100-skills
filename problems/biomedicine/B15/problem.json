@@ -38,7 +38,60 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "等额读出数乘深度",
+          "path": "uniform_shot_depth",
+          "value": 11310000
+        },
+        {
+          "atol": 0.0,
+          "label": "新分配读出数乘深度",
+          "path": "example_shot_depth",
+          "value": 7691604
+        },
+        {
+          "atol": 2e-07,
+          "label": "首配体理论误差/kcal·mol⁻¹",
+          "path": "diagonal_measurement_only/1/analytic_RMSE_kcal_mol",
+          "value": 1.04054229345395
+        }
+      ],
+      "data_source": {
+        "label": "片段几何与环境 · Figshare 32952515",
+        "url": "https://api.figshare.com/v2/articles/32952515"
+      },
+      "paper_control": "依据作者稿表 1 的 HCNO 四个片段，核对比特数、深度和等额读出成本。重新分配与五配体实验由题库设计。",
+      "paper_level": "数据核算",
+      "protocol": "固定 4 万次读出，按线路深度的负平方根分配。另对五组真空与环境配对模型各给 1 万次，比较均分和已知方差时的对角部分误差。",
+      "result": "等额的读出数乘深度之和为 1131 万，示例分配降至约 769 万。2zfp 的理论均方根误差仅从 1.042 降至 1.041 kcal/mol。该试验假定非对角贡献已知，不能外推整条线路的精度。",
+      "title": "深度不等时，平均分配读出有多贵？"
+    },
     "gap": "片段基态能量的误差可能在真空和蛋白电场中抵消，也可能叠加。单独检查片段无法回答配体排序会不会反转。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "2zfp场响应/Ha",
+          "path": "0/ESP_minus_vacuum_Ha",
+          "value": -0.112167506587411
+        },
+        {
+          "atol": 2e-07,
+          "label": "3dhk场响应/Ha",
+          "path": "4/ESP_minus_vacuum_Ha",
+          "value": -0.134969105458595
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "分片边界不变时先交换读出预算，预算不变再移动边界。若只有后者颠倒能量排序，应优先改进分片。",
+      "origin": "派生输入",
+      "scope": "提供全部五对真空和原 4023 点电荷下的前沿 4e4o 积分，含 3dhk 缺失分支的重算。两套 DMET 分片仍待交付。",
+      "second": "用 PySCF 直接解有无环境电荷的十套积分。"
+    },
     "relation": "方法迁移",
     "setup": "固定 2zfp、2zgb、2zc9、3dux、3dhk 的 SI 坐标和原始 4023 个点电荷。先复建 +1 单重态 STO-3G 前沿 CAS(4,4) 的真空与电场基线，再提交两套只移动一个边界重原子的三片段映射。",
     "source": "P30",
@@ -72,7 +125,7 @@
       "first_author": "Patra",
       "id": "P30",
       "journal": "The Journal of Chemical Physics",
-      "locator": "第 9、14 页",
+      "locator": "第 9–10、14 页",
       "published_online": "2026-10-19",
       "supports": "作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。",
       "title": "Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework",
@@ -98,5 +151,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 5
+  "version": 6
 }

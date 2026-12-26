@@ -2,14 +2,14 @@
 
 # B22 · BODIPY 光敏剂的激发能排序能跨取代基保留下来吗？
 
-> 开放题 · 生物医药 · 光敏药物与激发态 · 题面版本 v5 ·
+> 开放题 · 生物医药 · 光敏药物与激发态 · 题面版本 v6 ·
 > 起步难度：热身（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE
 
 ## 生物医药 · 方法迁移
 
 [Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM](https://doi.org/10.1021/acs.jctc.6c00888)
 
-Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 11 页](https://arxiv.org/abs/2604.05380v1)
+Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 8–9、11 页](https://arxiv.org/abs/2604.05380v1)
 
 **论文结果**　作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。
 
@@ -38,6 +38,54 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 
 **对照与留出测试**　仅用母体定算符池与分组，留出五个衍生物。比较态特异 VQE、同空间 CASCI 及 CAS(6,6) 敏感性。用能隙、跃迁偶极和主组态跟踪亮态。
 
+### 可复核实验 · 固定模型输入齐备
+
+**派生输入**　母体 CAS(4,4) 的全积分用于校准。扩展给出六组密度拟合的前沿 CAS(6,6) 积分和跃迁算符，可回缩至 CAS(4,4)。跨文献编号依几何与拓扑推定，未获作者确认。
+
+```bash
+python -B starters/benchmarks B22 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 第一激发单重态/Ha | -677.39396318793 | 2e-07 |
+| 首跃迁振子强度 | 1.12751835643781 | 2e-07 |
+
+### 扩展实验 · 五个衍生物都保序，母体校准还能改善能量吗？
+
+**计算数据来源**　[BODIPY · 2019 年补充材料表 S10](https://doi.org/10.1021/acs.jctc.9b00559.s001)
+
+**新增检验**　原补充材料表 S10 依次取 13、5、4、7、11、25 号。以母体求两种空间间的 S₁ 能差修正，固定后用于其余五个候选。比较各自最低两条单重跃迁的振子强度，并按 CAS(6,6) 间隔大于 0.10 eV 的分子对计数。
+
+**本地 CPU 结果**　十对均保序，两空间中最亮根都为 S₁。两种轨道空间直接比较的最大激发能偏差为 0.162 eV，加上母体的统一校正后扩大至 0.315 eV。排序不能验证激发能的准确性，真空垂直跃迁也不能当作溶液吸收峰。
+
+```bash
+python -B starters/benchmarks B22 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 母体密度拟合导致的位移/eV | -0.000625184067102325 | 6.2518e-09 |
+| 衍生物可比分子对 | 10 | 0 |
+| 校正前最大偏差/eV | 0.161819899680884 | 2e-07 |
+| 校正后最大偏差/eV | 0.315247438937759 | 2e-07 |
+| 候选 5 的六轨道首跃迁振子强度 | 2.13138795426819 | 2e-07 |
+
+### 第二实现
+
+用 PySCF 跃迁密度核算强度，直接选择六轨道矩阵内的行列式检验四轨道截断。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B22 --check --second
+python -B starters/benchmarks B22 --check --challenge --second
+```
+
+**下一项检验**　对低能双根施加微小酉旋转，分别检验单根亮度和子空间总强度。区分态标号交换与物理振子强度流失。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 公开
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -48,7 +96,7 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 | 论文 | arXiv:2404.16149v1；结构来源 JCTC 2019 | [原文](https://doi.org/10.1021/acs.jctc.9b00559) |
 | 参照所用模型 | 不重新优化几何；真空 RHF/cc-pVDZ，前沿 CAS(4e,4o)，另以 CAS6/CAS8 检查 | 参照 |
 
-**尚未公开或需注意：**作者未提供 2024 与 2019 编号的对应表。
+**原案例的限制**　作者未提供 2024 与 2019 编号的对应表。
 
 ## 什么算解
 

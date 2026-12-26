@@ -2,7 +2,7 @@
 
 # B04 · 铁硫簇选态时，更多样本和更干净的自旋能否兼得？
 
-> 开放题 · 生物医药 · 生物能量 / 多金属簇 · 题面版本 v6 ·
+> 开放题 · 生物医药 · 生物能量 / 多金属簇 · 题面版本 v7 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD / 振幅估计/采样
 
 ## 生物医药 · 方法迁移
@@ -34,11 +34,24 @@ Park 等 · Journal of Computational Chemistry · 2026-11-25 在线发表 · [�
 
 **对照与留出测试**　在 D=24 定规则，D=48 留作检验。在同一空间再解 PHP+λPS²P，λ 取 0、0.01、0.1 Ha。以原 H 的期望值和完整 S² 画出两项误差的取舍。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　对固定的模拟样本做 18 次投影空间求解，输出原始能量和总自旋平方。未做重复抽样或硬件验证。
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　由公开分子积分和模拟样本构造 18 个投影问题，分别核对原能量和自旋平方。样本源是经典 MPS。
 
 ```bash
-python -B starters/benchmarks B04 --download
+python -B starters/benchmarks B04 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 24维池的无罚能量/Ha | -116.269405807728 | 2e-07 |
+| 48维去重池的自旋平方 | 0.00663942987541046 | 2e-07 |
+
+**下一项检验**　从样本池一次移除最高频的五条不同位串，重排选态池。检查能量改善是否伴随总自旋偏离，并与独立抽样误差分开报告。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 
@@ -49,7 +62,7 @@ python -B starters/benchmarks B04 --download
 | 哈密顿量与线路 | [2Fe–2S] 30e20o（20 空间轨道、15α+15β）积分与原 QPY 线路，作者仓库固定 commit | [原文](https://github.com/jrm874/sqd_data_repository/tree/865bd762d3f96ee79bb362eb3dd46951b48b426e) |
 | 论文 | arXiv:2405.05068 | [原文](https://arxiv.org/abs/2405.05068) |
 
-**尚未公开或需注意：**仓库中 localized、experimental MO 与 numeric MO 三套轨道不同，需要注明使用哪一套。
+**原案例的限制**　仓库中 localized、experimental MO 与 numeric MO 三套轨道不同，需要注明使用哪一套。
 
 ## 什么算解
 

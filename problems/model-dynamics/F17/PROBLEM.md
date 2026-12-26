@@ -2,14 +2,14 @@
 
 # F17 · 等离子体材料模拟所需的电子碰撞数据，内区五个根能算准到哪一步？
 
-> 开放题 · 材料模型与动力学 · 电子碰撞与等离子体材料过程 · 题面版本 v5 ·
+> 开放题 · 材料模型与动力学 · 电子碰撞与等离子体材料过程 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：VQE
 
 ## 材料计算 · 方法迁移
 
 [Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM](https://doi.org/10.1021/acs.jctc.6c00888)
 
-Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 11 页](https://arxiv.org/abs/2604.05380v1)
+Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 8–9、11 页](https://arxiv.org/abs/2604.05380v1)
 
 **论文结果**　作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。
 
@@ -34,11 +34,24 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 
 **对照与留出测试**　在最低两根选择多态优化或响应算符，后三根留出。对照五维精确对角化和累进方差法。另对选定通道试向量求各谱投影权重。取未旋转的自旋轨道占据 (0,1,9) 为探针，原始空间轨道从 0 编号，α、β 交替。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　从公开积分重建内区双重态块，计算五个 Ritz 根、残差和指定探针权重，未恢复散射截面。
+### 可复核实验 · 部分输入
+
+**公开数据**　六轨道内区积分按双重态投影计算五个 Ritz 根与权重。缺少外区通道匹配。
 
 ```bash
-python -B starters/benchmarks F17 --download
+python -B starters/benchmarks F17 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 最低内区根/Ha | -1.03622922058699 | 2e-07 |
+| 首根探针权重 | 0.762579421020403 | 2e-07 |
+
+**下一项检验**　在不移动内区根的情况下旋转边界探针，报告极点残量的变化。由此检验能量精度能否单独约束散射特征。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 
@@ -49,7 +62,7 @@ python -B starters/benchmarks F17 --download
 | 模型 | H₂ STO-3G 靶、GTO 连续态、R 矩阵半径 10 a₀、五维试探空间 | [原文](https://arxiv.org/html/2507.05514v2) |
 | 数据 | v1.0.0，含 data/1el_ints 和 data/2el_ints；压缩包 SHA-256 69e45accfe0341565b83f711bc16f44d088ea889df996bfd570ed71cf8637fa8 | [原文](https://doi.org/10.5281/zenodo.20140843) |
 
-**尚未公开或需注意：**后续公开包提供了内区算例积分，旧报告对输入的判断以该包更新。仍需独立取得物理边界函数和外区数据才能给出截面。
+**原案例的限制**　后续公开包提供了内区算例积分，旧报告对输入的判断以该包更新。仍需独立取得物理边界函数和外区数据才能给出截面。
 
 ## 什么算解
 

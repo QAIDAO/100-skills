@@ -1,6 +1,6 @@
-# 100-skills：量子计算与科学计算开放题
+# Quantum Frontiers · 量子计算应用开放研究平台
 
-100 道量子计算应用开放题。每道题要求给出可复查的数值、经典对照、误差和计算成本。可以提交解法，也欢迎用反例指出某种算法在哪些条件下失效。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
+以真实科学问题为牵引、以可复核计算实验为核心。100 道开放题都要求给出可复查的数值、经典对照、误差和成本。可以提交解法，也欢迎用反例指出某种算法在哪些条件下失效。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
 
 **[从新论文选题](problems/RESEARCH.md)** · [材料计算](problems/RESEARCH.md#材料计算) · [生物医药](problems/RESEARCH.md#生物医药) · [论文与题号](problems/RESEARCH.md#论文与题号) · [本地校准](starters/benchmarks/README.md) · [全部 100 题](problems/INDEX.md)
 
@@ -69,7 +69,7 @@
 | 量子方法的角色 | QPE、VQE、SQD、动力学/模拟、退火、振幅估计、QLSA、量子嵌入放在哪一步 |
 | 研发决策 | 结果最终支撑哪一个判断 |
 
-100 道题都给出五条验收标准、结构化的 `acceptance_gates` 和原案例输入状态。75 题附有历史参照报告，包含失败的检验。另有 45 道研究题提供[小规模校准程序](starters/benchmarks/README.md)，其中 38 道安装依赖后可离线运行。两类资料有重叠。复算成功只说明指定的对照成立，完整应用仍需独立评测。
+100 道题都给出五条验收标准、结构化的 `acceptance_gates` 和原案例输入状态。75 题附有历史参照报告，包含失败的检验。97 道研究题均提供[离线 CPU 实验](starters/benchmarks/README.md)，其中 68 道备齐固定模型输入，29 道提供部分输入。[扩展实验](problems/RESEARCH.md#扩展实验)覆盖 62 题，46 题另含原文对照，按 DOI 去重涉及 44 篇。41 题提供第二套实现，欢迎[提交独立复算或差异](starters/benchmarks/REVIEW.md)。本地核对通过只说明指定的计算相符，完整应用仍需独立评测。
 
 代表案例：
 
@@ -128,6 +128,6 @@ mise run calibrations  # 校验研究题的控制算例，默认离线
 
 ## English
 
-Browse the [research index](problems/RESEARCH.md) by application or DOI. The 97 research tasks distinguish published results from proposed tests. The [CPU controls](starters/benchmarks/README.md) cover selected parts of 45 tasks. Their outputs do not establish hardware performance or application-level accuracy.
+Browse the [research index](problems/RESEARCH.md) by application or DOI. The 97 research tasks distinguish published results from proposed tests. The [CPU controls](starters/benchmarks/README.md) cover all 97 research tasks at the stated scale, with 62 additional stress tests. A second implementation covers 41 problems. [Compare measurements](starters/benchmarks/REVIEW.md) using a versioned JSON form. Their outputs do not establish hardware performance or application-level accuracy.
 
 **100-skills** publishes 100 open research problems in quantum and scientific computing across biomedicine (31), applied materials (30), strongly correlated models & dynamics (23), and cross-cutting algorithms (16), tagged across 8 controlled quantum method families (`qpe`, `vqe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, `embedding`). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) ship with laptop-runnable CPU starters under [`starters/`](starters/README.md), alongside scoped [`milestones/`](milestones/README.md) and 6 reproducible reference [`solutions/`](solutions/README.md) (including rigorous negative results). **New here?** Follow [the first 30 minutes](starters/FIRST-30-MIN.md) (Chinese): open a ready-made [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1), run a starter in seconds, then submit an Issue or optionally a signed PR for an independent check ([solutions/REPRODUCE.md](solutions/REPRODUCE.md)). Browse online at [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/) and [qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/). Contributions are welcome—see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and [CITATION.cff](CITATION.cff). Content is CC BY 4.0; code is Apache-2.0.

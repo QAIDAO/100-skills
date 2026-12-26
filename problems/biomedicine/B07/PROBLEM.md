@@ -2,14 +2,14 @@
 
 # B07 · 口袋外多保留一层环境，会改变蛋白与配体的相互作用能吗？
 
-> 开放题 · 生物医药 · 蛋白质与配体 / 片段嵌入 · 题面版本 v4 ·
+> 开放题 · 生物医药 · 蛋白质与配体 / 片段嵌入 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD / 量子嵌入/混合
 
 ## 生物医药 · 方法迁移
 
 [Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework](https://doi.org/10.1063/5.0338676)
 
-Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作者版正文 · 第 9、14 页](https://arxiv.org/abs/2511.22158v4)
+Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作者版正文 · 第 9–10、14 页](https://arxiv.org/abs/2511.22158v4)
 
 **论文结果**　作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。
 
@@ -34,6 +34,25 @@ Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作�
 
 **对照与留出测试**　用 3PTB 选浴轨道阈值和 SQD 预算。留出 4W57，分别比较 SQD 与同浴精确小片段求解的三项差值、6→8 Å 的环境漂移和无环境基线。
 
+### 可复核实验 · 部分输入
+
+**公开数据**　从两份 PDB 核对各半径的完整残基数。另用原文三项能量检查舍入，仍需片段与浴积分。
+
+```bash
+python -B starters/benchmarks B07 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 留出体系8Å完整残基数 | 43 | 0 |
+| 首组三项差值/kcal·mol⁻¹ | 28.4889301286071 | 2e-07 |
+
+**下一项检验**　把 6–8 Å 新增残基按带电与中性分组，先只增加一组再交换。用同一求解器测能量漂移，判断几何半径能否代替静电筛选。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -44,7 +63,7 @@ Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作�
 | 凝血酶子例 | 五配体坐标与 ESP 点电荷（同 B15） | [原文](https://ndownloader.figshare.com/files/66481841) |
 | 论文 | arXiv:2605.01138v2 | [原文](https://arxiv.org/html/2605.01138v2) |
 
-**尚未公开或需注意：**作者含水体系（11608/12635 原子）、EWF 片段与 bath、积分均未公开。
+**原案例的限制**　作者含水体系（11608/12635 原子）、EWF 片段与 bath、积分均未公开。
 
 ## 什么算解
 

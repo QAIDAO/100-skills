@@ -38,7 +38,54 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "单重态能隙误差系数/eV³",
+          "path": "PPP/gap_coefficient_eV3/0",
+          "value": 0.0694358386077454
+        },
+        {
+          "atol": 2.0286e-10,
+          "label": "首分子最细步长最大布居误差",
+          "path": "split_control/2/max_population_error",
+          "value": 2.02859670343017e-05
+        }
+      ],
+      "data_source": {
+        "label": "分子基准 · Kowalikov 数据版本 2ce40d9",
+        "url": "https://github.com/Kowalikov/efficient_hamiltonian_simulation_2025_data/tree/2ce40d9875afe63c7d2c08e51c87a17931728d45"
+      },
+      "paper_control": "从作者稿式 (1)–(4) 建立六站 PPP 模型，固定 C–C 距离 1.4 Å，复算低能根与对称分解。未外推到大石墨烯片。",
+      "paper_level": "同模型对照",
+      "protocol": "在半填充苯环上比较二阶对称分解的单态误差与能隙误差。对 12 个实分子小空间另做三档时间步的传播，比较整个时间窗内的最大布居偏差。",
+      "result": "苯环两个单重态的误差系数约 7.98 和 8.05 eV³，能隙系数仅 0.0694 eV³。首分子步长缩至四分之一后，最大逐点布居误差从 3.26×10⁻⁴ 降至 2.03×10⁻⁵。两项使用不同的哈密顿量分解。",
+      "title": "能隙误差抵消能否保住布居曲线？"
+    },
     "gap": "能隙中的误差抵消不保证时间序列里的相位差也抵消。压缩失真可能小于单分子容差，却超过两个分子间真正的特征差。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首分子布居均值",
+          "path": "rows/0/time_average",
+          "value": 0.0180785502727315
+        },
+        {
+          "atol": 0.0,
+          "label": "留出集可分辨对数",
+          "path": "resolvable_test_pairs",
+          "value": 4
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "仅用前四个分子选步长。在后八个中单列无法分辨的分子对，并检查时间平均保序是否掩盖瞬态峰值偏移。",
+      "origin": "派生输入",
+      "scope": "前 12 个公开 XYZ 全部通过闭壳层检查。逐分子提供 4e4o 积分、轨道序号及 41 个时刻的 LUMO 布居。",
+      "second": "用 Slater–Condon 矩阵的指数作用核对短时传播和可辨分子对数。"
+    },
     "relation": "方法迁移",
     "setup": "在公开 XYZ 中按文件名排序，取前 12 个可定义中性闭壳层的分子并公开排除记录。固定 RHF/6-31G、前沿 CAS(4,4)、HF 初态和 LUMO 总占据数。时间取 0–20 ℏ/Ha，间隔 0.5。",
     "source": "P05",
@@ -72,7 +119,7 @@
       "first_author": "Bay-Smidt",
       "id": "P05",
       "journal": "Quantum",
-      "locator": "第 13、15 页",
+      "locator": "第 5、11–13、15 页",
       "published_online": "2026-12-16",
       "supports": "纳米石墨烯 π 电子模型的相邻低能态可出现 Trotter 误差抵消。作者指出这不适用于任意能级对。主要检验固定核构型的垂直激发，部分大体系开销来自外推。",
       "title": "Quantum simulation of nanographenes and Trotter error cancellation",
@@ -97,5 +144,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 5
+  "version": 6
 }

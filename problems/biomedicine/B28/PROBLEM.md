@@ -2,14 +2,14 @@
 
 # B28 · 维生素 B12 的 Co–C 键拉长时，小子空间会漏掉哪支自由基态？
 
-> 开放题 · 生物医药 · 金属辅因子 / 自由基酶 · 题面版本 v3 ·
+> 开放题 · 生物医药 · 金属辅因子 / 自由基酶 · 题面版本 v4 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD
 
 ## 生物医药 · 方法迁移
 
 [Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks](https://doi.org/10.1021/acs.jctc.6c01125)
 
-Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · 出版摘要
+Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · [出版摘要与补充材料 · 补充材料第 12 页，表 S2](https://doi.org/10.1021/acs.jctc.6c01125.s001)
 
 **论文结果**　作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。
 
@@ -34,6 +34,44 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 
 **对照与留出测试**　用前两点选子空间阈值，其余四点比较量子采样加微扰扩展、等维经典选态 CI 和同空间 CASCI。至少跟踪两根单重态与最低三重态。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　先用双中心模型检查占据和交叉。另给出 1BMT 派生的六点甲基钴配合物坐标及 8e7o 积分。晶体起点未经孤立簇平衡优化，仍需扩大空间和对照真实几何。
+
+```bash
+python -B starters/benchmarks B28 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 起点能隙/eV | 0.556353601952805 | 2e-07 |
+| 末点第一自然占据 | 1.08471010491784 | 2e-07 |
+
+### 扩展实验 · 只取两个目标自旋的低根，会漏掉什么？
+
+**计算数据来源**　[PDB 1BMT · A 链甲基钴胺素，派生截簇](https://www.rcsb.org/structure/1BMT)
+
+**新增检验**　从晶体给出的 Co–C 距离起，每隔 0.2 Å 刚性移动甲基。对 8e7o 中最低 48 根分别检查 S²、两个低单重态与最低三重态的自然占据，并检验相邻轨道空间。
+
+**本地 CPU 结果**　六个点中最低态的 S² 都是 6。末点只取 28 根会漏掉第二个单重态。拉长至 0.4 Å 时，与上一点的最小重叠奇异值约为 0.379。该固定投影不能证明真实断键时的自旋序。
+
+```bash
+python -B starters/benchmarks B28 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 起点最低态自旋平方 | 6.00000000000003 | 2e-07 |
+| 第二步最小奇异值 | 0.3791137156354 | 2e-07 |
+| 末点三重态减单重态/eV | -1.49924132342769 | 2e-07 |
+| 末点单重态相对最低态/eV | 4.71698556364346 | 2e-07 |
+
+**下一项检验**　按能量与按自然占据分别截断，在交叉前后记录首次丢失近半占轨道的位置。把能隙保号与轨道保留分开判断。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -44,7 +82,7 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 | 参考文献 R2 | Computational study on the difference between the Co–C bond dissociation energy in methylcobalamin and adenosylcobalamin（2005） | [原文](https://iciq.org/research/publication/computational-study-on-the-difference-between-the-co-c-bond-dissociation-energy-in-methylcobalamin-and-adenosylcobalamin) |
 | 参考文献 Q1 | Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers（2022） | [原文](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9499570/) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

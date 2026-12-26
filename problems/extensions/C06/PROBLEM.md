@@ -2,14 +2,14 @@
 
 # C06 · 共享质子的振动峰偏差来自量子传播还是输入势能？
 
-> 开放题 · 交叉方向与算法 · 核量子与跨尺度 · 题面版本 v5 ·
+> 开放题 · 交叉方向与算法 · 核量子与跨尺度 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach](https://doi.org/10.1021/jacs.6c12123)
 
-Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表 · 出版摘要
+Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表 · [出版摘要与补充材料 · 补充材料 S5–S7、S15–S16 页](https://doi.org/10.1021/jacs.6c12123.s001)
 
 **论文结果**　研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。
 
@@ -34,6 +34,25 @@ Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表
 
 **对照与留出测试**　第一初态选读出和窗函数，第二初态锁定后盲恢复。与矩阵对角化的能量差和残量比较，同时给出仅用 16 点的混叠反例。
 
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　用作者版 8×8 矩阵，比较长窗频谱和矩阵指数，保留位移原点及短窗分辨率。
+
+```bash
+python -B starters/benchmarks C06 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 最低本征能/Ha | -0.0121628127236247 | 2e-07 |
+| 第二初态最强峰/Ha | 0.00569832380306648 | 2e-07 |
+
+**下一项检验**　固定采样次数，只改变最大时间与点位分布。再让两初态共享频率，检查弱峰是短窗混叠还是初态没有投影。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 公开
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -42,7 +61,7 @@ Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表
 |---|---|---|
 | 哈密顿量 | 作者公开 8×8 数值 Hamiltonian（arXiv v2） | [原文](https://arxiv.org/abs/2204.08571v2) |
 
-**尚未公开或需注意：**128 点势能面、DAF 与精确坐标未公开；公开矩阵与出版版约 800 cm⁻¹ 的叙述不一致。
+**原案例的限制**　128 点势能面、DAF 与精确坐标未公开；公开矩阵与出版版约 800 cm⁻¹ 的叙述不一致。
 
 ## 什么算解
 

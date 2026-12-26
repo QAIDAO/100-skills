@@ -40,8 +40,25 @@
     "application": "材料计算",
     "gap": "把团簇能量编成 Ising 模型能减少搜索空间，但若粒子数可变、势能被截顶，离散最低点与连续弛豫后的相可能不一致。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首晶胞最低能/eV",
+          "path": "0/discrete_min_eV",
+          "value": -0.431986694916221
+        },
+        {
+          "atol": 2e-07,
+          "label": "末晶胞最低能/eV",
+          "path": "2/discrete_min_eV",
+          "value": -0.426421007010734
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "枚举周期边界截断并平移的 Lennard-Jones 格点能，比较最低能掩码。未做连续松弛。"
+      "next": "移动周期胞原点并对所有点同时作等价平移。能量排序若变化，先查截断球边界和镜像重复计数。",
+      "origin": "题设模型",
+      "scope": "格点模型按周期镜像计能，保留各最低能掩码。连续弛豫须另算。"
     },
     "relation": "方法迁移",
     "setup": "用 OpenKIM 的 Kr 截断移位势和 5.653 Å 周期立方胞，在三轴 0、a/2 的八个格点构造 256 个占据掩码。保留所有截断内周期像和自镜像，分别记录真实能量与编码上限 1 eV 的格点对能。",
@@ -76,7 +93,7 @@
       "first_author": "Ichikawa",
       "id": "P18",
       "journal": "EPJ Quantum Technology",
-      "locator": "第 7 页",
+      "locator": "第 5–7 页",
       "published_online": "2026-11-20",
       "supports": "作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。",
       "title": "Optimal elemental configuration search in crystal using quantum approximate optimization algorithm",
@@ -102,5 +119,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 4
+  "version": 5
 }

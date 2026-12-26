@@ -34,6 +34,28 @@
   "research": {
     "application": "材料计算",
     "gap": "同一个哈密顿量的能隙可能出现误差抵消。电解液盐解离涉及三个不同哈密顿量，不能直接沿用这一结论。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "气相解离能/Ha",
+          "path": "dissociation_Ha",
+          "value": 0.305181512092872
+        },
+        {
+          "atol": 2e-07,
+          "label": "锂离子能量/Ha",
+          "path": "endpoints/1/energy_Ha",
+          "value": -7.13560807711722
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "同时平移三端的能量零点，并按化学计量恢复常数。比较相位回绕前后的解离能，区分物理抵消和网格巧合。",
+      "origin": "派生输入",
+      "scope": "固定三端点各自的 2e2o 轨道、电子数和能量常数。只报告气相电子能差。",
+      "second": "分别以 PySCF 自旋根检验三项离子解离能。"
+    },
     "relation": "方法迁移",
     "setup": "按公开几何固定 LiPF₆、PF₆⁻ 及孤立 Li⁺。定义气相 ΔE=E(Li⁺)+E(PF₆⁻)−E(LiPF₆)，先复建参照的小空间，在每个端点保存未截断矩阵与常数项。",
     "source": "P05",
@@ -67,7 +89,7 @@
       "first_author": "Bay-Smidt",
       "id": "P05",
       "journal": "Quantum",
-      "locator": "第 13、15 页",
+      "locator": "第 5、11–13、15 页",
       "published_online": "2026-12-16",
       "supports": "纳米石墨烯 π 电子模型的相邻低能态可出现 Trotter 误差抵消。作者指出这不适用于任意能级对。主要检验固定核构型的垂直激发，部分大体系开销来自外推。",
       "title": "Quantum simulation of nanographenes and Trotter error cancellation",
@@ -92,5 +114,5 @@
       "QPE"
     ]
   },
-  "version": 5
+  "version": 6
 }

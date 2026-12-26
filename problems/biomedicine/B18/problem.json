@@ -34,6 +34,27 @@
   "research": {
     "application": "生物医药",
     "gap": "给定核运动模型后可以精确讨论寄存器如何代表坐标。现有 18 比特文件缺少粒子数和质子位置的完整映射，须先分清编码精度与物理解释。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "左端零串方差/Ha²",
+          "path": "0/variance_Ha2",
+          "value": 0.0699960748981505
+        },
+        {
+          "atol": 2e-07,
+          "label": "第三几何探针1返回下界",
+          "path": "5/survival_bounds/2/lower",
+          "value": 0.994754266890198
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "在同一几何把相邻对易项分组后翻转组序，保持总步数。若返回概率落在精确矩界之外，先检查译码和演化误差。",
+      "origin": "公开数据",
+      "scope": "从三份 18 比特算符的二阶和四阶中心矩求返回概率的解析界。界宽不足以判分时还需求完整传播。"
+    },
     "relation": "方法迁移",
     "setup": "分别读取 Left、Middle、Right 三个 Pauli 哈密顿量，在每个文件中选全零串和最低位为 1 的基串作数值探针。移除常数相位，用 t=0.05、0.1、0.2 ℏ/Ha 比较初态返回概率。",
     "source": "P46",
@@ -76,7 +97,7 @@
       "first_author": "Szczepanik",
       "id": "P46",
       "journal": "Quantum Science and Technology",
-      "locator": "第 16、20–22 页",
+      "locator": "第 16、18、20–22 页",
       "published_online": "2026-09-07",
       "supports": "论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。",
       "title": "Simulating high-accuracy nuclear motion Hamiltonians using discrete variable representation and Walsh–Hadamard QROM on fault-tolerant quantum computers",
@@ -101,5 +122,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

@@ -2,14 +2,14 @@
 
 # C04 · 含羰基材料的光谱反演，三条激发线能把键长限定到多窄？
 
-> 开放题 · 交叉方向与算法 · 光谱与模型反演 · 题面版本 v4 ·
+> 开放题 · 交叉方向与算法 · 光谱与模型反演 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE
 
 ## 材料计算 · 方法迁移
 
 [Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM](https://doi.org/10.1021/acs.jctc.6c00888)
 
-Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 11 页](https://arxiv.org/abs/2604.05380v1)
+Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 8–9、11 页](https://arxiv.org/abs/2604.05380v1)
 
 **论文结果**　作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。
 
@@ -34,6 +34,33 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 
 **对照与留出测试**　在 11 个公开点设计测量，留出相邻点中点。以独立 CASCI 的三条单重激发和取向平均强度生成盲谱。比较仅峰位与联合反演，固定总次数。
 
+### 可复核实验 · 固定模型输入齐备
+
+**派生输入**　给出平面甲醛 11 个键长的 6e5o 积分、轨道交叠与跃迁矩阵，计算四个单重态。
+
+```bash
+python -B starters/benchmarks C04 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首点第二根能量/Ha | -113.58823174747 | 2e-07 |
+| 末点第四根能量/Ha | -113.402549009402 | 2e-07 |
+
+### 第二实现
+
+用 PySCF 求两个端点的多根，按自旋分辨目标跃迁。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks C04 --check --second
+```
+
+**下一项检验**　有两条谱线接近时以联合强度代替逐根强度反演键长。若置信域缩窄但漏掉真值，检查态标号与覆盖率。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 替代
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +70,7 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 | 参照所用模型 | 甲醛 def2-SVP、CAS(6,5)（题库原始问题单拟定），理想化 C₂v 几何上的 11 个键长点 | 参照 |
 | 方法来源 | 量子线性响应计算分子响应性质 | [原文](https://arxiv.org/abs/2301.06260) |
 
-**尚未公开或需注意：**键长网格之外的几何参数需在解法中写明。
+**原案例的限制**　键长网格之外的几何参数需在解法中写明。
 
 ## 什么算解
 

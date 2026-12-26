@@ -500,12 +500,20 @@ def research_totals(rows: list[dict]) -> tuple[int, int, int]:
 
 def research_select(rows: list[dict]) -> str:
     groups = [("研究题", "论文专题"), ("材料计算", "材料计算"), ("生物医药", "生物医药"),
-              ("直接延伸", "直接延伸"), ("方法迁移", "方法迁移")]
+              ("直接延伸", "直接延伸"), ("方法迁移", "方法迁移"), ("扩展实验", "扩展实验"),
+              ("原文对照", "原文对照"), ("数据核算", "数据核算"), ("同模型对照", "同模型对照"),
+              ("公式检验", "公式检验"), ("第二实现", "第二实现"), ("固定模型输入齐备", "固定模型输入齐备"),
+              ("部分输入", "部分输入"), ("仅方法对照", "仅方法对照")]
     options = ['<option value="">全部题目</option>']
     for key, title in groups:
         count = sum(1 for row in rows if (r := row.get("research"))
-                    and key in ("研究题", r["application"], r["relation"]))
-        options.append(f'<option value="{key}">{title} · {count}</option>')
+                    and key in ("研究题", r["application"], r["relation"], r.get("pilot", {}).get("coverage"),
+                                "扩展实验" if r.get("challenge") else "",
+                                r.get("challenge", {}).get("paper_level"),
+                                "第二实现" if r.get("pilot", {}).get("second") else "",
+                                "原文对照" if r.get("challenge", {}).get("paper_control") else ""))
+        if count:
+            options.append(f'<option value="{key}">{title} · {count}</option>')
     return '<select id="research-filter" aria-label="按研究专题或论文关系筛选" class="research-filter">' + "".join(options) + '</select>'
 
 
@@ -513,14 +521,18 @@ RESEARCH_JS = """
 const researchFilter = document.getElementById('research-filter');
 function hitResearch(r) {
   const key = researchFilter.value;
-  return !key || (r && ['研究题', r.application, r.relation].includes(key));
+  return !key || (r && ['研究题', r.application, r.relation, r.pilot?.coverage,
+    r.challenge && '扩展实验', r.pilot?.second && '第二实现',
+    r.challenge?.paper_level, r.challenge?.paper_control && '原文对照'].includes(key));
 }
 function researchTerms(r) {
   if (!r) return '';
   const p = r.paper;
   return [r.application, r.relation, r.size, r.setup, r.gap, r.test, r.byline, r.evidence, p.doi, p.title, p.journal,
           p.evidence_url || '', p.published_online, p.supports,
-          r.pilot ? '本地校准 ' + (r.pilot.download ? '需输入' : '离线') : ''].join(' ');
+          r.pilot?.origin, r.pilot?.coverage, r.pilot?.scope, r.pilot?.next, r.challenge?.title,
+          r.challenge?.paper_level, r.challenge?.paper_control, r.challenge?.data_source?.label, r.challenge?.result,
+          r.pilot ? '本地校准 离线' : ''].join(' ');
 }
 function researchMarkup(r) {
   if (!r) return '';
@@ -557,8 +569,33 @@ function researchMarkup(r) {
   line('基准输入', r.setup);
   line('对照与留出测试', r.test);
   if (r.pilot) {
-    line(r.pilot.download ? '本地校准 · 需下载' : '本地校准 · 离线', r.pilot.scope);
+    line(r.pilot.origin + ' · ' + r.pilot.coverage, r.pilot.scope);
     add('code', 'study-command', r.command);
+    const values = layer => layer.checks.map(m => m.label + ' ' + m.value + ' ± ' + m.atol).join('，');
+    line('校准数值与容差', values(r.pilot));
+    if (r.challenge) {
+      const x = r.challenge;
+      add('div', 'study-title', x.title);
+      if (x.paper_control) line('原文对照 · ' + x.paper_level, x.paper_control);
+      if (x.data_source) {
+        const data = add('p', 'study-source', '计算数据来源　');
+        const ref = document.createElement('a');
+        ref.href = x.data_source.url; ref.rel = 'noopener'; ref.target = '_blank';
+        ref.textContent = x.data_source.label + ' ↗';
+        data.append(ref);
+      }
+      line('扩展实验', x.protocol);
+      line('本地 CPU 结果', x.result);
+      add('code', 'study-command', r.challenge_command);
+      line('扩展数值与容差', values(x));
+    }
+    if (r.pilot.second) {
+      line('第二实现', r.pilot.second);
+      add('code', 'study-command', r.command + ' --second');
+      if (r.challenge?.second) add('code', 'study-command', r.challenge_command + ' --second');
+    }
+    line('下一项检验', r.pilot.next);
+    line('证据范围', '以上公开计算用于回算。尚待外部独立复核，应用结论另按题面验收。');
   }
   return box.outerHTML;
 }
@@ -1406,6 +1443,10 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
     domains = stats["domains"]
     total, with_ref = stats["total_problems"], stats["with_reference"]
     n_studies, n_papers, n_pilots = research_totals(problems)
+    n_extended = sum("challenge" in p.get("research", {}) for p in problems)
+    coverage = "每题都可在本地校准" if n_pilots == n_studies else f"其中 {n_pilots} 道可在本地校准"
+    if n_extended:
+        coverage += f"，{n_extended} 道另有扩展实验"
     by_id = {p["id"]: p for p in problems}
     domain_filters = [
         '<span class="flabel">领域</span>',
@@ -1473,7 +1514,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <div>
 <p class="kicker">Open problems · {esc(version)}</p>
 <h1>量子计算应用<br><span class="num">{total}</span> 道开放题</h1>
-<p class="lead">能读出电池正极谱里的弱峰吗？能分清两种药物晶型的稳定性吗？本期从 {n_papers} 篇论文出发，提出 <strong>{n_studies} 道材料计算与生物医药研究题</strong>。其中 {n_pilots} 道可在本地校准。挑一道，在相同预算下比较量子算法与经典方法，提交解法或反例。</p>
+<p class="lead">能读出电池正极谱里的弱峰吗？能分清两种药物晶型的稳定性吗？本期从 {n_papers} 篇论文出发，提出 <strong>{n_studies} 道材料计算与生物医药研究题</strong>。{coverage}。用相同预算比较量子算法和经典方法，提交解法或反例。</p>
 <div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="https://qaidao.github.io/100-skills/frontiers/">Quantum Frontiers · 互动解题 ↗</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
 <div class="figures" aria-label="研究与社区沉淀漏斗">
 <div><b>{total}</b><span>道开放题（4 领域）</span></div>

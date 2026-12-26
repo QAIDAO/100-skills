@@ -2,14 +2,14 @@
 
 # B03 · P450nor 两个中间体的静电差能否只用一个测量基读准？
 
-> 开放题 · 生物医药 · 生物无机 / 相互作用能 · 题面版本 v4 ·
+> 开放题 · 生物医药 · 生物无机 / 相互作用能 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / 振幅估计/采样
 
 ## 生物医药 · 方法迁移
 
 [Quantum simulation of ligand-like molecules through sample-based quantum diagonalization in density matrix embedding framework](https://doi.org/10.1063/5.0338676)
 
-Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作者版正文 · 第 9、14 页](https://arxiv.org/abs/2511.22158v4)
+Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作者版正文 · 第 9–10、14 页](https://arxiv.org/abs/2511.22158v4)
 
 **论文结果**　作者对低对称性配体样分子采用 DMET-SQD。等额读出用作各片段的对照，但浴轨道截断对不同片段的比特数和线路深度影响不同。
 
@@ -34,6 +34,32 @@ Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作�
 
 **对照与留出测试**　在相同 VQE 态上比较对角化 J 后的占据数读出与完整一体密度矩阵收缩。用第一态选测量分配，留出第二态。另用同 H 的 CASCI 密度和同粒子数随机态作双对照。
 
+### 可复核实验 · 部分输入
+
+**派生输入**　用两份 PDB 的带电侧链构造测试场，在同一水探针上以密度矩阵和旋转基占据两法求能。需另建两个真实中间体。
+
+```bash
+python -B starters/benchmarks B03 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 两参考场的能量差/kcal·mol⁻¹ | -2.01706297854841 | 2e-07 |
+
+### 第二实现
+
+以 PySCF 约化密度同外场势矩阵取迹，直接计算两份静电能之差。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B03 --check --second
+```
+
+**下一项检验**　保持势能矩阵谱不变，旋转其与密度矩阵的相对本征基。若仅保留原基对角元仍达标，给出可忽略相干项的范数界。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +69,7 @@ Patra 等 · The Journal of Chemical Physics · 2026-10-19 在线发表 · [作�
 | 蛋白结构 | 原 SI 指定 PDB 1CL6 与 1XQD | [原文](https://www.rcsb.org/structure/1CL6) |
 | 论文与 SI | ACS Central Science 2024 官方 SI | [原文](https://acs.figshare.com/articles/journal_contribution/25483061) |
 
-**尚未公开或需注意：**原 4e4o 哈密顿量、广义静电 J、单体分割与初态未公开。
+**原案例的限制**　原 4e4o 哈密顿量、广义静电 J、单体分割与初态未公开。
 
 ## 什么算解
 

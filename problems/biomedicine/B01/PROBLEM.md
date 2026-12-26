@@ -2,14 +2,14 @@
 
 # B01 · 氮化酶 FeMoco 的低自旋能隙值得用多高精度的 QPE？
 
-> 开放题 · 生物医药 · 生物催化 / 容错资源 · 题面版本 v5 ·
+> 开放题 · 生物医药 · 生物催化 / 容错资源 · 题面版本 v6 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / 量子嵌入/混合
 
 ## 生物医药 · 直接延伸
 
 [Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration](https://doi.org/10.1103/863w-jxzp)
 
-Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3 页](https://arxiv.org/abs/2603.22778v3)
+Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3、32–33 页](https://arxiv.org/abs/2603.22778v3)
 
 **论文结果**　作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。
 
@@ -34,6 +34,52 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 
 **对照与留出测试**　比较未压缩与压缩的单辅助位 QPE。用 8 轨道选截断和步长，在 10 轨道一次性预测 E(S=1)−E(S=0)，以同空间自旋分辨 FCI 核对。另列 54 轨道外推。
 
+### 可复核实验 · 固定模型输入齐备
+
+**派生输入**　从 Reiher 原序积分冻结核，给出 8e8o 和 10e10o。先在 4,900 维扇区显式求前者，后者另有扩展命令。54 轨道外推不在此范围。
+
+```bash
+python -B starters/benchmarks B01 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 8轨道自旋能隙/mHa | 37.9953511292115 | 2e-07 |
+
+### 扩展实验 · 扩大活性空间后，两个自旋扇区能否各自收敛？
+
+**原文对照 · 数据核算**　按作者稿表 VII 的 FeMoco 小模型，核算 54 个轨道、上下自旋各 27 个电子的行列式数，约 3.79×10³⁰。能量只在题库截取的子空间求解。
+
+**计算数据来源**　[OpenFermion · Reiher 54e54o](https://github.com/quantumlib/OpenFermion/blob/60a6e1ab3362b6e580a3a96ebf24e42680c78799/src/openfermion/resource_estimates/integrals/eri_reiher.h5)
+
+**新增检验**　沿同一母积分从 8e8o 扩至 10e10o，按两个自旋投影分别解最低根，检查总自旋与残差。
+
+**本地 CPU 结果**　三重态减单重态从 37.99535 变到 37.98468 mHa。这两个截取之间的变化约为 0.011 mHa，尚不能约束 54 轨道误差或真实制态概率。
+
+```bash
+python -B starters/benchmarks B01 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 母空间维数/10³⁰ | 3.790573127143 | 2e-07 |
+| 十轨道能隙/mHa | 37.984678931025 | 2e-07 |
+| 第二扇区总自旋平方 | 1.99999999999999 | 2e-07 |
+
+### 第二实现
+
+用 PySCF 直接求八个低能根并按总自旋分类。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B01 --check --second
+```
+
+**下一项检验**　把单、三重态的精度预算由均分改为 1∶3，再反向分配。若低开销方案仍使能隙偏差超过 1 mHa，定位主导误差的根。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 公开
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +89,7 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 | 哈密顿量 | Reiher 2017 结构 1 的 54e54o 积分 eri_reiher.h5（OpenFermion 固定 commit），S=0、电荷 +3 | [原文](https://github.com/quantumlib/OpenFermion/blob/60a6e1ab3362b6e580a3a96ebf24e42680c78799/src/openfermion/resource_estimates/integrals/eri_reiher.h5) |
 | 论文 | Reiher 等 2017，arXiv:1605.03590 | [原文](https://arxiv.org/abs/1605.03590) |
 
-**尚未公开或需注意：**Li 等 2019 指出该空间缺少代表性开壳层；不要与 113e76o 输入混用。
+**原案例的限制**　Li 等 2019 指出该空间缺少代表性开壳层；不要与 113e76o 输入混用。
 
 ## 什么算解
 

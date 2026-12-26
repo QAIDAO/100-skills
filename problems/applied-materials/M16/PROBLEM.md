@@ -2,14 +2,14 @@
 
 # M16 · hBN 负硼空位的哪条跃迁最亮，偶极矩定义会改变判断吗？
 
-> 开放题 · 应用材料 · 二维缺陷与量子传感 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 二维缺陷与量子传感 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / 量子嵌入/混合
 
 ## 材料计算 · 方法迁移
 
 [Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM](https://doi.org/10.1021/acs.jctc.6c00888)
 
-Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 11 页](https://arxiv.org/abs/2604.05380v1)
+Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 8–9、11 页](https://arxiv.org/abs/2604.05380v1)
 
 **论文结果**　作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。
 
@@ -34,6 +34,26 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 
 **对照与留出测试**　前八行确定单位，后八行留出。比较由印刷舍入区间得到的寿命区间和亮态次序。再在有三轴偶极的两空穴模型上用量子子空间读出对照 ED 的 S=Σ|μᵢ|²。
 
+### 可复核实验 · 部分输入
+
+**公开数据**　按原表 16 行的精度保存能量、偶极和寿命，检验两种公式与两套常数。只评估内部一致性。缺补充读出实验的三轴偶极。
+
+```bash
+python -B starters/benchmarks M16 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 线性形式覆盖行数 | 0 | 0 |
+| 平方形式覆盖行数 | 14 | 0 |
+| 最大相对偏差 | 0.264204880014644 | 2e-07 |
+
+**下一项检验**　把不相容的行留出，用其余行确定常数和偶极约定。若留出行仍超出舍入区间，列明最少需要改动的原表列及幅度。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -42,7 +62,7 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 |---|---|---|
 | 模型规模 | 原文最大活性空间 34 电子、18 空间轨道（两个空穴） | [原文](https://arxiv.org/html/2405.13115v1) |
 
-**尚未公开或需注意：**有效一二体积分、三轴偶极算符与基态定义未公开；论文表 I 偶极列定义与寿命计算不一致。
+**原案例的限制**　有效一二体积分、三轴偶极算符与基态定义未公开；论文表 I 偶极列定义与寿命计算不一致。
 
 ## 什么算解
 

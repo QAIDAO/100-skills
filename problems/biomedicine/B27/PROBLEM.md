@@ -2,14 +2,14 @@
 
 # B27 · 顺铂首次水合的电子势垒对相对论处理有多敏感？
 
-> 开放题 · 生物医药 · 金属药物 / 活化反应 · 题面版本 v4 ·
+> 开放题 · 生物医药 · 金属药物 / 活化反应 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / VQE
 
 ## 生物医药 · 方法迁移
 
 [Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy](https://doi.org/10.1002/qua.70269)
 
-Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、23–24 页](https://arxiv.org/abs/2601.18898v1)
+Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、5、23–24 页](https://arxiv.org/abs/2601.18898v1)
 
 **论文结果**　Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。
 
@@ -34,6 +34,33 @@ Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · 
 
 **对照与留出测试**　端点确定 Pt 5d、离去与进入配体轨道的投影，内点留出。对比无自旋轨道项与加入该项的两套同源积分，分别用小空间精确解和量子估计算离散势垒。
 
+### 可复核实验 · 部分输入
+
+**派生输入**　顺铂和水的九点守恒刚性簇，Pt 用 LANL2DZ 及其 ECP。未含显式自旋轨道项与约束优化。
+
+```bash
+python -B starters/benchmarks B27 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 中点相对能/kcal·mol⁻¹ | 18.1552605375605 | 2e-07 |
+| 网格最高点坐标/Å | 1.2 | 2e-07 |
+
+### 第二实现
+
+通过 PySCF 在全九点分别按总自旋识别最低单重态，重算最高点。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B27 --check --second
+```
+
+**下一项检验**　把同一离散峰附近的步长减半，再单独加入自旋轨道项。若网格误差已超过修正量，则无法区分两种相对论方案。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -44,7 +71,7 @@ Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · 
 | 参考文献 R2 | Hydrolysis of cisplatin—a first-principles metadynamics study（2010） | [原文](https://dare.uva.nl/id/91cc4009-a213-4c93-9237-591c6ecebb50) |
 | 参考文献 Q1 | Computational analysis of chemical reactions using a variational quantum eigensolver algorithm without specifying spin multiplicity（2023） | [原文](https://arxiv.org/abs/2303.05065) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

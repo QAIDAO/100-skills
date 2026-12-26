@@ -2,14 +2,14 @@
 
 # B14 · 四色素捕光模型里的布居回升，能证明环境有记忆吗？
 
-> 开放题 · 生物医药 · 光生物学 / 生物启发材料 · 题面版本 v5 ·
+> 开放题 · 生物医药 · 光生物学 / 生物启发材料 · 题面版本 v6 ·
 > 起步难度：热身（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Benchmarking non-Markovianity measures in digital quantum simulation of open quantum systems](https://doi.org/10.1088/1402-4896/aebfd9)
 
-Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [摘要与数据声明 · 数据可用性声明](https://iopscience.iop.org/article/10.1088/1402-4896/aebfd9)
+Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [出版摘要与作者数据 · v0.2.0 · results/estimator_characterization.json · data.grids](https://github.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/blob/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json)
 
 **论文结果**　论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。
 
@@ -38,11 +38,55 @@ Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [摘要与数据声
 
 **对照与留出测试**　前 250 条轨迹定回流阈值，后 250 条固定。比较中点传播和两比特分解，步长 10、5、2.5 μs。统一在 0–12 ms 每 0.1 ms 读一次，报告 Σmax(0,ΔD) 及位点 1 起态的位点 4 梯形平均布居。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　复用热身题的四位点哈密顿量，比较幺正和 Markov 局域退相干下的布居峰与迹距离回流。未重算有色噪声轨迹。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　从四站模型和局域退相干开始。扩展实验沿用热身题的 500 条高温轨迹，在 10、5 μs 步长比较两种噪声映射。时间步长尚未收敛。
 
 ```bash
-python -B starters/benchmarks B14
+python -B starters/benchmarks B14 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 第二档末时布居 | 0.0261323167065849 | 2e-07 |
+| 第二档迹距离正变差 | 0 | 1e-12 |
+
+### 扩展实验 · 在没有记忆的对照里，有限读出能制造多大的回流？
+
+**原文对照 · 数据核算**　核对作者 v0.2.0 中 8 组各 1000 个种子。网格 A 在噪声倍率 2 下，原始和阈值估计相对状态真值的偏差分别为 +0.06786 与 −0.01435。发布记录注明生成时工作区有改动，未核验生成过程。
+
+**计算数据来源**　[Tomal · v0.2.0 分组估计数据](https://github.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/blob/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json)
+
+**新增检验**　对 γ=0.1 ms⁻¹ 的 Markov 对照，假设理想最优区分测量，每点 4096 次。前 500 批取 95% 分位，后 500 批测假阳性。另用两种有色噪声的轨迹先作系综平均，再求迹距离，检验步长。
+
+**本地 CPU 结果**　无噪声读出的 Markov 对照没有回流。加入有限采样后，正变差均值为 0.479，用校准分位数仍有 5.2% 假阳性。有色噪声的位点布居随步长最多变 0.0151，未达到 0.002。两种测量协议的阈值不可通用。
+
+```bash
+python -B starters/benchmarks B14 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 作者数据原始估计偏差 | 0.0678602192404087 | 2e-07 |
+| 作者数据阈值估计偏差 | -0.014348665934123 | 2e-07 |
+| Markov 对照模拟读出均值 | 0.4785029296875 | 2e-07 |
+| 留出假阳性率 | 0.052 | 2e-07 |
+| 三路噪声细步长回流 | 0.532227518907196 | 2e-07 |
+| 布居最大步长偏差 | 0.0150530961906051 | 2e-07 |
+
+### 第二实现
+
+用自适应 Runge–Kutta 解两个初态的矩阵方程，由奇异值之和求迹距离。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B14 --check --second
+```
+
+**下一项检验**　固定生成元，比较局域初态对与相干初态对。若只换初态就能恢复正变差，报告可见性限制，勿从单一初态推出无记忆。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 

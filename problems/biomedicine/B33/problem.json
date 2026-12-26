@@ -27,7 +27,63 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "仅换驱动力的对数误差",
+          "path": "comparison_298K_last_15/1/RMSE_decades",
+          "value": 0.557065292669373
+        },
+        {
+          "atol": 2e-07,
+          "label": "仅换重组能的对数误差",
+          "path": "comparison_298K_last_15/2/RMSE_decades",
+          "value": 0.947604129001328
+        },
+        {
+          "atol": 2e-07,
+          "label": "两项替换几何均值比",
+          "path": "comparison_298K_last_15/3/geometric_ratio",
+          "value": 3.64727312735839
+        },
+        {
+          "atol": 0.0018906,
+          "label": "第2071帧HEA速率/s⁻¹",
+          "path": "frame_2071_per_s_300K/0",
+          "value": 189064491.941284
+        }
+      ],
+      "data_source": {
+        "label": "隐花色素 · 补充表 S4–S7",
+        "url": "https://arxiv.org/abs/2508.07359v2"
+      },
+      "protocol": "按原帧号对齐公开的 20 组驱动力、重组能及耦合。以 ROUCCSD 参数为对照，在 298 K 分别换入 HEA 的驱动力、重组能或两者，按后 15 帧的配对对数误差评分。",
+      "result": "只换驱动力时误差为 0.557 个十进数量级，只换重组能时为 0.948。两者都换时几何均值之比为 3.65。第 2071 帧用 300 K 回算与表 S7 两个值的相对差均小于 3×10⁻⁶。两套参数都来自无噪声模拟，未与独立 CASCI 比较。",
+      "title": "更换重组能和更换驱动力，哪项更影响电子转移速率？"
+    },
     "gap": "一张快照上测得的电子能误差，经 Marcus 指数放大后可能主导整个速率均值。环境重排也可能产生更大的构象波动。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 0.038456,
+          "label": "速率算术平均/s⁻¹",
+          "path": "arithmetic_per_s",
+          "value": 3845561390.52914
+        },
+        {
+          "atol": 0.0069505,
+          "label": "速率几何平均/s⁻¹",
+          "path": "geometric_per_s",
+          "value": 695053704.191586
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "先保持四点能量不变打乱帧间耦合，再保持耦合不变打乱重组能。比较两种打乱对几何平均和长尾的影响。",
+      "origin": "合成对照",
+      "scope": "以合成四点能量检查 Marcus 公式与详细平衡。另附 20 帧公开参数和耦合，缺原始环境电荷与独立 CASCI-PDFT 参照。"
+    },
     "relation": "方法迁移",
     "setup": "固定 TrpB 和 TrpC 两个吲哚片段，按时间顺序取 20 个去相关构象。发布各自 MM 场、供受态四点能量输入和独立电子耦合。用相同 6-31G 小活性空间分别做 VQE-PDFT 和 CASCI-PDFT。用非绝热 Marcus 公式 k=(2π/ℏ)|V|² exp[−(ΔG+λ)²/(4λkBT)]/√(4πλkBT)，能量用 eV，ℏ 用 eV·s。另列内外重组能假设。",
     "source": "P19",
@@ -78,5 +134,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

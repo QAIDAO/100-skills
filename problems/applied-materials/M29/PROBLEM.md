@@ -2,14 +2,14 @@
 
 # M29 · 重元素氧化能的误差预算中，自旋轨道项会超过相位读出误差吗？
 
-> 开放题 · 应用材料 · 重元素材料 / 相对论效应 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 重元素材料 / 相对论效应 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE
 
 ## 材料计算 · 方法迁移
 
 [Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy](https://doi.org/10.1002/qua.70269)
 
-Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、23–24 页](https://arxiv.org/abs/2601.18898v1)
+Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、5、23–24 页](https://arxiv.org/abs/2601.18898v1)
 
 **论文结果**　Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。
 
@@ -34,11 +34,44 @@ Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · 
 
 **对照与留出测试**　用 λ=0、0.5 校准 QPE 能窗，留出其余点。比较两块最低根之差 B−A 的解析值与相位估计，并将省略耦合的结果作为模型对照。真实材料需另有同源标量与自旋相关积分。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　解析求两个匿名 2×2 矩阵的最低本征值，给出能差曲线和忽略耦合的误差。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　解析求两个局域能级块的最低本征值。没有真实重元素的相对论积分。
 
 ```bash
-python -B starters/benchmarks M29
+python -B starters/benchmarks M29 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 末档能差/meV | -43.844718719117 | 2e-07 |
+| 末档遗漏误差/meV | 73.844718719117 | 2e-07 |
+
+### 扩展实验 · 最可能的相位读数过线后，单次测量有多可靠？
+
+**原文对照 · 公式检验**　取作者稿式 (6) 的单中心角动量因子，在 p 壳直接构造 L·S，核对 −1 和 1/2 两支的二重和四重简并。未引入真实重原子径向积分或二电子自旋轨道项。
+
+**新增检验**　固定能窗 [−0.2,0.8) eV，λ=0、0.5 之外的九点用于评估。解析计算两根各自的理想 QPE 读出分布，再卷积求成对能差误差不超过 5 meV 的概率。
+
+**本地 CPU 结果**　首个排序翻转点为 λ≈0.53962。7 位时最可能读数的最坏偏差 5.42 meV，8 位降到 3.03 meV，但 8 位单次成对达标概率最低只有 75.5%。假定精确本征态输入，不含制态失败。
+
+```bash
+python -B starters/benchmarks M29 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 低支角动量本征值 | -1 | 2e-07 |
+| 排序交点 | 0.539621858088064 | 2e-07 |
+| 7位众数最大误差/meV | 5.42094384167764 | 2e-07 |
+| 8位众数最大误差/meV | 3.03028128088302 | 2e-07 |
+| 8位最差单次成对成功率 | 0.754562558578805 | 2e-07 |
+
+**下一项检验**　在发生符号翻转的区间把耦合步长连续减半。只在两端的能差置信带均不跨零时，给出可证的换序区间。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -48,7 +81,7 @@ python -B starters/benchmarks M29
 |---|---|---|
 | 参考文献 Q1 | Quantum simulation of actinide chemistry: towards scalable algorithms on trapped ion quantum computers（2025） | [原文](https://arxiv.org/abs/2510.25675) |
 
-**尚未公开或需注意：**只使用上面定义的匿名数学模型。下列文献用于解释应用背景，解题无需额外的领域数据。
+**原案例的限制**　只使用上面定义的匿名数学模型。下列文献用于解释应用背景，解题无需额外的领域数据。
 
 ## 什么算解
 

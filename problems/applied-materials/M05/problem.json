@@ -33,7 +33,75 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "单核心空穴空间维数",
+          "path": "CVS_dimensions/1",
+          "value": 600
+        },
+        {
+          "atol": 2e-07,
+          "label": "第三与第一方向总变差",
+          "path": "TV_vs_first/2",
+          "value": 0.0819626689595315
+        },
+        {
+          "atol": 2e-07,
+          "label": "第三方向短时面积相对偏差",
+          "path": "time_series/0/area_relative_error/2",
+          "value": 0.0144774371771039
+        },
+        {
+          "atol": 2e-07,
+          "label": "短时半L¹距离",
+          "path": "time_series/0/half_L1/2",
+          "value": 0.359314922489565
+        },
+        {
+          "atol": 1.3375e-09,
+          "label": "长时半L¹距离",
+          "path": "time_series/2/half_L1/2",
+          "value": 0.000133747288652554
+        },
+        {
+          "atol": 2e-07,
+          "label": "忽略交叉项相对偏差",
+          "path": "omitting_cross_terms_relative_error/2",
+          "value": 0.0609124181021405
+        }
+      ],
+      "data_source": {
+        "label": "COD 1514066 · O1 晶体位点及相邻两层",
+        "url": "https://crystallography.net/cod/1514066.html"
+      },
+      "protocol": "在 51 原子截簇的 8e7o 模型上按核心轨道占据数分离初、末空间。展宽半宽 0.06 Ha，积分窗相对最低末态取 −0.5 至 2.78 Ha。比较三方向的精确谱与步长 0.096 的截时谱，保留负谱重。",
+      "result": "第三方向取 87 步时，面积偏差仅 1.45%，归一谱的半 L¹ 距离却达 0.359，且有负谱重。1,392 步时距离降到 0.000134。省略三轴交叉项使同方向面积偏高 6.09%。派生簇使用限制性参考，不代表真实材料的磁序。",
+      "title": "积分强度达标时，动量分辨谱的形状还会错多少？"
+    },
     "gap": "吸收谱的非均匀采样可降低成本，但电子能量损失还涉及动量方向。只拟合一条展宽谱可能掩盖方向信息的丢失。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "第二方向总变差",
+          "path": "1/TV_vs_first",
+          "value": 0.690499143285523
+        },
+        {
+          "atol": 2e-07,
+          "label": "第三方向忽略干涉的相对偏差",
+          "path": "2/dropping_interference_relative_error",
+          "value": 3.44150455999648
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "对所有跃迁矢量和动量做同一个三维旋转。完整谱必须不变，逐分量丢弃交叉项的近似若变，量化它的坐标系依赖。",
+      "origin": "合成对照",
+      "scope": "先用四极点核查不同方向的干涉。另附 51 原子派生坐标、8e7o 电子积分、三轴长度算符和核心占据掩码。限制性参考与原文的破缺对称 DFT 有别。"
+    },
     "relation": "方法迁移",
     "setup": "使用 51 原子封端模型的定义自建 CAS(8,7) 输入，保存坐标、积分、核心价层分离掩码和三个跃迁矩阵。取 q=(1,1,1)、(1,−1,1)、(−1,1,1) Bohr⁻¹，均用相同的偶极近似。",
     "source": "P24",
@@ -67,7 +135,7 @@
       "first_author": "Fomichev",
       "id": "P24",
       "journal": "Quantum",
-      "locator": "第 8–10 页",
+      "locator": "第 8–10、14 页",
       "published_online": "2026-11-10",
       "supports": "研究用压缩双因子分解和非均匀时间采样降低电池材料 XAS 的模拟成本。作者把 Trotter 误差分析集中在峰位，明确把峰强误差控制留作后续工作。",
       "title": "Fast simulations of X-ray absorption spectroscopy for battery materials on a quantum computer",
@@ -93,5 +161,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 4
+  "version": 5
 }

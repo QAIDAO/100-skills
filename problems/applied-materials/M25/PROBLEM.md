@@ -2,14 +2,14 @@
 
 # M25 · 莫尔势增强后，层间激子的谱线移动能否证明波函数更局域？
 
-> 开放题 · 应用材料 · 二维材料 / 激子 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 二维材料 / 激子 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：VQE / 动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Quantum simulation of semiconductor excitons in ultracold dipolar Fermi gases](https://doi.org/10.1103/hhxc-qm52)
 
-Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版正文 · 第 1、5、21 页](https://arxiv.org/abs/2607.19467v1)
+Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版正文 · 第 1、5、21–23 页](https://arxiv.org/abs/2607.19467v1)
 
 **论文结果**　作者提出用六角光晶格中的偶极费米子模拟半导体激子。调制谱和显微读出分别约束激发能与空间结构。调制分析假定每个原胞采用相同的驱动。
 
@@ -34,11 +34,24 @@ Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版�
 
 **对照与留出测试**　用 L=6、V=0 和 2 meV 定线路，留出 L=8、V=1 和 4 meV。以同网格 ED 为准，另给 V=0 加常数以匹配每个最低能级，比较逆参与率 Σ|ψ|⁴ 和均匀亮态投影。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　精确求解三角超晶格上的单粒子模型，比较同能量平移下的局域化与亮态重叠。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　解周期三角网格上的单粒子模型，比较同能量平移下的局域化与亮态重叠。
 
 ```bash
-python -B starters/benchmarks M25
+python -B starters/benchmarks M25 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 调制态逆参与比 | 0.239895329783552 | 2e-07 |
+| 等能平移逆参与比 | 0.015625 | 2e-07 |
+
+**下一项检验**　在 8×8 上把均匀势调到相同基态能，随后对两者施加相同边界扭角。若能量曲率可区分两者，测量它所需的相位精度。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -49,7 +62,7 @@ python -B starters/benchmarks M25
 | 参考文献 R1 | Modulated Interlayer Exciton Properties in a Two-Dimensional Moire Crystal（2019） | [原文](https://arxiv.org/abs/1911.00976) |
 | 参考文献 R2 | Moiré-localized interlayer exciton wavefunctions captured by imaging its electron and hole constituents（2021） | [原文](https://arxiv.org/abs/2108.01933) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

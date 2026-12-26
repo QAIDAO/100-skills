@@ -2,14 +2,14 @@
 
 # C14 · 分层屏蔽材料中，振幅估计能降低粒子首次穿透概率的总误差吗？
 
-> 开放题 · 交叉方向与算法 · 屏蔽材料与统计输运 · 题面版本 v5 ·
+> 开放题 · 交叉方向与算法 · 屏蔽材料与统计输运 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：优化与算法 · 方法：振幅估计/采样
 
 ## 材料计算 · 方法迁移
 
 [Horizon-Conditioned Proposals for Rare-Event Estimation with Variational and Hybrid Quantum Circuits](https://doi.org/10.1609/aaaiss.v10i1.43499)
 
-Zhang 等 · Proceedings of the AAAI Symposium Series · 2026-11-06 在线发表 · [作者版正文 · 第 4 页](https://pcao3.web.engr.illinois.edu/files/aaai26-horizon.pdf#page=4)
+Zhang 等 · Proceedings of the AAAI Symposium Series · 2026-11-06 在线发表 · [作者版正文 · 第 4 页及表 1](https://pcao3.web.engr.illinois.edu/files/aaai26-horizon.pdf#page=4)
 
 **论文结果**　在两项可枚举的稀有事件实验里，作者比较六种 Born 机配置和逐状态回归。八个初始化种子下回归方案保持优势，但不同初始化的方差缩减幅度明显不同。
 
@@ -34,11 +34,24 @@ Zhang 等 · Proceedings of the AAAI Symposium Series · 2026-11-06 在线发表
 
 **对照与留出测试**　先核对三次内首次到 x≥4 的精确值。冻结振幅估计幂次和经典重要性提议分布，再测五次到 x≥7、八次到 x≥10。用有理数动态规划评分。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用有理数逐步传播尚未吸收或越界的概率，逐步核验守恒并给出三个首次越界概率。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　有限状态模型用有理数求首次越界概率，区分首次与重复命中。
 
 ```bash
-python -B starters/benchmarks C14
+python -B starters/benchmarks C14 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首次越界概率 | 0.274875 | 2e-07 |
+| 八步末档越界概率 | 0.0120123805002975 | 2e-07 |
+
+**下一项检验**　从边界回移一步再出发，分别保留和清除历史命中标记。若两种估计相同，验证是否真的计算了首次越界。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 

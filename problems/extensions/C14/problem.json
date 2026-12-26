@@ -28,8 +28,25 @@
     "application": "材料计算",
     "gap": "首达概率可以用较少的轨迹查询估计，但查表、反演和罕见事件的方差缩减会改变成本。还要区分首次进入和终点占据。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首次越界概率",
+          "path": "0/probability",
+          "value": 0.274875
+        },
+        {
+          "atol": 2e-07,
+          "label": "八步末档越界概率",
+          "path": "2/probability",
+          "value": 0.0120123805002975
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "用有理数逐步传播尚未吸收或越界的概率，逐步核验守恒并给出三个首次越界概率。"
+      "next": "从边界回移一步再出发，分别保留和清除历史命中标记。若两种估计相同，验证是否真的计算了首次越界。",
+      "origin": "题设模型",
+      "scope": "有限状态模型用有理数求首次越界概率，区分首次与重复命中。"
     },
     "relation": "方法迁移",
     "setup": "从 x=0 出发，步长 0、1、2、3 在两区概率分别为 (0.3,0.4,0.2,0.1) 和 (0.4,0.4,0.2,0)。首步必飞，此后先按所在区以 0.25 或 0.4 吸收，未吸收才飞；x≥4 属第二介质。",
@@ -64,7 +81,7 @@
       "first_author": "Zhang",
       "id": "P25",
       "journal": "Proceedings of the AAAI Symposium Series",
-      "locator": "第 4 页",
+      "locator": "第 4 页及表 1",
       "published_online": "2026-11-06",
       "supports": "在两项可枚举的稀有事件实验里，作者比较六种 Born 机配置和逐状态回归。八个初始化种子下回归方案保持优势，但不同初始化的方差缩减幅度明显不同。",
       "title": "Horizon-Conditioned Proposals for Rare-Event Estimation with Variational and Hybrid Quantum Circuits",
@@ -89,5 +106,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 5
+  "version": 6
 }

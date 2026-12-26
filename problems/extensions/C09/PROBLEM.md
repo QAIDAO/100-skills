@@ -2,14 +2,14 @@
 
 # C09 · 晶体占位搜索中，最低离散能量能预测弛豫后的结构吗？
 
-> 开放题 · 交叉方向与算法 · 结构搜索与优化 · 题面版本 v4 ·
+> 开放题 · 交叉方向与算法 · 结构搜索与优化 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：优化与算法 · 方法：量子退火/QAOA
 
 ## 材料计算 · 方法迁移
 
 [Optimal elemental configuration search in crystal using quantum approximate optimization algorithm](https://doi.org/10.1140/epjqt/s40507-026-00602-y)
 
-Ichikawa 等 · EPJ Quantum Technology · 2026-11-20 在线发表 · [作者版正文 · 第 7 页](https://arxiv.org/abs/2503.09356v1)
+Ichikawa 等 · EPJ Quantum Technology · 2026-11-20 在线发表 · [作者版正文 · 第 5–7 页](https://arxiv.org/abs/2503.09356v1)
 
 **论文结果**　作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。
 
@@ -34,11 +34,24 @@ Ichikawa 等 · EPJ Quantum Technology · 2026-11-20 在线发表 · [作者版�
 
 **对照与留出测试**　原胞定退火或 QAOA 参数，胞长 ±2% 留出。只凭样本提案，再做统一的连续弛豫。与全枚举、同次数模拟退火和按粒子数分层的随机起点比较。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　枚举周期边界截断并平移的 Lennard-Jones 格点能，比较最低能掩码。未做连续松弛。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　格点模型按周期镜像计能，保留各最低能掩码。连续弛豫须另算。
 
 ```bash
-python -B starters/benchmarks C09
+python -B starters/benchmarks C09 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首晶胞最低能/eV | -0.431986694916221 | 2e-07 |
+| 末晶胞最低能/eV | -0.426421007010734 | 2e-07 |
+
+**下一项检验**　移动周期胞原点并对所有点同时作等价平移。能量排序若变化，先查截断球边界和镜像重复计数。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 替代
 
@@ -50,7 +63,7 @@ python -B starters/benchmarks C09
 | 论文 | Phys. Rev. A 109, 032416 | [原文](https://doi.org/10.1103/PhysRevA.109.032416) |
 | 参照所用模型 | 胞边 5.653 Å，三轴周期，8 个占据位，全部 256 种配置 | 参照 |
 
-**尚未公开或需注意：**参照 FCC 参考能与论文差约 1 meV/胞，未能逐点复现；共价单层 MoS₂ 输入未整理。
+**原案例的限制**　参照 FCC 参考能与论文差约 1 meV/胞，未能逐点复现；共价单层 MoS₂ 输入未整理。
 
 ## 什么算解
 

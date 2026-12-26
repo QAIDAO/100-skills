@@ -2,14 +2,14 @@
 
 # C03 · 联噻吩堆叠模型的激子捕获排序会被有记忆的振动环境翻转吗？
 
-> 开放题 · 交叉方向与算法 · 有机光电 · 题面版本 v4 ·
+> 开放题 · 交叉方向与算法 · 有机光电 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Ancilla-train quantum algorithm for simulating non-Markovian open quantum systems](https://doi.org/10.1103/dc52-844x)
 
-Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正文 · 第 2–3 页](https://arxiv.org/abs/2509.12717v2)
+Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正文 · 第 2–3、5 页](https://arxiv.org/abs/2509.12717v2)
 
 **论文结果**　论文从高斯环境的浴关联函数构造依次与系统相互作用的辅助比特，讨论有限长度截断的可控误差。辅助比特数量与演化时间步长是不同的收敛参数。
 
@@ -34,11 +34,24 @@ Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正
 
 **对照与留出测试**　先核对无噪声无捕获的解析轨迹。用 V=0.04 eV 选环境记忆截断，另外两档分别对照独立随机轨迹平均与 Hermite 展开，测 100、200、400 fs 的累计捕获率。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用随机 Liouville 方程的 Hermite 展开计算三个时刻的无条件捕获概率，比较 12、24、48 项截断。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　固定有色噪声模型，在三档时间和多种层级截断下计算无条件捕获。
 
 ```bash
-python -B starters/benchmarks C03
+python -B starters/benchmarks C03 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首组400fs捕获率 | 0.314017725794069 | 2e-07 |
+| 末组400fs捕获率 | 0.284538078874249 | 2e-07 |
+
+**下一项检验**　同时缩短噪声相关时间和提高展开层级。检验先取白噪声极限与先增加层级得到的捕获率是否相同。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 替代
 
@@ -49,7 +62,7 @@ python -B starters/benchmarks C03
 | 模型 | 原文第 V 节简化四分子周期链：耦合 V=40 meV，两组位点能差 20 meV | [原文](https://arxiv.org/html/2101.06879v3) |
 | SI | J. Chem. Theory Comput. 官方 SI | [原文](https://doi.org/10.1021/acs.jctc.1c01296.s001) |
 
-**尚未公开或需注意：**真实联噻吩二聚体几何、64 分子 MD 与原 5000 帧轨迹未公开。
+**原案例的限制**　真实联噻吩二聚体几何、64 分子 MD 与原 5000 帧轨迹未公开。
 
 ## 什么算解
 

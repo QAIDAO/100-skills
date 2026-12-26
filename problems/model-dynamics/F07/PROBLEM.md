@@ -2,14 +2,14 @@
 
 # F07 · 光敏分子模型穿过锥形交叉后，波包的干涉暗纹还能被读出吗？
 
-> 开放题 · 材料模型与动力学 · 光敏分子与非绝热动力学 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 光敏分子与非绝热动力学 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Simulating high-accuracy nuclear motion Hamiltonians using discrete variable representation and Walsh–Hadamard QROM on fault-tolerant quantum computers](https://doi.org/10.1088/2058-9565/ae9d1b)
 
-Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、20–22 页](https://arxiv.org/abs/2510.19062v2)
+Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、18、20–22 页](https://arxiv.org/abs/2510.19062v2)
 
 **论文结果**　论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。
 
@@ -34,11 +34,23 @@ Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [
 
 **对照与留出测试**　Z+ 分支选网格和步长，Z− 留出。在 t/T=0、0.25、0.5、0.75、1、1.5、2 比较 DVR、Fock 空间 Krylov 和量子传播。另用加 0.2Y 打开能隙的模型检验对比度。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用 32 和 40 级振子基传播两种电子初态，比较有无能隙时的窗口概率和各电子态布居。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　双态波包在 32 与 40 级振子基上比较局域窗口及电子布居，含有隙和无隙对照。
 
 ```bash
-python -B starters/benchmarks F07
+python -B starters/benchmarks F07 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 末组正支布居 | 0.367862630291815 | 2e-07 |
+
+**下一项检验**　在不改变总包络的条件下反转两臂相对相位。若总布居接近而窗口强度改变，给出区分几何相位和路径不对称的新测量。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 替代
 
@@ -48,7 +60,7 @@ python -B starters/benchmarks F07
 |---|---|---|
 | 模型 | 原文两模振电模型：h = n₁ + n₂ + 1 + 1.5(Z Q₁ + X Q₂) | [原文](https://arxiv.org/html/2211.07320v3) |
 
-**尚未公开或需注意：**丙二烯阳离子、丁三烯阳离子、吡嗪的完整振电参数未整理。
+**原案例的限制**　丙二烯阳离子、丁三烯阳离子、吡嗪的完整振电参数未整理。
 
 ## 什么算解
 

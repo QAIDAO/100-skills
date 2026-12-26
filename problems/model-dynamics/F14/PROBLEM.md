@@ -2,14 +2,14 @@
 
 # F14 · 杂质能量已经收敛，金属低能峰的谱重还差多少？
 
-> 开放题 · 材料模型与动力学 · 量子杂质求解与谱学 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 量子杂质求解与谱学 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：VQE / 动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [A Symmetry-Enabled Direct Quantum Protocol for Many-Body Green's Functions](https://doi.org/10.22331/q-2026-10-22-2245)
 
-Yi 等 · Quantum · 2026-10-22 在线发表 · [作者版正文 · 第 2–5 页](https://arxiv.org/abs/2509.03288v4)
+Yi 等 · Quantum · 2026-10-22 在线发表 · [作者版正文 · 第 2–6 页](https://arxiv.org/abs/2509.03288v4)
 
 **论文结果**　论文利用对称性与特定淬火恢复两点关联的实部和虚部。费米子例子用到粒子数宇称，需检验初态扇区和算符变换，才可将辅助位开销从对照中扣除。
 
@@ -34,11 +34,52 @@ Yi 等 · Quantum · 2026-10-22 在线发表 · [作者版正文 · 第 2–5 �
 
 **对照与留出测试**　单浴确定淬火序列与步长，三浴调矩约束，五浴只评一次。比较无约束傅里叶、加矩重建与同模型 Lehmann 谱。用相同时间点和样本。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用一、三、五个浴轨道做 Lehmann 求和，报告未展宽谱矩、极点和展宽后的低能窗积分。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　从一、三、五个浴轨道计算谱极点、矩与有限能窗权重。
 
 ```bash
-python -B starters/benchmarks F14
+python -B starters/benchmarks F14 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 五浴轨道基态能 | -7.64125375182023 | 2e-07 |
+| 五浴轨道二阶矩 | 4.99999999999998 | 2e-07 |
+
+### 扩展实验 · 观测时间已经够长，低能谱重还会被浴离散化改变吗？
+
+**原文对照 · 同模型对照**　在粒子数宇称固定的基态上，以杂质 Majorana 算符作探针，按作者稿式 (20) 实现实部淬火，另用相位淬火恢复虚部。分开传播加减粒子两块，不估计硬件制态成本。
+
+**新增检验**　取步长 0.05，分别将实部和虚部与 Lehmann 表达逐点核对。在 T=4、16、64 截断带 η=0.1 衰减的积分，与每个浴上解析积分的谱重比较。
+
+**本地 CPU 结果**　五浴时，T=64 的窗内谱重误差约 1.19×10⁻⁵。但三浴和五浴的精确谱重分别为 0.07055 和 0.13539，差值超过 0.015。有限时间收敛不能排除浴截断误差。
+
+```bash
+python -B starters/benchmarks F14 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 五浴t1虚部 | -0.320350952943132 | 2e-07 |
+| 三浴解析谱重 | 0.0705538693542868 | 2e-07 |
+| 五浴解析谱重 | 0.135389114123056 | 2e-07 |
+| 五浴长时误差 | 1.19251833016198e-05 | 1.1925e-10 |
+
+### 第二实现
+
+用完整位串构造杂质模型，比较稀疏指数作用与频域积分。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks F14 --check --second
+python -B starters/benchmarks F14 --check --challenge --second
+```
+
+**下一项检验**　构造零阶和二阶矩一致的两种展宽谱。若低能窗权重差异仍超标，补报最靠近零频的极点位置。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -49,7 +90,7 @@ python -B starters/benchmarks F14
 | 参考文献 R1 | Quantum solver for single-impurity Anderson models with particle-hole symmetry（2026） | [原文](https://arxiv.org/html/2601.10594v2) |
 | 参考文献 R2 | Self-Consistent Determination of Single-Impurity Anderson Model Using Hybrid Quantum-Classical Approach on a Spin Quantum Simulator（2024） | [原文](https://arxiv.org/html/2410.07808v1) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

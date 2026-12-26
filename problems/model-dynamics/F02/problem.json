@@ -29,8 +29,25 @@
     "application": "材料计算",
     "gap": "密度响应变小可能源于温度或有限尺寸。缺少同条件的单粒子谱，很难判断低谷是否支持铜氧化物赝能隙的解释。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首点密度",
+          "path": "0/density",
+          "value": 0.616147658816974
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点压缩率",
+          "path": "25/kappa",
+          "value": 0.00172957161933926
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "遍历全部 49 个自旋粒子数扇区，算巨正则涨落和三档展宽的局域 Lehmann 谱重。"
+      "next": "在相同温度用化学势差分复核涨落压缩率。分别改变差分间距与谱线宽，判断是否把展宽当成可压缩性。",
+      "origin": "题设模型",
+      "scope": "遍历 49 个自旋粒子数扇区，比较巨正则涨落和局域谱重。"
     },
     "relation": "方法迁移",
     "setup": "先用 2×3 开边界、t=1、U=6 的巨正则簇。μ 从 0 到 3、间隔 0.25，T=0.5 和 0.25。定义 κ=Var(Nₑ)/(L T)，Nₑ 为总电子数，L=6 为站点数。对格点平均的每自旋局域谱以 η=0.15 展宽，积分相对 μ 的 ±0.5 能窗。用归一 Lorentz 核，η 为半高半宽。",
@@ -65,7 +82,7 @@
       "first_author": "Yi",
       "id": "P28",
       "journal": "Quantum",
-      "locator": "第 2–5 页",
+      "locator": "第 2–6 页",
       "published_online": "2026-10-22",
       "supports": "论文利用对称性与特定淬火恢复两点关联的实部和虚部。费米子例子用到粒子数宇称，需检验初态扇区和算符变换，才可将辅助位开销从对照中扣除。",
       "title": "A Symmetry-Enabled Direct Quantum Protocol for Many-Body Green's Functions",
@@ -90,5 +107,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

@@ -33,7 +33,71 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首点四重态减双重态/eV",
+          "path": "0/higher_spin_minus_lower_eV",
+          "value": -0.0820768734273334
+        },
+        {
+          "atol": 2e-07,
+          "label": "首段最小重叠奇异值",
+          "path": "1/min_overlap_from_previous",
+          "value": 0.028774263695
+        },
+        {
+          "atol": 2e-07,
+          "label": "次点最低态 S²",
+          "path": "1/lowest_S2",
+          "value": 8.74999999999998
+        },
+        {
+          "atol": 4.9293e-09,
+          "label": "次点四重态减最低态/eV",
+          "path": "1/higher_spin_minus_ground_eV",
+          "value": 0.000492929531466678
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点四重态减双重态/eV",
+          "path": "5/higher_spin_minus_lower_eV",
+          "value": -0.00600422871433648
+        }
+      ],
+      "data_source": {
+        "label": "PDB 2ZXW · A 链铁铜位点，派生截簇",
+        "url": "https://www.rcsb.org/structure/2ZXW"
+      },
+      "protocol": "用 PDB 2ZXW 派生的中性铁铜截簇，沿桥氧方向对称改变 O–O 距离。每点在 7e7o 的 Mₛ=1/2 块取最低 48 根，按 S² 识别多重态。另做一阶约化密度矩阵和 ROHF 能量回算。",
+      "result": "四重态在六点都低于双重态，但六重态又低 0.49–1.61 meV。第一段相邻轨道重叠的最小奇异值仅 0.0288。最低支对模型与投影敏感，不能确定真实酶中的自旋交叉。",
+      "second": true,
+      "title": "只比较两条自旋支，会漏掉更低的态吗？"
+    },
     "gap": "在存在电子转移的金属位点上，按能量从低到高编号很容易把不同电子构型连成同一条曲线。双核中心还有铁、铜局域自旋的多种耦合方式。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首点能差/eV",
+          "path": "0/quartet_minus_doublet_eV",
+          "value": -0.318
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点能差/eV",
+          "path": "5/quartet_minus_doublet_eV",
+          "value": 0.282
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "把六重态也纳入态平均，在 1.30–1.50 Å 双向追踪局域自旋与子空间重叠。检验扩大空间后四重态与六重态的相对次序。",
+      "origin": "合成对照",
+      "scope": "先用双自旋交换模型检验变号。另附 2ZXW 派生截簇的六组 7e7o 积分和多重态结果。四重态 ROHF 轨道未做态平均，缺少沿路径连续的共同投影。",
+      "second": "以角动量加法核对交换模型，再用不同磁量子数块的 Slater–Condon 矩阵分辨四个自旋分支。"
+    },
     "relation": "方法迁移",
     "setup": "冻结一套含血红素 a₃、Cu_B、近端配体与氧的截短簇。提交封端、质子数、总电荷及两个允许的总自旋。固定其余重原子，沿原 O–O 方向扫描 1.3–2.3 Å，步长 0.2 Å。",
     "source": "P48",
@@ -93,5 +157,5 @@
       "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }

@@ -1,21 +1,50 @@
 {
+  "B01": {
+    "B01.json": {
+      "path": "starters/benchmarks/data/B01.json",
+      "bytes": 41006,
+      "sha256": "5ed11d302df1744532a5498c75b38d99305d0df3b9c63f39de7a27934f65d424"
+    }
+  },
   "B02": {
     "input.json": {
       "bytes": 1615,
       "path": "problems/biomedicine/B02/input.json",
       "sha256": "27f8eaf24d687a53b0a7033f9074bbc1bae41d1664a2f72024417bcc9754148e"
+    },
+    "B02.json": {
+      "path": "starters/benchmarks/data/B02.json",
+      "bytes": 30780,
+      "sha256": "60c5682bf1feebe073702deda2470210c6548b752f1ff96439492d722785cfcb"
+    }
+  },
+  "B03": {
+    "B03.json": {
+      "path": "starters/benchmarks/data/B03.json",
+      "bytes": 4236,
+      "sha256": "f14cd1b55eec0d8059fc56acadbb8ef75731a1d12b7354a8ce7e422642f59a03"
     }
   },
   "B04": {
     "h1e_Fe2S2_MO.npy": {
       "bytes": 3328,
       "sha256": "aa9bfdb1d15613359bcbd722f4e32a900e474a11a7467c6ed9be563ec26457bb",
-      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h1e_Fe2S2_MO.npy"
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h1e_Fe2S2_MO.npy",
+      "extract": {
+        "path": "starters/benchmarks/data/B04-one.json",
+        "bytes": 8738,
+        "sha256": "e2c621f2e89de6e369183842f676a3ecad20e8aa3deaf61a3936c8761046f89b"
+      }
     },
     "h2e_Fe2S2_MO.npy": {
       "bytes": 1280128,
       "sha256": "b7c78739828ecdab69cb35be2308fcd9d8b48efa9dc4be25447d3d42f36020ad",
-      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h2e_Fe2S2_MO.npy"
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/numerics/2Fe-2S_optimal_circuits/active_space_integrals/h2e_Fe2S2_MO.npy",
+      "extract": {
+        "path": "starters/benchmarks/data/B04-s8.json",
+        "bytes": 496849,
+        "sha256": "0c4dbe0149000b08ac477ecc2e3dc15a0f7471d1de754a9bf494243b47eae46a"
+      }
     },
     "input.json": {
       "bytes": 77875,
@@ -23,30 +52,172 @@
       "sha256": "75cccba8713f0f609b767aafb8774d25489df9fafe0e72b689789a9b4575449a"
     }
   },
+  "B05": {
+    "B05.json": {
+      "path": "starters/benchmarks/data/B05.json",
+      "bytes": 52748,
+      "sha256": "7eccf422541843540924f4281f36291df77ef2ea595701d1934f462b5816f359"
+    }
+  },
+  "B06": {
+    "B06.json": {
+      "path": "starters/benchmarks/data/B06.json",
+      "bytes": 1821,
+      "sha256": "89f8bdf5db85dbbbadcfe2be3387d6b363763ec67ddd64e7ed26b7168b11b3b3"
+    }
+  },
+  "B07": {
+    "B07.json": {
+      "path": "starters/benchmarks/data/B07.json",
+      "bytes": 13210,
+      "sha256": "37942f32672cb1ed080d3500bfd63454c60b6c1a52c985d2c4051f23cde605ef"
+    }
+  },
+  "B08": {
+    "B08.json": {
+      "path": "starters/benchmarks/data/B08.json",
+      "bytes": 26469,
+      "sha256": "9d02019b8f3296ccd8f8a8ae196d9d5142405666c8591a54709d39d6512fa4fb"
+    }
+  },
   "B10": {
     "protein_folding.ipynb": {
       "bytes": 145745,
       "sha256": "152acf5d0bd38624d3092dadb1611d7200ee27f27776be46067fc97a779fec30",
-      "url": "https://raw.githubusercontent.com/qiskit-community/quantum-protein-folding/73fb4500d6f21e2be496025bafae7222474ff53d/docs/protein_folding.ipynb"
+      "url": "https://raw.githubusercontent.com/qiskit-community/quantum-protein-folding/73fb4500d6f21e2be496025bafae7222474ff53d/docs/protein_folding.ipynb",
+      "extract": {
+        "path": "starters/benchmarks/data/B10-terms.json",
+        "bytes": 1172,
+        "sha256": "e7ee973af1b1f40e932328d3b91dd83639f7efee5af6929289c2267c407ef8e8"
+      }
     }
   },
   "B11": {
     "TACE-AS.npz": {
       "bytes": 214179,
       "sha256": "dfaa53bfaeb0b313d7b44d36f17ebba6805c18047d637ac39603eb2d8c51af4f",
-      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS.npz"
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS.npz",
+      "extract": {
+        "path": "starters/benchmarks/data/B11-test_masks.json",
+        "bytes": 238708,
+        "sha256": "59032a76d0c83fc9b854db0e504260147eb9720d8f3449dc4a707164adfd618a"
+      }
     },
     "TACE-AS_A.npz": {
       "bytes": 1268,
       "sha256": "7cb9623c1d6c596d05573a9f10a87be9caf6df885468fbb2c32bffa211b3b9df",
-      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS_A.npz"
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/apps/data/sample_data/TACE-AS_A.npz",
+      "extract": {
+        "path": "starters/benchmarks/data/B11-edges.json",
+        "bytes": 1443,
+        "sha256": "f0ea2c647278327044c3d5c619661685858fb1b963b1bc4167ce9d799d8ea8cb"
+      }
+    }
+  },
+  "B14": {
+    "B14.json": {
+      "path": "starters/benchmarks/data/B14.json",
+      "bytes": 5633,
+      "sha256": "53270a882686562a6a0587d66cb1afa2a24812385e76597fecb82c7a15774292"
+    }
+  },
+  "B15": {
+    "B15.json": {
+      "path": "starters/benchmarks/data/B15.json",
+      "bytes": 14801,
+      "sha256": "83f20e9980f8565b902a930aeb2f5eef35c6f79b45a3964f94f18ff592c30d5f"
+    }
+  },
+  "B16": {
+    "B16.json": {
+      "path": "starters/benchmarks/data/B16.json",
+      "bytes": 14605,
+      "sha256": "d3c9aa45ec6b05ee2e27a1b26e3d86ebb1d1a69d6ca0249cb164887b34c2de1a"
+    }
+  },
+  "B17": {
+    "B17.json": {
+      "path": "starters/benchmarks/data/B17.json",
+      "bytes": 42652,
+      "sha256": "2752ab1403e68a2daa55511617532bf80aef682fee85662c8211ab33938270ea"
+    }
+  },
+  "B18": {
+    "B18-Left.json": {
+      "path": "starters/benchmarks/data/B18-Left.json",
+      "bytes": 163434,
+      "sha256": "6d0245ff16689bdc49fd415994fcdf98d809379aa51ec7ac174dab34d46650e8"
+    },
+    "B18-Middle.json": {
+      "path": "starters/benchmarks/data/B18-Middle.json",
+      "bytes": 113426,
+      "sha256": "5ff6d4c6a3c75b898c8bb2242bafdfc61cc87e496d5c37f4261c2cf882f02222"
+    },
+    "B18-Right.json": {
+      "path": "starters/benchmarks/data/B18-Right.json",
+      "bytes": 163484,
+      "sha256": "51eba7e6c8210c817fa971a5b6a8d22b9008d273b96f4454f709ff767b2aeb05"
+    }
+  },
+  "B19": {
+    "B19.json": {
+      "path": "starters/benchmarks/data/B19.json",
+      "bytes": 43070,
+      "sha256": "073b970b8f898b33b66b1eba4a912b8a1cf8cdd3837d47f75e026805a98d0f23"
     }
   },
   "B20": {
     "Q_matrix_nparray_3b7eL_71_variables.pkl": {
       "bytes": 40480,
       "sha256": "98c7c3b21418910c318c3a6948077d8b33a7b981ced2496ff3fe3023e438b6f6",
-      "url": "https://raw.githubusercontent.com/qctrl/notebooks-public/073f0a4dfd7e8fdc5ce2d9878aaa83553e1b9a08/fire-opal/apply/resources/Q_matrix_nparray_3b7eL_71_variables.pkl"
+      "url": "https://raw.githubusercontent.com/qctrl/notebooks-public/073f0a4dfd7e8fdc5ce2d9878aaa83553e1b9a08/fire-opal/apply/resources/Q_matrix_nparray_3b7eL_71_variables.pkl",
+      "extract": {
+        "path": "starters/benchmarks/data/B20-nonzero.json",
+        "bytes": 142869,
+        "sha256": "5db23cf044840896dd4a6297af1c058ba8e68a349915f6195d6c2564892575a9"
+      }
+    }
+  },
+  "B22": {
+    "B22.json": {
+      "path": "starters/benchmarks/data/B22.json",
+      "bytes": 43720,
+      "sha256": "dedb16d025391e907c7eaf9f98821c5a3e522b43550d53ca4ddd11a3c258ce2b"
+    }
+  },
+  "B25": {
+    "B25.json": {
+      "path": "starters/benchmarks/data/B25.json",
+      "bytes": 1218,
+      "sha256": "08ae6a11ee8c7bad413194a17c93e609317fa145955388b5b1942672c52a78aa"
+    }
+  },
+  "B27": {
+    "B27.json": {
+      "path": "starters/benchmarks/data/B27.json",
+      "bytes": 18047,
+      "sha256": "f3ff61231b8a7faf6cd0473e2f2572c06b7a85d1bc2daf4f5d47a1830a9a42e6"
+    }
+  },
+  "B28": {
+    "B28.json": {
+      "path": "starters/benchmarks/data/B28.json",
+      "bytes": 66631,
+      "sha256": "9d8e02772d1f99ebd24807386d63f345d8393376eecb3b58f8e095a3b193611b"
+    }
+  },
+  "B30": {
+    "B30.json": {
+      "path": "starters/benchmarks/data/B30.json",
+      "bytes": 148120,
+      "sha256": "a6aa8f0f7cf23714a047f45a721bf0679f37a951e9d3463abf665bb474663911"
+    }
+  },
+  "B31": {
+    "B31.json": {
+      "path": "starters/benchmarks/data/B31.json",
+      "bytes": 69885,
+      "sha256": "92ef643998575595cba55431d35c22dea031dfa5a4871e839d69054482d5e6e4"
     }
   },
   "B32": {
@@ -56,18 +227,70 @@
       "sha256": "474023853f69fe73aa6622fcda716e268f1cc2dc98e3b7941dc75a06ad6f2278"
     }
   },
+  "B33": {
+    "B33.json": {
+      "path": "starters/benchmarks/data/B33.json",
+      "bytes": 4260,
+      "sha256": "57359a215da7ef7fb976bda290baffcf35724d6c3660c097c0976aeea4f7e579"
+    }
+  },
   "C01": {
     "jp0c09530_si_001.pdf": {
       "bytes": 366598,
       "sha256": "6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4",
-      "url": "https://ndownloader.figshare.com/files/26640581"
+      "url": "https://ndownloader.figshare.com/files/26640581",
+      "extract": {
+        "path": "starters/benchmarks/data/C01.json",
+        "bytes": 6597,
+        "sha256": "8306847dfd37b20755bc165434f5929a003cc63be0e1362981146691edab2dce"
+      }
+    }
+  },
+  "C04": {
+    "C04.json": {
+      "path": "starters/benchmarks/data/C04.json",
+      "bytes": 30034,
+      "sha256": "34d6d3760115127da8dcd3f232d6969051644ab17a23550fe5594bd27fb54190"
+    }
+  },
+  "C06": {
+    "C06.json": {
+      "path": "starters/benchmarks/data/C06.json",
+      "bytes": 978,
+      "sha256": "cfcd34c6923908d135a41f15cfc9a5a4d36a487add6c5b70bcc69efae8597d1a"
+    }
+  },
+  "C08": {
+    "C08.json": {
+      "path": "starters/benchmarks/data/C08.json",
+      "bytes": 3852,
+      "sha256": "f24190242d9738fdd80be3323d8d1df0cc5bfef1ad7370670ae79bb6e2407f97"
     }
   },
   "C13": {
     "mk01.json": {
       "bytes": 5757,
       "sha256": "93fba8a6540d9c207f6dc1276cc840c06852f144a8e1a80b291f2e372980b140",
-      "url": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/ac4c3402312bfbeafcf4472d78be567d4e6b46ab/brandimarte/mk01.json"
+      "url": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/ac4c3402312bfbeafcf4472d78be567d4e6b46ab/brandimarte/mk01.json",
+      "extract": {
+        "path": "starters/benchmarks/data/C13-times.json",
+        "bytes": 1089,
+        "sha256": "5cfc45bf12399ec98493651a8bc141957d40e51b4bc1a6565c0ddf29d52d32d0"
+      }
+    }
+  },
+  "C18": {
+    "C18.json": {
+      "path": "starters/benchmarks/data/C18.json",
+      "bytes": 23851,
+      "sha256": "d142916a3d57d2e9d858433288e4ee9be8b003e686bc7066764af8e99ae280cc"
+    }
+  },
+  "F03": {
+    "F03.json": {
+      "path": "starters/benchmarks/data/F03.json",
+      "bytes": 2178,
+      "sha256": "4bb71e030ac82003945e78a32a01f20e419716c81ba39bd29eaec046af0af986"
     }
   },
   "F10": {
@@ -77,11 +300,94 @@
       "sha256": "b94e364ff58a97d74443cb186b9aa205e3b805ca136f8154d728573a2be5cac6"
     }
   },
+  "F11": {
+    "F11.json": {
+      "path": "starters/benchmarks/data/F11.json",
+      "bytes": 460,
+      "sha256": "9af178e592fde8179f6aa9e8717d2371c2de489c347faa4c2ccc121b035925cf"
+    }
+  },
+  "F12": {
+    "F12.json": {
+      "path": "starters/benchmarks/data/F12.json",
+      "bytes": 48829,
+      "sha256": "6129d1ff1966c76ab05334839a97fee636beadc358213c32f6cdc18508b45fd8"
+    }
+  },
+  "F15": {
+    "F15.json": {
+      "path": "starters/benchmarks/data/F15.json",
+      "bytes": 292,
+      "sha256": "e9c17824d349d118dc2032f98c2f526c48fb5ff0bcbb2fbb649b95a4abb36699"
+    }
+  },
+  "F16": {
+    "F16-tau0.json": {
+      "path": "starters/benchmarks/data/F16-tau0.json",
+      "bytes": 159879,
+      "sha256": "4be208adee465d88b4ac09d33f98d531f2776304119108a6d359f2f5c6c5d949"
+    },
+    "F16-tau100.json": {
+      "path": "starters/benchmarks/data/F16-tau100.json",
+      "bytes": 155122,
+      "sha256": "626b9a9e9c941a0707811542c7f75b3013104139b30d05cc60eeb34c25af3989"
+    },
+    "F16-tau200.json": {
+      "path": "starters/benchmarks/data/F16-tau200.json",
+      "bytes": 151502,
+      "sha256": "5081bb7434300a7a8a6b4cf6e12c0398092f1833904f52188cd0bbe48b2b5600"
+    },
+    "F16-tau400.json": {
+      "path": "starters/benchmarks/data/F16-tau400.json",
+      "bytes": 152198,
+      "sha256": "e0dd689e81e7c12ec2fef5353ad2df507aef27e96f410d57ec1698c6ad384970"
+    }
+  },
   "F17": {
     "electron-molecule-rmatrix-vqe-v1.0.0.zip": {
       "bytes": 96388,
       "sha256": "69e45accfe0341565b83f711bc16f44d088ea889df996bfd570ed71cf8637fa8",
-      "url": "https://zenodo.org/api/records/20140843/files/dariopicozzi/electron-molecule-rmatrix-vqe-v1.0.0.zip/content"
+      "url": "https://zenodo.org/api/records/20140843/files/dariopicozzi/electron-molecule-rmatrix-vqe-v1.0.0.zip/content",
+      "extract": {
+        "path": "starters/benchmarks/data/F17-one.json",
+        "bytes": 7906,
+        "sha256": "1ce1d84e36c90ad50733a28a502f00ef9fee49e4aa0b4751735a2d3365483996"
+      }
+    }
+  },
+  "M01": {
+    "M01.json": {
+      "path": "starters/benchmarks/data/M01.json",
+      "bytes": 9755,
+      "sha256": "7fc654bd7d8cef63beefed10471b18db9de5196d55ef850aac0702d4f77d680f"
+    }
+  },
+  "M02": {
+    "M02.json": {
+      "path": "starters/benchmarks/data/M02.json",
+      "bytes": 6455,
+      "sha256": "c92e5af4241492772fad142b331b10c1a51653d7b56746c88dfa41fbab4f9e44"
+    }
+  },
+  "M03": {
+    "M03.json": {
+      "path": "starters/benchmarks/data/M03.json",
+      "bytes": 18151,
+      "sha256": "de6342cf08fccbf569e0dbb4c7376d03d599f7ec5e4c17fa52156b83d20f68ef"
+    }
+  },
+  "M04": {
+    "M04.json": {
+      "path": "starters/benchmarks/data/M04.json",
+      "bytes": 274900,
+      "sha256": "847c000c26997c1679284d541435a7dda54368807be1ecc9040bbb51410714fc"
+    }
+  },
+  "M05": {
+    "M05.json": {
+      "path": "starters/benchmarks/data/M05.json",
+      "bytes": 18451,
+      "sha256": "1015ad121b3e8d28e3c00d86af92a9ec0befce574e17eaed69cae2260255a875"
     }
   },
   "M06": {
@@ -94,6 +400,125 @@
       },
       "sha256": "e5e1fa81e2373008d062b74e198bbedf74feec4cf45e1e6f14bb420040874351",
       "url": "https://data.fz-juelich.de/api/access/datafile/37080"
+    }
+  },
+  "M07": {
+    "M07.json": {
+      "path": "starters/benchmarks/data/M07.json",
+      "bytes": 1553,
+      "sha256": "ff0040c5ce0a06cecf4f785f5d9062c88cbae345902566089fac82409618b836"
+    }
+  },
+  "M08": {
+    "M08.json": {
+      "path": "starters/benchmarks/data/M08.json",
+      "bytes": 297023,
+      "sha256": "266ebd83f745afacbfa5c35879bb6d06741d66c3bb5051ab8d3c8229a8349e9c"
+    }
+  },
+  "M09": {
+    "M09.json": {
+      "path": "starters/benchmarks/data/M09.json",
+      "bytes": 1316,
+      "sha256": "d0c5949f753e8270228f90d1abac107e8ad11510e23e5d312c3bd9c84c484b69"
+    }
+  },
+  "M10": {
+    "M10.json": {
+      "path": "starters/benchmarks/data/M10.json",
+      "bytes": 13759,
+      "sha256": "6f05e57643b23af67ddc5f0d6b269196332d00ab30c325a90e9029ff555c6c2a"
+    }
+  },
+  "M11": {
+    "M11.json": {
+      "path": "starters/benchmarks/data/M11.json",
+      "bytes": 1813,
+      "sha256": "32b1edd85217c7593a6e77681bad8f3abb63b6ec0a85f1757913b96ad2f36421"
+    }
+  },
+  "M12": {
+    "M12.json": {
+      "path": "starters/benchmarks/data/M12.json",
+      "bytes": 3419,
+      "sha256": "78975a22d3047557895462f86a6a33052b1a9d9c848fb5ae70caac303b17b487"
+    }
+  },
+  "M13": {
+    "M13.json": {
+      "path": "starters/benchmarks/data/M13.json",
+      "bytes": 186759,
+      "sha256": "39d68b078939458feb308a95c86c3d0981880e83495aa37c84af704dd6918366"
+    }
+  },
+  "M14": {
+    "M14.json": {
+      "path": "starters/benchmarks/data/M14.json",
+      "bytes": 16201,
+      "sha256": "bbafb148c074d608de4db68d27ed47257ae0f49b6a0f3ab2749c1ba246225c39"
+    }
+  },
+  "M15": {
+    "M15.json": {
+      "path": "starters/benchmarks/data/M15.json",
+      "bytes": 1267,
+      "sha256": "efa126a0a39635c304fed4f8ef34a428be6aecc1f140bfefeb79b1eae9bdf3a2"
+    }
+  },
+  "M16": {
+    "M16.json": {
+      "path": "starters/benchmarks/data/M16.json",
+      "bytes": 2300,
+      "sha256": "9f66324269365cfa48dabdce4723551201bf07a31ab92aee4ce7a3360cb379f0"
+    }
+  },
+  "M19": {
+    "M19.json": {
+      "path": "starters/benchmarks/data/M19.json",
+      "bytes": 103498,
+      "sha256": "fb3fec4d8408bf59eee49f9c2a0ab30bf837863a7c858c14e46a898f58660d50"
+    }
+  },
+  "M20": {
+    "M20.json": {
+      "path": "starters/benchmarks/data/M20.json",
+      "bytes": 553516,
+      "sha256": "945e443fdd128579747221477325e5b9d7705b502690000c4ba33c8bca3ce426"
+    }
+  },
+  "M21": {
+    "M21.json": {
+      "path": "starters/benchmarks/data/M21.json",
+      "bytes": 36638,
+      "sha256": "7f8ae3a7d6d8f705795d77064c8a8d2ec473f602ca95ce851ab7767ac2174ccc"
+    }
+  },
+  "M22": {
+    "M22.json": {
+      "path": "starters/benchmarks/data/M22.json",
+      "bytes": 3878,
+      "sha256": "e10fe62f3fcdc4fa313d11c57721a93250d5ab11f25c5ae0aa0c1dc259782e05"
+    }
+  },
+  "M23": {
+    "M23.json": {
+      "path": "starters/benchmarks/data/M23.json",
+      "bytes": 11307,
+      "sha256": "83d57917373d728baf948b9ffad7fa14bc404a3c7294c698595f5a7ca0c81151"
+    }
+  },
+  "M26": {
+    "M26.json": {
+      "path": "starters/benchmarks/data/M26.json",
+      "bytes": 61763,
+      "sha256": "edf0d785522c24a7f1fb7b04ffcadbbafc182fa83fc6a10bf0fb2c37bd75668a"
+    }
+  },
+  "M30": {
+    "M30.json": {
+      "path": "starters/benchmarks/data/M30.json",
+      "bytes": 49181,
+      "sha256": "3d8857ec2a8cb9e9184e19a7d3b5561fdae59779d018b140e2ad763023a47b73"
     }
   }
 }

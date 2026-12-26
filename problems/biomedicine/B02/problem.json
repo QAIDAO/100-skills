@@ -43,10 +43,66 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "氧配体能隙/μHa",
+          "path": "phase/oxo/gap_microHa",
+          "value": 11.4514905362739
+        },
+        {
+          "atol": 2e-07,
+          "label": "氧配体模型相对偏差",
+          "path": "phase/oxo/relative_model_bias",
+          "value": 0.793608466396798
+        },
+        {
+          "atol": 2e-07,
+          "label": "水配体模型相对偏差",
+          "path": "phase/water/relative_model_bias",
+          "value": 0.0974735819447856
+        },
+        {
+          "atol": 1e-12,
+          "label": "氧配体12位众数间隔/μHa",
+          "path": "phase/oxo/estimates/0/modal_gap_microHa",
+          "value": 0.0
+        }
+      ],
+      "data_source": {
+        "label": "P450 作者积分 · Zenodo 5941130",
+        "url": "https://zenodo.org/records/5941130"
+      },
+      "paper_control": "核对作者稿表 VIII 的 Cpd I 和 water 两种配位的 A、B 模型与作者公开积分。复算不同总自旋能级，未执行硬件制态。",
+      "paper_level": "同模型对照",
+      "protocol": "从四套积分独立求三种总自旋的最低根，再比较活性空间引入的相对偏差。在 1 Ha 窗内分别用 12、16、20 位比较两个网格原点。重试数假设目标态权重为 0.25 且有理想态标签。",
+      "result": "氧配体的 B 模型能隙仅 11.4515 μHa，原网格 12 位把两根读到同一格。A 相对 B 的能隙偏差在氧配体为 79.36%，水配体为 9.75%。增加相位位数无法消除轨道裁剪误差。",
+      "second": true,
+      "title": "两个配体能共用同一相位精度吗？"
+    },
     "gap": "同一套相位精度对不同配位并不等价。已有精确能量能检验轨道裁剪，也能区分模型偏差与有限相位分辨率。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "水配体能隙/Ha",
+          "path": "water/B_gap_Ha",
+          "value": -0.00366841952927643
+        },
+        {
+          "atol": 0.0,
+          "label": "氧配体网格位数",
+          "path": "oxo/modal_10pct_grid_bound_bits",
+          "value": 20
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "用既有自旋能量检查 1 Ha 窗内的理想相位网格、众数概率和能隙误差。未重新求电子态或制态成功率。"
+      "next": "以相同的测量预算比较原点随机化和固定相位窗。按真实初态重叠的置信下界估算无法分辨态序的概率。",
+      "origin": "公开数据",
+      "scope": "校准以归档能级确定相位窗。扩展实验附四套作者积分的数值副本，按总自旋重求能级。初态重叠采用假设值。",
+      "second": "在 PySCF 中按自旋识别双、四重态，用四套积分直接求能隙后核对相位分辨率。"
     },
     "relation": "直接延伸",
     "setup": "按历史清单下载 oxo、water 的 A 和 B 积分。分别求二、四、六重态最低根，用各文件内部差值。对 B 模型先用锁定能窗的理想 QPE 分布，再加入已声明的试态重叠。",
@@ -90,7 +146,7 @@
       "first_author": "Kanasugi",
       "id": "P26",
       "journal": "PRX Quantum",
-      "locator": "第 1–3 页",
+      "locator": "第 1–3、32–33 页",
       "published_online": "2026-10-28",
       "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
       "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
@@ -115,5 +171,5 @@
       "QPE"
     ]
   },
-  "version": 6
+  "version": 7
 }

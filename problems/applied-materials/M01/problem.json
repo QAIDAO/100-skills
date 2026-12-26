@@ -38,7 +38,66 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "每个驻点行列式数",
+          "path": "0/dimension",
+          "value": 225
+        },
+        {
+          "atol": 2e-07,
+          "label": "秩16势垒偏差/mHa",
+          "path": "3/difference_mHa",
+          "value": 2.19590551205329
+        },
+        {
+          "atol": 2e-07,
+          "label": "秩20势垒偏差/mHa",
+          "path": "4/difference_mHa",
+          "value": 0.111958758679975
+        },
+        {
+          "atol": 2e-07,
+          "label": "秩20两端误差和/mHa",
+          "path": "4/absolute_sum_mHa",
+          "value": 0.13067320924165
+        }
+      ],
+      "data_source": {
+        "label": "Ru 催化剂积分 · Zenodo 4769113",
+        "url": "https://zenodo.org/records/4769113"
+      },
+      "paper_control": "按作者稿表 IX 的 Ru-II、Ru-II-III 小模型核对轨道数和电子数。两个驻点在自旋投影为零的扇区均有 225 个行列式。截断实验另行设计。",
+      "paper_level": "数据核算",
+      "protocol": "按轨道对矩阵本征值绝对值保留 4 至 21 个方向，重算两个 8e6o 驻点。对比有符号差与两端绝对误差之和。",
+      "result": "保留 16 项时势垒偏差 2.196 mHa，20 项时为 0.112 mHa，后者两端绝对误差之和仅 0.131 mHa。只测试第一层截断，未编译双因子化相位估计。",
+      "title": "压缩两个驻点时，势垒达标是否依赖误差相消？"
+    },
     "gap": "相位估计通常按单个驻点报成本。研发要比较 TS 与 II 的差值，两端误差可能相关，制态失败率也不同。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "小空间势垒/mHa",
+          "path": "TS_minus_II_mHa",
+          "value": 35.3176078151591
+        },
+        {
+          "atol": 0.0,
+          "label": "过渡态维数",
+          "path": "stations/1/dimension",
+          "value": 225
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "在 II 上选择最小截断秩后冻结相对阈值，转至过渡态。若势垒误差低于 1 mHa 而单点误差均超限，检查是否只靠相消。",
+      "origin": "公开数据",
+      "scope": "取作者 II 与过渡构型两套 8e6o 积分，保留核能和冻结核常数。尚未转入两套大空间。",
+      "second": "用 PySCF 直接解两套活性空间积分。"
+    },
     "relation": "直接延伸",
     "setup": "对照新论文表 9 与公开 defCD 积分，先用 II 和 TS 各 8e6o 校准，再固定压缩规则到 34e26o 与 38e29o。比较原双因子化方案和另一种权重集中或对称移位方案。",
     "source": "P26",
@@ -72,7 +131,7 @@
       "first_author": "Kanasugi",
       "id": "P26",
       "journal": "PRX Quantum",
-      "locator": "第 1–3 页",
+      "locator": "第 1–3、32–33 页",
       "published_online": "2026-10-28",
       "supports": "作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。",
       "title": "Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration",
@@ -97,5 +156,5 @@
       "QPE"
     ]
   },
-  "version": 5
+  "version": 6
 }

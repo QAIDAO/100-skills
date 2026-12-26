@@ -4,6 +4,7 @@ Density operators use row-major vectorization, including non-Hermitian
 operators between laser pulses. Optical readouts are bilinear traces.
 """
 from itertools import product
+import json
 
 import numpy as np
 from scipy import sparse
@@ -25,10 +26,15 @@ def _generator(h, jumps):
     return liouv.tocsr()
 
 
-def b14(_):
+def _site_hamiltonian():
     # Starter Eq. S97, with a scalar shift. Times in ms, rates in ms⁻¹.
     h = 2*np.pi*(np.array([[650, 6.304, .8059, .237], [6.304, 645, 6.595, .8059],
                           [.8059, 6.595, 615, 6.304], [.237, .8059, 6.304, 610]]) - 630*np.eye(4))
+    return h
+
+
+def b14(_):
+    h = _site_hamiltonian()
     sites = [np.diag(x) for x in np.eye(4)]
     rows = []
     for rate in (0., .1, 5.):
@@ -195,3 +201,87 @@ def f18(_):
                          "response_max_abs": abs(response).max()})
     return {"window_order": ["11", "12", "21", "22"], "axis_eV": grid,
             "memory_cutoff_converged": False, "rows": rows}
+def _color(dt):
+    """Recreate the 500 four-site paths from the published starter's phases."""
+    step = dt*1e-6
+    length = round(.2/step)
+    modes = np.arange(1, 5001)
+    w = 10*np.pi*modes
+    beta = 1.055e-34/(1.381e-23*5e-5)
+    gamma = 9e4*np.pi
+    amp = np.sqrt(4*20*np.pi*gamma*10*w/(np.tanh(.5*beta*w)*(w*w+gamma*gamma)))
+    rng = np.random.default_rng(202610041421)
+    steps = round(.012/step)
+    noise = np.empty((steps, 500, 4))
+    for lo in range(0, 500, 10):
+        phases = rng.uniform(0., 2*np.pi, size=(10, 4, len(modes)))
+        positive = np.zeros((10, 4, length//2+1), complex)
+        positive[:, :, modes] = (.5*length*amp)*np.exp(1j*(phases+np.pi*modes/length))
+        noise[:, lo:lo+10, :] = np.fft.irfft(positive, n=length, axis=2)[:, :, :steps].transpose(2, 0, 1)
+    return noise
+
+
+def _trace_distance(noise, dt, branch):
+    dt_s = dt*1e-6
+    h = 1000*_site_hamiltonian()
+    psi = np.broadcast_to(np.eye(4, 2), (500, 4, 2)).astype(complex)
+    p, trace = [], []
+    idx = np.arange(4)
+    def sample():
+        require(abs(psi.conj().transpose(0, 2, 1) @ psi-np.eye(2)).max() < 1e-9,
+                "初态没有共同的幺正传播")
+        term = psi[:, :, :1] @ psi[:, :, :1].conj().transpose(0, 2, 1)
+        p.append(np.diagonal(term, axis1=1, axis2=2).real.mean(axis=0))
+        term -= psi[:, :, 1:] @ psi[:, :, 1:].conj().transpose(0, 2, 1)
+        blocks = np.stack([term[:250].mean(0), term[250:].mean(0), term.mean(0)])
+        trace.append(.5*abs(np.linalg.eigvalsh(blocks)).sum(axis=1))
+    sample()
+    for i, values in enumerate(noise, 1):
+        site = (np.column_stack([values[:, :2], -values[:, 1::-1]]) if branch == 2
+                else values-values.mean(1, keepdims=True))
+        instant = np.broadcast_to(h, (500, 4, 4)).copy()
+        instant[:, idx, idx] += site
+        e, rot = np.linalg.eigh(instant)
+        psi = rot @ (np.exp(-1j*dt_s*e[:, :, None])*(rot.transpose(0, 2, 1) @ psi))
+        if i % (100//dt) == 0:
+            sample()
+    require(len(trace) == 121 and np.max(trace) < 1+1e-9, "迹距离时间轴或上界不符")
+    return dict(step_us=dt, rank=branch, mean_site4=np.trapz(np.array(p)[:, 3])/120,
+                site_populations=p,
+                distance_variation=np.maximum(0, np.diff(trace, axis=0)).sum(0),
+                last_distance=trace[-1])
+
+
+def memory_test(inputs, reference):
+    ratios = []
+    for group in json.loads(inputs["B14.json"])["records"]:
+        row = {"grid": group["grid"], "scale": group["scale"]}
+        for method in ("raw", "thr_plugin"):
+            count = group["n"]
+            stats = group[method]
+            avg = stats["total"]/count
+            std = np.sqrt((stats["total_sq"]-count*avg**2)/(count-1))
+            a, b = avg-group["state"], avg-group["measured"]
+            require(abs(a-stats["reported_bias_state"]) < 1e-10 and
+                    abs(b-stats["reported_bias_measured"]) < 1e-10, "与作者发布的分组不符")
+            row[method] = dict(mean=avg, std=std, bias_state=a, bias_measured=b)
+        ratios.append(row)
+    require(len(ratios) == 8, "估计器对照表不全")
+    # Optimistic setting, the Helstrom basis is assumed known at every time.
+    rng = np.random.default_rng(71)
+    null = reference[1]
+    require(null["positive_variation"] < 1e-9, "空白对照有回流")
+    trials = rng.binomial(4096, (.5+.5*np.asarray(null["distance"])).clip(0, 1), (1000, 121))
+    measured = np.maximum(0, 2*trials/4096-1)
+    variation = np.maximum(0, np.diff(measured, axis=1)).sum(1)
+    threshold = np.quantile(variation[:500], .95, method="higher")
+    colored = []
+    for dt in (10, 5):
+        noise = _color(dt)
+        for rank in (2, 3):
+            colored.append(_trace_distance(noise, dt, rank))
+    grid_diff = max(abs(np.array(x.pop("site_populations"))-y.pop("site_populations")).max()
+                    for x, y in zip(colored[:2], colored[2:], strict=True))
+    return dict(source_groups=ratios, dt_max_site_drift=grid_diff,
+                markov_mean=variation[500:].mean(), threshold=threshold,
+                false_alarm=np.mean(variation[500:] > threshold), trajectories=colored)

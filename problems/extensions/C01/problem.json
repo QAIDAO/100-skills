@@ -41,8 +41,26 @@
     "application": "材料计算",
     "gap": "LiO₂ 小分子的多态采样结果不能解答二聚体势垒。原 SI 的两个过渡态氧坐标重合，需要把坐标假设、活性空间和量子求解误差分开。",
     "pilot": {
-      "download": true,
-      "scope": "由原 SI 生成 TS* 坐标假设及扰动，用 PySCF 计算 15 个固定几何与活性空间组合。另需 pdftotext，未核验虚频或 IRC。"
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "修正后O间距/Å",
+          "path": "O2_O3_A",
+          "value": 1.4115176746
+        },
+        {
+          "atol": 2e-07,
+          "label": "三轨道相对能/Ha",
+          "path": "relative_to_R_Ha/TS*/12,18,19",
+          "value": 0.0213110029931158
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "把轨道重选和坐标微扰逐项拆开。若校正量小于重选漂移，不给出结构鉴定。",
+      "origin": "派生输入",
+      "scope": "从 SI 的重合点生成 TS* 几何假设及两次扰动。给出 15 份积分和单重态结果。缺频率与 IRC，不能认定过渡态。",
+      "second": "在派生的三轨道积分上用 PySCF 选单重态，核对改动坐标下的能差。"
     },
     "relation": "方法迁移",
     "setup": "R、P 使用 SI 原件。另建候选 TS*，仅把第 3 页 O3.z 从 +0.7057588373 改为 −0.7057588373 Å，保持其余 17 个分量；O2–O3 应为 1.4115176746 Å。沿用中性单重态和 6-311++G(d,p)。TS* 是推定修正。先用规范 RHF 轨道按能量从零编号，HOMO 为 18，再检查态连续性。",
@@ -71,12 +89,14 @@
       "year": 2021
     },
     {
-      "access_level": "abstract",
+      "access_level": "supplement",
       "author_count": 4,
       "doi": "10.1021/acs.jctc.6c01125",
+      "evidence_url": "https://doi.org/10.1021/acs.jctc.6c01125.s001",
       "first_author": "Ham",
       "id": "P15",
       "journal": "Journal of Chemical Theory and Computation",
+      "locator": "补充材料第 12 页，表 S2",
       "published_online": "2026-11-24",
       "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
       "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
@@ -102,5 +122,5 @@
       "SQD"
     ]
   },
-  "version": 5
+  "version": 6
 }

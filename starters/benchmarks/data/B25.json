@@ -1,0 +1,12 @@
+{
+  "id": "B25",
+  "source": "https://arxiv.org/pdf/2202.04460v2",
+  "recipe": "Table 1 的三个绝对能量列与对应相对能量列。原表的嵌入式估计使用全体系 CCSD 加小空间 VQE 与小空间 CCSD 之差。",
+  "records": [
+    {"state": "RE", "CCSD_Ha": -4214.32684, "active_VQE_Ha": -4193.94327, "active_CCSD_Ha": -4193.943271, "DFT_relative_kJ": 0.0, "active_relative_kJ": 0.0, "embedded_relative_kJ": 0.0},
+    {"state": "TS1", "CCSD_Ha": -4214.324367, "active_VQE_Ha": -4193.934798, "active_CCSD_Ha": -4193.934797, "DFT_relative_kJ": 3.77, "active_relative_kJ": 22.24, "embedded_relative_kJ": 6.49},
+    {"state": "IS", "CCSD_Ha": -4214.331724, "active_VQE_Ha": -4193.94517, "active_CCSD_Ha": -4193.945171, "DFT_relative_kJ": -5.15, "active_relative_kJ": -4.99, "embedded_relative_kJ": -12.82},
+    {"state": "TS2", "CCSD_Ha": -4214.325888, "active_VQE_Ha": -4193.936151, "active_CCSD_Ha": -4193.936144, "DFT_relative_kJ": -3.01, "active_relative_kJ": 18.69, "embedded_relative_kJ": 2.48},
+    {"state": "PR", "CCSD_Ha": -4214.346323, "active_VQE_Ha": -4193.975599, "active_CCSD_Ha": -4193.9756, "DFT_relative_kJ": -47.15, "active_relative_kJ": -84.88, "embedded_relative_kJ": -51.15}
+  ]
+}

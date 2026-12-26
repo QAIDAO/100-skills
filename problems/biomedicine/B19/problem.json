@@ -33,7 +33,79 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "片段自旋轨道数",
+          "path": "fragment_qubits",
+          "value": 16
+        },
+        {
+          "atol": 0.0,
+          "label": "首组单线路读出总数",
+          "path": "shot_bounds/0",
+          "value": 33000
+        },
+        {
+          "atol": 2e-07,
+          "label": "阿司匹林按轨道能损失/mHa",
+          "path": "comparison/2/frontier/1/loss_mHa",
+          "value": 4.9794834799286
+        },
+        {
+          "atol": 2e-07,
+          "label": "阿司匹林按占据损失/mHa",
+          "path": "comparison/2/MP2/1/loss_mHa",
+          "value": 0.372710395822651
+        },
+        {
+          "atol": 2e-07,
+          "label": "洛伐他汀按轨道能损失/mHa",
+          "path": "comparison/3/frontier/1/loss_mHa",
+          "value": 0.303634295505617
+        },
+        {
+          "atol": 2e-07,
+          "label": "洛伐他汀按占据损失/mHa",
+          "path": "comparison/3/MP2/1/loss_mHa",
+          "value": 0.0116189362415753
+        }
+      ],
+      "data_source": {
+        "label": "PubChem · CID 53232，包内另附 CID 2244",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53232"
+      },
+      "paper_control": "按作者稿第 37–39 页的金刚烷胺算例核算，4 个占据与 4 个空轨对应 16 个自旋轨道。若每个片段每轮只测一条线路，11 片段、每条 500 次、6 轮对应 33000 次读出，未计多测量组等额外成本。",
+      "paper_level": "数据核算",
+      "protocol": "取四套 RHF/6-31G 前沿 8e8o。分别按轨道能和母空间内 MP2 占据偏离整数的程度，选取相同数目的占据与空轨道。用同一全组态求解器逐层冻结，对照 6e6o 的能量损失。",
+      "result": "阿司匹林的损失从 4.979 降至 0.373 mHa，洛伐他汀从 0.304 降至 0.012 mHa。相对降幅分别为 92.5%、96.2%，都超过 10% 门槛。只支持所选中性构型和母空间，不能推及药效。",
+      "second": true,
+      "title": "在两种留出分子上，预先约定的选轨规则都有效吗？"
+    },
     "gap": "小活性空间内与精确求解一致，只能说明求解器准确。换到更大分子时，漏掉哪些轨道可能比求解器误差更重要。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "苯相关能/Ha",
+          "path": "0/correlation_Ha",
+          "value": -0.0366060143066704
+        },
+        {
+          "atol": 2e-07,
+          "label": "水相关能/Ha",
+          "path": "1/correlation_Ha",
+          "value": -0.0407752417000751
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "把近简并虚轨道作正交混合，固定活性空间大小。若损失由轨道标签决定，先用整个简并子空间重做选择。",
+      "origin": "派生输入",
+      "scope": "水和苯用于校准，阿司匹林、洛伐他汀使用 PubChem 的固定三维构型。提供四套中性单重态的前沿 8e8o 积分，可按两种规则逐层回缩。固定几何不代表溶液中全部构象。",
+      "second": "用 PySCF 核对校准分子。对两个留出分子，从双激发行列式系数生成一阶密度并独立重选轨道。"
+    },
     "relation": "方法迁移",
     "setup": "从水、苯、阿司匹林、洛伐他汀四个体系起步。冻结各自的一份中性单重态坐标、RHF/6-31G 轨道及前沿 8e8o 母空间。按轨道能或 MP2 自然占据偏离整数程度选择嵌套 4e4o、6e6o 子空间。本题的母空间与留出分子由题库指定，不沿用作者金刚烷胺的片段模型。",
     "source": "P21",
@@ -92,5 +164,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

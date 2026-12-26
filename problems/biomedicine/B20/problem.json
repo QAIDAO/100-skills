@@ -27,10 +27,59 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "局部极小值",
+          "path": "one_flip_witness/cost",
+          "value": -202.22975627795
+        },
+        {
+          "atol": 2e-07,
+          "label": "等均值最优权重",
+          "path": "one_flip_witness/mixture_probability_optimum_vs_empty",
+          "value": 0.892842147786139
+        },
+        {
+          "atol": 0.0,
+          "label": "单翻转命中数",
+          "path": "rows/2/hits_of_64/0",
+          "value": 3
+        }
+      ],
+      "data_source": {
+        "label": "Q-CTRL · 3b7eL 的 71 变量矩阵",
+        "url": "https://github.com/qctrl/notebooks-public/tree/073f0a4dfd7e8fdc5ce2d9878aaa83553e1b9a08/fire-opal/apply/resources"
+      },
+      "paper_control": "核对作者稿的 3b7e（含配体）71 变量实例与作者固定版本的 Q 矩阵。测试只对该代价函数有效，未复算空间水位点或硬件数据。",
+      "paper_level": "数据核算",
+      "protocol": "固定公开 Q71，构造严格单翻转局部极小点。另将全局解和空集混合到相同均值。用 64 个配对种子比较两种局部搜索的命中率与区间。",
+      "result": "局部极小点从未命中全局解，等均值混合却可有 89.28% 全局解。后者用到了已知最优解，只是反例。两种搜索在 1024 次提议时分别命中 3 次和 0 次，区间仍包含零。",
+      "title": "相同平均目标值是否意味着相同命中率？"
+    },
     "gap": "公开的 71 变量矩阵能检验组合优化，但缺少变量到三维氧坐标的映射。平均能量下降也无法说明有限次采样能否命中好解。",
     "pilot": {
-      "download": true,
-      "scope": "从指定 Q71 文件读取数值块，核对均匀期望和整数分支定界最小值。未检验三维水位点。"
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "均匀分布期望",
+          "path": "uniform_mean",
+          "value": 3846.7027559662
+        },
+        {
+          "atol": 2e-07,
+          "label": "71变量最优值",
+          "path": "exact_min",
+          "value": -226.501130999911
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "先固定成本均值，再改变距最优值 1 以内的概率质量。在 256 次提议时即使零命中，也要报告成功概率上界。",
+      "origin": "公开数据",
+      "scope": "对原 Q71 作整数分支定界并核对最优位串。变量到空间水位点的映射仍缺失。",
+      "second": "对固定二元矩阵作线性化，用混合整数规划的最优下界及原矩阵复核。"
     },
     "relation": "直接延伸",
     "setup": "固定 3b7eL 的原 Q71，按 C(x)=xᵀQx 计分。先复算均匀分布期望 3846.702755966201 和已记录的 MILP 最优值 −226.501130999911，保留全部耦合。不要执行下载的 pickle。",
@@ -104,5 +153,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 5
+  "version": 6
 }

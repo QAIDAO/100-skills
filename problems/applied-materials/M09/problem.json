@@ -33,7 +33,77 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "硅空位靶向余量/meV",
+          "path": "SiV0/folded_Eu_margin_meV",
+          "value": -2.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "锗空位靶向余量/meV",
+          "path": "GeV0/folded_Eu_margin_meV",
+          "value": -13.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "硅空位EDC间隔/meV",
+          "path": "SiV0/Eu_minus_A2u_meV/0",
+          "value": 15.0000000000001
+        },
+        {
+          "atol": 2e-07,
+          "label": "硅空位HFDC间隔/meV",
+          "path": "SiV0/Eu_minus_A2u_meV/1",
+          "value": -2.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "锗空位EDC间隔/meV",
+          "path": "GeV0/Eu_minus_A2u_meV/0",
+          "value": 0.99999999999989
+        },
+        {
+          "atol": 2e-07,
+          "label": "锗空位HFDC间隔/meV",
+          "path": "GeV0/Eu_minus_A2u_meV/1",
+          "value": -12.9999999999999
+        }
+      ],
+      "data_source": {
+        "label": "金刚石中性缺陷 · 表 2",
+        "url": "https://arxiv.org/abs/2203.05493v2"
+      },
+      "paper_control": "按作者稿图 1d 的折叠谱 (H−μI)²，固定 EDC 的 ³Eᵤ 能量作先验，在 HFDC 表中比较两个候选根。按表中点值，两个缺陷都会选中另一根。该测试只用两条能级，不代表耗散制态的保真度。",
+      "paper_level": "公式检验",
+      "protocol": "固定 511 原子超胞的两种中性缺陷，取两种双计数处理下的垂直激发能。求 ³Eᵤ 减 ³A₂ᵤ 并传播表格各项最多 0.5 meV 的舍入误差。",
+      "result": "SiV⁰ 从 +15 变为 −2 meV，按表格精度可分辨换序。GeV⁰ 从 +1 变为 −13 meV，前一个区间触及零，换序无法确定。能量不能代替偶极强度，两个方案的差异也不能替代连续缩放。",
+      "title": "双计数选择会改变两个三重态的顺序吗？"
+    },
     "gap": "耗散制态可用对称性和预估能量锁定目标根。但若嵌入势改变了能级顺序，同一个能窗可能指向另一态。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "起点亮态能隙/eV",
+          "path": "0/lowest_bright_gap_eV",
+          "value": 0.370883333581706
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点强度/任意单位",
+          "path": "5/strength",
+          "value": 0.00387875719566782
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "对近简并子空间施加任意基变换，保持总跃迁强度。若最低亮态随基变换跳变，改按簇内总振子强度选态。",
+      "origin": "合成对照",
+      "scope": "先用九轨道双空穴模型检查简并与亮态阈值。另附 SiV⁰ 与 GeV⁰ 两种双计数下的三重态能量，缺屏蔽张量、原积分和三轴偶极。"
+    },
     "relation": "方法迁移",
     "setup": "取中性 SiV 和 GeV 各一套 16e9o 有效模型，固定投影与屏蔽张量，提交一体项、双计数修正、三轴偶极。比较双计数项乘以 0.9、1.0、1.1 的敏感性，不将缩放当新物理。",
     "source": "P39",
@@ -95,5 +165,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

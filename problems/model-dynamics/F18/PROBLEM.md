@@ -2,14 +2,14 @@
 
 # F18 · 生物色素二聚体的二维谱交叉峰，能区分环境记忆和布居转移吗？
 
-> 开放题 · 材料模型与动力学 · 生物色素与二维光谱 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 生物色素与二维光谱 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Benchmarking non-Markovianity measures in digital quantum simulation of open quantum systems](https://doi.org/10.1088/1402-4896/aebfd9)
 
-Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [摘要与数据声明 · 数据可用性声明](https://iopscience.iop.org/article/10.1088/1402-4896/aebfd9)
+Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [出版摘要与作者数据 · v0.2.0 · results/estimator_characterization.json · data.grids](https://github.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/blob/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json)
 
 **论文结果**　论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。
 
@@ -34,11 +34,24 @@ Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [摘要与数据声
 
 **对照与留出测试**　等待时间 t₂=0、10、20 fs 定峰窗，40、80 fs 留出。取 −i(GSB+SE−ESA) 重相位响应，t₁、t₃ 各从 0 到 110 fs，间隔 10 fs。以 1.505 eV 旋转，两轴各补零到 36 点，第一轴负号、第三轴正号做未归一变换后除 144。默认在各 εᵢ 最近格点周围取 3×3 窗，按能量网格面积求复积分。另由单独激发色素 1 的初态读色素 2 布居。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　在固定峰窗计算 Markov 与每个赝模 2、3、4 级的光谱积分及独立布居。低截断只作诊断，未证明环境截断收敛。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　用同一峰窗对照无记忆模型与三档赝模截断，另测布居变化。
 
 ```bash
-python -B starters/benchmarks F18
+python -B starters/benchmarks F18 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 末档2号位布居 | 0.116692668322374 | 2e-07 |
+| 末档第一谱窗积分 | 1.64483347876481e-05 | 1.6448e-10 |
+
+**下一项检验**　保持布居轨迹不变，沿两条频率轴分别平移谱窗。若交叉峰换号，检验其是否由主峰尾部主导。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 替代
 
@@ -48,7 +61,7 @@ python -B starters/benchmarks F18
 |---|---|---|
 | 参数 | ε₁=1.55、ε₂=1.46、J=−0.01、Γ=0.05908、Ω=0.1 eV，ω₀=0，g=√(ΓΩ/2) | [原文](https://arxiv.org/html/2409.05548v1) |
 
-**尚未公开或需注意：**原文二维非线性谱的逐点收敛数据未公开。
+**原案例的限制**　原文二维非线性谱的逐点收敛数据未公开。
 
 ## 什么算解
 

@@ -27,7 +27,59 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "最小能隙扭角/度",
+          "path": "min_abs_gap_deg",
+          "value": 15
+        },
+        {
+          "atol": 2e-07,
+          "label": "最小单三重态能隙/eV",
+          "path": "rows/1/S1_minus_T1_eV",
+          "value": 1.72598034434446
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点能隙/eV",
+          "path": "rows/6/S1_minus_T1_eV",
+          "value": 2.2284135868858
+        },
+        {
+          "atol": 2e-07,
+          "label": "最小能隙处最短非键接距离/Å",
+          "path": "rows/1/min_nonbonded_A",
+          "value": 1.5090166848141
+        }
+      ],
+      "protocol": "在咔唑与二苯砜供受体模型中固定其他自由度，每隔 15° 刚性旋转。对每组积分求 S₁、T₁、T₂，同时检查非键接原子最短距离。",
+      "result": "最小 S₁−T₁ 出现在 15°，约为 1.726 eV，但该构象最短非键接距离仅 1.51 Å。90° 时能隙约为 2.228 eV。缺少弛豫和自旋轨道矩阵，无法判断实际发光效率。",
+      "title": "最小单三重态能隙出现在可行构象上吗？"
+    },
     "gap": "光敏分子的相对论线路给出了自旋轨道项的处理方式。发光体筛选还要同时考虑能级距离和矩阵元，单看能隙可能选错构象。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "最小能隙角/度",
+          "path": "smallest_T1_gap_angle_deg",
+          "value": 90
+        },
+        {
+          "atol": 0.0,
+          "label": "首档混合最强角/度",
+          "path": "broadenings/0/top_angle_deg",
+          "value": 60
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "分别关闭第二条三重态和冻结角度依赖的自旋轨道耦合。若两种消融给出不同的最优角，分开量化近共振与耦合的影响。",
+      "origin": "合成对照",
+      "scope": "先在合成能隙与自旋轨道耦合上检查混合指标。另附咔唑与二苯砜供受体模型的七点刚性扭转积分，缺实算自旋轨道矩阵。"
+    },
     "relation": "方法迁移",
     "setup": "选择一种苯磺酰咔唑衍生物，冻结结构与供受体二面角定义。每 15° 取 0–90° 七个构象。先在无自旋轨道的共同空间求 S₁、T₁、T₂，再算三轴自旋轨道耦合。",
     "source": "P47",
@@ -52,7 +104,7 @@
       "first_author": "Zak",
       "id": "P47",
       "journal": "International Journal of Quantum Chemistry",
-      "locator": "第 2、23–24 页",
+      "locator": "第 2、5、23–24 页",
       "published_online": "2026-08-28",
       "supports": "Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。",
       "title": "Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy",
@@ -78,5 +130,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

@@ -2,14 +2,14 @@
 
 # B26 · 光系统 II 的微小自旋能隙能承受多大的交换参数误差？
 
-> 开放题 · 生物医药 · 光系统II与多金属自旋 · 题面版本 v5 ·
+> 开放题 · 生物医药 · 光系统II与多金属自旋 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Probing the ground state of the antiferromagnetic Heisenberg model on the kagome lattice using geometrically informed variational quantum eigensolver](https://doi.org/10.1103/82g5-bsvp)
 
-Tounsi 等 · Physical Review Research · 2026-10-21 在线发表 · [作者版正文 · 第 9、11 页](https://arxiv.org/abs/2509.18029v3)
+Tounsi 等 · Physical Review Research · 2026-10-21 在线发表 · [作者版正文 · 第 7–9、11 页](https://arxiv.org/abs/2509.18029v3)
 
 **论文结果**　作者在 kagome 反铁磁的小单元上测试几何启发的 VQE。静态自旋结构因子对噪声可比能量更不敏感，能量与关联的误差需要各自测量。
 
@@ -34,11 +34,24 @@ Tounsi 等 · Physical Review Research · 2026-10-21 在线发表 · [作者版�
 
 **对照与留出测试**　用 2b 选择谱估计时间窗或变分深度，冻结到 1b。对两个原点及 48 个扰动点，以总自旋分块 ED 给出最低两个不同自旋扇区，比较量子读出及一阶能量导数预测的翻转。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　在固定磁量子数的空间中按总自旋分块，复算两组交换常数及逐项扰动引发的基态变化。
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　按总自旋分块，复算两组交换常数与逐边扰动。
 
 ```bash
-python -B starters/benchmarks B26
+python -B starters/benchmarks B26 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 1b能隙/cm⁻¹ | 0.322189262220036 | 2e-07 |
+| 2b基态2S | 13 | 0 |
+
+**下一项检验**　在单边扰动临界值附近同时移动两条边，以同一范数和一次扰动比较。检验线性灵敏度是否漏报基态换序。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 

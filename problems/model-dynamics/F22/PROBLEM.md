@@ -2,14 +2,14 @@
 
 # F22 · 分子磁体的交换耦合和零场分裂能从同一组谱线拆开吗？
 
-> 开放题 · 材料模型与动力学 · 分子磁性 / 自旋哈密顿量 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 分子磁性 / 自旋哈密顿量 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / 动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Improved Ising meson spectroscopy simulation on a noisy digital quantum device](https://doi.org/10.1103/5w8p-rc1z)
 
-Hung 等 · APS Open Science · 2026-12-18 在线发表 · [作者版正文 · 第 9、17 页](https://arxiv.org/abs/2512.02516v2)
+Hung 等 · APS Open Science · 2026-12-18 在线发表 · [作者版正文 · 第 1、9、17 页](https://arxiv.org/abs/2512.02516v2)
 
 **论文结果**　作者在 IBM Torino 上用原生分数角门和张量网络压缩测 Ising 激发谱。不同初态有助于激发弱信号。边界条件对照中，主峰近似稳定，弱谱线仍有差异。
 
@@ -34,11 +34,53 @@ Hung 等 · APS Open Science · 2026-12-18 在线发表 · [作者版正文 · �
 
 **对照与留出测试**　在 D=0 和负值上选一阶 Trotter 步长与线路压缩深度。正值留出，比较 ED、原线路与等时长压缩线路。分别用单一最强峰、单偏振全谱、双偏振全谱反演 J 与 D。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　对两个自旋 1 的二聚体做精确对角化，求各向异性改变时的未展宽峰位和偏振强度。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　双自旋 1 模型，比较各向异性下分偏振的未展宽峰位和强度。
 
 ```bash
-python -B starters/benchmarks F22
+python -B starters/benchmarks F22 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首档峰位/meV | 1.077973383806 | 2e-07 |
+| 末档峰强 | 2.41502867831965 | 2e-07 |
+
+### 扩展实验 · 最强峰可以拟合到零误差，交换常数还会偏多少？
+
+**原文对照 · 同模型对照**　按作者稿式 (1) 构造 8 站 Ising 链，取横场 1、纵场 0.3。比较中心 Z 连通谱的开边界和周期边界。格点数、探针和场强由题库设定，未模拟设备噪声。
+
+**新增检验**　在双自旋 1 模型里先强制 D=0，仅用 x 偏振峰拟合 J。用 z 峰检验，再利用两个偏振的能隙解析反演 D 和反铁磁分支上的 J。
+
+**本地 CPU 结果**　D=0.2 meV 时，单峰给出 J=0.94568 meV，低估 z 峰 0.2 meV。双偏振恢复 J=1、D=0.2 meV。这里只验证无噪声的参数可辨识性。
+
+```bash
+python -B starters/benchmarks F22 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 开链最强峰 | 2.8647008389 | 2e-07 |
+| 周期最强峰 | 3.191432412 | 2e-07 |
+| 单峰拟合J/meV | 0.94568322948 | 2e-07 |
+| 留出峰偏差/meV | -0.2 | 2e-07 |
+| 双峰反演D/meV | 0.2 | 2e-07 |
+
+### 第二实现
+
+按双自旋解析能级和张量积算符交叉核对谱线。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks F22 --check --second
+python -B starters/benchmarks F22 --check --challenge --second
+```
+
+**下一项检验**　交换偏振方向而不改变跃迁能量，检查仪器展宽后最强谱线的峰序。若只见单峰，给出各向异性可分辨上限。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -49,7 +91,7 @@ python -B starters/benchmarks F22
 | 参考文献 Q1 | Quantum hardware simulating four-dimensional inelastic neutron scattering（2019） | [原文](https://arxiv.org/abs/1809.07974) |
 | 参考文献 R1 | Coupling single molecule magnets to quantum circuits（2013） | [原文](https://arxiv.org/abs/1306.4276) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

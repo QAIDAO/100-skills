@@ -1,6 +1,6 @@
 # 研究题的本地校准
 
-这些 CPU 程序核对 45 道[研究题](../../problems/RESEARCH.md)里的特定计算。先对齐单位、算符和计数方法，再把自己的量子算法与同一输入上的经典结果比较。程序会公开一部分留出条件的答案，读过答案后的运行应标为回算。模拟读出没有使用 QPU。
+这些 CPU 程序覆盖 97 道[研究题](../../problems/RESEARCH.md)里的特定计算。先对齐单位、算符和计数方法，再把自己的量子算法与同一输入上的经典结果比较。程序会公开一部分留出条件的答案，读过答案后的运行应标为回算。模拟读出没有使用 QPU。
 
 ## 在本地运行
 
@@ -16,13 +16,28 @@ python -B starters/benchmarks M06
 python -B starters/benchmarks F10
 ```
 
-不加题号可列出全部命令的适用范围。38 题安装依赖后可离线运行。单题输出 JSON，包含题面版本、题面和求解模块 SHA-256、外部与内置输入哈希、依赖版本、计算范围及 `results`。模型直接写在题面和代码中时，`inputs_sha256` 为空。保存结果时也请记录环境、线程数和墙钟时间。
+不加题号可列出全部命令的适用范围。本版 97 题安装依赖后均可离线运行。68 道备齐固定模型输入，29 道提供部分输入。单题输出 JSON，包含题面版本、题面和整套执行代码 SHA-256、外部与内置输入哈希、依赖版本、计算范围及 `results`。模型直接写在题面和代码中时，`inputs_sha256` 为空。保存结果时也请记录环境、线程数和墙钟时间。
 
 **第一次运行可先看 B32 的 14 比特混合态。** 在 14 比特模型的单重态中混入 10% 的等权三重态，能量误差为 0.25926 mHa，铜位点纵向关联偏差为 0.01950。按[本题](../../problems/biomedicine/B32/PROBLEM.md)的两个标准，能量通过，关联失败。把三重态改为只取磁量子数 0 时，关联偏差变为 −0.00092。两种密度矩阵同能量，给出了一个可复现的反例。它没有测量实际硬件的态制备误差。
 
+## 复算与扩展实验
+
+```bash
+python -B starters/benchmarks M04 --check
+python -B starters/benchmarks M04 --challenge --check
+python -B starters/benchmarks --all --check > controls.json
+python -B starters/benchmarks --all --challenge --check > extensions.json
+```
+
+校准与扩展分别比较 193、260 个数值。批量命令将逐题状态写到标准错误，全部记录写到标准输出。单题另给出完整数组。输出的 `comparison` 含逐项差值与绝对容差，超差返回非零。若只运行单题下载包，批量命令仅覆盖包内题目。
+
+[扩展实验索引](../../problems/RESEARCH.md#扩展实验)列出 62 个额外检验。46 个实验附有数据核算、同模型对照或公式检验，共覆盖 44 篇不同论文。41 题支持第二实现，其中 13 题还可核对扩展实验。题面中的 `research.pilot.next` 指出可进一步检验的假设。读者可用 [空白表与只读比较器](REVIEW.md) 核对另一种实现。命令不会认定第三方复现。
+
 ## 输入与来源
 
-[输入清单](inputs.json)列出每个文件的地址或仓库路径、字节数和 SHA-256。七题需要外部文件。`--download` 只下载该题文件至内存。已有副本时用 `--input` 指向按清单命名的目录，单文件题也可直接传文件路径。哈希或长度不符会中止，遇到上游改版请保留旧版身份和复算差异。
+根据 [实验入口](solvers.json) 与 [扩展入口](challenges.json) 选择求解器。公开数据指可取的数值记录，派生输入包括从原几何重算的小空间积分和投影。题设模型的参数完全由题面及代码定义。合成对照用于验证流程或构造反例，不能用于断言真实体系的性质。输入来源和覆盖范围分开标注，例如匿名图可以完整覆盖一个数学问题。
+
+[输入清单](inputs.json)列出每个文件的地址或仓库路径、字节数和 SHA-256。B04、B10、B11、B20、C01、C13、F17、M06 另可显式选择校验原档。默认只读取按哈希绑定的数值摘录，不下载原档。`--download` 只下载该题文件至内存。已有副本时用 `--input` 指向按清单命名的目录，单文件题也可直接传文件路径。哈希或长度不符会中止，遇到上游改版请保留旧版身份和复算差异。
 
 ```bash
 python -B starters/benchmarks B11 --download
@@ -36,7 +51,7 @@ python -B starters/benchmarks F17 --input /path/to/source.zip
 | [B10](../../problems/biomedicine/B10/PROBLEM.md) | Qiskit 社区教程中的已打印 Pauli 算符 | 读取 JSON 输出，不执行 notebook |
 | [B11](../../problems/biomedicine/B11/PROBLEM.md) | Strawberry Fields 的 TACE-AS 图与阈值样本 | 区分匹配数平方分布与阈值点击，未测真实分子对接 |
 | [B20](../../problems/biomedicine/B20/PROBLEM.md) | Q-CTRL 的 3b7eL 口袋 Q71 | 校验整文件后仅读已知偏移的浮点数块，不反序列化 pickle |
-| [C01](../../problems/extensions/C01/PROBLEM.md) | [论文 SI](https://doi.org/10.1021/acs.jpca.0c09530.s001) | 另需 Poppler 的 `pdftotext`，只检验固定几何的 CASCI |
+| [C01](../../problems/extensions/C01/PROBLEM.md) | [论文 SI](https://doi.org/10.1021/acs.jpca.0c09530.s001) | 校验原 PDF 时需 Poppler 的 `pdftotext`，只检验固定几何的 CASCI |
 | [C13](../../problems/extensions/C13/PROBLEM.md) | SchedulingLab 的 Brandimarte MK01 | 最早完工规则和可行性检查，未证明最短工期 |
 | [F17](../../problems/model-dynamics/F17/PROBLEM.md) | [作者发布包](https://zenodo.org/records/20140843)的单、双电子积分 | 只读数值，五个内区根和投影谱重不能替代散射截面 |
 

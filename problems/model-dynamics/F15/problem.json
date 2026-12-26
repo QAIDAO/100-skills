@@ -27,7 +27,71 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "氮分子保留比例",
+          "path": "table_S2/N2/retained",
+          "value": 0.247304601899196
+        },
+        {
+          "atol": 2e-07,
+          "label": "CN 最大误差倍数",
+          "path": "table_S2/CN/max_error_ratio",
+          "value": 136.769230769231
+        },
+        {
+          "atol": 1.0438e-10,
+          "label": "半空间初始方案损失谱权",
+          "path": "initial/2/lost_weight",
+          "value": 1.04383719254919e-05
+        },
+        {
+          "atol": 2e-07,
+          "label": "半空间初始方案积分绝对偏差",
+          "path": "initial/2/L1",
+          "value": 0.238822214403688
+        },
+        {
+          "atol": 2e-07,
+          "label": "半空间响应方案积分绝对偏差",
+          "path": "response/2/L1",
+          "value": 0.0922353310304283
+        }
+      ],
+      "data_source": {
+        "label": "SIAM · 表 1 八站参数",
+        "url": "https://arxiv.org/abs/2609.09147v1"
+      },
+      "paper_control": "补充材料表 S2 在 2.00 Å 给出 Ext-SQD 的空间大小与多态最大误差。种子权重截到 10⁻³，N₂、CN 的维数只剩约 25%、29%，误差增至原来的 40、137 倍。这是对表内数据的核算，未重跑分子计算。",
+      "paper_level": "数据核算",
+      "protocol": "在八站物理链的自旋向上加粒子分支，按初始向量概率或八个正交 Krylov 向量的平均权重筛选行列式。只保留 10%、25%、50% 或全部，不重归一。对照 72 步 Lanczos 展宽谱。",
+      "result": "保留一半基底时，按初始权重选取只损失约 0.00001 的谱权，谱的积分绝对偏差却有 0.239。按响应选择后偏差为 0.092，保留 25% 时反而更差。这里用精确向量诊断，未执行量子采样。",
+      "title": "加粒子谱的总权重几乎不变，谱形还可能错多少？"
+    },
     "gap": "多态微扰排序偏爱能量贡献大的组态。携带少量跃迁权重的高能态可能在基态筛选时被剔除，导致谱线消失。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "八站链基态能",
+          "path": "ground_energy",
+          "value": -10.1423001109556
+        },
+        {
+          "atol": 2e-07,
+          "label": "首分支谱变化",
+          "path": "branches/0/L1_change_36_to_72",
+          "value": 0.00121349020029753
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "固定响应基底尺寸，分别移除最高权重基态构型和贡献最大卫星峰的构型。比较两种删减对谱权的影响。",
+      "origin": "公开数据",
+      "scope": "复算表 1 八站物理链的基态和四个加减粒子分支。10、12 站 HF 旋转与样本筛选未包含。"
+    },
     "relation": "方法迁移",
     "setup": "从原 Table 1 的 L=8、10、12 SIAM 链开始，按原式重建 HF 旋转和反项。用 K=36、Δt=π/8 产生样本，η=0.1。分开保存 N、N+1 和 N−1 三个空间。",
     "source": "P15",
@@ -54,12 +118,14 @@
       "year": 2025
     },
     {
-      "access_level": "abstract",
+      "access_level": "supplement",
       "author_count": 4,
       "doi": "10.1021/acs.jctc.6c01125",
+      "evidence_url": "https://doi.org/10.1021/acs.jctc.6c01125.s001",
       "first_author": "Ham",
       "id": "P15",
       "journal": "Journal of Chemical Theory and Computation",
+      "locator": "补充材料第 12 页，表 S2",
       "published_online": "2026-11-24",
       "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
       "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
@@ -85,5 +151,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

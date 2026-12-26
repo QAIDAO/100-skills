@@ -35,8 +35,25 @@
     "application": "材料计算",
     "gap": "相同的红移可以来自均匀带隙变化或实空间束缚。仅用最低激发能无法区分这两种解释。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "调制态逆参与比",
+          "path": "3/IPR",
+          "value": 0.239895329783552
+        },
+        {
+          "atol": 2e-07,
+          "label": "等能平移逆参与比",
+          "path": "3/matched_uniform_IPR",
+          "value": 0.015625
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "精确求解三角超晶格上的单粒子模型，比较同能量平移下的局域化与亮态重叠。"
+      "next": "在 8×8 上把均匀势调到相同基态能，随后对两者施加相同边界扭角。若能量曲率可区分两者，测量它所需的相位精度。",
+      "origin": "题设模型",
+      "scope": "解周期三角网格上的单粒子模型，比较同能量平移下的局域化与亮态重叠。"
     },
     "relation": "方法迁移",
     "setup": "以周期三角网格模拟层间激子质心。格点 u,v=0…L−1，六邻接跃迁 −1 meV，方向为 ±(1,0)、±(0,1)、±(1,−1)。在位势为 −V[cos(2πu/L)+cos(2πv/L)+cos(2π(u+v)/L)]。",
@@ -71,7 +88,7 @@
       "first_author": "Hirsch",
       "id": "P02",
       "journal": "Physical Review Letters",
-      "locator": "第 1、5、21 页",
+      "locator": "第 1、5、21–23 页",
       "published_online": "2026-12-18",
       "supports": "作者提出用六角光晶格中的偶极费米子模拟半导体激子。调制谱和显微读出分别约束激发能与空间结构。调制分析假定每个原胞采用相同的驱动。",
       "title": "Quantum simulation of semiconductor excitons in ultracold dipolar Fermi gases",
@@ -97,5 +114,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

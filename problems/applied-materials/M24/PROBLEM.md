@@ -2,14 +2,14 @@
 
 # M24 · 胶体量子点的双激子能量算准后，俄歇损耗的排序还会错吗？
 
-> 开放题 · 应用材料 · 光电材料 / 纳米晶 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 光电材料 / 纳米晶 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Quantum simulation of semiconductor excitons in ultracold dipolar Fermi gases](https://doi.org/10.1103/hhxc-qm52)
 
-Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版正文 · 第 1、5、21 页](https://arxiv.org/abs/2607.19467v1)
+Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版正文 · 第 1、5、21–23 页](https://arxiv.org/abs/2607.19467v1)
 
 **论文结果**　作者提出用六角光晶格中的偶极费米子模拟半导体激子。调制谱和显微读出分别约束激发能与空间结构。调制分析假定每个原胞采用相同的驱动。
 
@@ -34,11 +34,52 @@ Hirsch 等 · Physical Review Letters · 2026-12-18 在线发表 · [作者版�
 
 **对照与留出测试**　用半宽 20 meV 定时间网格，在 5、10、40 meV 留出。以量子时间相关估计展宽损耗，跟同参数 2Σ|Vᵢ|²η/(δᵢ²+η²) 的能量宽度比较，另删去绝对失谐最大的两态。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　核对四个离散通道对线宽的贡献，并与只保留两个最近通道的近似比较。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　核对四个离散通道对线宽的贡献，并与只保留两个最近通道的近似比较。
 
 ```bash
-python -B starters/benchmarks M24
+python -B starters/benchmarks M24 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 首组A线宽/meV | 0.8 | 2e-07 |
+| 末组B线宽/meV | 0.568597285067873 | 2e-07 |
+
+### 扩展实验 · 只留两个最近通道，会错过损耗排序的反转吗？
+
+**原文对照 · 公式检验**　从作者稿补充式 (S93) 取 K 点三键形状因子。等强时相消，单键提高 10% 后模为 0.1。损耗通道是另一项应用测试，未复算激子吸收谱。
+
+**新增检验**　把线宽之差除以 2η，以 η² 为变量清掉正分母，在 5 到 40 meV 穷举所有实根并回代。依次保留全部、删去偏移 60 meV 的通道和只取最近两个通道。
+
+**本地 CPU 结果**　四通道在 29.872 meV 处换序，去掉最远的一个后推迟到 35.688 meV。只剩两通道时区间内没有交点，40 meV 处预测的排序也相反。该结论针对题设离散通道。
+
+```bash
+python -B starters/benchmarks M24 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 单键扰动后的模 | 0.0999999999999999 | 2e-07 |
+| 全通道交点/meV | 29.8716893931444 | 2e-07 |
+| 三通道交点/meV | 35.6876764823967 | 2e-07 |
+| 两通道交点数 | 0 | 0 |
+
+### 第二实现
+
+在复能量平面求响应，逐段搜索线宽交点。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks M24 --check --second
+python -B starters/benchmarks M24 --check --challenge --second
+```
+
+**下一项检验**　求展宽从 5 到 40 meV 时两种线宽相等的点。再删最远通道，检查换序点是否消失或移出该区间。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -49,7 +90,7 @@ python -B starters/benchmarks M24
 | 参考文献 R1 | Electron-hole correlations govern Auger recombination in nanostructures（2018） | [原文](https://arxiv.org/abs/1808.10404) |
 | 参考文献 R2 | Pseudopotential theory of Auger processes in CdSe quantum dots（2003） | [原文](https://eprints.whiterose.ac.uk/75645/) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

@@ -33,10 +33,60 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "原始过线数",
+          "path": "raw_pass",
+          "value": 12
+        },
+        {
+          "atol": 0.0,
+          "label": "修正过线数",
+          "path": "rescaled_pass",
+          "value": 10
+        },
+        {
+          "atol": 2e-07,
+          "label": "16站π原始偏差",
+          "path": "rows/12/raw_error",
+          "value": -0.0140226103013431
+        },
+        {
+          "atol": 2e-07,
+          "label": "16站π修正偏差",
+          "path": "rows/12/rescaled_error",
+          "value": -0.0489578755968735
+        }
+      ],
+      "paper_control": "按作者稿式 (6) 测试乘保真度这一特定规则。原文处理二维磁化，这里刻意换成一维静态二点量的动量和，未重现全程多次截断。",
+      "paper_level": "公式检验",
+      "protocol": "对周期反铁磁链基态只作一次半链 Schmidt 截断。保留 4、8、16 项，临界简并项全部保留。比较乘保真度前后两个动量的静态谱权，以未截断的精确态为参照。",
+      "result": "在 12、16 站的 12 个留出组合中，原始估计全部满足 3% 误差限制，乘保真度后只剩 10 个。16 站、π、保留 4 项时，偏差从 −1.40% 放大到 −4.90%。未验证动态分位数。",
+      "title": "用截断保真度修正谱权，会把过线的结果改成不过线吗？"
+    },
     "gap": "局域关联误差小，沿整链求和后仍可能掩盖弱谱边。需要在相同时间窗和展宽下比较量子读出及低键维张量网络。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "末组静态权重",
+          "path": "5/static_weight",
+          "value": 0.169859394031665
+        },
+        {
+          "atol": 2e-07,
+          "label": "末组90%分位/J",
+          "path": "5/p90_J",
+          "value": 2.04857396494056
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "用定磁化扇区的基态与 Lanczos 方法，核对两个动量的静态权重及高斯展宽后的分位数。"
+      "next": "按链长反比缩小展宽，再与固定展宽外推比较。若上下边界变化大于谱权误差，不能把单一宽度下的分位数等同连续谱边缘。",
+      "origin": "题设模型",
+      "scope": "定磁化基态与 Lanczos 给出两个动量处的谱权和展宽分位数。"
     },
     "relation": "方法迁移",
     "setup": "从 L=8、12、16 周期反铁磁链开始，H=JΣSᵢ·Sᵢ₊₁，J=1，S=σ/2。基态作用 Oq=Σexp(iqj)Sⱼᶻ/√L，取 q=π 和 π/2。正频谱用标准差 0.1J 的高斯核。",
@@ -71,7 +121,7 @@
       "first_author": "Mandrà",
       "id": "P44",
       "journal": "PRX Quantum",
-      "locator": "第 11–12 页",
+      "locator": "第 4、11–12 页",
       "published_online": "2026-09-08",
       "supports": "作者用保真度信息修正有限键维 MPS 对二维自旋系统磁化与关联的估计。图中部分误差来自外推，迁移到其他观测量时仍需独立参照。",
       "title": "A Heuristic for Matrix Product State Simulation of Out-of-Equilibrium Dynamics of Two-Dimensional Quantum Spin Systems",
@@ -96,5 +146,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

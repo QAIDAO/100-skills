@@ -54,6 +54,10 @@ run = """
 set -eu
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 python -B -m unittest discover -v -s starters/benchmarks
+python -B starters/benchmarks --all --check > /dev/null
+python -B starters/benchmarks --all --challenge --check > /dev/null
+python -B starters/benchmarks --all --second --check > /dev/null
+python -B starters/benchmarks --all --challenge --second --check > /dev/null
 """
 
 [tasks.tidy]

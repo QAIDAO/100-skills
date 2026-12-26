@@ -2,14 +2,14 @@
 
 # B18 · 丙二醛短时传播的编码误差会不会掩盖左右势阱差异？
 
-> 开放题 · 生物医药 · 质子转移 / 核电子动力学 · 题面版本 v4 ·
+> 开放题 · 生物医药 · 质子转移 / 核电子动力学 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Simulating high-accuracy nuclear motion Hamiltonians using discrete variable representation and Walsh–Hadamard QROM on fault-tolerant quantum computers](https://doi.org/10.1088/2058-9565/ae9d1b)
 
-Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、20–22 页](https://arxiv.org/abs/2510.19062v2)
+Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、18、20–22 页](https://arxiv.org/abs/2510.19062v2)
 
 **论文结果**　论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。
 
@@ -34,6 +34,25 @@ Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [
 
 **对照与留出测试**　只在 Middle 选择 1、2、4、8 步二阶乘积公式中的最低合格档，固定项序后移到 Left 与 Right。以同文件稀疏 Krylov 传播为参照，单列两端最坏误差。
 
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　从三份 18 比特算符的二阶和四阶中心矩求返回概率的解析界。界宽不足以判分时还需求完整传播。
+
+```bash
+python -B starters/benchmarks B18 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 左端零串方差/Ha² | 0.0699960748981505 | 2e-07 |
+| 第三几何探针1返回下界 | 0.994754266890198 | 2e-07 |
+
+**下一项检验**　在同一几何把相邻对易项分组后翻转组序，保持总步数。若返回概率落在精确矩界之外，先检查译码和演化误差。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 替代
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +62,7 @@ Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [
 | 哈密顿量 | 作者公开 Left、Right（各 5,229 项）与 Middle（3,607 项）三个 18 比特哈密顿量（固定 commit） | [原文](https://github.com/stfc/quantum-neo-dynamics/tree/11bbce067a250eb7dc7b91994dc9fd5f4d483566) |
 | 论文 | PCCP，arXiv:2507.08996 | [原文](https://doi.org/10.1039/D5CP04097C) |
 
-**尚未公开或需注意：**22 比特 Jordan–Wigner 到 18 比特的模式顺序、Clifford 变换与电子/质子数算符未公开，比特 0 不对应质子占据。
+**原案例的限制**　22 比特 Jordan–Wigner 到 18 比特的模式顺序、Clifford 变换与电子/质子数算符未公开，比特 0 不对应质子占据。
 
 ## 什么算解
 

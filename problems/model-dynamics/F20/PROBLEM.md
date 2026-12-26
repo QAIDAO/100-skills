@@ -2,14 +2,14 @@
 
 # F20 · 高压氢化物的氢氘频移，何时不能再用简谐质量缩放？
 
-> 开放题 · 材料模型与动力学 · 超导材料 / 电子—声子 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 超导材料 / 电子—声子 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：QPE / 动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Simulating high-accuracy nuclear motion Hamiltonians using discrete variable representation and Walsh–Hadamard QROM on fault-tolerant quantum computers](https://doi.org/10.1088/2058-9565/ae9d1b)
 
-Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、20–22 页](https://arxiv.org/abs/2510.19062v2)
+Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、18、20–22 页](https://arxiv.org/abs/2510.19062v2)
 
 **论文结果**　论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。
 
@@ -34,11 +34,41 @@ Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [
 
 **对照与留出测试**　用 m=1 选择 Walsh 截断和时间步，在 m=2 留出。比较未压缩 Fourier DVR 与独立振子基对角化，求 r=(E₁−E₀)D/(E₁−E₀)H。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用三种 Fourier 网格与独立振子基求氢氘基频及比值，检查奇偶性和边界概率。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　以三档 Fourier 网格和振子基交叉计算氢氘频率比，保留边界概率。
 
 ```bash
-python -B starters/benchmarks F20
+python -B starters/benchmarks F20 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 末档氘氢频率比 | 0.667361357167203 | 2e-07 |
+
+### 扩展实验 · 只保留最大的 Walsh 系数，能保住同位素的频率比吗？
+
+**原文对照 · 公式检验**　按作者稿式 (66)、(67)，在整数表上核对两次未归一化 Walsh–Hadamard 变换等于网格大小乘原表。这里检验数据表示，未实现作者的完整 QROM。
+
+**新增检验**　固定 64 点周期网格，将势能乘 4,096 取最近整数，按 Walsh 系数绝对值降序保留 4、16、32、64 项。直接对角化重建势能下的氢、氘哈密顿量。与未量化势能的同网格结果比较。
+
+**本地 CPU 结果**　b=0.2 时保留 32 项，两种质量中较大的基频相对误差为 45.4%，比值误差 0.130。保留全部 64 项后，比值误差约 2.45×10⁻⁶。不能从保留项数直接推断材料计算的电路成本。
+
+```bash
+python -B starters/benchmarks F20 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 半表最大相对误差 | 0.454236078294136 | 2e-07 |
+| 半表比值误差 | 0.130035689149211 | 2e-07 |
+| 全表比值误差 | 2.44858488973598e-06 | 2.4486e-11 |
+
+**下一项检验**　固定势能面，只在重同位素上加密网格。若频率比漂移反而放大，检查两种同位素原有误差抵消。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -50,7 +80,7 @@ python -B starters/benchmarks F20
 | 参考文献 Q1 | Electron-Phonon Systems on a Universal Quantum Computer（2018） | [原文](https://arxiv.org/abs/1802.07347) |
 | 参考文献 Q2 | Recompilation-enhanced simulation of electron-phonon dynamics on IBM Quantum computers（2022） | [原文](https://arxiv.org/abs/2202.08270) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

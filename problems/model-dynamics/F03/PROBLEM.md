@@ -2,14 +2,14 @@
 
 # F03 · 三维冷原子模拟给出的反铁磁临界密度有多稳？
 
-> 开放题 · 材料模型与动力学 · 强关联模型与相变 · 题面版本 v4 ·
+> 开放题 · 材料模型与动力学 · 强关联模型与相变 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Hybrid quantum-classical analog simulation of two-dimensional Fermi-Hubbard models with neutral atoms within an auxiliary-spin approximation](https://doi.org/10.1103/s7tq-rz7c)
 
-Julià-Farré 等 · Physical Review Research · 2026-11-24 在线发表 · [作者版正文 · 第 1、8–9 页](https://arxiv.org/abs/2510.05897v1)
+Julià-Farré 等 · Physical Review Research · 2026-11-24 在线发表 · [作者版正文 · 第 1、6、8–9 页](https://arxiv.org/abs/2510.05897v1)
 
 **论文结果**　作者用自洽耦合的费米子与辅助自旋近似二维 Hubbard 系统。附录比较原辅助自旋哈密顿量和 Rydberg 阵列实现的体内准粒子权重，可与前一步模型近似分开检验。
 
@@ -34,6 +34,25 @@ Julià-Farré 等 · Physical Review Research · 2026-11-24 在线发表 · [作
 
 **对照与留出测试**　逐侧留出离峰最近的两点。用剩余点拟合，比较预测对数似然与局部线性基线。用半填充 QMC 的结构因子定义检查模拟器的归一化。
 
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　用 46 个测量点检验临界拟合。每侧最近两点留出，比较固定与自由指数、背景和圆滑假设。
+
+```bash
+python -B starters/benchmarks F03 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 低侧临界密度 | 0.926994051832639 | 2e-07 |
+| 高侧临界密度 | 1.0991202917274 | 2e-07 |
+
+**下一项检验**　以同一侧未参加拟合的点，检验加入一个仅改变宽度的参数能否同时修复两侧预测。若效果相反，不能把单一宽度解释为仪器展宽。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 替代
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +62,7 @@ Julià-Farré 等 · Physical Review Research · 2026-11-24 在线发表 · [作
 | 数据 | 作者公开数据：46 个密度点的结构因子 Sπ | [原文](https://zenodo.org/records/11195759) |
 | 论文 | Nature 2024，图 4（U/t≈11.75，固定指数 1.396） | [原文](https://www.nature.com/articles/s41586-024-07689-2/figures/4) |
 
-**尚未公开或需注意：**原始位串与探测校准未公开。
+**原案例的限制**　原始位串与探测校准未公开。
 
 ## 什么算解
 

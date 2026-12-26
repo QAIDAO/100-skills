@@ -35,8 +35,25 @@
     "application": "材料计算",
     "gap": "静态四站模型有两道 CNOT 的解析传播。加入能隙涨落和不可逆捕获后，瞬时受体布居最高的耦合未必能产生最大累计捕获。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首组400fs捕获率",
+          "path": "rows/0/captured/2",
+          "value": 0.314017725794069
+        },
+        {
+          "atol": 2e-07,
+          "label": "末组400fs捕获率",
+          "path": "rows/17/captured/2",
+          "value": 0.284538078874249
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "用随机 Liouville 方程的 Hermite 展开计算三个时刻的无条件捕获概率，比较 12、24、48 项截断。"
+      "next": "同时缩短噪声相关时间和提高展开层级。检验先取白噪声极限与先增加层级得到的捕获率是否相同。",
+      "origin": "题设模型",
+      "scope": "固定有色噪声模型，在三档时间和多种层级截断下计算无条件捕获。"
     },
     "relation": "方法迁移",
     "setup": "以 |00⟩ 为供体，|11⟩ 为捕获站。H=0.010 ZI+V(IX+XX) eV，V=0.03、0.04、0.05 eV。捕获率 1/200 fs⁻¹。给 ZI 加零均值高斯噪声，相关函数为 (0.01 eV)² exp(−|t|/τ)，τ=10、100 fs。取 ℏ=0.6582119569 eV·fs，从平稳 Ornstein–Uhlenbeck 过程起步，捕获跳跃为 √(1/200 fs⁻¹) |sink⟩⟨11|，不回注。",
@@ -71,7 +88,7 @@
       "first_author": "Christensen",
       "id": "P31",
       "journal": "Physical Review A",
-      "locator": "第 2–3 页",
+      "locator": "第 2–3、5 页",
       "published_online": "2026-10-13",
       "supports": "论文从高斯环境的浴关联函数构造依次与系统相互作用的辅助比特，讨论有限长度截断的可控误差。辅助比特数量与演化时间步长是不同的收敛参数。",
       "title": "Ancilla-train quantum algorithm for simulating non-Markovian open quantum systems",
@@ -96,5 +113,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 4
+  "version": 5
 }

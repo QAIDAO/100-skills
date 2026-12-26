@@ -39,10 +39,70 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "纯位移真空概率",
+          "path": "6/coherent_vacuum_probability",
+          "value": 0.0428307194367508
+        },
+        {
+          "atol": 0.0,
+          "label": "单模样本数",
+          "path": "6/single_mode_draws",
+          "value": 131072
+        },
+        {
+          "atol": 2e-07,
+          "label": "总变差",
+          "path": "6/model_TV_without_rotation",
+          "value": 0.0141900263987913
+        },
+        {
+          "atol": 2e-07,
+          "label": "完整模型召回率",
+          "path": "6/budgets/3/full_expected_recall",
+          "value": 0.999999999766329
+        },
+        {
+          "atol": 2e-07,
+          "label": "平行模召回率",
+          "path": "6/budgets/3/parallel_expected_recall",
+          "value": 0.49853767539165
+        }
+      ],
+      "data_source": {
+        "label": "振动模型 · 补充表 I、II",
+        "url": "https://arxiv.org/abs/1908.03598v2"
+      },
+      "paper_control": "在真空初态、只含位移的特例，用 S=α² 的两路独立 Poisson 分布逐格核对谐振重叠积分。按出版正文的 NP 计数，65,536 个双模完整事件消耗 131,072 个单模样本。非真空初态和完整旋转模型不套用此分布。",
+      "paper_level": "公式检验",
+      "protocol": "用生成函数与独立积分交叉核对概率，再关掉模式旋转。在同一弱线定义下，用二项分布计算不同读出预算的期望召回率。",
+      "result": "SO₂ 真空初态下，总变差约 0.0142。65536 次读出时，完整模型的弱线期望召回率接近 1，平行模近似仅为 0.499。增加读出无法消除模型误差。",
+      "title": "总变差很小，弱谱线仍会漏掉多少？"
+    },
     "gap": "相干态采样能重建位移主导的谱。加入模式旋转、频率变化或初态振动激发后，最先丢失的可能是强度较低但能区分结构的谱带。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "SO₂真空态总变差",
+          "path": "6/parallel/spectrum_TV",
+          "value": 0.0141900263987928
+        },
+        {
+          "atol": 2e-07,
+          "label": "SO₂真空态弱带召回率",
+          "path": "6/parallel/recall",
+          "value": 0.5
+        }
+      ],
+      "coverage": "部分输入",
       "download": false,
-      "scope": "积分计算四种分子跃迁的八组双模谐振谱。用相同频率分桶，比较省掉旋转与仅保留位移时的总变差和弱峰召回。不包含胸腺嘧啶或非谐结果。"
+      "next": "在同一批计数上平移谱桶边界 50 cm⁻¹。若全谱误差仍达标而弱带召回不稳，区分能量分辨率限制和模型缺项。",
+      "origin": "派生输入",
+      "scope": "四组公开双模参数、八条谐振谱。比较保留和省略模式旋转的结果，未包含胸腺嘧啶的非谐谱。"
     },
     "relation": "方法迁移",
     "setup": "采用随题的四组双模参数。读作者 v2 补充表 I 的初末波数和表 II 的无量纲 α、ζ、ζ′、θ，θ 按弧度，用式 S7 的旋转方向。坐标变换 q′=Lq+√2 α，L=diag(exp ζ′) R(θ) diag(exp(−ζ))，R 的首行为 (cosθ,−sinθ)。初态和末态量子数记 n、m。谱桶编号为 floor[(m·ν′−n·ν)/100]，ν、ν′ 用 cm⁻¹，保留负数。初态取真空且 L 为单位阵时，两个计数是均值为 |αᵢ|² 的独立 Poisson 变量。",
@@ -130,5 +190,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 5
+  "version": 6
 }

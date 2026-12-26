@@ -40,6 +40,28 @@
   "research": {
     "application": "生物医药",
     "gap": "自旋相关哈密顿量已有算法成本分析，具体到铂配合物，仍需确认自旋轨道修正相对溶剂和轨道选择是否可分辨。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "中点相对能/kcal·mol⁻¹",
+          "path": "relative_kcal_mol/4",
+          "value": 18.1552605375605
+        },
+        {
+          "atol": 2e-07,
+          "label": "网格最高点坐标/Å",
+          "path": "highest_grid_coordinate_A",
+          "value": 1.2
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "把同一离散峰附近的步长减半，再单独加入自旋轨道项。若网格误差已超过修正量，则无法区分两种相对论方案。",
+      "origin": "派生输入",
+      "scope": "顺铂和水的九点守恒刚性簇，Pt 用 LANL2DZ 及其 ECP。未含显式自旋轨道项与约束优化。",
+      "second": "通过 PySCF 在全九点分别按总自旋识别最低单重态，重算最高点。"
+    },
     "relation": "方法迁移",
     "setup": "建立中性 cis-[Pt(NH₃)₂Cl₂] 与一分子水的守恒簇，以 r(Pt–Cl离去)−r(Pt–O进入) 为坐标，在 −1.2 到 1.2 Å 每 0.3 Å 约束优化。两种计算共享相同几何、标量相对论基线和电子数。",
     "source": "P47",
@@ -82,7 +104,7 @@
       "first_author": "Zak",
       "id": "P47",
       "journal": "International Journal of Quantum Chemistry",
-      "locator": "第 2、23–24 页",
+      "locator": "第 2、5、23–24 页",
       "published_online": "2026-08-28",
       "supports": "Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。",
       "title": "Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy",
@@ -108,5 +130,5 @@
       "VQE"
     ]
   },
-  "version": 4
+  "version": 5
 }

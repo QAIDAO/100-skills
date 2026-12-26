@@ -39,7 +39,73 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "16 点临界值",
+          "path": "antiperiodic_chain/grids/0/transition",
+          "value": 1.01959115820832
+        },
+        {
+          "atol": 2e-07,
+          "label": "32 点临界值",
+          "path": "antiperiodic_chain/grids/1/transition",
+          "value": 1.00483857237631
+        },
+        {
+          "atol": 0.0,
+          "label": "32 点有限网格绕数",
+          "path": "antiperiodic_chain/grids/1/test/winding",
+          "value": 1
+        },
+        {
+          "atol": 6.9383e-11,
+          "label": "末档最小三四态间隙",
+          "path": "meshes/8/min_gap_34",
+          "value": 6.93834800635784e-06
+        },
+        {
+          "atol": 1e-12,
+          "label": "末档最小奇异值",
+          "path": "meshes/8/min_link_singular",
+          "value": 0.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "下带对照陈数",
+          "path": "filled_lower_band_chern/0",
+          "value": -1.0
+        }
+      ],
+      "paper_control": "按图 4 的反周期链 λ₂=0，在相邻赝自旋反向处对数值求根与 1/cos(π/N) 互验。λ₁=1.01 时，16 点绕数为 0，32 点为 1。检验的是理想网格效应，不将一维绕数与二维陈数等同。",
+      "paper_level": "同模型对照",
+      "protocol": "依次使用 6×6、12×12、24×24 网格。对跨边界与普通链接重建实空间轨道，独立比较 Slater 行列式，并以填满下带作对照。",
+      "result": "三组质量参数在三档网格上均有奇异链接，九次都不赋多体陈数。填满下带的对照分别给出 −1、−1、0。缺失的拓扑数不得填零。",
+      "title": "网格加密能否消除奇异的扭角链接？"
+    },
     "gap": "单粒子绕数对方向误差敏感。推广至近简并的多体流形时，随意交换根序、子空间几乎正交和有限尺寸电荷序都会干扰判断。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "首组最小三四态能隙",
+          "path": "0/min_gap_34",
+          "value": 0.00259962936238411
+        },
+        {
+          "atol": 1e-12,
+          "label": "末组最小链接奇异值",
+          "path": "2/min_link_singular",
+          "value": 0.0
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "平移整套扭角网格半个网格间距，检验奇异链接是否跟着移动。对持续闭隙的区域扩大低能投影的秩，检查谱流。",
+      "origin": "题设模型",
+      "scope": "在 3×4 投影模型做 6×6 扭角扫描。奇异链接与闭隙均保留未决，扩展命令给出 12×12 和 24×24。"
+    },
     "relation": "方法迁移",
     "setup": "以双带模型 h(k)=(sin kx,sin ky,m+cos kx+cos ky)·σ 为校准，3×4 周期胞、4 个无自旋费米子。下带展平后投影最近邻胞密度排斥 V=1，m=−1、−1.9、−2.1。对两方向施加扭角。",
     "source": "P27",
@@ -75,12 +141,14 @@
       "year": 2019
     },
     {
-      "access_level": "abstract",
+      "access_level": "published_text",
       "author_count": 2,
       "doi": "10.1088/1674-1056/aeba6a",
+      "evidence_url": "https://cpb.iphy.ac.cn/en/article/pdf/preview/10.1088/1674-1056/aeba6a.pdf",
       "first_author": "Liu",
       "id": "P27",
       "journal": "Chinese Physics B",
+      "locator": "第 2、4、6 页，式 (4)–(5) 和图 4–5",
       "published_online": "2026-10-28",
       "supports": "作者测量有限动量网格上的绕数，发现相边界附近相邻赝自旋接近反向时，微小方向误差也能导致整数跳变。",
       "title": "Winding-Number Measurements in a Noisy Quantum Simulation",
@@ -107,5 +175,5 @@
       "振幅估计/采样"
     ]
   },
-  "version": 4
+  "version": 5
 }

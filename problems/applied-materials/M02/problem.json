@@ -39,6 +39,28 @@
   "research": {
     "application": "材料计算",
     "gap": "固定空间求解偏差和空间外关联都能改变势垒。已有 QSE 在同空间仍超出 1 kcal/mol，不能把两种误差混成一次修正。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "环加成势垒/Ha",
+          "path": "cycloaddition_barrier_Ha",
+          "value": 0.0725448038828915
+        },
+        {
+          "atol": 2e-07,
+          "label": "过渡构型首隙/eV",
+          "path": "stations/2/gaps_eV/1",
+          "value": 4.41739855091465
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "把远距反应物组合作为额外超分子端点。若补动态关联后远距仍不等于两单体之和，先量化尺寸一致性偏差。",
+      "origin": "派生输入",
+      "scope": "按公开几何重建三个不同阶数的前沿空间，含各自的常数。结果只约束固定轨道下的势垒。",
+      "second": "用 PySCF 直接求三个分子的能量和过渡构型的前两个根。"
+    },
     "relation": "方法迁移",
     "setup": "按原 SI 的乙烯、环戊二烯和 TS1A 几何，依次冻结 2e2o、4e4o、6e6o 空间与 aug-cc-pVTZ 密度拟合积分。势垒定义为 TS1A 减去两个孤立反应物。",
     "source": "P33",
@@ -72,7 +94,7 @@
       "first_author": "Zheng",
       "id": "P33",
       "journal": "The Journal of Physical Chemistry A",
-      "locator": "第 9–11 页",
+      "locator": "第 8–11 页",
       "published_online": "2026-10-07",
       "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
       "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
@@ -97,5 +119,5 @@
       "VQE"
     ]
   },
-  "version": 5
+  "version": 6
 }

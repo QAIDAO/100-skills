@@ -27,10 +27,66 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "低支角动量本征值",
+          "path": "LS/0",
+          "value": -1.0
+        },
+        {
+          "atol": 2e-07,
+          "label": "排序交点",
+          "path": "crossing",
+          "value": 0.539621858088064
+        },
+        {
+          "atol": 2e-07,
+          "label": "7位众数最大误差/meV",
+          "path": "results/2/max_mode_error_meV",
+          "value": 5.42094384167764
+        },
+        {
+          "atol": 2e-07,
+          "label": "8位众数最大误差/meV",
+          "path": "results/3/max_mode_error_meV",
+          "value": 3.03028128088302
+        },
+        {
+          "atol": 2e-07,
+          "label": "8位最差单次成对成功率",
+          "path": "results/3/worst_single_pair_success",
+          "value": 0.754562558578805
+        }
+      ],
+      "paper_control": "取作者稿式 (6) 的单中心角动量因子，在 p 壳直接构造 L·S，核对 −1 和 1/2 两支的二重和四重简并。未引入真实重原子径向积分或二电子自旋轨道项。",
+      "paper_level": "公式检验",
+      "protocol": "固定能窗 [−0.2,0.8) eV，λ=0、0.5 之外的九点用于评估。解析计算两根各自的理想 QPE 读出分布，再卷积求成对能差误差不超过 5 meV 的概率。",
+      "result": "首个排序翻转点为 λ≈0.53962。7 位时最可能读数的最坏偏差 5.42 meV，8 位降到 3.03 meV，但 8 位单次成对达标概率最低只有 75.5%。假定精确本征态输入，不含制态失败。",
+      "title": "最可能的相位读数过线后，单次测量有多可靠？"
+    },
     "gap": "若自旋轨道项本身就移动了待分辨的能量差，提高相位精度并不能弥补哈密顿量的缺项。资源外推需要一个可核对的相对论极限。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "末档能差/meV",
+          "path": "10/B_minus_A_meV",
+          "value": -43.844718719117
+        },
+        {
+          "atol": 2e-07,
+          "label": "末档遗漏误差/meV",
+          "path": "10/omission_error_meV",
+          "value": 73.844718719117
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "解析求两个匿名 2×2 矩阵的最低本征值，给出能差曲线和忽略耦合的误差。"
+      "next": "在发生符号翻转的区间把耦合步长连续减半。只在两端的能差置信带均不跨零时，给出可证的换序区间。",
+      "origin": "题设模型",
+      "scope": "解析求两个局域能级块的最低本征值。没有真实重元素的相对论积分。"
     },
     "relation": "方法迁移",
     "setup": "先用两个抽象局域能级块校验，单位 eV。A、B 的对角分别为 (0,0.4)、(0.03,0.13)，实对称非对角分别为 0.05λ、0.12λ。λ 从 0 到 1 每 0.1 取点。该参数表仅用于灵敏度测试。",
@@ -56,7 +112,7 @@
       "first_author": "Zak",
       "id": "P47",
       "journal": "International Journal of Quantum Chemistry",
-      "locator": "第 2、23–24 页",
+      "locator": "第 2、5、23–24 页",
       "published_online": "2026-08-28",
       "supports": "Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。",
       "title": "Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy",
@@ -81,5 +137,5 @@
       "QPE"
     ]
   },
-  "version": 4
+  "version": 5
 }

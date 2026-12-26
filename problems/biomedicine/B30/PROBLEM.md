@@ -2,14 +2,14 @@
 
 # B30 · DNA 光修复模型中，两根环丁烷键有可分辨的先后断裂倾向吗？
 
-> 开放题 · 生物医药 · 核酸光化学 / 酶修复 · 题面版本 v3 ·
+> 开放题 · 生物医药 · 核酸光化学 / 酶修复 · 题面版本 v4 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD
 
 ## 生物医药 · 方法迁移
 
 [Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks](https://doi.org/10.1021/acs.jctc.6c01125)
 
-Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · 出版摘要
+Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · [出版摘要与补充材料 · 补充材料第 12 页，表 S2](https://doi.org/10.1021/acs.jctc.6c01125.s001)
 
 **论文结果**　作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。
 
@@ -34,6 +34,44 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 
 **对照与留出测试**　仅用对角四点选择量子子空间。对其余点以同空间多参考解为准，比较从原点出发只沿一个坐标增加一步的两类单调路径，分别限定第一步断哪根键，寻找最低的路径最大能量。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　先在合成双坐标面核对枚举与动态规划。另附 cis–syn 二聚体阴离子 16 个约束构型和积分，未覆盖连续路径及大活性空间。
+
+```bash
+python -B starters/benchmarks B30 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 路径一最小峰高/eV | 0.317901238275073 | 2e-07 |
+| 加密路径二最小峰高/eV | 0.246739447404159 | 2e-07 |
+
+### 扩展实验 · 第一步较省能量的路径，全程峰值一定更低吗？
+
+**计算数据来源**　[PubChem CID 49867761 · 去糖磷酸后构造模型](https://pubchem.ncbi.nlm.nih.gov/compound/49867761)
+
+**新增检验**　固定阴离子双重态，对两条桥键各拉长 0、0.3、0.6、0.9 Å，重算 5e5o 的最低双重态。分别约束首步方向，用枚举和动态规划核对路径最高能量的最小值。
+
+**本地 CPU 结果**　首步增量分别为 0.155 和 1.045 eV，两族路径的最低峰高却同为 2.664 eV，均由共同终点决定。基组缺弥散函数，离散网格不支持反应势垒和动力学判断。
+
+```bash
+python -B starters/benchmarks B30 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 第一方向首步/eV | 0.154504388059873 | 2e-07 |
+| 第二方向首步/eV | 1.04463052340373 | 2e-07 |
+| 第一方向最低峰高/eV | 2.66371530493883 | 2e-07 |
+| 第二方向最低峰高/eV | 2.66371530493883 | 2e-07 |
+
+**下一项检验**　去除首步约束后先求全局瓶颈，再分别禁止两种首步。若加密网格使差异趋零，报告首步定义造成的假偏好。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +81,7 @@ Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表
 | 参考文献 R1 | A QM/MM Investigation of Thymine Dimer Repair by DNA Photolyase（2009） | [原文](https://infoscience.epfl.ch/items/c63e1a49-583c-4532-907a-6404db42ce4b) |
 | 参考文献 R2 | Electron Tunneling Pathways and Role of Adenine in Repair of Cyclobutane Pyrimidine Dimer by DNA Photolyase（2012） | [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3354007) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

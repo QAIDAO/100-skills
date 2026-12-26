@@ -2,14 +2,14 @@
 
 # C01 · 电池中 Li₂O₄ 重排的能差，对过渡态坐标和轨道选择有多敏感？
 
-> 开放题 · 交叉方向与算法 · 电池与电化学 · 题面版本 v5 ·
+> 开放题 · 交叉方向与算法 · 电池与电化学 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / SQD
 
 ## 材料计算 · 方法迁移
 
 [Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks](https://doi.org/10.1021/acs.jctc.6c01125)
 
-Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · 出版摘要
+Ham 等 · Journal of Chemical Theory and Computation · 2026-11-24 在线发表 · [出版摘要与补充材料 · 补充材料第 12 页，表 S2](https://doi.org/10.1021/acs.jctc.6c01125.s001)
 
 **论文结果**　作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。
 
@@ -34,11 +34,32 @@ R、P 使用 SI 原件。另建候选 TS*，仅把第 3 页 O3.z 从 +0.70575883
 
 **对照与留出测试**　在 R、P 选采样与轨道跟踪规则，再算 TS* 和沿 O3.z ±0.02 Å 的两个扰动点。与含 HOMO/LUMO 或 HOMO−6/LUMO 的两套 CAS(2,2) 及三轨道 CAS(4,3) 的 CASCI 比较。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　由原 SI 生成 TS* 坐标假设及扰动，用 PySCF 计算 15 个固定几何与活性空间组合。另需 pdftotext，未核验虚频或 IRC。
+### 可复核实验 · 部分输入
+
+**派生输入**　从 SI 的重合点生成 TS* 几何假设及两次扰动。给出 15 份积分和单重态结果。缺频率与 IRC，不能认定过渡态。
 
 ```bash
-python -B starters/benchmarks C01 --download
+python -B starters/benchmarks C01 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 修正后O间距/Å | 1.4115176746 | 2e-07 |
+| 三轨道相对能/Ha | 0.0213110029931158 | 2e-07 |
+
+### 第二实现
+
+在派生的三轨道积分上用 PySCF 选单重态，核对改动坐标下的能差。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks C01 --check --second
+```
+
+**下一项检验**　把轨道重选和坐标微扰逐项拆开。若校正量小于重选漂移，不给出结构鉴定。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 
@@ -50,7 +71,7 @@ python -B starters/benchmarks C01 --download
 | 模型设置 | 气相中性单重态，6-311++G(d,p)，作者指定 CAS(2,2) 与 CAS(4,3) | [原文](https://doi.org/10.1021/acs.jpca.0c09530) |
 | SI 原件 | PDF SHA-256 6932e45a1f9eea8ed0cf43129da3d3b3c4cedff6b5f0525f7dfdeb23b597b6d4。保留原件，仅在派生副本中试验改号。 | [原文](https://doi.org/10.1021/acs.jpca.0c09530.s001) |
 
-**尚未公开或需注意：**原 SI 的 TS 坐标重合。推定的 TS* 只作固定几何对照，没有证实作者实际输入，亦未独立验证虚频或 IRC。
+**原案例的限制**　原 SI 的 TS 坐标重合。推定的 TS* 只作固定几何对照，没有证实作者实际输入，亦未独立验证虚频或 IRC。
 
 ## 什么算解
 

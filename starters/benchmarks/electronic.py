@@ -1,12 +1,10 @@
 """Fixed-geometry references and measurement diagnostics. Energies are in hartree."""
 from collections import Counter, defaultdict
 from itertools import combinations, product
-import io
 import json
 import math
 import re
 import subprocess
-from zipfile import ZipFile
 
 import numpy as np
 from scipy.sparse.linalg import eigsh
@@ -15,7 +13,17 @@ from common import file_buffer, require
 
 
 def c01(inputs):
-    """Regenerate geometric hypotheses from the SI, without distributing its coordinates."""
+    """Read small derived Hamiltonians or regenerate them from the original SI."""
+    if "C01.json" in inputs:
+        from active import _spectrum, records
+        energies = {}
+        for row in records(inputs):
+            name = row["name"]
+            key = ",".join(map(str, row["orbitals"]))
+            energies.setdefault(name, {})[key] = _spectrum(row, 1)["singlet_Ha"][0]
+            if name == "TS*":
+                distance = row["O2_O3_A"]
+        return _lithium(energies, distance)
     from pyscf import fci, gto, mcscf, scf
 
     text = subprocess.run(
@@ -51,9 +59,13 @@ def c01(inputs):
             require(calc.converged and abs(spin2) < 1e-7, f"{name} 的 CASCI 根或自旋需要核查")
             row[",".join(map(str, orbitals))] = energy
         energies[name] = row
+    return _lithium(energies, float(np.linalg.norm(candidate[1]-candidate[2])))
+
+
+def _lithium(energies, distance):
     delta = {name: {k: v - energies["R"][k] for k, v in row.items()} for name, row in energies.items()}
     printed = {"18,19": -314.192613, "12,19": -314.247749, "12,18,19": -314.249582}
-    return {"O2_O3_A": float(np.linalg.norm(candidate[1] - candidate[2])),
+    return {"O2_O3_A": distance,
             "TS_star_minus_SI_microHa": {k: 1e6 * (energies["TS*"][k] - v) for k, v in printed.items()},
             "canonical_zero_based_CASCI_Ha": energies, "relative_to_R_Ha": delta,
             "TS_verified_by_frequencies_or_IRC": False}
@@ -96,20 +108,9 @@ def b02(inputs):
 
 def f17(inputs):
     """Independently build the inner block in an ordered spin-orbital determinant basis."""
-    with ZipFile(file_buffer(inputs)) as archive:
-        def integrals(name):
-            path, = [f for f in archive.namelist() if f.endswith("/data/" + name)]
-            for line in archive.read(path).decode("ascii").splitlines():
-                *indices, value = line.split()
-                yield tuple(int(i) - 1 for i in indices), float(value)
-
-        h, g = np.zeros((6, 6)), np.zeros((6, 6, 6, 6))
-        for (i, j), v in integrals("1el_ints"):
-            h[i, j] = h[j, i] = v
-        for (i, j, k, l), v in integrals("2el_ints"):
-            for a, b in ((i, j), (j, i)):
-                for c, d in ((k, l), (l, k)):
-                    g[a, b, c, d] = g[c, d, a, b] = v
+    from extracts import values
+    data = values("F17", inputs)
+    h, g = np.array(data["one"]), np.array(data["two"])
 
     # Original orbital order, zero-based: target 0 and 3, continuum 1 and 4.
     # M=-1/2, B1u, with at most one electron in the continuum. Spin projection
@@ -181,8 +182,11 @@ def _selected_operators(bits, h, g):
 def b04(inputs):
     """Run 18 fixed subspace solves. The saved samples came from a classical MPS."""
     manifest = json.loads(inputs["input.json"])
-    h, g = (np.load(io.BytesIO(inputs[name]), allow_pickle=False) for name in sorted(inputs)
-            if name.endswith(".npy"))
+    from extracts import values
+    from pyscf import ao2mo
+    data = values("B04", inputs)
+    h = np.array(data["one"])
+    g = ao2mo.restore(1, np.array(data["s8"]), 20)
     hist = [Counter(), Counter()]
     count = unique = 0
     for hexdigits, multiplicity in manifest["counts_hex"].items():
@@ -245,7 +249,7 @@ def _water_point(angle, distance, gradients):
     return energies, forces[:, 2] @ unit, residual
 
 
-def _water_controls(rows):
+def _water_controls(rows, centers=(0, 4, 8, 12)):
     """Twelve fixed centers. Extrapolate only the correction, never the FCI labels."""
     from pyscf.data.nist import HARTREE2EV
     from scipy.interpolate import CubicHermiteSpline, CubicSpline
@@ -255,11 +259,11 @@ def _water_controls(rows):
     angles = np.cos(np.deg2rad([90, 100, 110]))
     target = math.cos(math.radians(120))
     weights = [math.prod((target-x)/(a-x) for x in angles if x != a) for a in angles]
-    fit = [rows[angle][::4] for angle in (90, 100, 110)]
+    fit = [[rows[angle][i] for i in centers] for angle in (90, 100, 110)]
     # Quadratic interpolation in cos(theta) commutes with radial interpolation.
     de = np.dot(weights, [[np.diff(p["E_Ha"])[0] for p in curve] for curve in fit])
     df = np.dot(weights, [[np.diff(p["Fr_eV_per_A"])[0] for p in curve] for curve in fit])
-    x = grid[::4]
+    x = grid[list(centers)]
     energy_only = CubicSpline(x, de)
     with_force = CubicHermiteSpline(x, de, -df/HARTREE2EV)
     zero = int(np.flatnonzero(grid == .95)[0])

@@ -2,14 +2,14 @@
 
 # C18 · 力敏聚合物的断键次序会因量子力误差而翻转吗？
 
-> 开放题 · 交叉方向与算法 · 力化学 / 断键反应 · 题面版本 v4 ·
+> 开放题 · 交叉方向与算法 · 力化学 / 断键反应 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / SQD
 
 ## 材料计算 · 方法迁移
 
 [Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach](https://doi.org/10.1021/jacs.6c12123)
 
-Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表 · 出版摘要
+Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表 · [出版摘要与补充材料 · 补充材料 S5–S7、S15–S16 页](https://doi.org/10.1021/jacs.6c12123.s001)
 
 **论文结果**　研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。
 
@@ -34,6 +34,43 @@ Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表
 
 **对照与留出测试**　零力和 0.5 nN 选 SQD 子空间及收敛阈值，留出高力两点。与同轨道 CASCI、独立 CASSCF 路径和中心差分力比较；若发现失稳，二分细化力区间。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　以双阱检查驻点消失和解析临界力。另附反式二甲基环丁烯五个固定构型的电子积分，缺受力反应路径和鞍点。
+
+```bash
+python -B starters/benchmarks C18 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 第一支临界力/nN | 0.402181352577925 | 2e-07 |
+| 第二支临界力/nN | 0.590324310108681 | 2e-07 |
+
+### 扩展实验 · 加入外力后，局部斜率究竟偏移多少？
+
+**计算数据来源**　[PubChem CID 13395682 · 反式二甲基环丁烯](https://pubchem.ncbi.nlm.nih.gov/compound/13395682)
+
+**新增检验**　沿两甲基碳连线对称平移甲基，以 0.01 和 0.005 Å 两种步长做中心差分。重算单重态能量和加外力后的一阶导数，比较曲率及外推斜率。
+
+**本地 CPU 结果**　中心距离 3.7532 Å，零外力下的外推能量斜率为 −0.882 nN，细步长局部曲率约为 16.34 eV/Å²。刚性坐标的斜率无法确定鞍点消失时的临界力。
+
+```bash
+python -B starters/benchmarks C18 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 两甲基碳间距/Å | 3.7531759188706 | 2e-07 |
+| 外推斜率/nN | -0.881906002856238 | 2e-07 |
+| 细步长曲率/eV·Å⁻² | 16.3398778386181 | 2e-07 |
+
+**下一项检验**　固定力扫描方向，分别沿前一步的鞍点和稳定极小值延续。若两个分支给出的临界力不同，检查根跳跃与真实失稳。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +80,7 @@ Kumar 等 · Journal of the American Chemical Society · 2026-10-12 在线发表
 | 参考文献 R1 | Quantum Chemical Simulations of the Mechanical Activation of Pericyclic Reactions（2011） | [原文](https://queensu.scholaris.ca/items/c16e1d44-c5a3-474d-9c1b-69ae7a30679a) |
 | 参考文献 R2 | OpenMechanochem（2021） | [原文](https://pypi.org/project/OpenMechanochem) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

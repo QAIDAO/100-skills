@@ -39,10 +39,60 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "水分子行列式数",
+          "path": "dimensions/2",
+          "value": 441
+        },
+        {
+          "atol": 2e-07,
+          "label": "选点条件数",
+          "path": "condition",
+          "value": 6.69900584123643
+        },
+        {
+          "atol": 2e-07,
+          "label": "等距径向力RMSE/eV·Å⁻¹",
+          "path": "uniform/energy_and_force/radial_RMSE_eV_per_A",
+          "value": 0.0158889710455846
+        },
+        {
+          "atol": 2e-07,
+          "label": "选点径向力RMSE/eV·Å⁻¹",
+          "path": "held_out/energy_and_force/radial_RMSE_eV_per_A",
+          "value": 0.0160104118503129
+        }
+      ],
+      "paper_control": "核对作者稿第 7 页的三种分子规模。按 STO-3G 全空间和自旋投影零计数，NH₃、CH₄、H₂O 分别有 3,136、15,876、441 个行列式。应用部分只使用孤立水，未运行 QM/MM 轨迹。",
+      "paper_level": "数据核算",
+      "protocol": "在三个训练角中每角取四个键长。保留两端，用归一化半径的三次多项式条件数选择内部两点。与等距方案分别做相同的能量插值和能量加径向力插值，120° 的 13 个点只用于评估。",
+      "result": "将内部点从 1.00、1.20 Å 改到 0.95、1.25 Å，条件数从 8.01 降到 6.70，但联合拟合的径向力 RMSE 从 0.01589 升到 0.01601 eV/Å。两组均过线。没有计入梯度成本，不能据此决定硬件预算。",
+      "title": "几何设计矩阵更稳定，留出角的力就更准吗？"
+    },
     "gap": "量子核力可以接入动力学，但力噪声与主动选点耦合后，标签在训练集上更准未必改善未见构型。连续轨迹随机拆分还会高估泛化。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "留出RHF力误差/eV·Å⁻¹",
+          "path": "held_out_120deg/RHF/radial_RMSE_eV_per_A",
+          "value": 2.62430493301197
+        },
+        {
+          "atol": 2e-07,
+          "label": "联合拟合力误差/eV·Å⁻¹",
+          "path": "held_out_120deg/energy_and_force/radial_RMSE_eV_per_A",
+          "value": 0.0158889710455846
+        }
+      ],
+      "coverage": "部分输入",
       "download": false,
-      "scope": "用 PySCF 生成 52 个构型的 RHF 与全 CI 能量、解析径向力及差分对照。以 12 个固定点拟合修正，留出 120°。未测 SQD 或界面。"
+      "next": "不改训练点，只将能量和力的损失权重互换一次。若外推力的符号随之反转，报告在何处需要额外构象。",
+      "origin": "派生输入",
+      "scope": "水单体以两档有限差分对照 RHF 与 FCI，120° 留作公开诊断。未验证凝聚相。"
     },
     "relation": "方法迁移",
     "setup": "先用水单体构造可复核校准。固定一根 O–H 为 0.96 Å，另一根 0.80 至 1.40 Å 每 0.05 Å 一点，夹角 90°、100°、110°、120°。在 STO-3G 下学习从 RHF 到全空间 FCI 的能量和力修正。O 在原点，固定 H 在 x 正半轴，移动 H 在 xy 平面的 y 正半平面。力的主指标为沿变长键的径向力 −∂E/∂r，用 ±0.001 和 ±0.0005 Å 作中心差分对照。",
@@ -113,5 +163,5 @@
       "SQD"
     ]
   },
-  "version": 4
+  "version": 5
 }

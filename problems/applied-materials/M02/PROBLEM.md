@@ -2,14 +2,14 @@
 
 # M02 · Diels–Alder 环加成的势垒偏差，能靠补动态关联消除吗？
 
-> 开放题 · 应用材料 · 反应路径与聚合材料 · 题面版本 v5 ·
+> 开放题 · 应用材料 · 反应路径与聚合材料 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE
 
 ## 材料计算 · 方法迁移
 
 [Perturbative Variational Quantum Eigensolver via Reduced Density Matrices](https://doi.org/10.1021/acs.jpca.6c02624)
 
-Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [作者版正文 · 第 9–11 页](https://arxiv.org/abs/2504.02340v3)
+Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [作者版正文 · 第 8–11 页](https://arxiv.org/abs/2504.02340v3)
 
 **论文结果**　论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。
 
@@ -34,6 +34,33 @@ Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [
 
 **对照与留出测试**　只用反应物选 RDM 测量分组和微扰截断。留出 TS1A，比较裸 VQE、VQE 加微扰、CASCI 和用精确 RDM 做同一微扰的四条曲线端点，另以 NEVPT2 检查修正方向。
 
+### 可复核实验 · 固定模型输入齐备
+
+**派生输入**　按公开几何重建三个不同阶数的前沿空间，含各自的常数。结果只约束固定轨道下的势垒。
+
+```bash
+python -B starters/benchmarks M02 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 环加成势垒/Ha | 0.0725448038828915 | 2e-07 |
+| 过渡构型首隙/eV | 4.41739855091465 | 2e-07 |
+
+### 第二实现
+
+用 PySCF 直接求三个分子的能量和过渡构型的前两个根。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks M02 --check --second
+```
+
+**下一项检验**　把远距反应物组合作为额外超分子端点。若补动态关联后远距仍不等于两单体之和，先量化尺寸一致性偏差。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 公开
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -44,7 +71,7 @@ Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [
 | 基组 | aug-cc-pVTZ（原方法设置） | [原文](https://arxiv.org/html/2403.08107v1) |
 | 参照所用活性空间 | MP2 自然轨道取 HONO/LUNO 附近：乙烯 CAS(2e,2o)、环戊二烯 CAS(4e,4o)、TS CAS(6e,6o)；密度拟合积分 | 参照 |
 
-**尚未公开或需注意：**原作者未拟合积分未公开；呋喃+乙烯极化环境对照的输入未整理。
+**原案例的限制**　原作者未拟合积分未公开；呋喃+乙烯极化环境对照的输入未整理。
 
 ## 什么算解
 

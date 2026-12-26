@@ -2,7 +2,7 @@
 
 # B10 · 短肽格点模型里，最低能命中率提高后，接触图也更准确吗？
 
-> 开放题 · 生物医药 · 肽药 / 构象采样 · 题面版本 v5 ·
+> 开放题 · 生物医药 · 肽药 / 构象采样 · 题面版本 v6 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：优化与算法 · 方法：VQE / 量子退火/QAOA
 
 ## 生物医药 · 直接延伸
@@ -34,11 +34,50 @@ Yu 等 · International Journal of Quantum Chemistry · 2026-12-24 在线发表 
 
 **对照与留出测试**　用 10 个初值选优化预算，另留 30 个配对初值。固定 77 项算符，比较自适应 CVaR、固定 CVaR、均值能量 QAOA 和模拟退火。对照还须报告均匀位串、均匀合法接触图基线。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　从公开教程的输出读取 77 项算符，穷举 512 种编码，比较最低能串、合法构象和接触图的计数。
+### 可复核实验 · 固定模型输入齐备
+
+**公开数据**　由教程输出提取 77 个 I/Z 项，枚举 512 种编码和合法接触图。对照限定于原固定短链编码。
 
 ```bash
-python -B starters/benchmarks B10 --download
+python -B starters/benchmarks B10 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 最低编码能量 | -1.42499999999961 | 2e-07 |
+| 合法接触图种数 | 3 | 0 |
+
+### 扩展实验 · 同一分布下，命中最低能位串和命中等价类相差多少？
+
+**计算数据来源**　[Qiskit 教程 · 九比特固定算符](https://github.com/qiskit-community/quantum-protein-folding/tree/73fb4500d6f21e2be496025bafae7222474ff53d)
+
+**新增检验**　用 Walsh 变换与逐项计算核对已公开的 512 个编码代价。对四档指数权重同时统计均值、最低一成条件期望、最优位串与等价类概率。
+
+**本地 CPU 结果**　均匀抽样下，命中最优位串的概率为 0.00390625，命中其等价类的概率为 0.015625。权重参数为 1 时两者相差约 0.02687。这里只比较固定编码的评分。
+
+```bash
+python -B starters/benchmarks B10 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 均匀分布位串命中率 | 0.00390625 | 2e-07 |
+| 均匀分布等价类命中率 | 0.015625 | 2e-07 |
+| 末档下尾条件期望 | -1.42499999999973 | 2e-07 |
+
+### 第二实现
+
+对编码能量作 Walsh 变换，以四个方向的代数计数重建接触等价类。仅以空白观测表和随附数值输入执行，用于本地算法交叉核对，外部复现需另行验证。
+
+```bash
+python -B starters/benchmarks B10 --check --second
+```
+
+**下一项检验**　在固定样本总数下先按接触图去重，再计算尾部风险。若收益只存在于位串计数，量化由重复编码造成的比例。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 公开
 
@@ -49,7 +88,7 @@ python -B starters/benchmarks B10 --download
 | 哈密顿量 | APRLRFY 序列 9 比特教程 Hamiltonian：无侧链、惩罚参数均为 10、77 项 Pauli（固定 commit） | [原文](https://github.com/qiskit-community/quantum-protein-folding/tree/73fb4500d6f21e2be496025bafae7222474ff53d) |
 | 论文 | Robert 等 2021，npj Quantum Information | [原文](https://www.nature.com/articles/s41534-021-00368-4) |
 
-**尚未公开或需注意：**10 残基血管紧张素的 22 比特模型输入未整理。
+**原案例的限制**　10 残基血管紧张素的 22 比特模型输入未整理。
 
 ## 什么算解
 

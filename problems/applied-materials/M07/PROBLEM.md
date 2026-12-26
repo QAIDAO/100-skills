@@ -2,14 +2,14 @@
 
 # M07 · 硅酸亚铁锂脱锂电压要分辨 50 mV，三项总能各需多准？
 
-> 开放题 · 应用材料 · 电池电子结构 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 电池电子结构 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE
 
 ## 材料计算 · 方法迁移
 
 [Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration](https://doi.org/10.1103/863w-jxzp)
 
-Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3 页](https://arxiv.org/abs/2603.22778v3)
+Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3、32–33 页](https://arxiv.org/abs/2603.22778v3)
 
 **论文结果**　作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。
 
@@ -34,6 +34,25 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 
 **对照与留出测试**　以三个端点的低截断计算估计成本斜率。冻结等精度与最小总成本两套分配，留出加密 k 网格及第二种磁序，用同一批高精度周期参照复算电压。
 
+### 可复核实验 · 部分输入
+
+**公开数据**　读入 Eames 补充材料两套晶胞并验证每化学式单位的电压误差预算。未给出三项周期总能。
+
+```bash
+python -B starters/benchmarks M07 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 脱锂后体积/Å³·FU⁻¹ | 89.0877406476906 | 2e-07 |
+| 第二组误差上界/mV | 43.5382179935808 | 2e-07 |
+
+**下一项检验**　在三个计算共享基组的情况下，比较共同加密与单独加密的电压变化。若只在共同加密时达标，列出可复现的误差相关性。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +62,7 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 | 资源参数 | TFermion first_quantization 分支 parameters/Li2FeSiO4_6-31G_100（commit 798d5df）：N_grid=1.159e6、η=156、Ω=1145.166 | [原文](https://github.com/PabloAMC/TFermion/tree/first_quantization) |
 | 晶体参考 | Eames 等 2012 官方 SI | [原文](https://api.figshare.com/v2/articles/2514904) |
 
-**尚未公开或需注意：**原文没有坐标、轨道或积分；完整配置中各核的位置相位无法从晶胞参数唯一确定。
+**原案例的限制**　原文没有坐标、轨道或积分；完整配置中各核的位置相位无法从晶胞参数唯一确定。
 
 ## 什么算解
 

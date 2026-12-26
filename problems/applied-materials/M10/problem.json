@@ -33,7 +33,62 @@
   },
   "research": {
     "application": "材料计算",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 0.0,
+          "label": "达到95%把握的尝试数",
+          "path": "shots_95",
+          "value": 368
+        },
+        {
+          "atol": 2e-07,
+          "label": "远端能量残差/eV",
+          "path": "ten_A_residual_eV",
+          "value": 0.202252100869916
+        },
+        {
+          "atol": 2e-07,
+          "label": "片段零点近端能量/eV",
+          "path": "near_fragment_eV",
+          "value": 0.198621774542728
+        },
+        {
+          "atol": 2e-07,
+          "label": "远端零点近端能量/eV",
+          "path": "near_rebased_eV",
+          "value": -0.00363032632718863
+        }
+      ],
+      "paper_control": "核对出版正文中 HF 分子的 HHL 资源例。把约 7.5% 的后选择率当作固定独立成功率，256 次平均留 19.2 次。要以至少 95% 的概率留下 20 次，需 368 次。此为二项模型推算。",
+      "paper_level": "数据核算",
+      "protocol": "固定六套 Mg₃ 与水的积分，用孤立片段之和与 10 Å 构型分别作能量零点。比较 2.5 Å 的相互作用能和 8 到 10 Å 的漂移，再在两个端点混入第一激发单重态，限制能量上移至 0.05 eV。",
+      "result": "10 Å 时水的净电荷接近零，远端漂移只有 0.00026 eV，但相对孤立片段仍差 0.20225 eV。2.5 Å 的数值因零点选择从 +0.19862 变成 −0.00363 eV。需统一活性空间、检查基组重叠和有限簇误差，不能断言吸附稳定。",
+      "title": "水分子电荷已归零，镁簇吸附能就有可靠的零点吗？"
+    },
     "gap": "远距离伪电荷转移可能让相互作用能看似已经收敛。裸表面资源估算无法证明加入水后片段极限仍正确。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2.5708e-09,
+          "label": "远端能量漂移/eV",
+          "path": "drift_8_to_10_eV",
+          "value": 0.00025708092398613
+        },
+        {
+          "atol": 2e-07,
+          "label": "最近点总能/Ha",
+          "path": "cluster/0/energy_Ha",
+          "value": -666.010743406431
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "在 8 Å 和 10 Å 用同一套幽灵基组分解片段能。若总能趋稳而水的过剩电荷未消失，单独标记参照态污染。",
+      "origin": "派生输入",
+      "scope": "从裸板截取 Mg₃，沿固定方向放置水分子，使用 4e4o。仍需周期边界、基组重叠校正与电荷划分的交叉检查。",
+      "second": "由 PySCF 逐点求能，在远端两次计算之间直接作差消去片段零点。"
+    },
     "relation": "方法迁移",
     "setup": "选公开 64 原子 Mg 裸板的一种构型，记录晶面、真空层和覆盖度。在同一表面位点放中性水，固定取向，取 O 到最外层平面的垂距 2.5、3、4、6、8、10 Å，扩大真空层排除镜像影响。",
     "source": "P22",
@@ -67,7 +122,7 @@
       "first_author": "Han",
       "id": "P22",
       "journal": "Journal of Chemical Theory and Computation",
-      "locator": "第 2.5 节",
+      "locator": "第 2.5、3.3 节",
       "published_online": "2026-11-11",
       "supports": "作者将远程电荷转移纳入势函数，在部分推断测试中用 HHL 求解 ACKS2。时钟位从 1 到 16，分别核对电荷向量和能量偏差。氟化氢用约束降到二维线性系统。",
       "title": "A Charge-Consistent Long-Range Machine-Learned Interatomic Potential Compatible with Quantum Linear System Algorithms",
@@ -94,5 +149,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 4
+  "version": 5
 }

@@ -35,8 +35,19 @@
     "application": "生物医药",
     "gap": "激发能曲线精确不等同于锥形交叉附近的波包分流精确。势能面误差与传播误差需要用同一初态拆开。",
     "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "末帧正向窗口概率",
+          "path": "47/window_plus_minus/0",
+          "value": 0.00233734966363935
+        }
+      ],
+      "coverage": "固定模型输入齐备",
       "download": false,
-      "scope": "用两档振子基截断独立传播两态波包，积分正半轴概率，检查基组尾重。未模拟真实异构产率。"
+      "next": "同时改变初始横向位移的符号与电子相位。对称预测若破坏，逐级检查传播和坐标窗，避免把相位约定当作产率差。",
+      "origin": "题设模型",
+      "scope": "在两档振子基上传播双态波包。正半轴概率只代表所设坐标窗口。"
     },
     "relation": "方法迁移",
     "setup": "采用 PSB3 启发的两态两坐标模型。用无量纲扭转坐标 q 和耦合坐标 x，H=(p_q²+p_x²+q²+x²)I/2+qσz+0.3xσx。初态为中心 (−2,0)、动量 (1,0) 的振子基态波包乘 σz=−1，ℏ=1。",
@@ -71,7 +82,7 @@
       "first_author": "Sundar",
       "id": "P07",
       "journal": "Journal of Chemical Theory and Computation",
-      "locator": "第 11 页",
+      "locator": "第 8–9、11 页",
       "published_online": "2026-12-11",
       "supports": "作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。",
       "title": "Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM",
@@ -96,5 +107,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 3
+  "version": 4
 }

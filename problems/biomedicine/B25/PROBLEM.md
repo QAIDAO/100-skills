@@ -2,14 +2,14 @@
 
 # B25 · 单铁氢化酶两步氢活化中，动态关联修正会交换两个局部势垒的次序吗？
 
-> 开放题 · 生物医药 · 氢化酶与反应路径 · 题面版本 v4 ·
+> 开放题 · 生物医药 · 氢化酶与反应路径 · 题面版本 v5 ·
 > 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：VQE / 量子嵌入/混合
 
 ## 生物医药 · 方法迁移
 
 [Perturbative Variational Quantum Eigensolver via Reduced Density Matrices](https://doi.org/10.1021/acs.jpca.6c02624)
 
-Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [作者版正文 · 第 9–11 页](https://arxiv.org/abs/2504.02340v3)
+Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [作者版正文 · 第 8–11 页](https://arxiv.org/abs/2504.02340v3)
 
 **论文结果**　论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。
 
@@ -34,6 +34,25 @@ Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [
 
 **对照与留出测试**　在 RE、IS、PR 定轨道规则和微扰分母下限。两处 TS 留出，比较裸 VQE、RDM 微扰修正和母空间 CASCI，分别算 TS1−RE 与 TS2−IS。
 
+### 可复核实验 · 部分输入
+
+**公开数据**　复算论文表 1 的两段局部势垒，比较 DFT、4e4o 和嵌入修正的次序。尚无五个驻点的同口径积分。
+
+```bash
+python -B starters/benchmarks B25 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| DFT势垒差/kJ·mol⁻¹ | -1.63 | 2e-07 |
+| 嵌入势垒差/kJ·mol⁻¹ | 8.81380228884518 | 2e-07 |
+
+**下一项检验**　分别把两段的反应物误差同向与反向传播，识别需要优先压低误差的驻点。用局部势垒判次序，禁止直接比较两个过渡态的绝对能量。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +62,7 @@ Zheng 等 · The Journal of Physical Chemistry A · 2026-10-07 在线发表 · [
 | 论文 | 2022 作者全文（含 SI） | [原文](https://arxiv.org/pdf/2202.04460v2) |
 | 前驱研究 | 2014 QM/MM 接受稿（含部分电荷表） | [原文](https://eprints.gla.ac.uk/95072/1/95072.pdf) |
 
-**尚未公开或需注意：**RE、TS1、IS、TS2、PR 五个驻点的几何、哈密顿量与完整 MM 电荷场未公开。
+**原案例的限制**　RE、TS1、IS、TS2、PR 五个驻点的几何、哈密顿量与完整 MM 电荷场未公开。
 
 ## 什么算解
 

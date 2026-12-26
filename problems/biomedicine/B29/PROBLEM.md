@@ -2,14 +2,14 @@
 
 # B29 · 视黄醛模型中，一个很小的激发能误差会改变顺反分支吗？
 
-> 开放题 · 生物医药 · 光生物学 / 非绝热动力学 · 题面版本 v3 ·
+> 开放题 · 生物医药 · 光生物学 / 非绝热动力学 · 题面版本 v4 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 生物医药 · 方法迁移
 
 [Molecular Excited States using Quantum Subspace Methods: Accuracy, Resource Reduction, and Error-Mitigated Hardware Implementation of q-sc-EOM](https://doi.org/10.1021/acs.jctc.6c00888)
 
-Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 11 页](https://arxiv.org/abs/2604.05380v1)
+Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发表 · [作者版正文 · 第 8–9、11 页](https://arxiv.org/abs/2604.05380v1)
 
 **论文结果**　作者在 IBM Torino 上对最小基组 H₂ 的 q-sc-EOM 做误差缓解，每次用十万次读出、独立重复五次。图 11 中一个激发根改善，其他根略变差，平均误差没有整体降低。
 
@@ -34,11 +34,23 @@ Sundar 等 · Journal of Chemical Theory and Computation · 2026-12-11 在线发
 
 **对照与留出测试**　用耦合 0.3 校准，在 0.2、0.4 留出。比较分裂算符量子传播与二维网格指数传播，另将 qσz 系数增加 1% 隔离势能误差。读 t=2、4、6 时 q>0 的总概率。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　用两档振子基截断独立传播两态波包，积分正半轴概率，检查基组尾重。未模拟真实异构产率。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　在两档振子基上传播双态波包。正半轴概率只代表所设坐标窗口。
 
 ```bash
-python -B starters/benchmarks B29
+python -B starters/benchmarks B29 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 末帧正向窗口概率 | 0.00233734966363935 | 2e-07 |
+
+**下一项检验**　同时改变初始横向位移的符号与电子相位。对称预测若破坏，逐级检查传播和坐标窗，避免把相位约定当作产率差。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -49,7 +61,7 @@ python -B starters/benchmarks B29
 | 参考文献 R1 | Steady State Photoisomerization Quantum Yield of Model Rhodopsin: Insights from Wavepacket Dynamics?（2022） | [原文](https://arxiv.org/abs/2202.00533) |
 | 参考文献 Q1 | Quantum simulation of conical intersections using trapped ions（2023） | [原文](https://arxiv.org/abs/2211.07319) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

@@ -28,6 +28,27 @@
   "research": {
     "application": "材料计算",
     "gap": "用电子力更新核轨迹与从给定核矩阵恢复光谱是两个步骤。公开小矩阵和出版叙述存在差异，先确定矩阵本身能支持哪些谱线。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "最低本征能/Ha",
+          "path": "eigenvalues_Ha/0",
+          "value": -0.0121628127236247
+        },
+        {
+          "atol": 2e-07,
+          "label": "第二初态最强峰/Ha",
+          "path": "rows/1/strongest_fft_Ha",
+          "value": 0.00569832380306648
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "固定采样次数，只改变最大时间与点位分布。再让两初态共享频率，检查弱峰是短窗混叠还是初态没有投影。",
+      "origin": "公开数据",
+      "scope": "用作者版 8×8 矩阵，比较长窗频谱和矩阵指数，保留位移原点及短窗分辨率。"
+    },
     "relation": "方法迁移",
     "setup": "锁定 arXiv v2 的 8×8 Hamiltonian 及单位，从 |x₁⟩、|x₂⟩ 求复自相关。用 0 至 16384 fs 的等距序列，按谱宽选择无混叠步长。另保留旧版 16 个稀疏检查点。",
     "source": "P32",
@@ -54,12 +75,14 @@
       "year": 2023
     },
     {
-      "access_level": "abstract",
+      "access_level": "supplement",
       "author_count": 4,
       "doi": "10.1021/jacs.6c12123",
+      "evidence_url": "https://doi.org/10.1021/jacs.6c12123.s001",
       "first_author": "Kumar",
       "id": "P32",
       "journal": "Journal of the American Chemical Society",
+      "locator": "补充材料 S5–S7、S15–S16 页",
       "published_online": "2026-10-12",
       "supports": "研究将 SQD 用于核力、振动与短时反应轨迹，涉及质子交换、SN2 和共享质子水二聚体，包含硬件与噪声模型两类证据。",
       "title": "Simulating Chemical Reaction Dynamics Using Sample-Based Quantum Diagonalization: A Quantum-Centric Supercomputing Approach",
@@ -84,5 +107,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 5
+  "version": 6
 }

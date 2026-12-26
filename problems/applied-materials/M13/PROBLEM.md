@@ -2,14 +2,14 @@
 
 # M13 · 手性铁催化的两条竞争路径，哪些构型最值得精算？
 
-> 开放题 · 应用材料 · 手性催化与对映选择性 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 手性催化与对映选择性 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE
 
 ## 材料计算 · 方法迁移
 
 [Enabling chemically accurate quantum phase estimation in the early fault-tolerant regime via unitary weight concentration](https://doi.org/10.1103/863w-jxzp)
 
-Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3 页](https://arxiv.org/abs/2603.22778v3)
+Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · 第 1–3、32–33 页](https://arxiv.org/abs/2603.22778v3)
 
 **论文结果**　作者以单辅助位 QPE 和随机化演化估算铁硫簇、P450 和 CO₂ 催化模型的容错开销。分析假设已知初态与基态重叠模方的正下界。获得这种初态是独立问题。
 
@@ -34,6 +34,44 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 
 **对照与留出测试**　只允许优先精算两个构象。比较按最低势垒、按对两侧差值的敏感度和分层随机选点。其余构象的同空间高精度能量仅用于评分。用 298 K 的 −RT ln Σgᵢexp(−Gᵢ‡/RT) 分别汇总两侧。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　先在两组各三种合成构象上核对统计权重。另附两个铁催化反应组的 67 个过渡构型和两级电子能，缺完整热校正及手性通道配对。
+
+```bash
+python -B starters/benchmarks M13 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 全修正差值/kcal·mol⁻¹ | -1.07027454233898 | 2e-07 |
+| 未修正差值/kcal·mol⁻¹ | -0.201444076773534 | 2e-07 |
+
+### 扩展实验 · 每组只精算一个低能构象，能保住整组的能量差吗？
+
+**计算数据来源**　[Unsleber 等 · AutoRXN 过渡构型与能量，CC BY 4.0](https://zenodo.org/records/7568996)
+
+**新增检验**　按组成、电荷和自旋固定两个铁催化反应组，共 40 和 27 个过渡构型。每组选一个 CCSD(T) 结果整体平移该组 DFT 能量，枚举全部组合。用全量 CCSD(T) 评分，分别比较最低电子能和按 298 K 加权的电子能对数和。
+
+**本地 CPU 结果**　各取 DFT 最低构象时，两组最低能差的偏差为 −0.0163 kcal/mol。用加权指标则偏 −0.317 kcal/mol，超过 0.3 门槛。1,080 种组合中 515 种达到加权门槛。热校正缺失，两个反应组不代表对映路径，不能报告选择性。
+
+```bash
+python -B starters/benchmarks M13 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 组合总数 | 1080 | 0 |
+| 最低能差偏差/kcal·mol⁻¹ | -0.0162769681832984 | 2e-07 |
+| 加权差偏差/kcal·mol⁻¹ | -0.31701550843222 | 2e-07 |
+| 加权门槛通过数 | 515 | 0 |
+
+**下一项检验**　隐藏被估计点的高等级修正，按训练侧灵敏度只选两点，再和最低能两点策略比较。逐一删除构象，统计符号错判。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -43,7 +81,7 @@ Kanasugi 等 · PRX Quantum · 2026-10-28 在线发表 · [作者版正文 · �
 | 参考文献 R1 | End-to-End Quantum Simulation of a Chemical System（2024） | [原文](https://arxiv.org/html/2409.05835v1) |
 | 参考文献 R2 | Evaluating the evidence for exponential quantum advantage in ground-state quantum chemistry（2023） | [原文](https://www.nature.com/articles/s41467-023-37587-6) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

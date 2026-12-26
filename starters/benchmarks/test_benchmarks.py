@@ -34,10 +34,8 @@ class Controls(unittest.TestCase):
         self.assertEqual(item["hardware_runs"], 0)
         self.assertEqual(item["results"][0]["first_passage"], "2199/8000")
         self.assertEqual(len(item["solver_sha256"]), 64)
-        self.assertTrue(requires_download("C01"))
-        self.assertFalse(requires_download("M06"))
-        with self.assertRaises(ValueError):
-            load_inputs("B11")
+        self.assertFalse(any(requires_download(k) for k in ids))
+        self.assertEqual(len(load_inputs("B11")), 2)
         with self.assertRaises(ValueError):
             load_inputs("B26", download=True)
         spec = INPUTS["B02"]["input.json"]

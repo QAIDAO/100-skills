@@ -32,7 +32,73 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "四轨道势垒/kcal mol⁻¹",
+          "path": "barrier_kcal_mol/3",
+          "value": 2.46132333396023
+        },
+        {
+          "atol": 2e-07,
+          "label": "四轨道反应能/kcal mol⁻¹",
+          "path": "reaction_kcal_mol/3",
+          "value": -59.941517837054
+        },
+        {
+          "atol": 2e-07,
+          "label": "裸反应能偏差/kcal mol⁻¹",
+          "path": "reaction_bias/0",
+          "value": 18.1662285506561
+        },
+        {
+          "atol": 2e-07,
+          "label": "对角修正偏差/kcal mol⁻¹",
+          "path": "reaction_bias/1",
+          "value": -2.07002845760003
+        },
+        {
+          "atol": 2e-07,
+          "label": "含耦合修正偏差/kcal mol⁻¹",
+          "path": "reaction_bias/2",
+          "value": -0.455218637534657
+        }
+      ],
+      "data_source": {
+        "label": "qc-drug-design · 五组原坐标",
+        "url": "https://github.com/AceMapAI/qc-drug-design/blob/1f9e4253f8166872e42d242aeb410f9d672d183a/c_c_bond/qc.py"
+      },
+      "paper_control": "按作者稿第 8–9 页式 (8)、(10)、(12) 对照保留和舍弃外部耦合的二阶修正。这里用显式 32 维外部行列式空间检验该近似，未复现作者的约化密度矩阵收缩算法。",
+      "paper_level": "公式检验",
+      "protocol": "在同一轨道组上由前沿 4e4o 回缩至 2e2o，再计算对角与含耦合的二阶修正。逐分子检查分母、守恒和小空间回算，分别对势垒与反应能比较 4e4o 全组态解。",
+      "result": "裸 2e2o 在两条能量差上的偏差分别为 0.284 和 18.166 kcal/mol。反应能用对角修正后仍偏 −2.070 kcal/mol，保留外部耦合后偏 −0.455 kcal/mol。扩空间的影响与读出噪声分开计算。",
+      "second": true,
+      "title": "势垒变动很小，反应能也能相信吗？"
+    },
     "gap": "加上动态关联修正可以改善单个分子的能量，但反应前后各项的偏差有不同符号。值得先查清误差最大的一项来自哪里。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "活化电子能/Ha",
+          "path": "activation_Ha",
+          "value": 0.00437440710015835
+        },
+        {
+          "atol": 2e-07,
+          "label": "反应电子能/Ha",
+          "path": "reaction_Ha",
+          "value": -0.0665731610693001
+        }
+      ],
+      "coverage": "固定模型输入齐备",
+      "download": false,
+      "next": "两条能量差共享反应物。用同一份与各自独立的反应物测量比较协方差，检验复用是否降低联合判错率。",
+      "origin": "派生输入",
+      "scope": "五套作者真空几何对应两种活性空间。先校准 2e2o，再从 4e4o 回缩验证。电子能差未含零点、温度或溶剂修正。",
+      "second": "以 PySCF 核对五组能量，再在外部行列式块的本征基中直接累加二阶修正。"
+    },
     "relation": "方法迁移",
     "setup": "沿用 starter 的 4、H₂O、TS、5、6 五个几何和真空 RHF/6-311G(d,p) 轨道，按守恒关系计算 E(TS)−E(4) 与 E(5)+E(6)+E(H₂O)−E(4)。分别用 CAS(2,2) 与 CAS(4,4) 的同空间 CASCI 作基线。",
     "source": "P33",
@@ -66,7 +132,7 @@
       "first_author": "Zheng",
       "id": "P33",
       "journal": "The Journal of Physical Chemistry A",
-      "locator": "第 9–11 页",
+      "locator": "第 8–11 页",
       "published_online": "2026-10-07",
       "supports": "论文以约化密度矩阵给活性空间 VQE 做微扰修正。在 F₂ 的解离曲线上，内外空间耦合使对角近似的可靠性下降，需与保留耦合的修正比较。",
       "title": "Perturbative Variational Quantum Eigensolver via Reduced Density Matrices",
@@ -96,5 +162,5 @@
       "runtime": "笔记本约 40 秒（--all 另需数小时）"
     }
   },
-  "version": 4
+  "version": 5
 }

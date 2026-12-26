@@ -2,14 +2,14 @@
 
 # M26 · OLED 发光体的单三重能隙最小，是否也最利于自旋混合？
 
-> 开放题 · 应用材料 · 光电材料 / 有机发光 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 光电材料 / 有机发光 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：QPE / VQE
 
 ## 材料计算 · 方法迁移
 
 [Fault‐Tolerant Quantum Simulation of the Pauli‐Breit Hamiltonian for Ab Initio Hybrid Quantum‐Classical Molecular Design With Applications to Photodynamic Therapy](https://doi.org/10.1002/qua.70269)
 
-Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、23–24 页](https://arxiv.org/abs/2601.18898v1)
+Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · [作者版正文 · 第 2、5、23–24 页](https://arxiv.org/abs/2601.18898v1)
 
 **论文结果**　Pauli–Breit 方案处理一体和二体自旋轨道耦合，并以光敏剂为应用示例，讨论有效算符与显式相互作用。具体分子的跃迁或速率尚需矩阵元和态密度。
 
@@ -34,6 +34,42 @@ Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · 
 
 **对照与留出测试**　用 0°、45°、90° 选轨，其余四个角留出。比较仅按 |ΔE_ST| 排名和按 Σₙ|H_SO(S₁,Tₙ)|²/(ΔEₙ²+η²) 排名，η=10 meV，参照为同空间多参考态相互作用。
 
+### 可复核实验 · 部分输入
+
+**合成对照**　先在合成能隙与自旋轨道耦合上检查混合指标。另附咔唑与二苯砜供受体模型的七点刚性扭转积分，缺实算自旋轨道矩阵。
+
+```bash
+python -B starters/benchmarks M26 --check
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 最小能隙角/度 | 90 | 0 |
+| 首档混合最强角/度 | 60 | 0 |
+
+### 扩展实验 · 最小单三重态能隙出现在可行构象上吗？
+
+**新增检验**　在咔唑与二苯砜供受体模型中固定其他自由度，每隔 15° 刚性旋转。对每组积分求 S₁、T₁、T₂，同时检查非键接原子最短距离。
+
+**本地 CPU 结果**　最小 S₁−T₁ 出现在 15°，约为 1.726 eV，但该构象最短非键接距离仅 1.51 Å。90° 时能隙约为 2.228 eV。缺少弛豫和自旋轨道矩阵，无法判断实际发光效率。
+
+```bash
+python -B starters/benchmarks M26 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 最小能隙扭角/度 | 15 | 0 |
+| 最小单三重态能隙/eV | 1.72598034434446 | 2e-07 |
+| 末点能隙/eV | 2.2284135868858 | 2e-07 |
+| 最小能隙处最短非键接距离/Å | 1.5090166848141 | 2e-07 |
+
+**下一项检验**　分别关闭第二条三重态和冻结角度依赖的自旋轨道耦合。若两种消融给出不同的最优角，分开量化近共振与耦合的影响。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
+
 ### 原案例输入 · 自建
 
 下表说明既有资料的来源。新增参数与留出划分以上文为准。
@@ -42,7 +78,7 @@ Zak · International Journal of Quantum Chemistry · 2026-08-28 在线发表 · 
 |---|---|---|
 | 参考文献 Q1 | Applications of quantum computing for investigations of electronic transitions in phenylsulfonyl-carbazole TADF emitters（2021） | [原文](https://doi.org/10.1038/s41524-021-00540-6) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

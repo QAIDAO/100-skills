@@ -2,14 +2,14 @@
 
 # C17 · 阿司匹林两种晶型的稳定性排序能承受多大的低频振动误差？
 
-> 开放题 · 交叉方向与算法 · 药物晶型与自由能 · 题面版本 v4 ·
+> 开放题 · 交叉方向与算法 · 药物晶型与自由能 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：量子化学 · 方法：SQD / 振幅估计/采样
 
 ## 生物医药 · 方法迁移
 
 [ViBra: Configuration Interaction for Anharmonic Vibrational Spectroscopy and Quantum-Sampled Configuration Spaces](https://doi.org/10.1021/acs.jctc.6c01564)
 
-Ligorio 等 · Journal of Chemical Theory and Computation · 2026-09-28 在线发表 · [作者版正文 · 第 6 页](https://arxiv.org/abs/2607.22850v1)
+Ligorio 等 · Journal of Chemical Theory and Computation · 2026-09-28 在线发表 · [作者版正文 · 第 6、33–34 页](https://arxiv.org/abs/2607.22850v1)
 
 **论文结果**　ViBra 提供两条后处理路径。可以在量子采样的振动组态中直接对角化，也可先做 EN-PT2 引导的经典扩展。两条路径的精度差不能全归因于量子采样。
 
@@ -34,11 +34,41 @@ Ligorio 等 · Journal of Chemical Theory and Computation · 2026-09-28 在线�
 
 **对照与留出测试**　以 0 K 和 150 K 定组态预算，留出 298.15 K。用全张量截断收敛的配分函数检验量子样本播种和经典能量筛选。真实晶体另以周期色散修正 DFT 和声子为基线。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　对合成双模式逐级扩大振子基，按奇偶分块计算含零点能的配分函数和两型自由能差。未求真实晶型。
+### 可复核实验 · 部分输入
+
+**合成对照**　固定两套双模非谐振子，按宇称分块比较截断和有限温配分函数。真实晶型的晶胞与势能面待补。
 
 ```bash
-python -B starters/benchmarks C17
+python -B starters/benchmarks C17 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 298K自由能差/kJ·mol⁻¹ | 0.158922599982747 | 2e-07 |
+
+### 扩展实验 · 只保留最低几条振动能级，室温自由能是否可信？
+
+**原文对照 · 数据核算**　依作者稿表 3、4 重算乙烯五档振动基底的维数、首隙和三个选态结果的差值。之后的有限温度算例使用题设振子。
+
+**新增检验**　对两组四次振子用同一参考谱，分别只取前 2、8、20、64 根重建配分函数，同时变化单模基底。
+
+**本地 CPU 结果**　在每模 64 层、298.15 K 下，取 2 根和 20 根的自由能差偏差分别为 0.1062 和 0.0448 kJ/mol。低能隙达标仍需检查热尾。这里没有晶体力场。
+
+```bash
+python -B starters/benchmarks C17 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 乙烯末档首隙/cm⁻¹ | 827.435099999999 | 2e-07 |
+| 两根偏差/kJ·mol⁻¹ | 0.106170451939108 | 2e-07 |
+| 二十根偏差/kJ·mol⁻¹ | 0.0447862848058094 | 2e-07 |
+
+**下一项检验**　取零温前两根已收敛的截断，逐步升温。确定首次超出自由能误差门槛的温度，再用遗漏配分权重给出解释。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -50,7 +80,7 @@ python -B starters/benchmarks C17
 | 参考文献 R2 | The seventh blind test of crystal structure prediction: structure ranking methods（2024） | [原文](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11789160/) |
 | 晶体扩展 | Hattori 等研究所列的 CCDC 晶型编号中，选 ACSALA01 和 ACSALA13；须自行取得对应的原始晶胞并报告版本。 | [结构文献](https://doi.org/10.1021/acsomega.4c04782) |
 
-**尚未公开或需注意：**真实晶体扩展需给出晶胞、每胞分子数和同一理论水平下的力常数。题中双模数值仅用于校准。
+**原案例的限制**　真实晶体扩展需给出晶胞、每胞分子数和同一理论水平下的力常数。题中双模数值仅用于校准。
 
 ## 什么算解
 

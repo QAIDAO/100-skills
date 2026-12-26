@@ -2,14 +2,14 @@
 
 # M28 · 缺陷自旋的 Ramsey 衰减能预测 Hahn 回波吗？
 
-> 开放题 · 应用材料 · 量子材料 / 缺陷自旋 · 题面版本 v4 ·
+> 开放题 · 应用材料 · 量子材料 / 缺陷自旋 · 题面版本 v5 ·
 > 起步难度：前沿（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
 
 ## 材料计算 · 方法迁移
 
 [Ancilla-train quantum algorithm for simulating non-Markovian open quantum systems](https://doi.org/10.1103/dc52-844x)
 
-Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正文 · 第 2–3 页](https://arxiv.org/abs/2509.12717v2)
+Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正文 · 第 2–3、5 页](https://arxiv.org/abs/2509.12717v2)
 
 **论文结果**　论文从高斯环境的浴关联函数构造依次与系统相互作用的辅助比特，讨论有限长度截断的可控误差。辅助比特数量与演化时间步长是不同的收敛参数。
 
@@ -34,11 +34,42 @@ Christensen 等 · Physical Review A · 2026-10-13 在线发表 · [作者版正
 
 **对照与留出测试**　以 Ramsey 曲线选辅助环境截断与步长，留出中点施加理想 π 脉冲的 Hahn 回波。对照高斯滤波精确式 W=exp[−∫∫y(t)y(s)C(t−s)dt ds/2] 与无记忆指数拟合。
 
-**[本地校准](../../../starters/benchmarks/README.md)**　对高斯相关噪声使用解析滤波积分，计算 Ramsey 与 Hahn 包络及时间窗内的退相干时间。
+### 可复核实验 · 固定模型输入齐备
+
+**题设模型**　对高斯相关噪声使用解析滤波积分，计算 Ramsey 与 Hahn 包络及时间窗内的退相干时间。
 
 ```bash
-python -B starters/benchmarks M28
+python -B starters/benchmarks M28 --check
 ```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 慢噪声Ramsey时间/μs | 5.58568877332829 | 2e-07 |
+| 慢噪声回波时间/μs | 11.2633657763934 | 2e-07 |
+
+### 扩展实验 · 按 Ramsey 曲线选择的噪声模型能预测回波吗？
+
+**原文对照 · 公式检验**　取作者稿式 (11) 和图 3 的独立正负脉冲思路。改用题设噪声积分协方差的三角分解，未复现作者连续时间的脉冲形状。
+
+**新增检验**　先按积分协方差构造独立的正负脉冲，对比 1 至 32 份独立叠加。仅用 Ramsey 包络的全窗误差不超过 0.02 选择最少份数，再用 Hahn 回波检验。
+
+**本地 CPU 结果**　相关时间 0.5 μs 时 1 份即可，5 μs 时需要 4 份。对应的回波最大误差分别为 0.00068 和 0.00278。这里只验证给定高斯环境下的离散构造。
+
+```bash
+python -B starters/benchmarks M28 --check --challenge
+```
+
+| 核对量 | 公开值 | 绝对容差 |
+|---|---:|---:|
+| 慢噪声所选份数 | 4 | 0 |
+| 慢噪声回波误差 | 0.00278028898961438 | 2e-07 |
+| 快噪声回波误差 | 0.000678897115677257 | 6.789e-09 |
+
+**下一项检验**　只用早期 Ramsey 点拟合相关时间与方差。用拟合置信域预测 Hahn 回波，报告是否存在 Ramsey 近似等价但回波可分辨的参数对。
+
+[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
+
+以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
 
 ### 原案例输入 · 自建
 
@@ -50,7 +81,7 @@ python -B starters/benchmarks M28
 | 参考文献 R2 | Spin-phonon decoherence in solid-state paramagnetic defects from first principles（2022） | [原文](https://arxiv.org/abs/2212.11705) |
 | 参考文献 R3 | Toward high-fidelity quantum information processing and quantum simulation with spin qubits and phonons（2024） | [原文](https://arxiv.org/abs/2402.16960) |
 
-**尚未公开或需注意：**这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
+**原案例的限制**　这道题的完整应用仍需自建输入。请公开采用的模型参数、生成步骤、单位和 SHA-256。
 
 ## 什么算解
 

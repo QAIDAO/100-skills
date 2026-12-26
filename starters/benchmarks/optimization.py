@@ -3,24 +3,18 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from fractions import Fraction
 from itertools import combinations, product
-import io
 import json
 import math
-import re
 from zipfile import ZipFile
 
 import numpy as np
-from scipy.sparse import load_npz
 
 from common import file_buffer, require
 
 
 def b20(inputs):
-    """Read only the numeric block of the pinned Q71 file. Never deserialize the pickle."""
-    blob = file_buffer(inputs).read()
-    require(blob[142:147] == b"B\x88\x9d\x00\x00", "Q71 数据段位置错误")
-    q = np.frombuffer(blob, dtype="<f8", count=71**2, offset=147).reshape(71, 71)
-    require(np.isfinite(q).all(), "非有限系数")
+    from extracts import q71
+    q = q71(inputs)
     # Solve exactly for the binary floating-point coefficients. A common power
     # of two lets the bounding and pruning use Python's unbounded integers.
     ratios = [[float(x).as_integer_ratio() for x in row] for row in q]
@@ -137,17 +131,12 @@ def _contacts(word):
 
 
 def b10(inputs):
-    notebook = json.load(file_buffer(inputs))
-    terms = []
-    for cell in notebook["cells"]:
-        for output in cell.get("outputs", []):
-            text = "".join(output.get("text", output.get("data", {}).get("text/plain", [])))
-            terms.extend(re.findall(r"(?m)^([+-]?)\s*([0-9.]+)\s*\*\s*([IZ]{9})\s*$", text))
+    from extracts import values
+    terms = values("B10", inputs)["terms"]
     require(len(terms) == 77, "教程打印的 I/Z 项数已改变")
     diagonal = np.zeros(512)
-    for sign, value, pauli in terms:
-        mask = int(pauli.replace("I", "0").replace("Z", "1"), 2)
-        diagonal += float(sign + value) * np.array([(-1)**((x & mask).bit_count()) for x in range(512)])
+    for mask, value in terms:
+        diagonal += value*np.array([(-1)**((x & mask).bit_count()) for x in range(512)])
     words = [format(x, "09b") for x in range(512)]
     contacts = [_contacts(word) for word in words]
     winners = np.flatnonzero(abs(diagonal - diagonal.min()) < 1e-9)
@@ -199,10 +188,13 @@ def _repair(selected, adj):
 
 
 def b11(inputs):
-    graph = load_npz(io.BytesIO(inputs["TACE-AS_A.npz"])).toarray().astype(int)
-    samples = load_npz(io.BytesIO(inputs["TACE-AS.npz"])).toarray()
-    require(graph.shape == (24, 24) and graph.sum() == 324 and np.array_equal(graph, graph.T)
-            and not graph.trace() and samples.shape == (50_000, 24), "图或点击表尺寸错误")
+    from extracts import values
+    data = values("B11", inputs)
+    graph = np.zeros((24, 24), int)
+    u, v = np.array(data["edges"]).T
+    graph[u, v] = graph[v, u] = 1
+    test = (np.array(data["test_masks"])[:, None] >> np.arange(24)) & 1
+    require(graph.sum() == 324 and not graph.trace() and test.shape == (40_000, 24), "图或点击表尺寸错误")
     adj = [set(np.flatnonzero(row)) for row in graph]
     cliques = _maximum_cliques(adj)
     # Conditioned on four distinct vertices, the common squeezing scale drops out.
@@ -212,7 +204,6 @@ def b11(inputs):
         weights.append(matching**2)
         event.append(matching == 3)  # all six edges present
     # Threshold clicks are a separate distribution, including empty samples.
-    test = samples[10_000:]
     random = np.random.default_rng(4421).exponential(size=test.shape)
     choices = [np.argsort(random, axis=1), np.argsort(random / graph.sum(axis=0), axis=1)]
     outcomes = np.zeros((len(test), 3, 2), dtype=float)
@@ -328,7 +319,11 @@ def check_schedule(model, table, wait):
 
 
 def c13(inputs):
-    model = json.load(file_buffer(inputs))
+    from extracts import values
+    data = values("C13", inputs)
+    model = {"machines": data["machines"],
+             "jobs": [[[{"machine": i, "processing": dt} for i, dt in op]
+                       for op in job] for job in data["times"]]}
     jobs = model["jobs"]
     machine = [0] * model["machines"]
     ready = [0] * len(jobs)

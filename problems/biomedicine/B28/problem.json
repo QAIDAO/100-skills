@@ -39,7 +39,63 @@
   },
   "research": {
     "application": "生物医药",
+    "challenge": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "起点最低态自旋平方",
+          "path": "0/lowest_S2",
+          "value": 6.00000000000003
+        },
+        {
+          "atol": 2e-07,
+          "label": "第二步最小奇异值",
+          "path": "2/min_overlap_from_previous",
+          "value": 0.3791137156354
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点三重态减单重态/eV",
+          "path": "5/higher_spin_minus_lower_eV",
+          "value": -1.49924132342769
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点单重态相对最低态/eV",
+          "path": "5/lower_spin_minus_ground_eV",
+          "value": 4.71698556364346
+        }
+      ],
+      "data_source": {
+        "label": "PDB 1BMT · A 链甲基钴胺素，派生截簇",
+        "url": "https://www.rcsb.org/structure/1BMT"
+      },
+      "protocol": "从晶体给出的 Co–C 距离起，每隔 0.2 Å 刚性移动甲基。对 8e7o 中最低 48 根分别检查 S²、两个低单重态与最低三重态的自然占据，并检验相邻轨道空间。",
+      "result": "六个点中最低态的 S² 都是 6。末点只取 28 根会漏掉第二个单重态。拉长至 0.4 Å 时，与上一点的最小重叠奇异值约为 0.379。该固定投影不能证明真实断键时的自旋序。",
+      "title": "只取两个目标自旋的低根，会漏掉什么？"
+    },
     "gap": "面向多个激发根的压缩在拉伸几何仍会失准。对钴胺素，最低能量看似平滑也可能掩盖自由基态身份的突然变化。",
+    "pilot": {
+      "checks": [
+        {
+          "atol": 2e-07,
+          "label": "起点能隙/eV",
+          "path": "0/triplet_minus_singlet_eV",
+          "value": 0.556353601952805
+        },
+        {
+          "atol": 2e-07,
+          "label": "末点第一自然占据",
+          "path": "5/occupations/0",
+          "value": 1.08471010491784
+        }
+      ],
+      "coverage": "部分输入",
+      "download": false,
+      "next": "按能量与按自然占据分别截断，在交叉前后记录首次丢失近半占轨道的位置。把能隙保号与轨道保留分开判断。",
+      "origin": "合成对照",
+      "scope": "先用双中心模型检查占据和交叉。另给出 1BMT 派生的六点甲基钴配合物坐标及 8e7o 积分。晶体起点未经孤立簇平衡优化，仍需扩大空间和对照真实几何。"
+    },
     "relation": "方法迁移",
     "setup": "固定一个甲基钴胺素截短模型，公开下轴配体、封端、总电荷和几何。以平衡距离 R₀ 为原点，沿 Co–C 轴移动甲基 0、0.2、0.4、0.6、0.8、1.0 Å。共同空间至少覆盖 σ、σ* 与相关 Co 3d 轨道。",
     "source": "P15",
@@ -75,12 +131,14 @@
       "year": 2022
     },
     {
-      "access_level": "abstract",
+      "access_level": "supplement",
       "author_count": 4,
       "doi": "10.1021/acs.jctc.6c01125",
+      "evidence_url": "https://doi.org/10.1021/acs.jctc.6c01125.s001",
       "first_author": "Ham",
       "id": "P15",
       "journal": "Journal of Chemical Theory and Computation",
+      "locator": "补充材料第 12 页，表 S2",
       "published_online": "2026-11-24",
       "supports": "作者用多态二阶微扰筛选压缩激发态 SQD 子空间。在包含 LiO₂ 的五组分子测试中，个别拉伸几何误差仍较大。",
       "title": "Compact and Accurate Quantum-Centric Excited-State Simulations via Perturbative Configuration Selection: Closed- and Open-Shell Molecular Benchmarks",
@@ -105,5 +163,5 @@
       "SQD"
     ]
   },
-  "version": 3
+  "version": 4
 }
