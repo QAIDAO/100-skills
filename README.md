@@ -2,14 +2,14 @@
 
 以真实科学问题为牵引、以可复核计算实验为核心。100 道开放题都要求给出可复查的数值、经典对照、误差和成本。可以提交解法，也欢迎用反例指出某种算法在哪些条件下失效。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
 
-**[从新论文选题](problems/RESEARCH.md)** · [材料计算](problems/RESEARCH.md#材料计算) · [生物医药](problems/RESEARCH.md#生物医药) · [论文与题号](problems/RESEARCH.md#论文与题号) · [本地校准](starters/benchmarks/README.md) · [全部 100 题](problems/INDEX.md)
+**[从新论文选题](problems/RESEARCH.md)** · [材料计算](problems/RESEARCH.md#材料计算) · [生物医药](problems/RESEARCH.md#生物医药) · [论文与题号](problems/RESEARCH.md#论文与题号) · [选做题](problems/RESEARCH.md#选做题) · [全部 100 题](problems/INDEX.md)
 
 本期选取 2026-08-25 至 2026-12-25 正式在线发表的 48 篇论文，形成 97 道研究题。其中 10 道在同类模型或数据上继续追问，87 道把方法迁移到新问题。题面区分论文已报告的结果、题库提出的检验和仍缺的证据。按应用分为材料计算 59 题、生物医药 38 题，保留原有四个目录和题号。
 
 | 想检验什么 | 可以先做的计算 | 下一步用什么判断 |
 |---|---|---|
 | [M04 · 能否识别正极氧 K 边的弱预峰](problems/applied-materials/M04/PROBLEM.md) | 在同一读出预算下比较均匀和指数时间采样 | 先看无峰时的误报率，再看弱峰检出率 |
-| [B32 · 双铜模型的能量达标是否足够](problems/biomedicine/B32/PROBLEM.md) | 控制三重态混入量，分开计算能量和铜位点关联偏差 | 找到能量通过、关联失败的条件 |
+| [B32 · 双铜模型的能量达标是否足够](problems/biomedicine/B32/PROBLEM.md) | 控制三重态混入量，分开计算能量和铜位点关联偏差 | 检验能量和关联是否同时通过门槛 |
 | [C17 · 低频振动会不会改变药物晶型的排序](problems/extensions/C17/PROBLEM.md) | 用双模合成谱逐级检查配分函数的截断 | 材料结论还需真实晶胞的电子能、声子与尺寸误差 |
 
 > **第一次来，从 C07 开始。** [浏览器试跑或本地安装](starters/FIRST-30-MIN.md) · [交报告或报错](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml) · [无账号模板](starters/REPORT.md)
@@ -31,7 +31,7 @@
 
 ## [Quantum Frontiers 互动题库](https://qaidao.github.io/100-skills/frontiers/)
 
-浏览题面和计算参照、检查解法、参加讨论与悬赏。互动平台独立运行，账户及提交记录保存在平台。正式科研采纳仍以本仓库的独立复现与审核记录为准。
+浏览题面和输入来源、检查解法、参加讨论与悬赏。互动平台独立运行，账户及提交记录保存在平台。正式科研采纳仍以本仓库的独立复现与审核记录为准。
 
 ## 双展示页（在线预览与检索）
 
@@ -39,10 +39,10 @@
 
 1. **双栏开放题库主页（[`release/promo/index.html`](release/promo/index.html) · 在线：[qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）**：
    - 100 道题按领域排成 10×10 题板（绿点标出 5 道热身题，白方点标出已有示例解法的题目，绿底标出有采纳解法的题目），首屏展示「开放题 → 参照记录 → 可运行 Starters → 示例解法 → 就绪小任务 → 已沉淀 Skills」完整研究漏斗。
-   - 按应用方向或论文关系选题，再按量子方法、学科背景与难度筛选。可用论文 DOI 或关键词搜索，选「本地校准」查看复算命令。原有 4 个领域、8 类量子方法族、热身程序、示例解法、公开输入与历史参照仍可组合检索。支持亮暗主题切换与 `#p-<题号>` 深链直达。
+   - 按应用方向或论文关系选题，再按量子方法、学科背景与难度筛选。可用论文 DOI 或关键词搜索，选「含选做题」进一步筛选。原有 4 个领域、8 类量子方法族、热身程序、示例解法、公开输入与历史参照仍可组合检索。支持亮暗主题切换与 `#p-<题号>` 深链直达。
    - 自包含单文件 HTML，下载到本地也可直接用浏览器打开；配套文字版见 [release/promo/发布稿.md](release/promo/发布稿.md)。
 2. **科学能力与机制图谱展示页（[`release/showcase/index.html`](release/showcase/index.html) · 在线：[qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/)）**：
-   - 提供 100 道题的教学/概念机制图卡片（171 张外置 SVG 位于 `release/showcase/visuals/`）、三条核心科学能力路线、四大领域入口、M01 实证边界图表及深浅色切换，支持 `#case-<题号>` 深链打开案例弹窗；说明见 [release/showcase/README.md](release/showcase/README.md)。
+   - 提供 100 道题的教学/概念机制图卡片（171 张外置 SVG 位于 `release/showcase/visuals/`）、三条核心科学能力路线、四大领域入口、M01 势垒算例及深浅色切换，支持 `#case-<题号>` 深链打开案例弹窗；说明见 [release/showcase/README.md](release/showcase/README.md)。
 
 `main` 分支上的展示页更新时，[pages 工作流](.github/workflows/pages.yml) 会对两个展示页先执行多视口 Playwright 浏览器检查，全部通过后同步部署至 GitHub Pages。
 
@@ -69,7 +69,7 @@
 | 量子方法的角色 | QPE、VQE、SQD、动力学/模拟、退火、振幅估计、QLSA、量子嵌入放在哪一步 |
 | 研发决策 | 结果最终支撑哪一个判断 |
 
-100 道题都给出五条验收标准、结构化的 `acceptance_gates` 和原案例输入状态。75 题附有历史参照报告，包含失败的检验。97 道研究题均提供[离线 CPU 实验](starters/benchmarks/README.md)，其中 68 道备齐固定模型输入，29 道提供部分输入。[扩展实验](problems/RESEARCH.md#扩展实验)覆盖 62 题，46 题另含原文对照，按 DOI 去重涉及 44 篇。41 题提供第二套实现，欢迎[提交独立复算或差异](starters/benchmarks/REVIEW.md)。本地核对通过只说明指定的计算相符，完整应用仍需独立评测。
+100 道题均给出五条验收标准和定量门槛。本期 97 道研究题只提供题设、输入与来源、对照设计和交付要求，其中 62 道含[选做题](problems/RESEARCH.md#选做题)。所有基线和候选结果由答题者独立计算。早期的教学示例与历史档案不参与新版判分。
 
 代表案例：
 
@@ -109,7 +109,7 @@ python -B starters/B16/run.py
 ## 证据口径与许可
 
 - 现有参照全部来自经典计算机上的计算与模拟，不包含真机结果，也不声称量子优势；按项目当前记录，原应用目标完成数为 0。
-- 大型第三方原始文件由使用者按需取得。校准程序核对长度与 SHA-256。M06 随附从 [CC0 原包](https://doi.org/10.26165/JUELICH-DATA/VEHDXR)提取的两组整数系数，来源及单位列在[数据说明](starters/benchmarks/README.md#输入与来源)。生成题面和网页无需网络。
+- 第三方原始文件请按题面来源取得。随题参数文件列出 SHA-256。例如 [M06](problems/applied-materials/M06/PROBLEM.md) 的两组系数来自 [Jülich DATA 的 CC0 数据](https://doi.org/10.26165/JUELICH-DATA/VEHDXR)。
 - 题面、图示和文档采用 CC BY 4.0（[LICENSE-CONTENT](LICENSE-CONTENT)）；代码采用 Apache-2.0（[LICENSE](LICENSE)）。引用方式见 [CITATION.cff](CITATION.cff)，贡献须附 DCO 签名。
 
 ## 维护者常用命令
@@ -121,13 +121,13 @@ mise run build       # 从公开源重新生成 PROBLEM.md、INDEX.md、stats.js
 mise run check       # 只读校验全部生成物同步、解法/skill 合规与工具链自测
 mise run verify-web  # Playwright 多视口与亮/暗主题渲染检查
 mise run starters    # 运行全部 5 道热身题 starter
-mise run calibrations  # 校验研究题的控制算例，默认离线
+
 ```
 
 首屏预览图 `release/promo/preview.png` 与 `release/showcase/preview.png` 在视觉版式变化后重新截取，再运行 `build_showcase.py --out release/showcase` 更新 `manifest.json` 哈希。
 
 ## English
 
-Browse the [research index](problems/RESEARCH.md) by application or DOI. The 97 research tasks distinguish published results from proposed tests. The [CPU controls](starters/benchmarks/README.md) cover all 97 research tasks at the stated scale, with 62 additional stress tests. A second implementation covers 41 problems. [Compare measurements](starters/benchmarks/REVIEW.md) using a versioned JSON form. Their outputs do not establish hardware performance or application-level accuracy.
+Browse the [research index](problems/RESEARCH.md) by application or DOI. The 97 new research briefs give the inputs, scientific motivation, evaluation criteria and held-out comparisons. Participants compute all baselines and predictions independently. There are 62 optional follow-up questions.
 
 **100-skills** publishes 100 open research problems in quantum and scientific computing across biomedicine (31), applied materials (30), strongly correlated models & dynamics (23), and cross-cutting algorithms (16), tagged across 8 controlled quantum method families (`qpe`, `vqe`, `sqd`, `dynamics`, `annealing`, `amplitude-estimation`, `qlsa`, `embedding`). All 5 warmup problems (`B14`, `B16`, `B22`, `C07`, `F16`) ship with laptop-runnable CPU starters under [`starters/`](starters/README.md), alongside scoped [`milestones/`](milestones/README.md) and 6 reproducible reference [`solutions/`](solutions/README.md) (including rigorous negative results). **New here?** Follow [the first 30 minutes](starters/FIRST-30-MIN.md) (Chinese): open a ready-made [GitHub Codespace](https://codespaces.new/QAIDAO/100-skills?quickstart=1), run a starter in seconds, then submit an Issue or optionally a signed PR for an independent check ([solutions/REPRODUCE.md](solutions/REPRODUCE.md)). Browse online at [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/) and [qaidao.github.io/100-skills/showcase/](https://qaidao.github.io/100-skills/showcase/). Contributions are welcome—see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and [CITATION.cff](CITATION.cff). Content is CC BY 4.0; code is Apache-2.0.

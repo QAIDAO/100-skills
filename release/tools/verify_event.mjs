@@ -12,8 +12,8 @@ export async function verifyEvent(page, check) {
   }
   const start = event.locator('summary').first();
   await start.press('Enter');
-  check('键盘展开 C07 命令', await event.locator('code').isVisible() &&
-    (await event.locator('code').textContent()) === 'python -B starters/C07/run.py');
+  check('键盘展开题面检查命令', await event.locator('code').isVisible() &&
+    (await event.locator('code').textContent()) === 'python3 -I -B release/tools/build_problems.py --check');
   await event.locator('.event-queue summary').press('Enter');
   const data = await page.evaluate(() => JSON.parse(document.querySelector('#case-data, #data').textContent));
   const pending = data.flatMap(p => p.solutions.filter(s => ['unreviewed', 'reviewed'].includes(s.status)));

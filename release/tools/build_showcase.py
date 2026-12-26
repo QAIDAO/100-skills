@@ -415,7 +415,7 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                 "origin": origin,
             }
 
-            ref = reference(pdir / "REFERENCE.md")
+            ref = None if "research" in data else reference(pdir / "REFERENCE.md")
             sources = []
             for s in data.get("sources") or []:
                 if isinstance(s, dict) and s.get("title"):
@@ -444,7 +444,7 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
                     "classical_baseline": data.get("classical_baseline") or "",
                     "quantum_role": data.get("quantum_role") or "",
                     "decision": data.get("decision") or "",
-                    "has_reference": bool(data.get("has_reference")),
+                    "has_reference": bool(data.get("has_reference")) and "research" not in data,
                     "reference": ref,
                     "reference_input": data.get("reference_input"),
                     "acceptance_gates": data.get("acceptance_gates"),
@@ -462,7 +462,7 @@ def load_public_data(root: Path) -> tuple[list[dict], dict[str, dict], dict[str,
             if "benchmark" in data and "archived_version" not in data["benchmark"]:
                 cases[-1]["benchmark"] = dict(data["benchmark"], label=benchmark_label(pdir, data))
             area_count += 1
-            if data.get("has_reference"):
+            if data.get("has_reference") and "research" not in data:
                 with_ref += 1
             if track.get("starter"):
                 with_starter += 1
@@ -809,7 +809,7 @@ document.querySelectorAll('[data-scene]').forEach((b, i) => { b.onclick = () => 
 setScene(0);
 
 let areaFilter = 'all', methodFilter = 'all', limit = 12;
-const chips = {starter: false, solution: false, ref: false, pilot: false};
+const chips = {starter: false, solution: false, ref: false, extension: false};
 const search = document.getElementById('search');
 
 function matches(c) {
@@ -818,7 +818,7 @@ function matches(c) {
   if (chips.starter && !c.track?.starter) return false;
   if (chips.solution && !(c.solutions && c.solutions.length)) return false;
   if (chips.ref && !c.has_reference) return false;
-  if (!hitResearch(c.research) || (chips.pilot && !c.research?.pilot)) return false;
+  if (!hitResearch(c.research) || (chips.extension && !c.research?.extension)) return false;
   const q = search.value.trim().toLowerCase();
   if (!q) return true;
   return byId[q.toUpperCase()] ? c.id === q.toUpperCase() : c._haystack.includes(q);
@@ -831,7 +831,7 @@ function render() {
     const methods = (c.track?.methods || []).slice(0, 2);
     const extraTags = (c.tags || []).filter(t => !methods.includes(t)).slice(0, 2);
     const refLabel = c.solutions?.length ? `示例解法 ${c.solutions.length}` :
-      c.research?.pilot ? '本地校准' : c.has_reference ? '含现有参照' : c.review_reference ? '统一输入' : '研究题';
+      c.research ? '独立作答' : c.has_reference ? '含现有参照' : c.review_reference ? '统一输入' : '研究题';
     return `<button class="catalog-card" data-case="${c.id}" aria-label="查看 ${c.id} ${esc(c.title)}"><span class="case-art"><span class="case-number">${c.id} · ${esc(c.track.background)}</span><span class="case-level${c.track.level === '热身' ? ' warm' : ''}">${esc(c.track.level)}</span><img src="${esc(v.thumb)}" alt="${esc(v.title)}，概念示意" loading="lazy" width="509" height="306"><span class="case-art-caption"><span>${esc(v.labels[0] || '')}</span><span>机制示意 · 非实测</span></span></span><span class="case-content"><span class="case-domain">${esc(c.domain)} · ${esc(c.subdomain)}</span><strong class="case-title">${esc(c.title.split('：')[0])}</strong><span class="case-question">${esc(c.decision)}</span><span class="case-chips">${methods.map(m => `<span class="method-chip">${esc(m)}</span>`).join('')}${extraTags.map(t => `<span>${esc(t)}</span>`).join('')}</span><span class="case-foot"><span class="case-evidence">${esc(refLabel)}</span><span class="case-open">研究详情<i>↗</i></span></span></span></button>`;
   }).join('') : '<p class="empty">未找到匹配案例。试试其他关键词（如 VQE、QPE、动力学、M01），或重置筛选条件。</p>';
   document.getElementById('result-info').textContent = `找到 ${found.length} 道开放题 · 当前显示 ${Math.min(limit, found.length)} 道`;
@@ -904,17 +904,17 @@ function openCase(id) {
     ? `${esc(c.benchmark.label)} · ${esc(c.benchmark.question)} <a href="${REPO}/blob/main/problems/${c.area}/${c.id}/PROBLEM.md" target="_blank" rel="noopener">材料与判据 ↗</a>`
     : '定量验收与资源门限';
   const gatesHtml = c.acceptance_gates ? `<div class="boundary"><h3>${gateHeading}</h3><p><b>目标精度：</b>${esc(c.acceptance_gates.accuracy_target)}</p><p><b>物理与收敛检验：</b>${esc(c.acceptance_gates.physical_checks)}</p><p><b>资源账本：</b>${esc(c.acceptance_gates.resource_ledger)}</p></div>` : '';
-  const refHtml = c.reference
+  const refHtml = c.research ? '<h3>作答要求</h3><p>请独立计算经典对照与候选结果，提交输入、代码、误差和资源记录。</p>' : c.reference
     ? `<h3>本项目现有参照（${c.has_reference ? '经典计算与模拟记录' : '文献整理'}）</h3><p><b>${esc(c.reference.title)}</b></p><p>${esc(c.reference.summary)}</p><p><a href="${REPO}/blob/main/problems/${c.area}/${c.id}/REFERENCE.md" target="_blank" rel="noopener">阅读完整 REFERENCE.md ↗</a></p>`
     : c.review_reference ? `<h3>统一基准输入与评审参照</h3><p>${esc(c.review_reference)}</p>`
-    : `<h3>现有参照状态</h3><p>暂无历史参照报告。${c.research?.pilot ? '本地校准可核对部分指标，完整开放题需另行评测。' : '可从题面参数和公开文献入手。'}</p>`;
-  const starterLink = c.track?.starter
+    : `<h3>现有参照状态</h3><p>可从题面参数和公开文献入手。</p>`;
+  const starterLink = !c.research && c.track?.starter
     ? `<p>可运行基准：<a href="${REPO}/tree/main/${esc(c.track.starter.path)}" target="_blank" rel="noopener">${esc(c.track.starter.path)}/run.py ↗</a>（${esc(c.track.starter.runtime || '')}）</p>`
     : '';
-  const solsHtml = (c.solutions && c.solutions.length)
+  const solsHtml = !c.research && (c.solutions && c.solutions.length)
     ? `<p>已提交示例解法：${c.solutions.map(s => `<a href="${REPO}/blob/main/solutions/${c.id}/${esc(s.slug)}/SOLUTION.md" target="_blank" rel="noopener">${esc(s.title)}（${esc(s.family)}）↗</a>`).join(' · ')}</p>`
     : '';
-  const msHtml = (c.milestones && c.milestones.length)
+  const msHtml = !c.research && (c.milestones && c.milestones.length)
     ? `<p>可认领小任务：${c.milestones.map(m => `<a href="${REPO}/blob/main/milestones/${esc(m.id)}.md" target="_blank" rel="noopener">${esc(m.id)}（${esc(m.status)}）↗</a>`).join(' · ')}</p>`
     : '';
   const srcList = (c.sources && c.sources.length)
@@ -963,18 +963,7 @@ document.addEventListener('click', e => {
   b.querySelector('b').textContent = expanded ? '收起完整图示 ↑' : '展开完整图示 ↗';
 });
 
-document.getElementById('r152-open').onclick = () => show(
-  'M01 · 公开参照与容错资源基准',
-  `<h2 id="dialog-title">M01 Ru–Triphos 催化驻点：公开积分上的变分与双因子化 QPE 账本</h2>
-   <p>基于 Zenodo 公开的中间体 <code>II (34e,26o)</code> 与过渡态 <code>TS (38e,29o)</code> 完整轨道积分，项目完成了成对 UCJ 有限参数优化（R152）与双因子化（DF）容错资源核验。</p>
-   <h3>成对 UCJ 有限一维优化（R152，K16 验证）</h3>
-   <p>II 能量：<code>-7318.004236210681 Ha</code>（较同模型 RHF 降低 <code>51.17 mEh</code>，仍高于 CCSD <code>30.04 mEh</code>、高于 M256 <code>37.06 mEh</code>）。<br>TS 能量：<code>-7317.988297194258 Ha</code>（较同模型 RHF 降低 <code>59.50 mEh</code>，仍高于 CCSD <code>18.06 mEh</code>、高于 M256 <code>20.13 mEh</code>）。</p>
-   <h3>双因子化 QPE 截断与逻辑成本尺度</h3>
-   <p>在同一 26o / 29o 公开积分上，经典 CCSD(T) 与 DMRG 能垒差已小于 <code>0.5 mHa</code>，可作为精确校准尺；DF 阈值需收紧至 <code>1e-4</code> 方可将能垒截断偏差压入化学精度（<code>1.6 mHa</code>），结合对称粒子数移位可在零硬件开销下显著压缩块编码 1-范数 λ（约 <code>2,287 / 2,537</code> 逻辑比特，<code>10⁹</code> 级 Toffoli 门）。真正超出经典能力的目标在于 62o / 65o 大活性空间档位。</p>
-   <div class="boundary"><h3>证据边界</h3><p>上述记录全部在经典计算机上完成，不包含量子真机实验或量子优势声明；有限活性空间电子能差不等同完整溶剂化反应自由能垒。</p></div>
-   <h3>公开可追溯来源</h3>
-   <p><a href="${REPO}/blob/main/problems/applied-materials/M01/PROBLEM.md" target="_blank" rel="noopener">problems/applied-materials/M01/PROBLEM.md ↗</a> · <a href="${REPO}/blob/main/problems/applied-materials/M01/REFERENCE.md" target="_blank" rel="noopener">problems/applied-materials/M01/REFERENCE.md ↗</a></p>`
-);
+document.getElementById('m01-open').onclick = () => openCase('M01');
 
 document.getElementById('workflow-open').onclick = () => show(
   '100-SKILLS → REUSABLE SKILLS',
@@ -1026,7 +1015,7 @@ openFromHash();
 def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
     total = stats["total"]
     with_ref = stats["with_reference"]
-    n_studies, n_papers, n_pilots = research_totals(cases)
+    n_studies, n_papers, n_extended = research_totals(cases)
     warm_n = stats["levels"].get("热身", 0)
     dom = stats["domains"]
     scenes_meta = [
@@ -1052,7 +1041,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
         for m in METHODS
     ]
     chip_buttons = [
-        f'<button type="button" aria-pressed="false" data-chip="pilot">本地校准<span class="num">{n_pilots}</span></button>',
+        f'<button type="button" aria-pressed="false" data-chip="extension">含选做题<span class="num">{n_extended}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="starter">有 starter<span class="num">{stats["with_starter"]}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="solution">有示例解法<span class="num">{stats["problems_with_solutions"]}</span></button>',
         f'<button type="button" aria-pressed="false" data-chip="ref">含现有参照<span class="num">{with_ref}</span></button>',
@@ -1068,7 +1057,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="洽道量子 100-skills 科学计算图文图谱：{total} 道开放题、4 大领域、8 类量子方法族与可复核参照记录。">
+<meta name="description" content="洽道量子 100-skills 科学计算图文图谱：{total} 道开放题、4 大领域、8 类量子方法族与可复核的评测要求。">
 <title>洽道量子 · 100-skills 科学能力与案例图谱</title>
 <style>{CSS}{EVENT_CSS}{RESEARCH_CSS}</style>
 </head>
@@ -1101,7 +1090,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 </div></div></section>
 
 <div class="wrap"><div class="stats" aria-label="四领域与参照统计">
-<div class="stat-intro"><b>{n_pilots} 题可在本地校准</b><span class="tiny">{with_ref} 题有历史参照 · {stats["with_starter"]} 个热身程序</span></div>
+<div class="stat-intro"><b>{n_extended} 题含选做题</b><span class="tiny">{with_ref} 题保留原参照 · 研究题独立作答</span></div>
 <div class="stat"><b>{total}</b><span>开放研究题</span></div>
 <div class="stat"><b>{dom["biomedicine"]}</b><span>生物医药</span></div>
 <div class="stat"><b>{dom["applied-materials"]}</b><span>应用材料</span></div>
@@ -1130,25 +1119,26 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 
 <section id="evidence" class="section"><div class="wrap evidence">
 <div>
-<div class="eyebrow">03 / EVIDENCE IN FOCUS</div>
-<h2>结果的价值，<br>也在于知道它的边界。</h2>
-<p>以 M01（Ru–Triphos 催化 CO₂ 加氢制甲醇）为例，项目在公开的 II (34e,26o) 与 TS (38e,29o) 完整活性空间积分上完成了成对 UCJ 有限参数优化（R152）与双因子化 QPE 逻辑资源核验。</p>
-<div class="badge">M01 · R152 变分验证与 R153 双因子化资源账本</div>
-<p style="margin-top:18px">成对 UCJ 能量稳定低于同模型 RHF，但距 CCSD 与 M256 基线仍有明确差距；双因子化阈值收紧至 1e-4 方可满足化学精度预算。负结果与边界如实公开。</p>
-<button class="text-btn" id="r152-open">查看 M01 公开参照数值与资源边界 ↗</button>
+<div class="eyebrow">03 / RESEARCH QUESTION</div>
+<h2>两端能量都变了，<br>势垒还可信吗？</h2>
+<p>在 Ru–Triphos 催化 CO₂ 加氢反应中，分别计算中间体 II 与过渡态 TS 的能量。逐步压缩哈密顿量后，两个驻点的误差会抵消，还是会放大？</p>
+<div class="badge">M01 · 催化反应势垒与量子资源</div>
+<p style="margin-top:18px">先在小空间校验，再将同样的压缩规则移到大空间。提交能垒、两个端点各自的误差和所需的量子资源。</p>
+<button class="text-btn" id="m01-open">查看 M01 完整题设 ↗</button>
 </div>
 <div class="chart">
-<h3>相对同模型 RHF 的能量降低（M01 · R152 K16）</h3>
-<p class="tiny">单位 mEh · 数值越大表示相对 RHF 能量降低越多</p>
-<div class="chart-legend"><span>成对 UCJ（R152 优化验证）</span><span>同模型 M256 参考</span></div>
-<div class="chart-row"><b>II</b><div class="bars"><div class="bar" style="width:58.00%">51.17</div><div class="bar light" style="width:100%">88.23</div></div></div>
-<div class="chart-row"><b>TS</b><div class="bars"><div class="bar" style="width:74.72%">59.50</div><div class="bar light" style="width:90.25%">79.63</div></div></div>
-<p class="chart-note">两组柱形使用同一比例尺，起点均为 0。数据取自公开报告 <code>problems/applied-materials/M01/REFERENCE.md</code>（R152）：II 降低 51.17 mEh（高于 M256 37.06 mEh），TS 降低 59.50 mEh（高于 M256 20.13 mEh）。CCSD 与有限键维 M256 均为同模型经典参照，不代表原催化应用已解决。</p>
+<h3>用哪两组输入验证？</h3>
+<p class="tiny">每组都在相同的轨道与积分上比较。</p>
+<h3>01　确定压缩规则</h3>
+<p>II 与 TS 各 8 电子、6 轨道。用全组态相互作用计算两端的参考能量。</p>
+<h3>02　留出检验</h3>
+<p>II 取 34 电子、26 轨道，TS 取 38 电子、29 轨道。先冻结误差分配，再与独立收敛的经典计算比较。</p>
+<p class="chart-note">同时报告固定成本下的误差和固定精度下的成本，区分电子能垒与实际反应自由能垒。</p>
 </div>
 </div></section>
 
 <section id="atlas" class="section atlas"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">04 / THE RESEARCH ATLAS</div><h2>{total} 道开放题，每一道都可追溯。</h2></div><p>按应用、量子方法或论文 DOI 找题。选「本地校准」可查看复算命令。<br>第一次参与，推荐从标有「热身」的 {warm_n} 道题切入。</p></div>
+<div class="section-head"><div><div class="eyebrow">04 / THE RESEARCH ATLAS</div><h2>{total} 道开放题，每一道都可追溯。</h2></div><p>按应用、量子方法或论文 DOI 找题。选「含选做题」可继续深入。<br>第一次参与，推荐从标有「热身」的 {warm_n} 道题切入。</p></div>
 <div class="atlas-tools">
 <div class="tool-line"><span class="tlabel">领域</span><div class="filters" role="group" aria-label="按研究领域筛选">{''.join(area_buttons)}</div></div>
 <div class="tool-line"><span class="tlabel">方法族</span><div class="filters" role="group" aria-label="按量子方法族筛选">{''.join(method_buttons)}</div></div>
@@ -1161,7 +1151,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 <div class="result-info" id="result-info" role="status"></div>
 <div class="catalog" id="catalog"></div>
 <button class="more" id="more">显示更多案例 ↓</button>
-<p class="tiny" style="margin-top:24px">全部卡片与弹窗直接生成自公开仓库 <code>problems/</code>、<code>solutions/</code> 与 <code>milestones/</code>；现有参照（{with_ref}/{total}）均为经典计算机上的计算与模拟记录，原应用完成数 0/{total}。</p>
+<p class="tiny" style="margin-top:24px">全部卡片与弹窗直接生成自公开仓库 <code>problems/</code>、<code>solutions/</code> 与 <code>milestones/</code>；研究题的计算结果由参与者自行获得。</p>
 </div></section>
 
 <section class="closing"><div class="wrap">
@@ -1181,7 +1171,7 @@ def build_html(cases: list[dict], visuals: dict[str, dict], stats: dict) -> str:
 </div>
 <details>
 <summary>公开数据源、证据口径与许可说明</summary>
-<p>本页由 <code>release/tools/build_showcase.py</code> 直接从本仓库公开文件确定性生成：<code>problems/*/*/problem.json</code>、<code>problems/*/*/REFERENCE.md</code>、<code>problems/*/*/mechanism.svg</code>、<code>solutions/</code> 与 <code>milestones/</code>，不依赖任何未公开目录。共 {total} 道开放题（生物医药 {dom["biomedicine"]}、应用材料 {dom["applied-materials"]}、材料模型与动力学 {dom["model-dynamics"]}、交叉方向与算法 {dom["extensions"]}），其中 {with_ref} 道附有经典计算或模拟参照记录（含负结果），原应用目标完成数为 0/{total}，不声称量子优势。</p>
+<p>本页由 <code>release/tools/build_showcase.py</code> 直接从本仓库公开文件确定性生成：<code>problems/*/*/problem.json</code>、<code>problems/*/*/REFERENCE.md</code>、<code>problems/*/*/mechanism.svg</code>、<code>solutions/</code> 与 <code>milestones/</code>，不依赖任何未公开目录。共 {total} 道开放题（生物医药 {dom["biomedicine"]}、应用材料 {dom["applied-materials"]}、材料模型与动力学 {dom["model-dynamics"]}、交叉方向与算法 {dom["extensions"]}），经典对照和量子方法均须独立评测，题目本身不预设量子优势。</p>
 <p>题面、图示与文档采用 <a href="{BLOB}/LICENSE-CONTENT" target="_blank" rel="noopener">CC BY 4.0</a>，代码采用 <a href="{BLOB}/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>。所有机制插图均为教学/概念示意，不含未公开实测几何或实验曲线。</p>
 </details>
 </div></footer>

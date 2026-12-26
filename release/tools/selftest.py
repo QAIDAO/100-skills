@@ -387,9 +387,6 @@ def build_cases(root: Path) -> None:
         fake = Path(tmp)
         shutil.copytree(root / "problems", fake / "problems")
         shutil.copytree(root / "starters", fake / "starters", ignore=shutil.ignore_patterns(".cache", "__pycache__", "results.json"))
-        cu = Path("solutions/B32/qaidao-cu2o2-ed-vqe-spin/data/cu2o2_hamiltonians.json")
-        (fake / cu).parent.mkdir(parents=True)
-        shutil.copy(root / cu, fake / cu)
         (fake / "release" / "tools").mkdir(parents=True)
         shutil.copy(root / "release" / "stats.json", fake / "release")
         tool = fake / "release" / "tools" / "build_problems.py"
@@ -417,8 +414,8 @@ def build_cases(root: Path) -> None:
                    sum(line.startswith(f"{i}. **") for line in rules.splitlines() for i in range(1, 6)) == 5
                    and "## 基准输入" in text)
             if pid in ("B02", "B04"):
-                expect(f"{pid} 新版独立验收，仍可找到旧版测试与输入",
-                       "## 历史测试 · v5" in text and "](BENCHMARK.md)" in text
+                expect(f"{pid} 保留题设输入，隔离旧版测试与参照",
+                       "REFERENCE.md" not in text and "](BENCHMARK.md)" not in text
                        and text.count("](input.json)") == 1 and "/bounty" not in text
                        and "## 生物医药 · " in text)
                 continue
@@ -434,13 +431,29 @@ def build_cases(root: Path) -> None:
         expect("除本期保留的三题外，每题有论文依据、留出测试和独立验收",
                {c["id"] for c in cases if "research" not in c} == {"B13", "C02", "M17"}
                and all(c.get("acceptance_gates") for c in cases))
-        bench = fake / "starters" / "benchmarks"
-        for name in ("F10-modes.json", "M06-coefficients.json", "solvers.json", "spins.py"):
-            fixture = bench / name
+        studies = [p for p in cases if "research" in p]
+        for p in studies:
+            brief = (fake / "problems" / p["area"] / p["id"] / "PROBLEM.md").read_text(encoding="utf-8")
+            assert p["research"]["setup"] in brief and p["research"]["test"] in brief
+            assert not any(marker in brief for marker in ("REFERENCE.md", "本地 CPU 结果", "校准数值", "starters/benchmarks"))
+        expect("研究题保留完整题设、验收与来源，隔离求解器和历史结果", len(studies) == 97)
+        for name in ("F10", "M06", "B32"):
+            folder = next((fake / "problems").glob(f"*/{name}/inputs"))
+            fixture = next(folder.glob("*.json"))
             content = fixture.read_bytes()
             fixture.write_bytes(b"{}")
-            expect(f"校准文件 {name} 损坏时拒绝构建", build() != 0)
+            expect(f"题设输入 {name} 损坏时拒绝构建", build() != 0)
             fixture.write_bytes(content)
+        with tempfile.TemporaryDirectory(dir=folder):
+            expect("未登记的随题目录不进入公开题包", build() != 0)
+        with tempfile.TemporaryDirectory(dir=fake) as tmpdir:
+            scratch = Path(tmpdir)
+            bench = fake / "starters" / "benchmarks"
+            scratch.rename(bench)
+            try:
+                expect("旧版求解目录回流时阻止发布", build() != 0)
+            finally:
+                bench.rename(scratch)
         for name in ("input.json", "BENCHMARK.md"):
             fixture = b04 / name
             content = fixture.read_bytes()
@@ -448,15 +461,18 @@ def build_cases(root: Path) -> None:
             expect(f"悬赏材料 {name} 损坏时拒绝构建", build() != 0)
             fixture.write_bytes(content)
 
-        bg = fake / "problems" / "biomedicine" / "B16" / "BACKGROUND.md"
-        bg.write_text(bg.read_text(encoding="utf-8") + "\n补充一句背景。\n", encoding="utf-8")
+        meta = fake / "problems" / "biomedicine" / "B16" / "problem.json"
+        previous = meta.read_bytes()
+        entry = json.loads(previous)
+        entry["research"]["gap"] += "补充一个待检验问题。"
+        meta.write_text(json.dumps(entry), encoding="utf-8")
         build()
         after = snapshot()
         changed = sorted(k for k in after if after[k] != before.get(k))
-        expect(
-            "改一道题只改该题源与它的 PROBLEM.md",
-            changed == ["problems/biomedicine/B16/BACKGROUND.md", "problems/biomedicine/B16/PROBLEM.md"],
-        )
+        expect("改一个待检验问题只改该题源与它的 PROBLEM.md",
+               changed == ["problems/biomedicine/B16/PROBLEM.md", "problems/biomedicine/B16/problem.json"])
+        meta.write_bytes(previous)
+        build()
 
         # acceptance_gates 校验与渲染测试
         meta = fake / "problems" / "biomedicine" / "B14" / "problem.json"
@@ -476,7 +492,9 @@ def build_cases(root: Path) -> None:
             broken[key] = value
             meta.write_text(json.dumps(broken), encoding="utf-8")
             expect(f"缺少规模或关键词 {key}={value!r} 阻止写入", build() != 0)
-        for key, value in (("test", ""), ("source", "unknown"), ("application", "未分类"), ("pilot", {})):
+        for key, value in (("test", ""), ("source", "unknown"), ("application", "未分类"), ("pilot", {}),
+                           ("extension", {"title": "题目", "protocol": "比较", "result": "泄漏"}),
+                           ("inputs", [{"file": "../leak.json", "label": "数据", "sha256": "x"}])):
             broken = json.loads(good)
             broken["research"][key] = value
             meta.write_text(json.dumps(broken), encoding="utf-8")

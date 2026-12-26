@@ -19,10 +19,8 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse  # noqa: E402
-import ast  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
-import math  # noqa: E402
 import re  # noqa: E402
 import subprocess  # noqa: E402
 from collections import Counter, defaultdict  # noqa: E402
@@ -103,11 +101,6 @@ def strip_code(text: str) -> str:
     return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
 
 
-def pilot_command(case: dict) -> str:
-    flag = " --download" if case["research"]["pilot"]["download"] else ""
-    return f"python -B starters/benchmarks {case['id']}{flag} --check"
-
-
 def byline(paper: dict) -> str:
     return paper["first_author"] + (" 等" if paper["author_count"] > 1 else "")
 
@@ -128,10 +121,6 @@ def research_card(case: dict) -> dict:
     paper = next(p for p in case["sources"] if p["id"] == research["source"])
     card = dict(research, size=case["scale"], paper=paper,
                 byline=byline(paper), evidence=evidence_text(paper))
-    if "pilot" in research:
-        card["command"] = pilot_command(case)
-    if "challenge" in research:
-        card["challenge_command"] = pilot_command(case) + " --challenge"
     return card
 
 
@@ -151,59 +140,26 @@ def validate_research(case: dict) -> list[str]:
     if (not filled(case, ("scale",)) or not isinstance(tags, list) or not tags
             or not all(isinstance(t, str) and t.strip() for t in tags)):
         errors.append("研究题须标明计算规模和可检索的关键词")
-    pilot = spec.get("pilot")
-    if (not isinstance(pilot, dict) or not filled(pilot, ("scope", "next"))
-            or pilot.get("origin") not in ("公开数据", "派生输入", "题设模型", "合成对照")
-            or pilot.get("coverage") not in ("固定模型输入齐备", "部分输入", "仅方法对照")
-            or pilot.get("download") is not False):
-        errors.append("研究题须提供离线校准、输入类型、覆盖范围和下一项可检验实验")
-    for layer in ("pilot", "challenge"):
-        if layer not in spec:
-            continue
-        control = spec[layer]
-        if not isinstance(control, dict):
-            errors.append(f"{layer} 应为实验对象")
-            continue
-        if "second" in control:
-            if layer == "pilot" and not filled(control, ("second",)):
-                errors.append("第二实现须给出交叉核对方法")
-            if layer == "challenge" and (control["second"] is not True or not isinstance(pilot, dict)
-                                          or not pilot.get("second")):
-                errors.append("扩展实验标记第二实现时必须包含对应的基础校准")
-        if layer == "challenge" and (not filled(control, ("title", "protocol", "result"))
-                                     or ("paper_control" in control and not filled(control, ("paper_control",)))):
-            errors.append("扩展实验须给出问题、计算约定和有边界的结果")
-        if "data_source" in control:
-            origin = control["data_source"]
-            if (not isinstance(origin, dict) or not filled(origin, ("label", "url"))
-                    or re.search(r"[\[\]\r\n]", origin["label"])
+    # Research briefs have a deliberately small input-only schema. Never publish a
+    # local experiment record, solver, expected measurement or a hidden comparison.
+    if spec.keys() - {"source", "gap", "setup", "test", "application", "relation", "extension", "inputs"}:
+        errors.append("研究题只接受题设字段，不能附加试算记录")
+    if "extension" in spec:
+        extra = spec["extension"]
+        if (not isinstance(extra, dict) or not filled(extra, ("title", "protocol"))
+                or extra.keys() - {"title", "protocol", "data_source"}):
+            errors.append("选做题只包含问题、计算要求和可选的数据来源")
+        elif "data_source" in extra:
+            origin = extra["data_source"]
+            if (not isinstance(origin, dict) or set(origin) != {"label", "url"}
+                    or not filled(origin, ("label", "url")) or re.search(r"[\[\]\r\n]", origin["label"])
                     or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s<>\"'()]+", origin["url"])):
-                errors.append("数值输入来源须含说明与 HTTPS 链接")
-        checks = control.get("checks")
-        if not isinstance(checks, list) or not checks:
-            errors.append(f"{layer} 缺少可复核观测量")
-            continue
-        paths = set()
-        for m in checks:
-            if (not isinstance(m, dict) or not filled(m, ("path", "label")) or m["path"] in paths
-                    or any(p in ("", ".", "..") for p in m["path"].split("/"))
-                    or any(type(m.get(k)) not in (int, float) or not math.isfinite(m[k]) for k in ("value", "atol"))
-                    or m["atol"] < 0):
-                errors.append(f"{layer} 核对值须有唯一路径、标签、有限数值和非负绝对容差")
-                break
-            paths.add(m["path"])
+                errors.append("选做题数据来源须含说明与 HTTPS 链接")
     sources = case.get("sources")
     papers = [s for s in sources if isinstance(s, dict) and s.get("id") == spec["source"]] if isinstance(sources, list) else []
     if len(papers) != 1 or not filled(papers[0], ("journal", "title", "published_online", "doi", "url", "supports")):
         return errors + ["research.source 须唯一指向一篇有在线发表日、刊物、DOI 和证据说明的论文"]
     p = papers[0]
-    extra = spec.get("challenge")
-    if isinstance(extra, dict) and ("paper_control" in extra or "paper_level" in extra):
-        if (not filled(extra, ("paper_control",))
-                or extra.get("paper_level") not in ("数据核算", "同模型对照", "公式检验")
-                or p.get("access_level") not in ("author_text", "published_text", "supplement", "records")
-                or (p.get("access_level") == "records" and extra.get("paper_level") != "数据核算")):
-            errors.append("原文对照须有同篇正文、补充材料或原始数据并声明核对范围。只读作者数据时仅支持数据核算")
     try:
         published = date.fromisoformat(p["published_online"])
         if (published.isoformat() != p["published_online"] or p.get("year") != published.year
@@ -248,33 +204,16 @@ def research_intro(case: dict) -> list[str]:
         f"## {r['application']} · {r['relation']}", "",
         f"[{p['title']}]({p['url']})", "",
         f"{r['byline']} · {p['journal']} · {p['published_online']} 在线发表 · {evidence_markdown(p)}", "",
-        f"**论文结果**　{p['supports']}", "",
+        f"**文献依据**　{p['supports']}", "",
         f"**待检验的问题**　{r['gap']}", "",
         f"[共同评测约定]({TO_ROOT}/problems/RESEARCH.md#评测约定) · "
         f"[按应用浏览研究题]({TO_ROOT}/problems/RESEARCH.md#{r['application']})", "",
     ]
 
 
-def historical_test(case: dict) -> list[str]:
-    spec = case.get("benchmark", {})
-    if "archived_version" not in spec:
-        return []
-    return [
-        f"### 历史测试 · v{spec['archived_version']}", "",
-        f"{spec['question']}　[原测试说明](BENCHMARK.md) · [输入清单](input.json)", "",
-        f"输入 SHA-256 为 `{spec['sha256']}`。以下门限仅用于核对旧版。", "",
-        *[f"- **{name}**　{spec['acceptance_gates'][k]}" for k, name in ACCEPTANCE_GATES], "",
-    ]
-
-
 def demote(text: str) -> str:
     """原案例说明并入「现有参照」节，标题整体降两级。"""
     return HEADING_RE.sub(lambda m: "#" * min(len(m.group(1)) + 2, 6) + " ", text)
-
-
-def checks_table(control: dict) -> list[str]:
-    return ["| 核对量 | 公开值 | 绝对容差 |", "|---|---:|---:|",
-            *(f"| {cell(m['label'])} | {m['value']:.15g} | {m['atol']:g} |" for m in control["checks"]), ""]
 
 
 def reference_input(case: dict) -> list[str]:
@@ -290,42 +229,19 @@ def reference_input(case: dict) -> list[str]:
         rows.append(f"| {cell(item['label'])} | {cell(item['value'])} | {where} |")
     if "research" in case:
         lines = [case["research"]["setup"], "", "**对照与留出测试**　" + case["research"]["test"], ""]
-        if "pilot" in case["research"]:
-            pilot = case["research"]["pilot"]
-            cmd = pilot_command(case)
-            lines += [
-                f"### 可复核实验 · {pilot['coverage']}", "",
-                f"**{pilot['origin']}**　{pilot['scope']}", "",
-                "```bash", cmd, "```", "", *checks_table(pilot),
-            ]
-            if "challenge" in case["research"]:
-                extra = case["research"]["challenge"]
-                lines += [f"### 扩展实验 · {extra['title']}", ""]
-                if "paper_control" in extra:
-                    lines += [f"**原文对照 · {extra['paper_level']}**　" + extra["paper_control"], ""]
-                if "data_source" in extra:
-                    origin = extra["data_source"]
-                    lines += [f"**计算数据来源**　[{origin['label']}]({origin['url']})", ""]
-                lines += ["**新增检验**　" + extra["protocol"], "",
-                          "**本地 CPU 结果**　" + extra["result"], "",
-                          "```bash", cmd + " --challenge", "```", "", *checks_table(extra)]
-            if "second" in pilot:
-                levels = [cmd + " --second"]
-                if case["research"].get("challenge", {}).get("second"):
-                    levels.append(cmd + " --challenge --second")
-                lines += ["### 第二实现", "", pilot["second"] + "仅以空白观测表和随附数值输入执行，"
-                          "用于本地算法交叉核对，外部复现需另行验证。", "", "```bash", *levels, "```", ""]
-            lines += ["**下一项检验**　" + pilot["next"], "",
-                      f"[环境与输入清单]({TO_ROOT}/starters/benchmarks/README.md) · "
-                      f"[提交独立复算或差异]({TO_ROOT}/starters/benchmarks/REVIEW.md)", "",
-                      "以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。", ""]
+        r = case["research"]
+        for item in r.get("inputs", []):
+            lines.extend([f"[{item['file']}](inputs/{item['file']})　{item['label']}",
+                          f"SHA-256 `{item['sha256']}`", ""])
+        if case.get("benchmark", {}).get("archived_version"):
+            lines.extend([f"[输入清单](input.json)　SHA-256 `{case['benchmark']['sha256']}`", ""])
         kind = INPUT_KIND_LABEL[spec["kind"]]
-        lines += [f"### 原案例输入 · {kind}", "", "下表说明既有资料的来源。新增参数与留出划分以上文为准。", "", *rows]
+        lines += [f"### 输入来源 · {kind}", "", "按上文约定冻结参数和留出划分。需要自行构建的输入，请一并提交生成步骤。", "", *rows]
     else:
         lead = INPUT_LEAD[spec["kind"]]
         lines = [lead + "「原文」指作者或原论文公开的材料，「参照」指本项目参照运行自行冻结的选择。", "", *rows]
     if spec.get("gaps"):
-        label = "原案例的限制" if "research" in case else "尚未公开或需注意："
+        label = "数据边界" if "research" in case else "尚未公开或需注意："
         lines += ["", f"**{label}**" + ("　" if "research" in case else "") + spec["gaps"]]
     return lines
 
@@ -402,7 +318,7 @@ def acceptance(case: dict) -> list[str]:
     if "research" in case:
         return [
             "### 定量验收与资源门限", "",
-            "以下阈值由题库提出。未达标也可提交，请给出误差来源以及能推翻或缩小原结论的证据。", "",
+            "以下阈值由题库提出。未达标也可提交，请给出误差来源和可复核的证据。", "",
             *[f"- **{label}**　{gates[key]}" for key, label in ACCEPTANCE_GATES], "",
             "### 交付与复核", "",
             "1. **模型对应**　给出输入来源、参数、单位、版本和哈希，标明自建与替代部分。",
@@ -436,15 +352,9 @@ def acceptance(case: dict) -> list[str]:
 
 def start_here(case: dict, track: dict) -> list[str]:
     """热身题在题面之前给出入门入口：有 starter 的给命令，没有的邀请认领。"""
-    if track["level"] != "热身":
+    if "research" in case or track["level"] != "热身":
         return []
     starter = track.get("starter")
-    if "research" in case and starter:
-        return [
-            "## 从这里开始", "",
-            f"先按[热身说明]({TO_ROOT}/{starter['path']}/README.md)运行 `python {starter['path']}/run.py`。"
-            f"{starter['reproduces']}。这一步验证原参照，新问题还需完成下面的留出测试。", "",
-        ]
     if starter is None:
         return [
             "## 从这里开始",
@@ -526,6 +436,7 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
             )
     if "research" in case:
         errors += [f"{where}/problem.json：{e}" for e in validate_research(case)]
+        errors += [f"{where}：{e}" for e in check_question_inputs(pdir, case)]
     if "frozen_inputs" in case:
         spec = case["frozen_inputs"]
         folder = pdir / "inputs"
@@ -583,6 +494,35 @@ def load_case(pdir: Path, domain: str, prefix: str, root: Path) -> tuple[dict, l
     return case, errors
 
 
+def question_md(case: dict, label: str, statement: list[str]) -> str:
+    """The contestant edition is independent of archived case reports and examples."""
+    track = case["track"]
+    r = case["research"]
+    lines = [
+        "<!-- 从同目录的 problem.json 生成，修改题目请编辑源文件 -->", "",
+        f"# {case['id']} · {case['title']}", "",
+        f"> {label} · {case['subdomain']} · v{case['version']} · {track['level']} · "
+        f"{track['background']} · {' / '.join(track['methods'])}", "",
+        *research_intro(case), "## 题面", "", *statement, "",
+        "## 基准输入", "", *reference_input(case), "",
+    ]
+    if extra := r.get("extension"):
+        lines += ["## 选做题", "", f"**{extra['title']}**", "", extra["protocol"], ""]
+        if src := extra.get("data_source"):
+            lines += [f"数据来源　[{src['label']}]({src['url']})", ""]
+    lines += ["## 什么算解", "", *acceptance(case), "",
+              "## 如何提交", "",
+              "请独立计算经典基线与候选方法的结果。按题号和版本提交输入、代码、逐例数值、误差及资源记录。"
+              "如使用了已发表数据，注明来源和用途。"
+              + ("选做题单独报告，不影响主问题验收。" if r.get("extension") else ""), "",
+              f"[解法模板]({TO_ROOT}/solutions/_template/SOLUTION.md) · "
+              f"[提交规范]({TO_ROOT}/CONTRIBUTING.md)", ""]
+    papers = [s for s in case["sources"] if s["id"] != r["source"] and s.get("url")]
+    if papers:
+        lines += ["## 延伸阅读", ""] + [f"- [{s['title']}]({s['url']})" for s in papers] + [""]
+    return "\n".join(lines)
+
+
 def problem_md(case: dict, label: str, background: str, has_reference: bool, protocol: str = "") -> str:
     if protocol and "archived_version" not in case["benchmark"]:
         return benchmark_md(case, protocol)
@@ -605,10 +545,7 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         if has_reference:
             status.append("- 最新研究报告：[REFERENCE.md](REFERENCE.md)")
     if "research" in case:
-        status = (
-            ["[历史参照](REFERENCE.md) 记录先前的输入、计算或审计。新问题按本页的留出条件单独评测。"]
-            if has_reference else ["原案例没有独立的数值参照报告。请把校准模型与完整应用的结果分开。"]
-        )
+        return question_md(case, label, statement)
     lines = [
         "<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->",
         "",
@@ -636,10 +573,8 @@ def problem_md(case: dict, label: str, background: str, has_reference: bool, pro
         "",
         *status,
         "",
-        *historical_test(case),
         "### 原案例说明",
         "",
-        *(["以下保留早期研究背景和当时的资料状态。新增问题的输入、证据与验收要求以上文为准。", ""] if "research" in case else []),
         demote(background).strip(),
         "",
         "## 如何提交",
@@ -655,10 +590,10 @@ def domain_index(label: str, cases: list[dict]) -> str:
     out = [
         f"# {label} · 开放题",
         "",
-        f"共 {len(cases)} 题。每题有题面、验收标准和现有参照；提交方式见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。"
+        f"共 {len(cases)} 题。每题列出研究目标、基准输入和验收标准；提交方式见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。"
         "第一次参与建议从「热身」题开始，见 [入门轨道](../../starters/README.md)。",
         "",
-        "| 题号 | 题目 | 难度 | 背景 | 量子方法 | 原案例输入 | 子领域 | 现有参照 |",
+        "| 题号 | 题目 | 难度 | 背景 | 量子方法 | 原案例输入 | 子领域 | 作答说明 |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for case in cases:
@@ -667,10 +602,8 @@ def domain_index(label: str, cases: list[dict]) -> str:
             ref = f"有参照报告，原应用目标{STATUS_LABEL.get(value, value) if value else '状态未记录'}"
         else:
             ref = "无原参照报告"
-        if case.get("research", {}).get("pilot"):
-            ref += " · " + case["research"]["pilot"]["coverage"]
-            if "challenge" in case["research"]:
-                ref += " · 有扩展实验"
+        if r := case.get("research"):
+            ref = "独立作答" + (" · 含选做题" if "extension" in r else "")
         track = case["track"]
         methods = " / ".join(track["methods"])
         kind = INPUT_KIND_LABEL.get((case.get("reference_input") or {}).get("kind", ""), "未指定")
@@ -697,26 +630,13 @@ def research_index(cases: list[dict]) -> tuple[str, dict]:
         used[key].append(c["id"])
     dates = sorted(papers.values(), key=lambda p: (p["published_online"], p["doi"]), reverse=True)
     numbers = {p["doi"]: f"P{i:02}" for i, p in enumerate(dates, 1)}
-    pilots = [c for c in ordered if "pilot" in c["research"]]
-    offline = sum(not c["research"]["pilot"]["download"] for c in pilots)
-    extras = [c for c in pilots if "challenge" in c["research"]]
-    paired = [c for c in extras if "paper_control" in c["research"]["challenge"]]
-    controls = Counter(c["research"]["challenge"]["paper_level"] for c in paired)
-    sources = {research_card(c)["paper"]["doi"].lower() for c in paired}
-    second = [c for c in pilots if c["research"]["pilot"].get("second")]
-    second_extra = [c for c in extras if c["research"]["challenge"].get("second")]
-    coverage = Counter(c["research"]["pilot"]["coverage"] for c in pilots)
-    checks = sum(len(c["research"][layer]["checks"]) for c in pilots for layer in ("pilot", "challenge")
-                 if layer in c["research"])
+    extras = [c for c in ordered if "extension" in c["research"]]
     stats = {
         "window": list(RESEARCH_WINDOW), "problems": len(ordered), "papers": len(papers),
         "applications": dict(focus), "relations": dict(relations),
-        "publication_types": dict(Counter(p["type"] for p in dates)), "local_calibrations": len(pilots),
-        "offline_calibrations": offline, "coverage": dict(coverage), "checks": checks,
-        "challenges": len(extras), "paper_controls": len(paired), "controlled_papers": len(sources),
-        "paper_control_types": dict(controls),
-        "second_calibrations": len(second), "second_challenges": len(second_extra),
-        "challenge_data_sources": sum("data_source" in c["research"]["challenge"] for c in extras),
+        "publication_types": dict(Counter(p["type"] for p in dates)),
+        "extensions": len(extras),
+        "with_input_files": sum("inputs" in c["research"] for c in ordered),
         "evidence": dict(Counter(p["access_level"] for p in dates)),
     }
     paths = {c["id"]: f"{c['area']}/{c['id']}/PROBLEM.md" for c in ordered}
@@ -726,43 +646,25 @@ def research_index(cases: list[dict]) -> tuple[str, dict]:
         f"本期收录 {len(ordered)} 道研究题，对应 {len(papers)} 篇正式论文。"
         f"材料计算 {focus['材料计算']} 题，生物医药 {focus['生物医药']} 题。"
         "其他题请查[全库索引](INDEX.md)。", "",
-        "[扩展实验](#扩展实验) · [材料计算](#材料计算) · [生物医药](#生物医药) · [论文与题号](#论文与题号) · [评测约定](#评测约定)", "",
+        "[选做题](#选做题) · [材料计算](#材料计算) · [生物医药](#生物医药) · [论文与题号](#论文与题号) · [评测约定](#评测约定)", "",
         "## 怎么选题", "",
         f"- **直接延伸**　{relations['直接延伸']} 题。在同一体系、模型或数据上增加留出条件、成本对照或新的可观测量。",
         f"- **方法迁移**　{relations['方法迁移']} 题。把论文的方法、误差诊断或对照设计引入另一项计算，应用效果有待检验。",
         "- **先选一个可能改变判断的量。** 例如比较铜原子之间的自旋关联、两种晶型的自由能差，或固定预算下找到候选结构的概率。"
         "题面把论文证据和新增实验分开，精度门槛由题库提出。", "",
     ]
-    if pilots:
-        out += [
-            f"**输入覆盖**　{coverage['固定模型输入齐备']} 题备齐固定模型输入，"
-            f"{coverage['部分输入']} 题给出部分输入，{coverage['仅方法对照']} 题仅有方法对照。"
-            "输入齐备只说明可以开始指定实验。完整的材料或生物医药应用需要另外验证。", "",
-            f"**复核**　安装依赖后可离线运行 {offline} 道 CPU 校准，连同扩展实验共 {checks} 个数值核对项。"
-            "[运行说明](../starters/benchmarks/README.md) · [独立复算与差异报告](../starters/benchmarks/REVIEW.md)", "",
-        ]
-    if second:
-        refs = "、".join(f"[{c['id']}]({paths[c['id']]}#第二实现)" for c in second)
-        out += [f"**第二实现**　{len(second)} 题可用另一套程序复核公开校准，其中 {len(second_extra)} 题还支持扩展实验。"
-                "第二实现仅接收空白表和数值输入。外部独立复现仍待验证。", "", refs, ""]
     if extras:
-        out += ["## 扩展实验", "",
-                f"以下 {len(extras)} 个实验提供可复查的计算结果。其中 {len(paired)} 个另含原文对照，"
-                f"按 DOI 去重覆盖 {len(sources)} 篇论文。"
-                "新增结果均来自题库的经典计算，未宣称外部独立复现或量子优势。", "",
-                f"- **数据核算**　{controls['数据核算']} 题。核对已发表的表格、数据或规模，未重新执行原实验。",
-                f"- **同模型对照**　{controls['同模型对照']} 题。按原文模型计算指定观测量，参数和规模的差别逐题说明。",
-                f"- **公式检验**　{controls['公式检验']} 题。取出一项算子、公式或数值步骤，检查成立条件与误差。", "",
-                "| 题号 | 可检验的问题 | 本地结果与限制 |", "|---|---|---|"]
+        out += ["## 选做题", "",
+                f"以下 {len(extras)} 道研究题可进一步检验方法的适用范围。选做题与主问题分别报告。", "",
+                "| 题号 | 进一步要解决的问题 |", "|---|---|"]
         for c in extras:
-            x = c["research"]["challenge"]
-            kind = " · " + x["paper_level"] if "paper_control" in x else ""
-            out.append(f"| [{c['id']}]({paths[c['id']]}#基准输入){kind} | {cell(x['title'])} | {cell(x['result'])} |")
+            x = c["research"]["extension"]
+            out.append(f"| [{c['id']}]({paths[c['id']]}#选做题) | {cell(x['title'])} |")
         out.append("")
     out += [
         "## 评测约定", "",
         "1. **先冻结，再比较。** 在接触留出结果前固定输入哈希、模型、符号、训练与评测划分、主指标、预算、随机种子及停止条件。"
-        "公开答案可用于回算，已知答案的测试不称盲测。对同一数据改名、重采样或重排只考查稳定性。",
+        "请独立计算所有待求量。已接触过结论的样本不得声称盲测。对同一数据改名、重采样或重排只考查稳定性。",
         "2. **把三层误差分开。** 先在小规模同一哈密顿量或目标函数上核对求解器，再改变模型截断或表示，最后与独立的材料或生物数据比较。"
         "缺输入、无真值或未收敛时标出结论的上限，不用一个小模型替整条链验收。",
         "3. **先配对，再算区间。** 对同一构型、实例、轨迹或批次算方法差。默认给出 95% 区间和独立单元数，"
@@ -775,16 +677,13 @@ def research_index(cases: list[dict]) -> tuple[str, dict]:
         "按[贡献指南](../CONTRIBUTING.md)提交，原有解法仍以各自锁定的题面版本为准。", "",
     ]
     for app in APPLICATIONS:
-        out += [f"## {app}", "", "| 题号 | 要回答的问题 | 论文依据 | 关系 | 本地校准 |", "|---|---|---|---|---|"]
+        out += [f"## {app}", "", "| 题号 | 要回答的问题 | 论文依据 | 关系 | 作答要求 |", "|---|---|---|---|---|"]
         for c in ordered:
             r = research_card(c)
             if r["application"] != app:
                 continue
             p = r["paper"]
-            label = "—"
-            if "pilot" in r:
-                kind = r["pilot"]["coverage"]
-                label = f"[{kind}]({paths[c['id']]}#基准输入)"
+            label = f"[含选做题]({paths[c['id']]}#选做题)" if "extension" in r else "主问题"
             paper_id = numbers[p["doi"]]
             out.append(f"| [{c['id']}]({paths[c['id']]}) | {cell(c['title'])} | "
                        f"[{paper_id}](#{paper_id.lower()}) | {r['relation']} | {label} |")
@@ -811,77 +710,31 @@ def research_index(cases: list[dict]) -> tuple[str, dict]:
     return "\n".join(out), stats
 
 
-def check_calibrations(root: Path, cases: list[dict]) -> None:
-    """只读检查题面里的命令，不导入求解器、不运行外部代码、不下载数据。"""
-    folder = root / "starters" / "benchmarks"
-    pilots = {c["id"]: c["research"]["pilot"] for c in cases if "pilot" in c.get("research", {})}
-    if not pilots and not folder.exists():
-        return
-
-    def check_file(spec: dict, key: str, filename: str) -> None:
-        if (not isinstance(spec, dict) or not re.fullmatch(r"[a-f0-9]{64}", str(spec.get("sha256", "")))
-                or type(spec.get("bytes")) is not int or spec["bytes"] <= 0):
-            raise SourceError(f"{key} 的 {filename} 缺少有效 SHA-256 或文件长度")
-        if "path" in spec:
-            path = (root / spec["path"]).resolve()
-            if (not path.is_relative_to(root.resolve()) or path.name != filename or "url" in spec
-                    or not path.is_file() or path.stat().st_size != spec["bytes"]
-                    or hashlib.sha256(path.read_bytes()).hexdigest() != spec["sha256"]):
-                raise SourceError(f"{key} 本地校准输入与清单不符：{filename}")
-        elif not str(spec.get("url", "")).startswith("https://"):
-            raise SourceError(f"{key} 外部校准输入需要 HTTPS 地址：{filename}")
-
-    try:
-        solvers = json.loads((folder / "solvers.json").read_text(encoding="utf-8"))
-        inputs = json.loads((folder / "inputs.json").read_text(encoding="utf-8"))
-        challenges = json.loads((folder / "challenges.json").read_text(encoding="utf-8"))
-        expected = {c["id"] for c in cases if "challenge" in c.get("research", {})}
-        if not isinstance(challenges, dict) or challenges.keys() != expected:
-            raise SourceError("题面和扩展实验入口不一致")
-        for key, target in challenges.items():
-            if not isinstance(target, str) or not re.fullmatch("[a-z_]+[.][a-z_0-9]+", target):
-                raise SourceError(f"{key} 的扩展入口格式不符")
-            mod, name = target.split(".")
-            tree = ast.parse((folder / (mod + ".py")).read_text(encoding="utf-8"))
-            if sum(isinstance(n, ast.FunctionDef) and n.name == name for n in tree.body) != 1:
-                raise SourceError(f"{key} 缺少扩展实验函数")
-        if not isinstance(solvers, dict) or not isinstance(inputs, dict):
-            raise SourceError("校准程序和输入清单均应为 JSON 对象")
-        for path in folder.glob("*.py"):
-            ast.parse(path.read_text(encoding="utf-8"), filename=path.name)
-        seen = set()
-        for module, keys in solvers.items():
-            if not module.isidentifier() or not isinstance(keys, list) or not keys:
-                raise SourceError(f"无效校准模块或空题号表：{module}")
-            src = folder / (module + ".py")
-            tree = ast.parse(src.read_text(encoding="utf-8"), filename=src.name)
-            defs = Counter(n.name for n in tree.body if isinstance(n, ast.FunctionDef))
-            for key in keys:
-                if key in seen or key not in pilots or defs[key.lower()] != 1:
-                    raise SourceError(f"校准题号重复、缺少题面或求解函数：{module} / {key}")
-                seen.add(key)
-        if seen != pilots.keys() or not inputs.keys() <= seen:
-            raise SourceError(f"校准程序、输入清单和题面不一致：{sorted((seen ^ pilots.keys()) | (inputs.keys() - seen))}")
-        for key, pilot in pilots.items():
-            files = inputs.get(key, {})
-            if not isinstance(files, dict):
-                raise SourceError(f"{key} 的校准输入须按文件名索引")
-            download = False
-            for name, spec in files.items():
-                if Path(name).name != name or name in ("", ".", ".."):
-                    raise SourceError(f"{key} 校准文件名不能包含路径：{name}")
-                check_file(spec, key, name)
-                if "extract" in spec:
-                    local = spec["extract"]
-                    if "url" not in spec or not isinstance(local, dict) or "path" not in local:
-                        raise SourceError(f"{key} 摘录须绑定原始数据和本地副本")
-                    check_file(local, key, Path(local["path"]).name)
-                elif "url" in spec:
-                    download = True
-            if download != pilot["download"]:
-                raise SourceError(f"{key} 的下载标记与校准输入不一致")
-    except (OSError, TypeError, SyntaxError, ValueError) as exc:
-        raise SourceError(f"校准清单或模块无法解析：{exc}") from exc
+def check_question_inputs(folder: Path, case: dict) -> list[str]:
+    """Include only explicitly declared, regular, hashed data files in the new briefs."""
+    r = case["research"]
+    if not isinstance(r, dict):
+        return ["研究题格式无效"]
+    inputs = r.get("inputs", [])
+    if not isinstance(inputs, list) or ("inputs" in r and not inputs):
+        return ["随题输入须为非空清单"]
+    names = set()
+    base = folder / "inputs"
+    for item in inputs:
+        if (not isinstance(item, dict) or set(item) != {"file", "sha256", "label"}
+                or not isinstance(item["label"], str) or not item["label"].strip()
+                or not isinstance(item["file"], str)
+                or not re.fullmatch(r"[a-zA-Z0-9_-]+\.(?:json|xyz)", item["file"])
+                or item["file"] in names):
+            return ["随题输入只能包含数据文件名、说明与 SHA-256，不允许程序、路径或重复文件"]
+        path = base / item["file"]
+        if (not path.is_file() or base.is_symlink() or path.is_symlink()
+                or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]):
+            return [f"随题输入缺失或校验失败 {path.name}"]
+        names.add(path.name)
+    if base.exists() and (not base.is_dir() or base.is_symlink() or {f.name for f in base.iterdir()} != names):
+        return ["发现未登记的随题文件"]
+    return []
 
 
 def render(root: Path) -> dict[Path, str]:
@@ -913,7 +766,8 @@ def render(root: Path) -> dict[Path, str]:
         raise SourceError("\n".join(errors))
 
     every = [c for cases in by_domain.values() for c in cases]
-    check_calibrations(root, every)
+    if (root / "starters" / "benchmarks").exists():
+        raise SourceError("研究题按独立作答发布，请将试算程序和结果保存在公开目录之外")
     outputs[problems / "RESEARCH.md"], research_stats = research_index(every)
     stats: dict = {
         "total_problems": len(every),
@@ -980,7 +834,7 @@ def render(root: Path) -> dict[Path, str]:
         "## 第一次参与：热身题",
         "",
         "难度分三级：热身、进阶、前沿（[分级说明](../starters/README.md#难度分级)）。"
-        f"现有 {stats['levels'].get('热身', 0)} 道热身题（其中 {stats['with_starter']} 道已配 starter），输入公开、笔记本能跑；带 starter 的题一条命令就能复现参照数字。",
+        f"现有 {stats['levels'].get('热身', 0)} 道热身题（其中 {stats['with_starter']} 道已配 starter），输入公开、笔记本能跑；既有热身教程与本期题面分开。请自行计算本期题目的所有待求量。",
         "",
         "| 题号 | 题目 | 背景 | 量子方法 | starter |",
         "|---|---|---|---|---|",

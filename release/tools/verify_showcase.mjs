@@ -82,6 +82,7 @@ await page.locator('[data-visual="M01"]').click();
 check('机制图支持展开完整视图', (await page.locator('[data-visual="M01"]').getAttribute('aria-expanded')) === 'true');
 await page.locator('dialog').screenshot({path: path.join(outDir, 'dialog-light.png')});
 await page.keyboard.press('Escape');
+await page.waitForFunction(() => !location.hash.startsWith('#case-'));
 check('Escape 关闭弹窗并归还焦点', await page.evaluate(() => !document.querySelector('dialog').open));
 await page.locator('#search').fill('');
 
@@ -98,9 +99,10 @@ for (let i = 0; i < 4; i++) {
   check(`场景入口 ${i + 1} 展示 3 道代表题`, (await page.locator('#scene-detail [data-case]').count()) === 3);
 }
 
-// M01 R152 与 Skill 沉淀弹窗
-await page.locator('#r152-open').click();
-check('M01 R152 实证弹窗对齐公开数据', await page.locator('#dialog-body').innerText().then(t => t.includes('-7318.004236210681') && t.includes('R152')));
+// M01 question and submission workflow
+await page.locator('#m01-open').click();
+check('M01 案例入口展示待解题面及输入', await page.locator('#dialog-body').innerText().then(t =>
+  t.includes('对照与留出测试') && t.includes('8e6o') && !t.includes('R152')));
 await page.keyboard.press('Escape');
 await page.locator('#workflow-open').click();
 check('Skill 沉淀弹窗链接公开 skills/README.md', await page.locator('#dialog-body').innerHTML().then(h => h.includes('/skills/README.md')));

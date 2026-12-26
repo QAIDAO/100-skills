@@ -40,27 +40,6 @@
   "research": {
     "application": "生物医药",
     "gap": "扩大整个体系的原子数不会自动减小局部嵌入误差。片段划分与子空间求解可能恰好在一个口袋里抵消。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 0.0,
-          "label": "留出体系8Å完整残基数",
-          "path": "shells/5/whole_residues",
-          "value": 43
-        },
-        {
-          "atol": 2e-07,
-          "label": "首组三项差值/kcal·mol⁻¹",
-          "path": "printed_energy_control/0/interaction_kcal_mol",
-          "value": 28.4889301286071
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "把 6–8 Å 新增残基按带电与中性分组，先只增加一组再交换。用同一求解器测能量漂移，判断几何半径能否代替静电筛选。",
-      "origin": "公开数据",
-      "scope": "从两份 PDB 核对各半径的完整残基数。另用原文三项能量检查舍入，仍需片段与浴积分。"
-    },
     "relation": "方法迁移",
     "setup": "在 3PTB 与 4W57 分别固定配体、质子化和邻近原子。按距配体重原子的最近距离取 4、6、8 Å 内完整残基，固定外部点电荷方案。每个半径对复合物及两单体使用相同几何、基组与切分规则。",
     "source": "P30",
@@ -130,5 +109,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 5
+  "version": 6
 }

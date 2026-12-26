@@ -14,7 +14,7 @@
   "original_target_status": "incomplete",
   "quantum_role": "比较离散传播的直接合成与分步演化，盲测复信号读出。",
   "reference_input": {
-    "gaps": "128 点势能面、DAF 与精确坐标未公开；公开矩阵与出版版约 800 cm⁻¹ 的叙述不一致。",
+    "gaps": "128 点势能面、DAF 与精确坐标未公开。请独立计算给定矩阵的频谱，再核查与出版文本的对应关系。",
     "items": [
       {
         "label": "哈密顿量",
@@ -28,27 +28,13 @@
   "research": {
     "application": "材料计算",
     "gap": "用电子力更新核轨迹与从给定核矩阵恢复光谱是两个步骤。公开小矩阵和出版叙述存在差异，先确定矩阵本身能支持哪些谱线。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "最低本征能/Ha",
-          "path": "eigenvalues_Ha/0",
-          "value": -0.0121628127236247
-        },
-        {
-          "atol": 2e-07,
-          "label": "第二初态最强峰/Ha",
-          "path": "rows/1/strongest_fft_Ha",
-          "value": 0.00569832380306648
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "固定采样次数，只改变最大时间与点位分布。再让两初态共享频率，检查弱峰是短窗混叠还是初态没有投影。",
-      "origin": "公开数据",
-      "scope": "用作者版 8×8 矩阵，比较长窗频谱和矩阵指数，保留位移原点及短窗分辨率。"
-    },
+    "inputs": [
+      {
+        "file": "C06.json",
+        "label": "原文八维位置基矩阵，保持原序，单位 Ha。",
+        "sha256": "cfcd34c6923908d135a41f15cfc9a5a4d36a487add6c5b70bcc69efae8597d1a"
+      }
+    ],
     "relation": "方法迁移",
     "setup": "锁定 arXiv v2 的 8×8 Hamiltonian 及单位，从 |x₁⟩、|x₂⟩ 求复自相关。用 0 至 16384 fs 的等距序列，按谱宽选择无混叠步长。另保留旧版 16 个稀疏检查点。",
     "source": "P32",
@@ -107,5 +93,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 6
+  "version": 7
 }

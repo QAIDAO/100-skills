@@ -39,55 +39,11 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 0.0,
-          "label": "慢噪声所选份数",
-          "path": "1/selected/copies",
-          "value": 4
-        },
-        {
-          "atol": 2e-07,
-          "label": "慢噪声回波误差",
-          "path": "1/selected/max_Hahn_error",
-          "value": 0.00278028898961438
-        },
-        {
-          "atol": 6.789e-09,
-          "label": "快噪声回波误差",
-          "path": "0/selected/max_Hahn_error",
-          "value": 0.000678897115677257
-        }
-      ],
-      "paper_control": "取作者稿式 (11) 和图 3 的独立正负脉冲思路。改用题设噪声积分协方差的三角分解，未复现作者连续时间的脉冲形状。",
-      "paper_level": "公式检验",
+    "extension": {
       "protocol": "先按积分协方差构造独立的正负脉冲，对比 1 至 32 份独立叠加。仅用 Ramsey 包络的全窗误差不超过 0.02 选择最少份数，再用 Hahn 回波检验。",
-      "result": "相关时间 0.5 μs 时 1 份即可，5 μs 时需要 4 份。对应的回波最大误差分别为 0.00068 和 0.00278。这里只验证给定高斯环境下的离散构造。",
       "title": "按 Ramsey 曲线选择的噪声模型能预测回波吗？"
     },
     "gap": "不同环境谱可拟合相似的自由感应曲线，但脉冲反转会放大它们在低频记忆上的差别。只拟合一条衰减曲线不足以锁定环境。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "慢噪声Ramsey时间/μs",
-          "path": "curves/2/T2_us_interpolated",
-          "value": 5.58568877332829
-        },
-        {
-          "atol": 2e-07,
-          "label": "慢噪声回波时间/μs",
-          "path": "curves/3/T2_us_interpolated",
-          "value": 11.2633657763934
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "只用早期 Ramsey 点拟合相关时间与方差。用拟合置信域预测 Hahn 回波，报告是否存在 Ramsey 近似等价但回波可分辨的参数对。",
-      "origin": "题设模型",
-      "scope": "对高斯相关噪声使用解析滤波积分，计算 Ramsey 与 Hahn 包络及时间窗内的退相干时间。"
-    },
     "relation": "方法迁移",
     "setup": "将缺陷的两个能级作为纯退相干模型，H(t)=β(t)Z/2。令零均值高斯场满足 C(t)=σ²exp(−|t|/τ)，σ=0.3 μs⁻¹，τ=0.5、5 μs。时间 0–20 μs，间隔 0.25 μs。",
     "source": "P31",
@@ -155,5 +111,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 5
+  "version": 6
 }

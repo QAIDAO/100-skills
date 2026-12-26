@@ -29,8 +29,8 @@
         "value": "aug-cc-pVTZ（原方法设置）"
       },
       {
-        "label": "参照所用活性空间",
-        "origin": "参照",
+        "label": "活性空间",
+        "origin": "题设",
         "value": "MP2 自然轨道取 HONO/LUNO 附近：乙烯 CAS(2e,2o)、环戊二烯 CAS(4e,4o)、TS CAS(6e,6o)；密度拟合积分"
       }
     ],
@@ -38,29 +38,7 @@
   },
   "research": {
     "application": "材料计算",
-    "gap": "固定空间求解偏差和空间外关联都能改变势垒。已有 QSE 在同空间仍超出 1 kcal/mol，不能把两种误差混成一次修正。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "环加成势垒/Ha",
-          "path": "cycloaddition_barrier_Ha",
-          "value": 0.0725448038828915
-        },
-        {
-          "atol": 2e-07,
-          "label": "过渡构型首隙/eV",
-          "path": "stations/2/gaps_eV/1",
-          "value": 4.41739855091465
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "把远距反应物组合作为额外超分子端点。若补动态关联后远距仍不等于两单体之和，先量化尺寸一致性偏差。",
-      "origin": "派生输入",
-      "scope": "按公开几何重建三个不同阶数的前沿空间，含各自的常数。结果只约束固定轨道下的势垒。",
-      "second": "用 PySCF 直接求三个分子的能量和过渡构型的前两个根。"
-    },
+    "gap": "同一活性空间中的求解误差和空间外的关联修正分别会改变多少势垒？如何在同一误差预算内独立评估二者？",
     "relation": "方法迁移",
     "setup": "按原 SI 的乙烯、环戊二烯和 TS1A 几何，依次冻结 2e2o、4e4o、6e6o 空间与 aug-cc-pVTZ 密度拟合积分。势垒定义为 TS1A 减去两个孤立反应物。",
     "source": "P33",
@@ -119,5 +97,5 @@
       "VQE"
     ]
   },
-  "version": 6
+  "version": 7
 }

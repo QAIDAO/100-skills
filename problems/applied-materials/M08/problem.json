@@ -14,7 +14,7 @@
   "original_target_status": "incomplete",
   "quantum_role": "在嵌入子空间中用量子测量构造多态响应矩阵。",
   "reference_input": {
-    "gaps": "四轨道模型与 19 轨道完整模型的能隙差超过 0.05 eV，活性空间尚未收敛；4H-SiC 双空位输入未整理。",
+    "gaps": "请用完整模型检验四轨道截断的精度，并区分截断误差与量子求解误差。4H-SiC 双空位需要另行建立输入。",
     "items": [
       {
         "label": "哈密顿量",
@@ -29,8 +29,8 @@
         "value": "arXiv:2112.04435"
       },
       {
-        "label": "参照所用模型",
-        "origin": "参照",
+        "label": "模型",
+        "origin": "题设",
         "value": "缺陷轨道 426/430/431/432 的四轨道、6 电子 Ms=0 模型，其余 15 个占据轨道冻结"
       }
     ],
@@ -38,60 +38,15 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "氢分子基态/Ha",
-          "path": "H2_zero_noise_M0_Ha/0",
-          "value": -1.1372838344885
-        },
-        {
-          "atol": 2e-07,
-          "label": "较小投影奇异值平方",
-          "path": "NV/4/singular_values_squared/1",
-          "value": 0.973317946371034
-        },
-        {
-          "atol": 2e-07,
-          "label": "第一能隙偏差/eV",
-          "path": "NV/4/gap_errors_eV/0",
-          "value": 0.0200778311618951
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "WESTpy · 版本 3d965f3",
         "url": "https://github.com/west-code-development/westpy/tree/3d965f39c23522f6ed5460f50316866bb2766d24"
       },
-      "paper_control": "在论文 H₂ 最小基组体系上取 0.74 Å，复算无噪声磁量子数零扇区四根。只用作能级参照，未复现硬件噪声和缓解实验。",
-      "paper_level": "同模型对照",
       "protocol": "用费米置换符号把四轨道波函数嵌回 19 轨道，在五个扰动下比较两个低单重态的联合投影和激发能偏差。",
-      "result": "末档扰动下，较小的重叠奇异值平方约为 0.9733，第一条能隙仍偏约 0.0201 eV。投影接近不能单独证明光谱准确。",
       "title": "四轨道模型保留的是根序还是低能子空间？"
     },
     "gap": "针对激发根的误差缓解可以改善小空间求解，但被投影掉的轨道会独立改变多重态顺序。按根序号配对有误认简并态的风险。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "四轨道零场首隙/eV",
-          "path": "0/singlet_triplet_eV",
-          "value": 0.50726464564703
-        },
-        {
-          "atol": 2e-07,
-          "label": "全空间末档劈裂/eV",
-          "path": "9/low_singlet_splitting_eV",
-          "value": 0.00895832896585654
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "交换两条受扰轨道的标号并反转外场，检验低能二重子空间的投影。逐根重叠下降但子空间稳定时，拒绝据根序断言翻转。",
-      "origin": "派生输入",
-      "scope": "从 WEST 19 轨道输入冻结 15 个双占轨道，逐点对比两个空间的最低态与劈裂。此处未计算辐射强度。",
-      "second": "在全轨道空间加相反方向的场，以 PySCF 和总自旋重建能级差。"
-    },
     "relation": "方法迁移",
     "setup": "用 WEST 19 轨道、36 电子输入，以 426、430、431、432 号轨道建 6e4o 子空间。分别在原模型和对 431、432 号轨道施加相反 ±0.01、±0.03 eV 在位偏移的模型求低能谱。",
     "source": "P07",
@@ -161,5 +116,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 5
+  "version": 6
 }

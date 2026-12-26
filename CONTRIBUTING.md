@@ -58,13 +58,13 @@
 
 请在 `problems/<领域>/<题号>/` 修改公开源文件。`problem.json` 保存题面、输入、难度、方法、`acceptance_gates` 和论文来源。`BACKGROUND.md` 说明原案例，`REFERENCE.md` 保存历史参照。`PROBLEM.md`、各级 `INDEX.md`、[研究题索引](problems/RESEARCH.md)、`release/stats.json` 和两份展示页均由工具生成。
 
-带有 `research` 的题按[统一评测约定](problems/RESEARCH.md#评测约定)报告结果。用 `source` 指向 `sources` 中有正式 DOI、在线发表日期和证据范围的记录。`supports` 只写论文支持的结论。`gap`、`setup`、`test` 分别说明新增问题、可重建的输入、经典对照与留出测试。标清 `application` 和 `relation`。每题的 `pilot` 需给出离线数据来源、覆盖范围、校准边界、数值核对项及后续检验。若有 `challenge`，须分别记录原文依据、题库新增计算和结果限制。同步维护[校准程序](starters/benchmarks/README.md)，用[复算表](starters/benchmarks/REVIEW.md)提交数值差异。解法应列明所依据的题号、版本与实际输入，标明哪些是已知答案的校准。
+研究题按[统一评测约定](problems/RESEARCH.md#评测约定)提交。用 source 指向有正式 DOI、在线发表日和证据范围的文献记录。gap、setup、test 分别说明科学问题、可重建的输入和留出测试。标明应用领域和与论文的关系。选做题 extension 只写题目、计算要求和数据来源。
 
 若有悬赏测试，`BENCHMARK.md` 提供任务步骤，`input.json` 提供输入或文件清单。`benchmark` 记录问题和输入 SHA-256。带 `archived_version` 的条目仅保留旧测试，其旧门限随条目保存。新研究题用顶层 `acceptance_gates`。悬赏是否开放以互动平台为准。
 
 让读者在选题时看得出需要算什么。用 `scale` 写明本题的模型、网格或样本规模，用 `tags` 给出可检索的体系和指标。论文条目填写 `first_author`、`author_count` 与 `access_level`。查过正文或数据声明时，用 `evidence_url` 和 `locator` 指出具体版本与页码或章节。只依据出版摘要时省略这两个字段。
 
-新增校准时，在 [solvers.json](starters/benchmarks/solvers.json) 登记模块和题号，在 [inputs.json](starters/benchmarks/inputs.json) 记录数据文件的来源、字节数和 SHA-256。运行 `mise run calibrations`，对需下载的测试设置 `BENCHMARK_INPUT_DIR`。
+题面不附试算结果、参考答案或求解程序。所有基线由参与者独立计算。随题的输入放入本题 inputs 目录，在 research.inputs 登记文件名、说明和 SHA-256。
 
 1. 修改题库源文件，并将对应 `problem.json` 的 `version` 加 1。
 2. 重新生成全部派生产物并本地校验（安装 `mise` 时可直接运行 `mise run build && mise run check`）：

@@ -33,57 +33,15 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "两甲基碳间距/Å",
-          "path": "center_R_A",
-          "value": 3.7531759188706
-        },
-        {
-          "atol": 2e-07,
-          "label": "外推斜率/nN",
-          "path": "extrapolated_slope_nN",
-          "value": -0.881906002856238
-        },
-        {
-          "atol": 2e-07,
-          "label": "细步长曲率/eV·Å⁻²",
-          "path": "rows/1/curvature_eV_per_A2",
-          "value": 16.3398778386181
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "PubChem CID 13395682 · 反式二甲基环丁烯",
         "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13395682"
       },
       "protocol": "沿两甲基碳连线对称平移甲基，以 0.01 和 0.005 Å 两种步长做中心差分。重算单重态能量和加外力后的一阶导数，比较曲率及外推斜率。",
-      "result": "中心距离 3.7532 Å，零外力下的外推能量斜率为 −0.882 nN，细步长局部曲率约为 16.34 eV/Å²。刚性坐标的斜率无法确定鞍点消失时的临界力。",
       "title": "加入外力后，局部斜率究竟偏移多少？"
     },
     "gap": "短时轨迹能跟随核力，不保证在外力作用下仍能定位接近消失的鞍点。拉伸方向、电子根切换和力噪声都可能改变反应分支。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "第一支临界力/nN",
-          "path": "0/critical_force_nN",
-          "value": 0.402181352577925
-        },
-        {
-          "atol": 2e-07,
-          "label": "第二支临界力/nN",
-          "path": "4/critical_force_nN",
-          "value": 0.590324310108681
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "固定力扫描方向，分别沿前一步的鞍点和稳定极小值延续。若两个分支给出的临界力不同，检查根跳跃与真实失稳。",
-      "origin": "合成对照",
-      "scope": "以双阱检查驻点消失和解析临界力。另附反式二甲基环丁烯五个固定构型的电子积分，缺受力反应路径和鞍点。"
-    },
     "relation": "方法迁移",
     "setup": "以 trans-3,4-二甲基环丁烯的两条开环方向作力敏单元。用两个甲基碳的间距 R 定义恒力势 E−FR，F=0、0.5、1.0、1.5 nN。统一构象、原子编号和轨道跟踪，先在小活性空间核对能量及力。",
     "source": "P32",
@@ -143,5 +101,5 @@
       "SQD"
     ]
   },
-  "version": 5
+  "version": 6
 }

@@ -69,7 +69,7 @@ TOC = (
     ("anatomy", "一道题长什么样"),
     ("start", "从热身题开始"),
     ("problems", "题库"),
-    ("reference", "现有参照"),
+    ("reference", "如何检验"),
     ("join", "怎么参与"),
 )
 REPO = "https://github.com/QAIDAO/100-skills"
@@ -495,23 +495,16 @@ RESEARCH_CSS = """
 
 def research_totals(rows: list[dict]) -> tuple[int, int, int]:
     studies = [row["research"] for row in rows if "research" in row]
-    return len(studies), len({r["paper"]["doi"] for r in studies}), sum("pilot" in r for r in studies)
+    return len(studies), len({r["paper"]["doi"] for r in studies}), sum("extension" in r for r in studies)
 
 
 def research_select(rows: list[dict]) -> str:
     groups = [("研究题", "论文专题"), ("材料计算", "材料计算"), ("生物医药", "生物医药"),
-              ("直接延伸", "直接延伸"), ("方法迁移", "方法迁移"), ("扩展实验", "扩展实验"),
-              ("原文对照", "原文对照"), ("数据核算", "数据核算"), ("同模型对照", "同模型对照"),
-              ("公式检验", "公式检验"), ("第二实现", "第二实现"), ("固定模型输入齐备", "固定模型输入齐备"),
-              ("部分输入", "部分输入"), ("仅方法对照", "仅方法对照")]
+              ("直接延伸", "直接延伸"), ("方法迁移", "方法迁移")]
     options = ['<option value="">全部题目</option>']
     for key, title in groups:
         count = sum(1 for row in rows if (r := row.get("research"))
-                    and key in ("研究题", r["application"], r["relation"], r.get("pilot", {}).get("coverage"),
-                                "扩展实验" if r.get("challenge") else "",
-                                r.get("challenge", {}).get("paper_level"),
-                                "第二实现" if r.get("pilot", {}).get("second") else "",
-                                "原文对照" if r.get("challenge", {}).get("paper_control") else ""))
+                    and key in ("研究题", r["application"], r["relation"]))
         if count:
             options.append(f'<option value="{key}">{title} · {count}</option>')
     return '<select id="research-filter" aria-label="按研究专题或论文关系筛选" class="research-filter">' + "".join(options) + '</select>'
@@ -521,18 +514,14 @@ RESEARCH_JS = """
 const researchFilter = document.getElementById('research-filter');
 function hitResearch(r) {
   const key = researchFilter.value;
-  return !key || (r && ['研究题', r.application, r.relation, r.pilot?.coverage,
-    r.challenge && '扩展实验', r.pilot?.second && '第二实现',
-    r.challenge?.paper_level, r.challenge?.paper_control && '原文对照'].includes(key));
+  return !key || (r && ['研究题', r.application, r.relation].includes(key));
 }
 function researchTerms(r) {
   if (!r) return '';
   const p = r.paper;
   return [r.application, r.relation, r.size, r.setup, r.gap, r.test, r.byline, r.evidence, p.doi, p.title, p.journal,
           p.evidence_url || '', p.published_online, p.supports,
-          r.pilot?.origin, r.pilot?.coverage, r.pilot?.scope, r.pilot?.next, r.challenge?.title,
-          r.challenge?.paper_level, r.challenge?.paper_control, r.challenge?.data_source?.label, r.challenge?.result,
-          r.pilot ? '本地校准 离线' : ''].join(' ');
+          r.extension?.title, r.extension?.protocol, r.extension?.data_source?.label].join(' ');
 }
 function researchMarkup(r) {
   if (!r) return '';
@@ -550,7 +539,7 @@ function researchMarkup(r) {
   const p = r.paper;
   add('div', 'study-title', `${r.application} · ${r.relation}`);
   line('待检验', r.gap);
-  line('论文结果', p.supports);
+  line('文献依据', p.supports);
   const source = add('p', 'study-source', `${r.byline} · ${p.journal} · ${p.published_online}`);
   const link = document.createElement('a');
   link.href = p.url; link.rel = 'noopener'; link.target = '_blank'; link.textContent = p.title + ' ↗';
@@ -568,34 +557,18 @@ function researchMarkup(r) {
   line('计算规模', r.size);
   line('基准输入', r.setup);
   line('对照与留出测试', r.test);
-  if (r.pilot) {
-    line(r.pilot.origin + ' · ' + r.pilot.coverage, r.pilot.scope);
-    add('code', 'study-command', r.command);
-    const values = layer => layer.checks.map(m => m.label + ' ' + m.value + ' ± ' + m.atol).join('，');
-    line('校准数值与容差', values(r.pilot));
-    if (r.challenge) {
-      const x = r.challenge;
-      add('div', 'study-title', x.title);
-      if (x.paper_control) line('原文对照 · ' + x.paper_level, x.paper_control);
-      if (x.data_source) {
-        const data = add('p', 'study-source', '计算数据来源　');
-        const ref = document.createElement('a');
-        ref.href = x.data_source.url; ref.rel = 'noopener'; ref.target = '_blank';
-        ref.textContent = x.data_source.label + ' ↗';
-        data.append(ref);
-      }
-      line('扩展实验', x.protocol);
-      line('本地 CPU 结果', x.result);
-      add('code', 'study-command', r.challenge_command);
-      line('扩展数值与容差', values(x));
+  if (r.inputs) line('随题输入', r.inputs.map(x => x.label).join(' '));
+  if (r.extension) {
+    const x = r.extension;
+    add('div', 'study-title', '选做题 · ' + x.title);
+    line('计算要求', x.protocol);
+    if (x.data_source) {
+      const data = add('p', 'study-source', '数据来源　');
+      const ref = document.createElement('a');
+      ref.href = x.data_source.url; ref.rel = 'noopener'; ref.target = '_blank';
+      ref.textContent = x.data_source.label + ' ↗';
+      data.append(ref);
     }
-    if (r.pilot.second) {
-      line('第二实现', r.pilot.second);
-      add('code', 'study-command', r.command + ' --second');
-      if (r.challenge?.second) add('code', 'study-command', r.challenge_command + ' --second');
-    }
-    line('下一项检验', r.pilot.next);
-    line('证据范围', '以上公开计算用于回算。尚待外部独立复核，应用结论另按题面验收。');
   }
   return box.outerHTML;
 }
@@ -610,7 +583,7 @@ const ORDER = ['biomedicine','applied-materials','model-dynamics','extensions'];
 const INPUT_LABELS = {public: '公开输入', substitute: '替代输入', self_build: '自建模型'};
 const GATE_LABELS = [['accuracy_target', '目标精度'], ['physical_checks', '物理与收敛检验'], ['resource_ledger', '资源账本']];
 let domain = 'all', method = 'all', level = 'all', bg = 'all', query = '', onlyRef = false;
-const chips = {starter: false, solution: false, public: false, pilot: false};
+const chips = {starter: false, solution: false, public: false, extension: false};
 let current = null, hits = [];
 const listEl = document.getElementById('mdlist'), count = document.getElementById('count');
 const detail = document.getElementById('mddetail'), body = document.getElementById('mdbody');
@@ -639,7 +612,7 @@ function matches(p) {
   if (level !== 'all' && p.track?.level !== level) return false;
   if (bg !== 'all' && p.track?.background !== bg) return false;
   if (onlyRef && !p.has_reference) return false;
-  if (!hitResearch(p.research) || (chips.pilot && !p.research?.pilot)) return false;
+  if (!hitResearch(p.research) || (chips.extension && !p.research?.extension)) return false;
   if (chips.starter && !p.track?.starter) return false;
   if (chips.solution && !(p.solutions && p.solutions.length)) return false;
   if (chips.public && p.reference_input?.kind !== 'public') return false;
@@ -724,7 +697,7 @@ function renderDetail(p) {
   fill(node, 'bg', p.track.background);
   fill(node, 'level', p.track.level);
   node.querySelector('.lvl').dataset.level = p.track.level;
-  fill(node, 'ref', p.has_reference ? '有参照记录' : p.review_reference ? '统一输入' : p.research?.pilot ? '有本地校准' : '无历史报告');
+  fill(node, 'ref', p.research ? '独立作答' : p.has_reference ? '有参照记录' : p.review_reference ? '统一输入' : '无历史报告');
   if (p.has_reference) node.querySelector('.md-ref').classList.add('yes');
 
   const tagWrap = node.querySelector('[data-list="methods"]');
@@ -796,7 +769,7 @@ function renderDetail(p) {
   const ecoSec = node.querySelector('[data-sec="eco"]');
   const ecoList = node.querySelector('[data-list="eco"]');
   let hasEco = false;
-  if (p.track.starter) {
+  if (!p.research && p.track.starter) {
     hasEco = true;
     const li = document.createElement('li');
     li.innerHTML = '<span class="eco-badge">Starter</span>';
@@ -807,7 +780,7 @@ function renderDetail(p) {
     desc.textContent = ` · ${p.track.starter.runtime || ''}（${p.track.starter.reproduces || ''}）`;
     li.append(a, desc); ecoList.append(li);
   }
-  for (const s of (p.solutions || [])) {
+  for (const s of (p.research ? [] : p.solutions || [])) {
     hasEco = true;
     const li = document.createElement('li');
     li.innerHTML = '<span class="eco-badge sol">Solution</span>';
@@ -818,7 +791,7 @@ function renderDetail(p) {
     desc.textContent = ` · 方法族 ${s.family} · ${s.status}`;
     li.append(a, desc); ecoList.append(li);
   }
-  for (const m of (p.milestones || [])) {
+  for (const m of (p.research ? [] : p.milestones || [])) {
     hasEco = true;
     const li = document.createElement('li');
     li.innerHTML = `<span class="eco-badge">${m.status}</span>`;
@@ -830,10 +803,10 @@ function renderDetail(p) {
   if (!hasEco) ecoSec.hidden = true;
 
   const ref = p.reference;
-  fill(node, 'ref_title', ref ? (p.research ? '历史参照 · ' : '本项目最新一轮研究：') + ref.title :
+  fill(node, 'ref_title', p.research ? '独立计算与提交' : ref ? ref.title :
     p.review_reference ? '统一基准输入与评审参照' : '本题暂无历史参照报告。');
-  fill(node, 'ref_summary', ref ? ref.summary : p.review_reference || (p.research?.pilot ?
-    '本地校准可核对部分指标，完整开放题需另行评测。' : '题面里的文献来源和五段拆解就是起点。'));
+  fill(node, 'ref_summary', p.research ? '请提交各组输入、独立计算的经典对照、候选结果、误差与成本。' :
+    ref ? ref.summary : p.review_reference || '从题面和公开文献入手。');
 
   node.querySelector('[data-link="problem"]').href = `${REPO}/blob/main/problems/${p.area}/${p.id}/PROBLEM.md`;
   node.querySelector('[data-link="showcase"]').href = `${SHOWCASE}#case-${p.id}`;
@@ -843,13 +816,13 @@ function renderDetail(p) {
   arena.href = 'https://qaidao.github.io/100-skills/frontiers/#p/' + p.id;
   arena.textContent = '进入本题 · 讨论与悬赏';
   actions.prepend(arena);
-  if (p.solutions && p.solutions.length) {
+  if (!p.research && p.solutions && p.solutions.length) {
     const sa = document.createElement('a');
     sa.href = `${REPO}/tree/main/solutions/${p.id}`; sa.target = '_blank'; sa.rel = 'noopener';
     sa.textContent = `查看示例解法（${p.solutions.length}）`;
     actions.prepend(sa);
   }
-  if (p.track.starter) {
+  if (!p.research && p.track.starter) {
     const a = document.createElement('a');
     a.href = `${REPO}/tree/main/${p.track.starter.path}`; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = `运行 starter（${p.track.starter.path}）`;
@@ -1183,11 +1156,9 @@ def pilot_section(problems: list[dict], stats: dict) -> str:
 <a href="{BLOB}/milestones/PILOT.md" target="_blank" rel="noopener">四周安排 ↗</a>
 </div>
 <div class="event-cards">{"".join(content for _, content in sorted(cards))}</div>
-<details><summary>先看一行 C07 输出，再自己试跑</summary>
-<p>同一预算下，第一行三种读出的误差分别为 0.01099543、0.00320474、0.00030275。本征加权误差最小。示例只供读数练习。</p>
-<p><a href="https://codespaces.new/QAIDAO/100-skills?quickstart=1" target="_blank" rel="noopener">打开 Codespaces ↗</a> 需要 GitHub 账号，请先确认额度。环境就绪后运行</p>
-<code>python -B starters/C07/run.py</code>
-<p>报错时提供系统、步骤和第一条脱敏错误即可。热身通过后可自选 L1，核对完整采样预算。</p></details>
+<details><summary>怎样准备一份可复核的解答？</summary>
+<p>先固定输入、预算和误差标准，再独立计算经典基线和所提方法。逐项列出数值、单位和不确定度，注明失败的重复。</p>
+<p>在完整的仓库副本里运行题面一致性检查。</p><code>python3 -I -B release/tools/build_problems.py --check</code></details>
 <details class="event-queue"><summary>待独立复现 · {len(queue)} 份解法</summary>
 <p>按审核状态列出待核实的解法。先看 <a href="{BLOB}/solutions/REPRODUCE.md" target="_blank" rel="noopener">复现指南 ↗</a>，再选一份。仅运行热身不能晋级。</p>
 <ul>{"".join(queue)}</ul></details>
@@ -1247,16 +1218,17 @@ def load_problems(root: Path) -> tuple[list[dict], dict]:
                 row["review_reference"] = data["review_reference"]
             if "research" in data:
                 row["research"] = research_card(data)
+                row["has_reference"] = False
             if "benchmark" in data and "archived_version" not in data["benchmark"]:
                 row["benchmark"] = dict(data["benchmark"], label=benchmark_label(path.parent, data))
             row["criteria"] = criteria_for(data)
-            row["reference"] = reference(path.parent / "REFERENCE.md")
+            row["reference"] = None if "research" in data else reference(path.parent / "REFERENCE.md")
             row["solutions"] = sols_by_id.get(pid, [])
             row["milestones"] = ms_by_id.get(pid, [])
             rows.append(row)
 
             d_count += 1
-            if data.get("has_reference"):
+            if row["has_reference"]:
                 d_ref += 1
                 with_ref += 1
             track = data.get("track") or {}
@@ -1373,26 +1345,23 @@ def warmup(problems: list[dict], stats: dict) -> str:
     levels = stats["levels"]
     return f"""<section id="start"><div class="wrap">
 <div class="section-head"><div><p class="kicker">First steps</p><h2>第一次参与，从一道热身题开始</h2></div>
-<p>{len(warm)} 道热身题输入公开、笔记本就能跑。带 starter 的题，一条命令就能复现现有参照的数字；复现之后，再往前走一小步。其余题按难度分为进阶 {levels.get("进阶", 0)} 道、前沿 {levels.get("前沿", 0)} 道，在题库里可以组合筛选。</p></div>
+<p>从 {len(warm)} 道热身题里挑一个体系开始。另有进阶 {levels.get("进阶", 0)} 道、前沿 {levels.get("前沿", 0)} 道，均可按方法和难度筛选。</p></div>
 <div class="start">
 <div>
 <ol class="steps">
-<li><span class="num">01</span><b>装环境</b><span>Python 3.12，依赖固定版本，只用 CPU。</span></li>
-<li><span class="num">02</span><b>复现参照</b><span>脚本下载公开输入、校验哈希，跑完后逐项对照参照数字；必需项缺失或超差都会失败。</span></li>
-<li><span class="num">03</span><b>往前一步，提交</b><span>热身和报错用 <a href="{REPO}/issues/new?template=reproduction.yml" target="_blank" rel="noopener">报告表单</a>。研究解法再用脚手架。</span></li>
+<li><span class="num">01</span><b>固定输入</b><span>记录模型、参数、单位、文件版本与哈希。</span></li>
+<li><span class="num">02</span><b>建立对照</b><span>在相同预算下独立运行经典与量子方法，保留全部重复和失败记录。</span></li>
+<li><span class="num">03</span><b>检验结论</b><span>用留出样本核对误差，提交代码、环境与复算命令。</span></li>
 </ol>
-<pre><code>uv venv --python 3.12 .venv
-source .venv/bin/activate
-uv pip install -r starters/requirements.txt
-python -B {esc(demo_path)}/run.py
-<span class="dim">…</span>
-<span class="ok">✓</span> err_3q_Pauli_hbar32 ≈ 0.00030275
-<span class="ok">✓</span> err_povm_Pauli_hbar32 ≈ 0.00320474
-全部必需指标落在容差内：你已经复现了现有参照。</code></pre>
+<pre><code>题号与版本   输入文件与哈希
+评测划分     资源上限
+可观测量     单位与误差
+经典基线     候选方法
+复算命令     未决问题</code></pre>
 </div>
 <div>
 <ul class="warmlist">{items}</ul>
-<p class="warm-foot"><a href="{BLOB}/starters/README.md" target="_blank" rel="noopener">入门轨道说明</a> · <a href="{BLOB}/milestones/README.md" target="_blank" rel="noopener">可认领小任务</a> · <a href="{BLOB}/solutions/C07/qaidao-kraus-step-vs-eigenreadout/SOLUTION.md" target="_blank" rel="noopener">入门示例解法</a></p>
+<p class="warm-foot"><a href="{BLOB}/problems/RESEARCH.md" target="_blank" rel="noopener">选题与评测约定 ↗</a></p>
 </div>
 </div>
 </div></section>"""
@@ -1415,7 +1384,7 @@ def problem_template() -> str:
 <ol class="criteria" data-list="criteria"></ol>
 <p class="pnote">负结果同样接受，只要过程可复现、结论有依据。</p></div>
 <div class="psection" data-sec="eco"><p class="pcap">可运行基准、示例解法与小任务</p><ul class="ecolist" data-list="eco"></ul></div>
-<div class="psection"><p class="pcap">现有参照</p><p class="reftitle" data-f="ref_title"></p><p class="refsum" data-f="ref_summary"></p></div>
+<div class="psection"><p class="pcap">作答说明</p><p class="reftitle" data-f="ref_title"></p><p class="refsum" data-f="ref_summary"></p></div>
 <div class="pactions"><a data-link="problem" href="#" target="_blank" rel="noopener">在 GitHub 查看完整题面</a><a data-link="showcase" href="#" target="_blank" rel="noopener">查看机制图卡</a><a data-link="issue" href="#" target="_blank" rel="noopener">开 issue 讨论这道题</a><a href="{BLOB}/CONTRIBUTING.md" target="_blank" rel="noopener">提交解法</a></div>
 </article></template>"""
 
@@ -1442,11 +1411,8 @@ def release_version(root: Path) -> str:
 def page(problems: list[dict], stats: dict, version: str) -> str:
     domains = stats["domains"]
     total, with_ref = stats["total_problems"], stats["with_reference"]
-    n_studies, n_papers, n_pilots = research_totals(problems)
-    n_extended = sum("challenge" in p.get("research", {}) for p in problems)
-    coverage = "每题都可在本地校准" if n_pilots == n_studies else f"其中 {n_pilots} 道可在本地校准"
-    if n_extended:
-        coverage += f"，{n_extended} 道另有扩展实验"
+    n_studies, n_papers, n_extended = research_totals(problems)
+    coverage = f"其中 {n_extended} 道含选做题，全部结果由参与者独立计算"
     by_id = {p["id"]: p for p in problems}
     domain_filters = [
         '<span class="flabel">领域</span>',
@@ -1479,7 +1445,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
     pub_count = stats["reference_inputs"].get("public", 0)
     quick_chips = [
         '<span class="flabel">快捷</span>',
-        f'<button type="button" class="qchip" data-chip="pilot" aria-pressed="false">本地校准<span class="num">{n_pilots}</span></button>',
+        f'<button type="button" class="qchip" data-chip="extension" aria-pressed="false">含选做题<span class="num">{n_extended}</span></button>',
         f'<button type="button" class="qchip" data-chip="starter" aria-pressed="false">有 starter<span class="num">{stats["with_starter"]}</span></button>',
         f'<button type="button" class="qchip" data-chip="solution" aria-pressed="false">有示例解法<span class="num">{stats["problems_with_solutions"]}</span></button>',
         f'<button type="button" class="qchip" data-chip="public" aria-pressed="false">公开输入<span class="num">{pub_count}</span></button>',
@@ -1503,7 +1469,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <a class="skip" href="#problems">跳到题库</a>
 <header><div class="wrap nav">
 <a class="brand" href="#top">100<b>-</b>skills</a>
-<nav class="navlinks" aria-label="页面导航"><a href="#why">为什么值得做</a><a href="#start">从热身题开始</a><a href="#problems">题库</a><a href="#reference">现有参照</a><a href="#join">怎么参与</a><a href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">图文展示 ↗</a></nav>
+<nav class="navlinks" aria-label="页面导航"><a href="#why">为什么值得做</a><a href="#start">从热身题开始</a><a href="#problems">题库</a><a href="#reference">如何检验</a><a href="#join">怎么参与</a><a href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">图文展示 ↗</a></nav>
 <div class="nav-end">
 <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="切换深浅色主题">{THEME_ICON}<span>深色</span></button>
 <a class="contribute" href="{BLOB}/CONTRIBUTING.md" target="_blank" rel="noopener">参与贡献</a>
@@ -1518,9 +1484,9 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <div class="cta-row"><a class="btn" href="#problems">挑一道题{ARROW}</a><a class="textlink" href="https://qaidao.github.io/100-skills/frontiers/">Quantum Frontiers · 互动解题 ↗</a><a class="textlink" href="#pilot">第一次参与？选一项挑战</a><a class="textlink" href="{PAGES_SHOWCASE}" target="_blank" rel="noopener">科学能力图文展示 ↗</a></div>
 <div class="figures" aria-label="研究与社区沉淀漏斗">
 <div><b>{total}</b><span>道开放题（4 领域）</span></div>
-<div><b>{with_ref}</b><span>道有历史参照</span></div>
-<div><b>{stats["with_starter"]}</b><span>个可运行 Starters</span></div>
-<div><b>{stats["total_solutions"]}</b><span>份示例解法</span></div>
+<div><b>{n_studies}</b><span>道独立研究题</span></div>
+<div><b>{n_extended}</b><span>道含选做题</span></div>
+<div><b>{n_papers}</b><span>篇来源论文</span></div>
 <div><b>{stats["ready_milestones"]}</b><span>张就绪小任务卡</span></div>
 <div><b>{stats["total_skills"]}</b><span>个已沉淀 Skills</span></div>
 </div>
@@ -1549,7 +1515,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 
 <section id="problems"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Problem set</p><h2>题库</h2></div>
-<p>按领域或方法找题，也可用 DOI 反查论文。选「本地校准」可找到带复算命令的研究题。用 ↑ ↓ 键逐题浏览。</p></div>
+<p>按领域或方法找题，也可用 DOI 反查论文。选「含选做题」查看进一步的研究问题。用 ↑ ↓ 键逐题浏览。</p></div>
 <div class="toolbar">
 <div class="tool-row">
 <div class="filters" role="group" aria-label="按领域筛选">{''.join(domain_filters)}</div>
@@ -1583,16 +1549,16 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 </div></section>
 
 <section id="reference"><div class="wrap">
-<div class="section-head"><div><p class="kicker">Reference runs</p><h2>你不是从零开始</h2></div>
-<p>{total} 道题中有 {with_ref} 道附有我们已完成的计算与模拟记录，成功和失败都摆出来。参照不代表最优解，它告诉你从哪里接着做、哪条路已经试过。</p></div>
+<div class="section-head"><div><p class="kicker">Research design</p><h2>怎样检验你的判断</h2></div>
+<p>从一篇论文里的方法出发，在新体系上提出可以证伪的问题。按题设独立计算经典基线和量子候选方法，交代两者的误差与成本。</p></div>
 <div class="split">
-<div class="story"><p class="kicker">C08 · RNA 二级结构与假结</p><h3>能量最低的解，不一定是对的解</h3>
-<p>在一个真实的 33 核苷酸适配体上，最低目标分的解确实能找到，但它比真实结构多出两对不存在的配对；真实结构也在可行空间里，得分却低得多。</p>
-<p>问题出在能量模型本身，换更强的求解器也解决不了。这样的负结果同样写进参照，能帮后来者少走弯路。</p></div>
+<div class="story"><p class="kicker">C08 · RNA 二级结构与假结</p><h3>评分最优的结构，离参考结构有多近？</h3>
+<p>在给定的冲突图上，枚举可行解并分别计算目标分和配对 F1。检查最优解是否唯一，以及并列最优的结构与参考配对是否一致。</p>
+<p>再对图做化简，映回原图逐项核对。哪些变化来自求解器，哪些来自搜索空间的改变？</p></div>
 <ul class="facts">
-<li>所有参照都在经典计算机上执行，不包含真机结果。</li>
-<li>按项目当前记录，原应用目标完成数为 0，这些题目都还开放着；我们不声称量子优势。</li>
-<li>每题标明输入来源和仍缺的数据。校准所需的外部文件按字节数和 SHA-256 核对。</li>
+<li>记录输入来源、版本、单位和校验和。</li>
+<li>在相同预算下比较，单列调参、抽样和复算成本。</li>
+<li>报告留出测试、失败样例和不确定度，说明结论适用的范围。</li>
 </ul>
 </div>
 </div></section>
@@ -1601,7 +1567,7 @@ def page(problems: list[dict], stats: dict, version: str) -> str:
 <div class="section-head"><div><p class="kicker">Contribute</p><h2>你的解法会去哪里</h2></div>
 <p>想先聊思路，或觉得某道题的标准需要细化，直接开 issue。负结果和部分结果同样欢迎。</p></div>
 <ol class="join">
-<li><span class="num">01</span><h3>挑一道题</h3><p>第一次参与先挑热身题或就绪小任务。读它的 PROBLEM.md：五段题面、验收门限和现有参照都在里面。</p></li>
+<li><span class="num">01</span><h3>挑一道题</h3><p>第一次参与先挑热身题或就绪小任务。阅读 PROBLEM.md，确认题设、输入、对照方法和验收门限。</p></li>
 <li><span class="num">02</span><h3>建目录、写解法</h3><p>脚手架建好 <code>solutions/&lt;题号&gt;/&lt;名字&gt;-&lt;短名&gt;/</code>，自动预填方法族与公开输入信息，填写 SOLUTION.md 与 solution.json。</p></li>
 <li><span class="num">03</span><h3>校验后开 PR</h3><p>重建展示页并在本地跑一遍校验器，附 DCO 签名（<code>Signed-off-by</code>）提交，CI 会自动复核。</p></li>
 </ol>

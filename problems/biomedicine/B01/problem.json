@@ -33,54 +33,15 @@
   },
   "research": {
     "application": "生物医药",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "母空间维数/10³⁰",
-          "path": "FeMoco_Sm_dimension_in_1e30",
-          "value": 3.790573127143
-        },
-        {
-          "atol": 2e-07,
-          "label": "十轨道能隙/mHa",
-          "path": "CAS10_gap_mHa",
-          "value": 37.984678931025
-        },
-        {
-          "atol": 2e-07,
-          "label": "第二扇区总自旋平方",
-          "path": "CAS10/1/S2",
-          "value": 1.99999999999999
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "OpenFermion · Reiher 54e54o",
         "url": "https://github.com/quantumlib/OpenFermion/blob/60a6e1ab3362b6e580a3a96ebf24e42680c78799/src/openfermion/resource_estimates/integrals/eri_reiher.h5"
       },
-      "paper_control": "按作者稿表 VII 的 FeMoco 小模型，核算 54 个轨道、上下自旋各 27 个电子的行列式数，约 3.79×10³⁰。能量只在题库截取的子空间求解。",
-      "paper_level": "数据核算",
-      "protocol": "沿同一母积分从 8e8o 扩至 10e10o，按两个自旋投影分别解最低根，检查总自旋与残差。",
-      "result": "三重态减单重态从 37.99535 变到 37.98468 mHa。这两个截取之间的变化约为 0.011 mHa，尚不能约束 54 轨道误差或真实制态概率。",
+      "protocol": "从同一 54e54o 原积分出发，沿原文件次序将最低 (54−n)/2 条轨道双占冻结，保留随后 n 条轨道。令 n=8、10，在题设两个自旋投影中分别求最低根并检查总自旋和残差。另按表 VII 核算母空间的维数。",
       "title": "扩大活性空间后，两个自旋扇区能否各自收敛？"
     },
     "gap": "压缩哈密顿量可以少用门，但两个自旋扇区的截断偏差未必抵消。若态制备重叠很低，省下的门还可能被重试耗尽。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "8轨道自旋能隙/mHa",
-          "path": "triplet_minus_singlet_mHa",
-          "value": 37.9953511292115
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "把单、三重态的精度预算由均分改为 1∶3，再反向分配。若低开销方案仍使能隙偏差超过 1 mHa，定位主导误差的根。",
-      "origin": "派生输入",
-      "scope": "从 Reiher 原序积分冻结核，给出 8e8o 和 10e10o。先在 4,900 维扇区显式求前者，后者另有扩展命令。54 轨道外推不在此范围。",
-      "second": "用 PySCF 直接求八个低能根并按总自旋分类。"
-    },
     "relation": "直接延伸",
     "setup": "只用 Reiher 结构 1 的 54e54o 积分。按文件顺序从 1 编号。校准时冻结前 23 个双占轨道、保留第 24–31 轨道做 8e8o；检验时冻结前 22 个双占轨道，保留第 23–32 轨道做 10e10o。其余轨道置空，重算冻结核贡献。",
     "source": "P26",
@@ -140,5 +101,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 6
+  "version": 7
 }

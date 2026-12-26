@@ -150,7 +150,7 @@ check('详情五段按 01→02→03→04→05 逻辑顺序排列', await card.ev
   return JSON.stringify(idxs) === JSON.stringify(['01', '02', '03', '04', '05']);
 }));
 check('详情显示量子方法徽章与基准输入', (await card.locator('.mchip').count()) >= 1 && (await card.locator('[data-list="inputs"] li').count()) >= 1);
-check('详情显示 5 条验收标准与现有参照', (await card.locator('.criteria li').count()) === 5 && await card.locator('.reftitle').innerText().then(t => t.length > 4));
+check('详情显示 5 条验收标准与作答要求', (await card.locator('.criteria li').count()) === 5 && await card.locator('.reftitle').innerText().then(t => t.length > 4));
 check('详情显示难度标签', (await card.locator('.lvl').innerText()) === levelOf['M01']);
 check('题目链接指向 GitHub 并预填 issue', await card.evaluate(r => r.querySelector('[data-link="problem"]').href.startsWith('https://github.com/') && decodeURIComponent(r.querySelector('[data-link="issue"]').href).includes('[题目] M01')));
 await card.screenshot({path: path.join(outDir, 'detail-1440.png')});
@@ -177,11 +177,10 @@ await page.locator('[data-level-filter="前沿"]').click();
 await page.locator('.warm-item[data-open="B16"]').click();
 await page.waitForTimeout(250);
 check('热身题列表可直达题目，并清除难度筛选', (await current(page)) === 'B16' && (await page.locator('[data-level-filter="all"]').getAttribute('aria-pressed')) === 'true');
-check('B16 详情里同时给出 starter、示例解法与小任务链接', await card.evaluate(r => {
+check('B16 详情指向题面，不连入历史解法与热身脚本', await card.evaluate(r => {
   const hrefs = [...r.querySelectorAll('a[href]')].map(a => a.href);
-  return hrefs.some(h => h.endsWith('/tree/main/starters/B16'))
-    && hrefs.some(h => h.includes('/solutions/B16'))
-    && hrefs.some(h => h.includes('/milestones/B16-'));
+  return hrefs.some(h => h.endsWith('/B16/PROBLEM.md')) &&
+    !hrefs.some(h => /\/(?:starters|solutions)\/B16/.test(h));
 }));
 await page.locator('#q').fill('不存在的题目xyz');
 check('无结果时显示空状态', (await page.locator('#mdlist .empty').count()) === 1);

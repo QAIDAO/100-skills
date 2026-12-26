@@ -19,7 +19,7 @@
         "label": "实例",
         "origin": "原文",
         "url": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/ac4c3402312bfbeafcf4472d78be567d4e6b46ab/brandimarte/mk01.json",
-        "value": "Brandimarte MK01–MK10；参照使用 mk01.json（SchedulingLab/fjsp-instances 固定 commit）"
+        "value": "Brandimarte MK01–MK10；题设使用 mk01.json（SchedulingLab/fjsp-instances 固定 commit）"
       }
     ],
     "kind": "public"
@@ -27,27 +27,13 @@
   "research": {
     "application": "材料计算",
     "gap": "最短总工期可能掩盖批次在两道关键工序之间等待过久的问题。混合求解的局部窗口还可能把冲突推到下一段。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 0.0,
-          "label": "工期下界",
-          "path": "lower_bound_makespan",
-          "value": 26
-        },
-        {
-          "atol": 0.0,
-          "label": "最早完工规则工期",
-          "path": "checks/0/makespan",
-          "value": 57
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "让两条排程具有相同完工时间，比较等待超限批次数。检验只惩罚最长工期是否会改变可用解的次序。",
-      "origin": "公开数据",
-      "scope": "用 MK01 工序时间构造排程，分别检查机器冲突和等待限制。未给出最优性证明。"
-    },
+    "inputs": [
+      {
+        "file": "C13-times.json",
+        "label": "MK01 原始加工时间表，作业、工序和机器从 0 开始编号。",
+        "sha256": "5cfc45bf12399ec98493651a8bc141957d40e51b4bc1a6565c0ddf29d52d32d0"
+      }
+    ],
     "relation": "方法迁移",
     "setup": "将 MK01 的每个作业视作一批薄膜样品，保留机器、顺序和时长。把前两道工序视为干燥与退火，在第一道结束和第二道开始之间设置等待上限 W=2、5、10 个原时间单位。此映射是新增假设。",
     "source": "P04",
@@ -104,5 +90,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 6
+  "version": 7
 }

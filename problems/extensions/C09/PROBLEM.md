@@ -1,9 +1,8 @@
-<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->
+<!-- 从同目录的 problem.json 生成，修改题目请编辑源文件 -->
 
 # C09 · 晶体占位搜索中，最低离散能量能预测弛豫后的结构吗？
 
-> 开放题 · 交叉方向与算法 · 结构搜索与优化 · 题面版本 v5 ·
-> 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：优化与算法 · 方法：量子退火/QAOA
+> 交叉方向与算法 · 结构搜索与优化 · v6 · 进阶 · 优化与算法 · 量子退火/QAOA
 
 ## 材料计算 · 方法迁移
 
@@ -11,7 +10,7 @@
 
 Ichikawa 等 · EPJ Quantum Technology · 2026-11-20 在线发表 · [作者版正文 · 第 5–7 页](https://arxiv.org/abs/2503.09356v1)
 
-**论文结果**　作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。
+**文献依据**　作者用团簇展开和 QAOA 模拟 Au–Cu 晶体。针对 32 个原子优化的固定角在较小体系中仍有效，从小体系向大体系迁移则可能过拟合。两种方向需分别验证。
 
 **待检验的问题**　把团簇能量编成 Ising 模型能减少搜索空间，但若粒子数可变、势能被截顶，离散最低点与连续弛豫后的相可能不一致。
 
@@ -34,42 +33,23 @@ Ichikawa 等 · EPJ Quantum Technology · 2026-11-20 在线发表 · [作者版�
 
 **对照与留出测试**　原胞定退火或 QAOA 参数，胞长 ±2% 留出。只凭样本提案，再做统一的连续弛豫。与全枚举、同次数模拟退火和按粒子数分层的随机起点比较。
 
-### 可复核实验 · 固定模型输入齐备
+### 输入来源 · 替代
 
-**题设模型**　格点模型按周期镜像计能，保留各最低能掩码。连续弛豫须另算。
-
-```bash
-python -B starters/benchmarks C09 --check
-```
-
-| 核对量 | 公开值 | 绝对容差 |
-|---|---:|---:|
-| 首晶胞最低能/eV | -0.431986694916221 | 2e-07 |
-| 末晶胞最低能/eV | -0.426421007010734 | 2e-07 |
-
-**下一项检验**　移动周期胞原点并对所有点同时作等价平移。能量排序若变化，先查截断球边界和镜像重复计数。
-
-[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
-
-以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
-
-### 原案例输入 · 替代
-
-下表说明既有资料的来源。新增参数与留出划分以上文为准。
+按上文约定冻结参数和留出划分。需要自行构建的输入，请一并提交生成步骤。
 
 | 项目 | 内容 | 出处 |
 |---|---|---|
 | 势函数 | OpenKIM LJ_Shifted_Bernardes_1958LowCutoff_Kr__MO_995724792024_004：ε=0.014 eV，σ=3.65 Å，rc=9.91 Å | [原文](https://www.ctcms.nist.gov/potentials/entry/1958--Bernardes-N--Kr/LJ_Shifted_Bernardes_1958LowCutoff_Kr__MO_995724792024_004.html) |
 | 论文 | Phys. Rev. A 109, 032416 | [原文](https://doi.org/10.1103/PhysRevA.109.032416) |
-| 参照所用模型 | 胞边 5.653 Å，三轴周期，8 个占据位，全部 256 种配置 | 参照 |
+| 模型 | 胞边 5.653 Å，三轴周期，8 个占据位，全部 256 种配置 | 题设 |
 
-**原案例的限制**　参照 FCC 参考能与论文差约 1 meV/胞，未能逐点复现；共价单层 MoS₂ 输入未整理。
+**数据边界**　核对势截断、镜像和每胞能量口径。扩展到共价单层材料时，须另给模型与结构。
 
 ## 什么算解
 
 ### 定量验收与资源门限
 
-以下阈值由题库提出。未达标也可提交，请给出误差来源以及能推翻或缩小原结论的证据。
+以下阈值由题库提出。未达标也可提交，请给出误差来源和可复核的证据。
 
 - **目标精度**　未截顶原始离散能量逐态复算误差 ≤10⁻⁸ eV。成功还需四原子、最大力 ≤10⁻⁶ eV/Å、对齐后 RMS ≤0.001 Å，且能量距该胞 FCC 参照 ≤10⁻⁵ eV。
 - **物理与收敛检验**　核对移位和截顶顺序，保留粒子数错误、空胞、未收敛和重复起点。若留出胞的最低结构改变，另报新结构，不能强贴 FCC 标签。
@@ -85,76 +65,13 @@ python -B starters/benchmarks C09 --check
 
 按[统一评测说明](../../RESEARCH.md#评测约定)标明证据范围和未决项。
 
-## 现有参照
-
-[历史参照](REFERENCE.md) 记录先前的输入、计算或审计。新问题按本页的留出条件单独评测。
-
-### 原案例说明
-
-以下保留早期研究背景和当时的资料状态。新增问题的输入、证据与验收要求以上文为准。
-
-### C09 · 晶体结构与粒子数联合搜索：多体势的退火编码
-
-<!-- VISUALS:START -->
-#### 可视化导读
-
-![C09 研究对象与机制：晶体搜索：占位、粒子数和多体势](mechanism.svg)
-
-**图 1 · 晶体搜索：占位、粒子数和多体势。** 离散搜索后仍要连续验证。低能结构命中率、势函数能、密度、连续弛豫后结构身份。图形为依据本案文献重绘的概念关系，不表示实际原子坐标、实测曲线或数值比例。
-
-![C09 量子与经典分工及证据边界](workflow.svg)
-
-**图 2 · 计算与验证路径。** QUBO/HUBO编码与退火；可接因子分解机代理模型。**证据边界：** 既定经验势最低能不等于第一性原理稳定，更不等于实验可合成。
-
-图解依据：[R1 · Annealing for prediction of grand canonical crystal structures: Efficient implementation of n-body atomic interactions](https://arxiv.org/abs/2307.03123)；[R2 · Machine learning supported annealing for prediction of grand canonical crystal structures](https://arxiv.org/abs/2408.03556)。解释性连线与图形布局由本库整理，未复制论文原图。
-
-[机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
-<!-- VISUALS:END -->
-
-> 已有Lennard–Jones和单层MoS₂模型研究；MoS₂结果使用模拟退火，不能写成QPU发现材料。
-
-#### 研究对象与范围
-
-离散晶胞中的粒子占据；Lennard–Jones团簇与共价单层MoS₂。逻辑变量随网格/元素数增长；三体势降阶需辅助变量。
-
-#### 问题定义与研发价值
-
-材料结构搜索需要候选产生、能量评估和连续弛豫。量子退火在这里承担组合候选选择，并不直接求电子相关。价值判断应落到单位计算预算能否找到更多独立且高质量的结构，而不是二元变量数量。
-
-#### 计算目标与分工
-
-用占据变量表示离散晶胞位置；化学势使粒子数可变化，二体/三体项近似势函数。高阶项降为二次项后验证惩罚和辅助变量是否保持原最优解。经典侧执行势函数、网格细化和连续弛豫，退火侧搜索离散组合。
-
-#### 文献证据解读
-
-[R1]包含模拟退火和量子退火研究，但不能将不同子实验的平台互换；MoS₂结论明确属于模拟退火。[R2]的因子分解机既改变采样也引入预测误差，应分解代理模型改进与量子采样贡献。
-
-#### 试点输入与执行建议
-
-冻结晶胞、势函数版本、元素集合、化学势与最小距离约束。在可枚举的小网格上验证QUBO/HUBO解码，再比较退火、经典多起点与FMQA。所有候选统一做连续弛豫并按结构去重；报告失败和违反约束的解。
-
-#### 验收与停止条件
-
-建议以固定总能量评估次数下找到参考基态的概率、独立低能结构数及弛豫后能量为准。若代理模型误差超过待区分能隙或网格改变最优结构，停止优势宣称，先提高表示准确性。
-
-#### 资源与可迁移边界
-
-网格越密变量越多，但这不是量子方法自然占优的证据。进一步工业应用需要更可信势、压力/温度与合成约束；即使量子子模块加速，也应与整体材料工作流的主要耗时比较。
-
-#### 核心判断与下一步
-
-**已报告结果：**2024 PRA工作构造多体相互作用退火方案，MoS₂结构与密度联合优化由模拟退火展示；后续FMQA研究代理模型采样。[R1][R2]
-
-**边界：**既定经验势最低能不等于第一性原理稳定，更不等于实验可合成。
-
-**下一步建议：**选一个小晶胞，保留连续弛豫和经典搜索，检查编码误差。
-
-#### 文献与访问深度
-
-- [R1] [Annealing for prediction of grand canonical crystal structures: Efficient implementation of n-body atomic interactions](https://arxiv.org/abs/2307.03123)，2024，期刊论文。访问：`abstract`。支持：预印本标题；正式PRA标题略删Efficient；LJ与MoS₂退火，MoS₂为模拟退火。
-
-- [R2] [Machine learning supported annealing for prediction of grand canonical crystal structures](https://arxiv.org/abs/2408.03556)，2024，预印本。访问：`abstract`。支持：FMQA代理模型与预设势函数下结构搜索。
-
 ## 如何提交
 
-按 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 把解法放在 `solutions/C09/<你的名字>-<短名>/`，格式见 [解法模板](../../../solutions/_template/SOLUTION.md)。被采纳的解法会按 [沉淀规则](../../../skills/README.md) 提炼为可复用的 skill。
+请独立计算经典基线与候选方法的结果。按题号和版本提交输入、代码、逐例数值、误差及资源记录。如使用了已发表数据，注明来源和用途。
+
+[解法模板](../../../solutions/_template/SOLUTION.md) · [提交规范](../../../CONTRIBUTING.md)
+
+## 延伸阅读
+
+- [Annealing for prediction of grand canonical crystal structures: Efficient implementation of n-body atomic interactions](https://arxiv.org/abs/2307.03123)
+- [Machine learning supported annealing for prediction of grand canonical crystal structures](https://arxiv.org/abs/2408.03556)

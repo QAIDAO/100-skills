@@ -26,80 +26,20 @@
   },
   "research": {
     "application": "生物医药",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "作者数据原始估计偏差",
-          "path": "source_groups/3/raw/bias_state",
-          "value": 0.0678602192404087
-        },
-        {
-          "atol": 2e-07,
-          "label": "作者数据阈值估计偏差",
-          "path": "source_groups/3/thr_plugin/bias_state",
-          "value": -0.014348665934123
-        },
-        {
-          "atol": 2e-07,
-          "label": "Markov 对照模拟读出均值",
-          "path": "markov_mean",
-          "value": 0.4785029296875
-        },
-        {
-          "atol": 2e-07,
-          "label": "留出假阳性率",
-          "path": "false_alarm",
-          "value": 0.052
-        },
-        {
-          "atol": 2e-07,
-          "label": "三路噪声细步长回流",
-          "path": "trajectories/3/distance_variation/2",
-          "value": 0.532227518907196
-        },
-        {
-          "atol": 2e-07,
-          "label": "布居最大步长偏差",
-          "path": "dt_max_site_drift",
-          "value": 0.0150530961906051
-        }
-      ],
-      "data_source": {
-        "label": "Tomal · v0.2.0 分组估计数据",
-        "url": "https://github.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/blob/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json"
-      },
-      "paper_control": "核对作者 v0.2.0 中 8 组各 1000 个种子。网格 A 在噪声倍率 2 下，原始和阈值估计相对状态真值的偏差分别为 +0.06786 与 −0.01435。发布记录注明生成时工作区有改动，未核验生成过程。",
-      "paper_level": "数据核算",
+    "extension": {
       "protocol": "对 γ=0.1 ms⁻¹ 的 Markov 对照，假设理想最优区分测量，每点 4096 次。前 500 批取 95% 分位，后 500 批测假阳性。另用两种有色噪声的轨迹先作系综平均，再求迹距离，检验步长。",
-      "result": "无噪声读出的 Markov 对照没有回流。加入有限采样后，正变差均值为 0.479，用校准分位数仍有 5.2% 假阳性。有色噪声的位点布居随步长最多变 0.0151，未达到 0.002。两种测量协议的阈值不可通用。",
       "title": "在没有记忆的对照里，有限读出能制造多大的回流？"
     },
     "gap": "单个位点布居回升也可能来自系统内部的相干交换。有限采样还会给本来单调的迹距离曲线制造正增量。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "第二档末时布居",
-          "path": "1/site_4/120",
-          "value": 0.0261323167065849
-        },
-        {
-          "atol": 1e-12,
-          "label": "第二档迹距离正变差",
-          "path": "1/positive_variation",
-          "value": 0.0
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "固定生成元，比较局域初态对与相干初态对。若只换初态就能恢复正变差，报告可见性限制，勿从单一初态推出无记忆。",
-      "origin": "题设模型",
-      "scope": "从四站模型和局域退相干开始。扩展实验沿用热身题的 500 条高温轨迹，在 10、5 μs 步长比较两种噪声映射。时间步长尚未收敛。",
-      "second": "用自适应 Runge–Kutta 解两个初态的矩阵方程，由奇异值之和求迹距离。"
-    },
+    "inputs": [
+      {
+        "file": "sources.json",
+        "label": "Wang 等的公开补充材料定位及 SHA-256。只需阅读原始参数。",
+        "sha256": "a76dab23df2bfe2e47b34709267b90b9f043a0c36863ac9c65268a6071f80068"
+      }
+    ],
     "relation": "方法迁移",
-    "setup": "用 starter 的四位点哈密顿量，先跑无噪声和 Lᵢ=√γ |i⟩⟨i| 的 Markov 对照，γ=0.1、5 ms⁻¹。接着用其 500 条高温噪声轨迹，分别报告 literal_rank2 和 independent_rank3。位点 1、2 的两个纯态在同组噪声下传播，先做系综平均，再算 D(t)=‖ρ₁−ρ₂‖₁/2。另逐时间步独立采样同协方差高斯噪声。",
+    "setup": "按 Wang 等补充材料取四位点哈密顿量（单位 2π kHz），对角项为 650、645、615、610，上三角按行依次取 6.304、0.8059、0.237、6.595、0.8059、6.304，先跑无噪声和 Lᵢ=√γ |i⟩⟨i| 的 Markov 对照，γ=0.1、5 ms⁻¹。按补充公式 S97、S98、S105–S107 生成 500 组高温噪声轨迹。取谐波数 5000，基频 10π、重组参数 20π、截止频率 90000π（单位 rad/s），有效温度 5×10⁻⁵ K。四路相位独立均匀分布在 [0,2π)，报告随机种子。比较两种对角噪声，一种为 (ξ₁,ξ₂,−ξ₂,−ξ₁)，另一种为四路独立过程减去瞬时均值。位点 1、2 的两个纯态在同组噪声下传播，先做系综平均，再算 D(t)=‖ρ₁−ρ₂‖₁/2。另逐时间步独立采样同协方差高斯噪声。",
     "source": "P20",
     "test": "前 250 条轨迹定回流阈值，后 250 条固定。比较中点传播和两比特分解，步长 10、5、2.5 μs。统一在 0–12 ms 每 0.1 ms 读一次，报告 Σmax(0,ΔD) 及位点 1 起态的位点 4 梯形平均布居。"
   },
@@ -161,5 +101,5 @@
       "runtime": "笔记本约 15 秒（--all 全量 12 万前缀合成约 2 分钟）"
     }
   },
-  "version": 6
+  "version": 7
 }

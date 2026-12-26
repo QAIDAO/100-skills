@@ -33,58 +33,22 @@
   },
   "research": {
     "application": "生物医药",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "均匀分布位串命中率",
-          "path": "rows/0/word_mass",
-          "value": 0.00390625
-        },
-        {
-          "atol": 2e-07,
-          "label": "均匀分布等价类命中率",
-          "path": "rows/0/class_mass",
-          "value": 0.015625
-        },
-        {
-          "atol": 2e-07,
-          "label": "末档下尾条件期望",
-          "path": "rows/3/lower_decile_CVaR",
-          "value": -1.42499999999973
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "Qiskit 教程 · 九比特固定算符",
         "url": "https://github.com/qiskit-community/quantum-protein-folding/tree/73fb4500d6f21e2be496025bafae7222474ff53d"
       },
-      "protocol": "用 Walsh 变换与逐项计算核对已公开的 512 个编码代价。对四档指数权重同时统计均值、最低一成条件期望、最优位串与等价类概率。",
-      "result": "均匀抽样下，命中最优位串的概率为 0.00390625，命中其等价类的概率为 0.015625。权重参数为 1 时两者相差约 0.02687。这里只比较固定编码的评分。",
-      "title": "同一分布下，命中最低能位串和命中等价类相差多少？"
+      "protocol": "由题设算符独立求各位串代价，以最低能为零点、全距为单位，将权重取作 exp(−βE)，β=0、1、4、16。按各档报告均值、最低一成条件期望、最优位串和对应接触图的概率，明确并列处理规则。",
+      "title": "最低能位串与其等价类的命中概率有何差别？"
     },
     "gap": "更常命中最低能位串，可能只因某种接触图拥有更多重复编码。需要先核对论文与教程的模型和成功定义，再按接触图而非读出串去重。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "最低编码能量",
-          "path": "ground_energy",
-          "value": -1.42499999999961
-        },
-        {
-          "atol": 0.0,
-          "label": "合法接触图种数",
-          "path": "contact_graphs",
-          "value": 3
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "在固定样本总数下先按接触图去重，再计算尾部风险。若收益只存在于位串计数，量化由重复编码造成的比例。",
-      "origin": "公开数据",
-      "scope": "由教程输出提取 77 个 I/Z 项，枚举 512 种编码和合法接触图。对照限定于原固定短链编码。",
-      "second": "对编码能量作 Walsh 变换，以四个方向的代数计数重建接触等价类。"
-    },
+    "inputs": [
+      {
+        "file": "B10-terms.json",
+        "label": "九比特对角算符。每项依次为 Z 因子位掩码和系数，掩码 0 表示常数。",
+        "sha256": "e7ee973af1b1f40e932328d3b91dd83639f7efee5af6929289c2267c407ef8e8"
+      }
+    ],
     "relation": "直接延伸",
     "setup": "用公开 APRLRFY 九比特模型和原惩罚，穷举 512 个位串，独立解码、自交检查并按非相邻接触矩阵分组。记录每类编码数和最低能。",
     "source": "P01",
@@ -151,5 +115,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 6
+  "version": 7
 }

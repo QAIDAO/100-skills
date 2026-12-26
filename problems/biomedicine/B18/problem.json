@@ -34,27 +34,23 @@
   "research": {
     "application": "生物医药",
     "gap": "给定核运动模型后可以精确讨论寄存器如何代表坐标。现有 18 比特文件缺少粒子数和质子位置的完整映射，须先分清编码精度与物理解释。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "左端零串方差/Ha²",
-          "path": "0/variance_Ha2",
-          "value": 0.0699960748981505
-        },
-        {
-          "atol": 2e-07,
-          "label": "第三几何探针1返回下界",
-          "path": "5/survival_bounds/2/lower",
-          "value": 0.994754266890198
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "在同一几何把相邻对易项分组后翻转组序，保持总步数。若返回概率落在精确矩界之外，先检查译码和演化误差。",
-      "origin": "公开数据",
-      "scope": "从三份 18 比特算符的二阶和四阶中心矩求返回概率的解析界。界宽不足以判分时还需求完整传播。"
-    },
+    "inputs": [
+      {
+        "file": "B18-Left.json",
+        "label": "Left 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。",
+        "sha256": "6d0245ff16689bdc49fd415994fcdf98d809379aa51ec7ac174dab34d46650e8"
+      },
+      {
+        "file": "B18-Middle.json",
+        "label": "Middle 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。",
+        "sha256": "5ff6d4c6a3c75b898c8bb2242bafdfc61cc87e496d5c37f4261c2cf882f02222"
+      },
+      {
+        "file": "B18-Right.json",
+        "label": "Right 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。",
+        "sha256": "51eba7e6c8210c817fa971a5b6a8d22b9008d273b96f4454f709ff767b2aeb05"
+      }
+    ],
     "relation": "方法迁移",
     "setup": "分别读取 Left、Middle、Right 三个 Pauli 哈密顿量，在每个文件中选全零串和最低位为 1 的基串作数值探针。移除常数相位，用 t=0.05、0.1、0.2 ℏ/Ha 比较初态返回概率。",
     "source": "P46",
@@ -122,5 +118,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 5
+  "version": 6
 }

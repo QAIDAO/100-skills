@@ -1,6 +1,6 @@
 # 入门轨道
 
-已有环境时，运行 `python -B starters/benchmarks` 可列出[研究题本地校准程序](benchmarks/README.md)。全部 97 道研究题均可离线校准，例如 `python -B starters/benchmarks M04 --check --challenge`。另可[导出复算表、核对差异](benchmarks/REVIEW.md)。这些程序和下面的 5 道热身题共用同一份依赖。热身脚本核对原有参照，研究题的留出条件和阈值请按最新版题面执行。
+本目录的五份早期热身教程用于练习工具。参加[本期研究题](../problems/RESEARCH.md)时请按题面独立计算经典基线、候选结果与不确定度。
 
 先看 [第一个 30 分钟](FIRST-30-MIN.md)。同一道 C07 可以只交热身、继续完整复现或 [报告故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。无需 fork。无账号可用 [离线模板](REPORT.md)。下文也提供 B16 化学例子。
 

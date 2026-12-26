@@ -33,63 +33,15 @@
   },
   "research": {
     "application": "生物医药",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "第一方向首步/eV",
-          "path": "first_move_eV/0",
-          "value": 0.154504388059873
-        },
-        {
-          "atol": 2e-07,
-          "label": "第二方向首步/eV",
-          "path": "first_move_eV/1",
-          "value": 1.04463052340373
-        },
-        {
-          "atol": 2e-07,
-          "label": "第一方向最低峰高/eV",
-          "path": "fixed_geometry_bottlenecks_eV/0",
-          "value": 2.66371530493883
-        },
-        {
-          "atol": 2e-07,
-          "label": "第二方向最低峰高/eV",
-          "path": "fixed_geometry_bottlenecks_eV/1",
-          "value": 2.66371530493883
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "PubChem CID 49867761 · 去糖磷酸后构造模型",
         "url": "https://pubchem.ncbi.nlm.nih.gov/compound/49867761"
       },
       "protocol": "固定阴离子双重态，对两条桥键各拉长 0、0.3、0.6、0.9 Å，重算 5e5o 的最低双重态。分别约束首步方向，用枚举和动态规划核对路径最高能量的最小值。",
-      "result": "首步增量分别为 0.155 和 1.045 eV，两族路径的最低峰高却同为 2.664 eV，均由共同终点决定。基组缺弥散函数，离散网格不支持反应势垒和动力学判断。",
       "title": "第一步较省能量的路径，全程峰值一定更低吗？"
     },
     "gap": "开壳层选态若在拉伸处漏掉电子局域化分支，可能人为制造协同或逐步开环的偏好。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "路径一最小峰高/eV",
-          "path": "0/best_barriers_eV/0",
-          "value": 0.317901238275073
-        },
-        {
-          "atol": 2e-07,
-          "label": "加密路径二最小峰高/eV",
-          "path": "1/best_barriers_eV/1",
-          "value": 0.246739447404159
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "去除首步约束后先求全局瓶颈，再分别禁止两种首步。若加密网格使差异趋零，报告首步定义造成的假偏好。",
-      "origin": "合成对照",
-      "scope": "先在合成双坐标面核对枚举与动态规划。另附 cis–syn 二聚体阴离子 16 个约束构型和积分，未覆盖连续路径及大活性空间。"
-    },
     "relation": "方法迁移",
     "setup": "用顺式同侧胸腺嘧啶二聚体的自由基阴离子，约定总电荷 −1、双重态。以 C5–C5′、C6–C6′ 两个键的初始键长为原点，各延长 0、0.3、0.6、0.9 Å，生成 16 个约束构型，公开几何。",
     "source": "P15",
@@ -148,5 +100,5 @@
       "SQD"
     ]
   },
-  "version": 4
+  "version": 5
 }

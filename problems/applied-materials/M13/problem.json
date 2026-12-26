@@ -33,63 +33,15 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 0.0,
-          "label": "组合总数",
-          "path": "minimum/pairs",
-          "value": 1080
-        },
-        {
-          "atol": 2e-07,
-          "label": "最低能差偏差/kcal·mol⁻¹",
-          "path": "minimum/lowest_anchor_error_kcal_mol",
-          "value": -0.0162769681832984
-        },
-        {
-          "atol": 2e-07,
-          "label": "加权差偏差/kcal·mol⁻¹",
-          "path": "soft_minimum/lowest_anchor_error_kcal_mol",
-          "value": -0.31701550843222
-        },
-        {
-          "atol": 0.0,
-          "label": "加权门槛通过数",
-          "path": "soft_minimum/within_0.3",
-          "value": 515
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "Unsleber 等 · AutoRXN 过渡构型与能量，CC BY 4.0",
         "url": "https://zenodo.org/records/7568996"
       },
       "protocol": "按组成、电荷和自旋固定两个铁催化反应组，共 40 和 27 个过渡构型。每组选一个 CCSD(T) 结果整体平移该组 DFT 能量，枚举全部组合。用全量 CCSD(T) 评分，分别比较最低电子能和按 298 K 加权的电子能对数和。",
-      "result": "各取 DFT 最低构象时，两组最低能差的偏差为 −0.0163 kcal/mol。用加权指标则偏 −0.317 kcal/mol，超过 0.3 门槛。1,080 种组合中 515 种达到加权门槛。热校正缺失，两个反应组不代表对映路径，不能报告选择性。",
       "title": "每组只精算一个低能构象，能保住整组的能量差吗？"
     },
     "gap": "压低单个驻点的误差未必改变对映选择性。少数遗漏的过渡构象可能比已选构型的能量修正更重要。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "全修正差值/kcal·mol⁻¹",
-          "path": "all_high_kcal_mol",
-          "value": -1.07027454233898
-        },
-        {
-          "atol": 2e-07,
-          "label": "未修正差值/kcal·mol⁻¹",
-          "path": "low_kcal_mol",
-          "value": -0.201444076773534
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "隐藏被估计点的高等级修正，按训练侧灵敏度只选两点，再和最低能两点策略比较。逐一删除构象，统计符号错判。",
-      "origin": "合成对照",
-      "scope": "先在两组各三种合成构象上核对统计权重。另附两个铁催化反应组的 67 个过渡构型和两级电子能，缺完整热校正及手性通道配对。"
-    },
     "relation": "方法迁移",
     "setup": "为苯乙酮和 P–N–N–P 铁体系建立两条对映路径，每侧至少三个可区分的过渡构象，共用反应物参照。冻结坐标、频率、统计权重和同级热校正。先用统一 DFT 排序。",
     "source": "P26",
@@ -148,5 +100,5 @@
       "QPE"
     ]
   },
-  "version": 5
+  "version": 6
 }

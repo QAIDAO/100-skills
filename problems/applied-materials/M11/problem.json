@@ -27,63 +27,15 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "嵌入内平均绝对差/kcal·mol⁻¹",
-          "path": "extSQD_minus_TCI/MAE_kcal_mol",
-          "value": 0.667777777777778
-        },
-        {
-          "atol": 0.0,
-          "label": "嵌入内过线数",
-          "path": "extSQD_minus_TCI/number_within_1_kcal_mol",
-          "value": 9
-        },
-        {
-          "atol": 0.0,
-          "label": "可比CCSD点数",
-          "path": "embedded_minus_molecular_CCSD/pairs",
-          "value": 8
-        },
-        {
-          "atol": 2e-07,
-          "label": "跨嵌入平均绝对差/kcal·mol⁻¹",
-          "path": "embedded_minus_molecular_CCSD/MAE_kcal_mol",
-          "value": 102.14625
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "FLiBe · 补充表 S3",
         "url": "https://arxiv.org/abs/2606.30402v1"
       },
-      "protocol": "从附表逐构型作两组配对。先比较相同嵌入框架内的 ext-SQD 与 TCI，再在 CCSD 层面比较嵌入和全分子。保留第 4 个构象的全分子 CCSD 未收敛标记。",
-      "result": "前组 9 对全部在 1 kcal/mol 内，平均绝对差 0.668 kcal/mol。后组 8 个可比点没有一项达标，差值为 78.74 至 114.81 kcal/mol。分片、浴及能量拼接均可能影响结果，不能把偏差归给单一来源。",
+      "protocol": "从附表 S3 逐构型做两组配对。先比较相同嵌入框架内的 ext-SQD 与 TCI，再在 CCSD 层面比较嵌入和全分子。保留所有未收敛标记，报告缺测值对配对统计的影响。",
       "title": "片段求解器相差不到 1 kcal/mol，能说明总结合能可靠吗？"
     },
     "gap": "片段求解能达到高精度也不保证装配后的能量差可靠。带电参照和中性体系的浴截断误差可能不同。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "首组零浴响应/模型单位",
-          "path": "0/energy_response_by_rank_then_exact/0",
-          "value": -0.113785141896367
-        },
-        {
-          "atol": 2e-07,
-          "label": "末组精确响应/模型单位",
-          "path": "2/energy_response_by_rank_then_exact/3",
-          "value": -0.128459921487604
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "保留同数目的浴轨道，分别按单端密度和两个端点的联合密度选择。比较两种方案能量差偏差的符号及最大值。",
-      "origin": "合成对照",
-      "scope": "合成模型用于检查浴轨道截断。另附九个构象的结合能表，含一个未收敛点。仍缺原始几何、分片投影和片段积分。"
-    },
     "relation": "方法迁移",
     "setup": "为三个独立构象冻结 Li₆Be₃F₁₃T 与原位去掉 T⁺ 的阴离子，均为 148 电子单重态。沿用 6-31+G(d)，保存 IAO 分片、浴轨道、投影权重和能量常数。原坐标缺失时须注明派生构型。",
     "source": "P30",
@@ -143,5 +95,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 5
+  "version": 6
 }

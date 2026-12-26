@@ -1,9 +1,8 @@
-<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->
+<!-- 从同目录的 problem.json 生成，修改题目请编辑源文件 -->
 
 # B18 · 丙二醛短时传播的编码误差会不会掩盖左右势阱差异？
 
-> 开放题 · 生物医药 · 质子转移 / 核电子动力学 · 题面版本 v5 ·
-> 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
+> 生物医药 · 质子转移 / 核电子动力学 · v6 · 进阶 · 凝聚态与动力学 · 动力学/模拟
 
 ## 生物医药 · 方法迁移
 
@@ -11,7 +10,7 @@
 
 Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [作者版正文 · 第 16、18、20–22 页](https://arxiv.org/abs/2510.19062v2)
 
-**论文结果**　论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。
+**文献依据**　论文用离散变量表示与 Walsh–Hadamard QROM 编码振转哈密顿量，以 J=0 的水分子估算分块编码的 T 门和辅助位开销。该开销不能直接代替一次动力学或谱测量的总成本。
 
 **待检验的问题**　给定核运动模型后可以精确讨论寄存器如何代表坐标。现有 18 比特文件缺少粒子数和质子位置的完整映射，须先分清编码精度与物理解释。
 
@@ -34,41 +33,31 @@ Szczepanik 等 · Quantum Science and Technology · 2026-09-07 在线发表 · [
 
 **对照与留出测试**　只在 Middle 选择 1、2、4、8 步二阶乘积公式中的最低合格档，固定项序后移到 Left 与 Right。以同文件稀疏 Krylov 传播为参照，单列两端最坏误差。
 
-### 可复核实验 · 固定模型输入齐备
+[B18-Left.json](inputs/B18-Left.json)　Left 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。
+SHA-256 `6d0245ff16689bdc49fd415994fcdf98d809379aa51ec7ac174dab34d46650e8`
 
-**公开数据**　从三份 18 比特算符的二阶和四阶中心矩求返回概率的解析界。界宽不足以判分时还需求完整传播。
+[B18-Middle.json](inputs/B18-Middle.json)　Middle 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。
+SHA-256 `5ff6d4c6a3c75b898c8bb2242bafdfc61cc87e496d5c37f4261c2cf882f02222`
 
-```bash
-python -B starters/benchmarks B18 --check
-```
+[B18-Right.json](inputs/B18-Right.json)　Right 构型。每行依次为 X 掩码、Z 掩码和吸收 Y 相位的实系数，单位 Ha。
+SHA-256 `51eba7e6c8210c817fa971a5b6a8d22b9008d273b96f4454f709ff767b2aeb05`
 
-| 核对量 | 公开值 | 绝对容差 |
-|---|---:|---:|
-| 左端零串方差/Ha² | 0.0699960748981505 | 2e-07 |
-| 第三几何探针1返回下界 | 0.994754266890198 | 2e-07 |
+### 输入来源 · 替代
 
-**下一项检验**　在同一几何把相邻对易项分组后翻转组序，保持总步数。若返回概率落在精确矩界之外，先检查译码和演化误差。
-
-[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
-
-以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
-
-### 原案例输入 · 替代
-
-下表说明既有资料的来源。新增参数与留出划分以上文为准。
+按上文约定冻结参数和留出划分。需要自行构建的输入，请一并提交生成步骤。
 
 | 项目 | 内容 | 出处 |
 |---|---|---|
 | 哈密顿量 | 作者公开 Left、Right（各 5,229 项）与 Middle（3,607 项）三个 18 比特哈密顿量（固定 commit） | [原文](https://github.com/stfc/quantum-neo-dynamics/tree/11bbce067a250eb7dc7b91994dc9fd5f4d483566) |
 | 论文 | PCCP，arXiv:2507.08996 | [原文](https://doi.org/10.1039/D5CP04097C) |
 
-**原案例的限制**　22 比特 Jordan–Wigner 到 18 比特的模式顺序、Clifford 变换与电子/质子数算符未公开，比特 0 不对应质子占据。
+**数据边界**　22 比特 Jordan–Wigner 到 18 比特的模式顺序、Clifford 变换与电子/质子数算符未公开，比特 0 不对应质子占据。
 
 ## 什么算解
 
 ### 定量验收与资源门限
 
-以下阈值由题库提出。未达标也可提交，请给出误差来源以及能推翻或缩小原结论的证据。
+以下阈值由题库提出。未达标也可提交，请给出误差来源和可复核的证据。
 
 - **目标精度**　两端 12 个返回概率的最大绝对误差 ≤10⁻³，参考容差收紧十倍后的变化 ≤10⁻⁷。若 Middle 无合格档，如实报告。
 - **物理与收敛检验**　核对端序、幺正性和时间反演。只有补齐 22→18 比特变换、物理初态和质子投影后才比较左右转移，不能把 bit 0 叫质子。
@@ -84,79 +73,14 @@ python -B starters/benchmarks B18 --check
 
 按[统一评测说明](../../RESEARCH.md#评测约定)标明证据范围和未决项。
 
-## 现有参照
-
-[历史参照](REFERENCE.md) 记录先前的输入、计算或审计。新问题按本页的留出条件单独评测。
-
-### 原案例说明
-
-以下保留早期研究背景和当时的资料状态。新增问题的输入、证据与验收要求以上文为准。
-
-### B18 · 丙二醛：电子—质子动力学与NEO线路编译
-
-<!-- VISUALS:START -->
-#### 可视化导读
-
-![B18 研究对象与机制：电子与量子质子协同演化](mechanism.svg)
-
-**图 1 · 电子与量子质子协同演化。** 电子与核进入同一耦合模型。质子密度、转移布居、电子—核纠缠、势垒与近似动力学量。图形为依据本案文献重绘的概念关系，不表示实际原子坐标、实测曲线或数值比例。
-
-![B18 量子与经典分工及证据边界](workflow.svg)
-
-**图 2 · 计算与验证路径。** NEO多组分哈密顿量、二次量子化演化；FNO/ADAPT与近似编译。**证据边界：** 为处理器转译和噪声模拟不等于真实设备运行；2025预印本与2026期刊设备模型不同。
-
-图解依据：[R1 · Nonadiabatic nuclear-electron dynamics: a quantum computing approach](https://arxiv.org/abs/2306.01671)；[R2 · Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://doi.org/10.1039/D5CP04097C)；[R3 · Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://arxiv.org/abs/2507.08996)。解释性连线与图形布局由本库整理，未复制论文原图。
-
-[机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
-<!-- VISUALS:END -->
-
-**核心发现：** 同一质子转移原型连接2023多组分动力学算法与2026噪声模型编译研究，尚不能称真实酶真机模拟。
-
-| 维度 | 内容 |
-|---|---|
-| 研发决策 | 判断显式处理质子量子态能否改变势垒、离域及动力学解释，并验证可压缩线路。 |
-| 体系 | Malonaldehyde质子转移模型；没有真实蛋白或药物结合环境 |
-| 规模口径 | 电子与质子采用多组分轨道截断；2026出版版以18比特对应硬件噪声模型为线索 |
-| 目标量 | 质子密度、转移布居、电子—核纠缠、势垒与近似动力学量 |
-| 量子角色 | NEO多组分哈密顿量、二次量子化演化；FNO/ADAPT与近似编译 |
-| 经典基线 | 同截断多组分经典精确解、DVR/波包法、Born–Oppenheimer与非绝热对照 |
-| 主要限制 | 为处理器转译和噪声模拟不等于真实设备运行；2025预印本与2026期刊设备模型不同。 |
-
-#### 决策与应用价值
-本例是生物质子转移研究的方法前哨：先在可验证的小分子上弄清电子与质子如何共同演化，再考虑酶活性中心。它直接服务于方法选择，而不直接筛选候选药物。适合比较绝热与非绝热模型是否给出不同质子密度、转移布居或能垒。
-
-#### 两项研究对应的不同任务
-2023论文提出多组分二次量子化的电子—核时间演化算法，并以丙二醛质子转移为例讨论电子不能瞬时跟随核移动时的纠缠。[R1] 2026论文则关注NEO下的态制备和线路压缩，在理想与现实噪声模型中检查势垒和质子离域密度。[R2] 两者共享分子原型，但一个偏动力学算法、一个偏可执行线路，不应合成“已完整真机预测转移速率”。
-
-#### 数学与建模范围
-NEO把选定质子也量子化，哈密顿量包含电子、质子及电子—质子相互作用。其他核可能仍固定或经典处理，因此必须列出被量子化的核、质子轨道基、电子活性空间和总粒子数。输出的密度是所选模型的ρ_p(r)，不同基组下的密度和势垒变化同样属于模型误差。
-
-#### 版本核验与事实边界
-2025 arXiv版本写明为ibm_fez转译并使用硬件噪声模型，报告压缩后势垒与参考相差13%范围。[R3] 2026出版方可检索正文改用ibm_pittsburgh的噪声模型并区分理想和低保真线路。[R2] 本次不把早期版本的13%直接当出版最终值，也不将设备噪声参数当实际真机测量。“在量子处理器上”的表述应据此严格区分噪声模拟与真机测量。
-
-#### 经典比较
-小空间可用多组分精确对角化或波包法给出严格验证。还应比较同一势能面的绝热核动力学，辨认差异来自非绝热物理还是电子/质子基的不同。计算核量子效应并不强制需要量子硬件；传统DVR、MCTDH和路径积分在适用条件下是实质性竞争者。
-
-#### 建议试点与验收
-1. 固定一个版本及其所有截断，记录被量子化质子的质量与轨道，确保H/D替换只改变适当质量项。
-2. 在同一模型用经典精确求解建立基态、质子密度和短时演化参照，检查归一化、粒子数与能量守恒。
-3. 扫描编译压缩率，分别报告态保真度、目标势垒误差和密度偏差；不能以高保真自动保证小能差准确。
-4. 在同一参数下比较理想、噪声模拟和未来可获得的真机，三类结果分开保存。
-5. 验收是目标观测量稳定收敛且能解释非绝热差异；若基组/时间步误差大于线路误差，先改经典模型。
-
-#### 下一步
-优先做小分子的完整模型核验。只有电子—质子算法与环境接口分别可验证，才有理由转向B13的LOX等酶体系；目前本例不证明真实酶的KIE、隧穿增强因子或量子优势。
-
-#### 已核实来源与访问层级
-
-- **[R1]** [Nonadiabatic nuclear-electron dynamics: a quantum computing approach](https://arxiv.org/abs/2306.01671)，2023，期刊论文。访问：`abstract`。支持：多组分时间演化与丙二醛模型。
-
-- **[R2]** [Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://doi.org/10.1039/D5CP04097C)，2026，期刊论文。访问：`search_excerpt`。支持：期刊版NEO线路压缩；理想及ibm_pittsburgh噪声模型。
-
-- **[R3]** [Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://arxiv.org/abs/2507.08996)，2025，预印本。访问：`abstract`。支持：早期预印本ibm_fez噪声模型和13%势垒偏差。
-
-`full_text`表示已访问正文并阅读相关段落，不代表补充材料已全部审计；`search_excerpt`表示仅取得原始出版方/作者来源的检索文本，不能当作全文验证。
-
 ## 如何提交
 
-按 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 把解法放在 `solutions/B18/<你的名字>-<短名>/`，格式见 [解法模板](../../../solutions/_template/SOLUTION.md)。被采纳的解法会按 [沉淀规则](../../../skills/README.md) 提炼为可复用的 skill。
+请独立计算经典基线与候选方法的结果。按题号和版本提交输入、代码、逐例数值、误差及资源记录。如使用了已发表数据，注明来源和用途。
+
+[解法模板](../../../solutions/_template/SOLUTION.md) · [提交规范](../../../CONTRIBUTING.md)
+
+## 延伸阅读
+
+- [Nonadiabatic nuclear-electron dynamics: a quantum computing approach](https://arxiv.org/abs/2306.01671)
+- [Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://doi.org/10.1039/D5CP04097C)
+- [Approximate quantum circuit compilation for proton-transfer kinetics on quantum processors](https://arxiv.org/abs/2507.08996)

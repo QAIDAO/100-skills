@@ -34,27 +34,6 @@
   "research": {
     "application": "生物医药",
     "gap": "在简单分子上准确的微扰修正，到了金属中心未必能平衡处理两个过渡区。只看产物反应能会漏掉这一偏差。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "DFT势垒差/kJ·mol⁻¹",
-          "path": "barriers/0/second_minus_first_kJ_mol",
-          "value": -1.63
-        },
-        {
-          "atol": 2e-07,
-          "label": "嵌入势垒差/kJ·mol⁻¹",
-          "path": "barriers/2/second_minus_first_kJ_mol",
-          "value": 8.81380228884518
-        }
-      ],
-      "coverage": "部分输入",
-      "download": false,
-      "next": "分别把两段的反应物误差同向与反向传播，识别需要优先压低误差的驻点。用局部势垒判次序，禁止直接比较两个过渡态的绝对能量。",
-      "origin": "公开数据",
-      "scope": "复算论文表 1 的两段局部势垒，比较 DFT、4e4o 和嵌入修正的次序。尚无五个驻点的同口径积分。"
-    },
     "relation": "方法迁移",
     "setup": "按 RE、TS1、IS、TS2、PR 的顺序提交一套可公开的派生几何及环境电荷，保留铁配位和 H₂ 相关轨道。以共同母空间 CAS(8,8) 为比较起点，向下派生 CAS(4,4)。",
     "source": "P33",
@@ -116,5 +95,5 @@
       "量子嵌入/混合"
     ]
   },
-  "version": 5
+  "version": 6
 }

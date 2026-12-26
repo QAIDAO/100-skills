@@ -33,69 +33,11 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "开链最强峰",
-          "path": "ising/0/gap/0",
-          "value": 2.8647008389
-        },
-        {
-          "atol": 2e-07,
-          "label": "周期最强峰",
-          "path": "ising/1/gap/0",
-          "value": 3.191432412
-        },
-        {
-          "atol": 2e-07,
-          "label": "单峰拟合J/meV",
-          "path": "dimer/2/single_peak_J_meV",
-          "value": 0.94568322948
-        },
-        {
-          "atol": 2e-07,
-          "label": "留出峰偏差/meV",
-          "path": "dimer/2/predicted_minus_z_meV",
-          "value": -0.2
-        },
-        {
-          "atol": 2e-07,
-          "label": "双峰反演D/meV",
-          "path": "dimer/2/recovered_D_meV",
-          "value": 0.2
-        }
-      ],
-      "paper_control": "按作者稿式 (1) 构造 8 站 Ising 链，取横场 1、纵场 0.3。比较中心 Z 连通谱的开边界和周期边界。格点数、探针和场强由题库设定，未模拟设备噪声。",
-      "paper_level": "同模型对照",
+    "extension": {
       "protocol": "在双自旋 1 模型里先强制 D=0，仅用 x 偏振峰拟合 J。用 z 峰检验，再利用两个偏振的能隙解析反演 D 和反铁磁分支上的 J。",
-      "result": "D=0.2 meV 时，单峰给出 J=0.94568 meV，低估 z 峰 0.2 meV。双偏振恢复 J=1、D=0.2 meV。这里只验证无噪声的参数可辨识性。",
-      "second": true,
-      "title": "最强峰可以拟合到零误差，交换常数还会偏多少？"
+      "title": "只用一个偏振的峰位能否确定交换常数？"
     },
     "gap": "量子线路压缩可以保住强峰，仍可能改变弱峰强度或偏振。若只拟合强峰，交换耦合和零场分裂产生的移动可能互相补偿。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "首档峰位/meV",
-          "path": "0/peaks_before_broadening/0/gap_meV",
-          "value": 1.077973383806
-        },
-        {
-          "atol": 2e-07,
-          "label": "末档峰强",
-          "path": "5/peaks_before_broadening/0/weight",
-          "value": 2.41502867831965
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "交换偏振方向而不改变跃迁能量，检查仪器展宽后最强谱线的峰序。若只见单峰，给出各向异性可分辨上限。",
-      "origin": "题设模型",
-      "scope": "双自旋 1 模型，比较各向异性下分偏振的未展宽峰位和强度。",
-      "second": "按双自旋解析能级和张量积算符交叉核对谱线。"
-    },
     "relation": "方法迁移",
     "setup": "取两个 S=1 离子，H=J S₁·S₂+DΣ(Sᶻᵢ)²，J=1 meV，D/J=−0.2、0、0.2。测零温反对称探针 S₁ᵅ−S₂ᵅ 的 x、z 分量，能量高斯展宽标准差 0.05 meV。无量纲时间 t·meV/ℏ 取 0 至 120，间隔 0.5。强峰至少占该偏振总权重 10%，相隔不足两倍展宽标准差的峰合并。",
     "source": "P03",
@@ -155,5 +97,5 @@
       "动力学/模拟"
     ]
   },
-  "version": 5
+  "version": 6
 }

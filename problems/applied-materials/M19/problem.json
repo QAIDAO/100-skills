@@ -29,8 +29,8 @@
         "value": "arXiv:2406.06335"
       },
       {
-        "label": "参照所用模型",
-        "origin": "参照",
+        "label": "模型",
+        "origin": "题设",
         "value": "真空、电荷 0、单重态；Mo/I/Cl 用 def2-SVP（Mo、I 带 ECP），其余 6-31G(d)，683 AO、344 电子；AVAS 选 44e31o"
       }
     ],
@@ -38,71 +38,15 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "前沿轨道 TS 自旋差/mHa",
-          "path": "paths/frontier8/triplet_minus_singlet_mHa/1",
-          "value": 126.044951953645
-        },
-        {
-          "atol": 2e-07,
-          "label": "化学投影 TS 自旋差/mHa",
-          "path": "paths/chemical8/triplet_minus_singlet_mHa/1",
-          "value": 231.598639141794
-        },
-        {
-          "atol": 2e-07,
-          "label": "反应物行列式权重",
-          "path": "paths/chemical8/singlet_HF_weight/0",
-          "value": 0.938231162833568
-        },
-        {
-          "atol": 2e-07,
-          "label": "选轨对 TS−RC 的影响/kcal mol⁻¹",
-          "path": "selection_shift_kcal_mol/0",
-          "value": -1.33591091407802
-        },
-        {
-          "atol": 2e-07,
-          "label": "选轨对 PC−RC 的影响/kcal mol⁻¹",
-          "path": "selection_shift_kcal_mol/1",
-          "value": 7.00366991378274
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "QB GSEE · RC、TS、PC 坐标",
         "url": "https://github.com/isi-usc-edu/qb-gsee-benchmark/tree/a196aebd624420311872d22da62734c7960a9e54"
       },
       "protocol": "从各点 44e31o 派生前沿 4、6、8 轨道空间，再选 8 条对 Mo 4d 和反应中心 2p 投影最大的轨道。用同一求解器按 S² 区分两种自旋。比较各自最低包络及反应物行列式权重。",
-      "result": "四套缩小空间均为单重态更低。两种 8e8o 选轨下，TS−RC 相差 1.336 kcal/mol，PC−RC 相差 7.004 kcal/mol。相邻几何最小重叠奇异值低至 0.00116，尚不能确认反应路径上的轨道连续或母空间收敛。",
-      "second": true,
-      "title": "自旋排序相同，反应能就可靠吗？"
+      "title": "自旋排序与反应能对选轨规则的敏感性是否一致？"
     },
     "gap": "资源估计通常固定一个电子扇区。若反应物、过渡构型和产物的最低自旋不同，只追求单重态高精度可能无助于路径判断。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "反应物短键/Å",
-          "path": "Mo_N_distances_A/0/0",
-          "value": 1.65630215749361
-        },
-        {
-          "atol": 2e-07,
-          "label": "闭壳层鞍点标记相对能/mHa",
-          "path": "closed_shell_relative_mHa/1",
-          "value": 11.5618099998755
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "将同一组反应轨道从两端分别投影到标记的过渡构型。若所得自旋间隙异号，应先扩展共同轨道空间再讨论交叉。",
-      "origin": "公开数据",
-      "scope": "核对三套 87 原子几何与原注释。扩展附两种 8e8o 选轨的积分与 31×8 母空间重叠，含单重态和三重态。两套 SCF 绝对能量的基组口径不同，分开比较。",
-      "second": "从坐标重算近邻距离，再在不同磁量子数扇区直接求两套八轨道投影的能量。"
-    },
     "relation": "方法迁移",
     "setup": "使用 87 原子 RC、TS、PC，固定原子顺序、总电荷和 ECP。以既有 44e31o 投影为起点，在每点建立可精确求解、含 Mo d 和反应键的缩小空间，并保存与母空间的重叠。",
     "source": "P26",
@@ -163,5 +107,5 @@
       "QPE"
     ]
   },
-  "version": 5
+  "version": 6
 }

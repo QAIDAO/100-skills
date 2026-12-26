@@ -29,8 +29,8 @@
         "value": "arXiv:2507.03516v4（含完整 SI）"
       },
       {
-        "label": "参照所用模型",
-        "origin": "参照",
+        "label": "模型",
+        "origin": "题设",
         "value": "singlet-vacuum.xyz 的 15 原子分子，STO-3G，冻结 54 个双占轨道；中性 4e4o、阴离子 5e4o"
       }
     ],
@@ -39,28 +39,6 @@
   "research": {
     "application": "材料计算",
     "gap": "扩大采样子空间可以逼近精确能量，但小模型很快就会遍历整个行列式空间。此时需要在相同维数下检验选态质量。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "阴离子减中性/eV",
-          "path": "anion_minus_neutral_eV",
-          "value": 0.876358627838648
-        },
-        {
-          "atol": 0.0,
-          "label": "阴离子维数",
-          "path": "anion/dimension",
-          "value": 24
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "给中性与阴离子的采样池等量交换候选组态并恢复粒子数。若总样本数相同但能量差恶化，报告每个扇区的漏失权重。",
-      "origin": "派生输入",
-      "scope": "在同一组 54–57 号轨道上切换电子数，比较固定几何的垂直能量差。未优化阴离子。",
-      "second": "由 PySCF 分别求中性与阴离子基态，并从阴离子向量读取维数。"
-    },
     "relation": "方法迁移",
     "setup": "以 C₁₃Cl₂ 的 singlet-vacuum.xyz 为准，沿用中性 RHF/STO-3G 的共同轨道 54–57（从零编号）。在中性 4e 和阴离子 5e 扇区计算 E阴−E中，分别有 36 和 24 个固定 Mₛ 行列式。",
     "source": "P15",
@@ -119,5 +97,5 @@
       "SQD"
     ]
   },
-  "version": 5
+  "version": 6
 }

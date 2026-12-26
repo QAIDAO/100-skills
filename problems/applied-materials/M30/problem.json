@@ -29,8 +29,8 @@
         "value": "arXiv:2002.07901v2，固定最高三个占据轨道做 FNO 增量"
       },
       {
-        "label": "参照所用模型",
-        "origin": "参照",
+        "label": "模型",
+        "origin": "题设",
         "value": "按镜面展开并取一个无序方向；中性单重态 cc-pVDZ（478 AO）；HOMO、HOMO−1、HOMO−2 的 FNO 空间"
       }
     ],
@@ -38,68 +38,11 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "2Bohr总能/Ha",
-          "path": "H8/0/total_Ha",
-          "value": -4.28601107085976
-        },
-        {
-          "atol": 2e-07,
-          "label": "3Bohr总能/Ha",
-          "path": "H8/1/total_Ha",
-          "value": -3.94474801457595
-        },
-        {
-          "atol": 2e-07,
-          "label": "小空间配对差/mHa",
-          "path": "penalty_A3_minus_A2_mHa/0",
-          "value": 0.405600257408878
-        },
-        {
-          "atol": 2e-07,
-          "label": "大空间配对差/mHa",
-          "path": "penalty_A3_minus_A2_mHa/1",
-          "value": 0.765669095017074
-        },
-        {
-          "atol": 2e-07,
-          "label": "双差/mHa",
-          "path": "double_difference_mHa",
-          "value": 0.360068837608196
-        }
-      ],
-      "paper_control": "独立生成等距直链 H₈ 的 STO-3G 积分，核对作者稿表 I 的 FCI 列。间距 2 和 3 Bohr 的总能量保留四位小数为 −4.2860、−3.9447 Ha。未执行 QFlow 迭代。",
-      "paper_level": "同模型对照",
+    "extension": {
       "protocol": "在同一套 A2 和 A3 积分上分别求配对 CI 和全组态单重态，检验自旋与残差。比较两档空间中配对误差的 A3−A2 差。",
-      "result": "6e6o 中两构型配对误差相差 0.406 mHa，到 6e9o 增至 0.766 mHa。双差为 0.360 mHa。这里没有测量硬件制态误差，也没有把有限空间结果当作全虚轨道极限。",
       "title": "扩展虚轨道后，两种无序构型的配对误差还能相互抵消吗？"
     },
     "gap": "把电子问题拆得更小可以降低线路宽度，却也会排除破对激发。精确复算配对空间只检验了后一层中的一部分误差。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "A2小空间配对能量/Ha",
-          "path": "0/paired_Ha",
-          "value": -1849.26528352093
-        },
-        {
-          "atol": 2e-07,
-          "label": "A3大空间配对外残差/Ha",
-          "path": "3/outside_pair_norm_Ha",
-          "value": 0.140996283351353
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "在两档虚轨道数上分别求全组态解，计算放开配对限制的双差。若该双差超预算，不能把两个截断误差独立相加。",
-      "origin": "派生输入",
-      "scope": "按两种无序组分和两档虚轨道数生成四套积分，输出配对空间能量及配对外残差。",
-      "second": "将完整 FCI 算符作用于成对组态，核对配对能与投影外残差。"
-    },
     "relation": "方法迁移",
     "setup": "用官方 CGC(1) CIF 及参照 A2、A3 两种无序处理，固定 HOMO 到 HOMO−2。取前 3、6 个冻结自然虚轨道，形成 6e6o 与 6e9o 两档。保留完整轨道投影和常数。",
     "source": "P16",
@@ -160,5 +103,5 @@
       "VQE"
     ]
   },
-  "version": 6
+  "version": 7
 }

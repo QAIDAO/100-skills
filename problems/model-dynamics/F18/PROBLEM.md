@@ -1,9 +1,8 @@
-<!-- 由 release/tools/build_problems.py 自同目录的 problem.json 与 BACKGROUND.md 生成，勿手改；改题请改这两个文件 -->
+<!-- 从同目录的 problem.json 生成，修改题目请编辑源文件 -->
 
 # F18 · 生物色素二聚体的二维谱交叉峰，能区分环境记忆和布居转移吗？
 
-> 开放题 · 材料模型与动力学 · 生物色素与二维光谱 · 题面版本 v5 ·
-> 起步难度：进阶（[分级说明](../../../starters/README.md#难度分级)） · 背景：凝聚态与动力学 · 方法：动力学/模拟
+> 材料模型与动力学 · 生物色素与二维光谱 · v6 · 进阶 · 凝聚态与动力学 · 动力学/模拟
 
 ## 生物医药 · 方法迁移
 
@@ -11,7 +10,7 @@
 
 Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [出版摘要与作者数据 · v0.2.0 · results/estimator_characterization.json · data.grids](https://github.com/tom32bit/Benchmarking-Non-Markovianity-Measures-in-Digital-Quantum-Simulation-of-Open-Quantum-Systems/blob/612a72da25cb221f99968d7515452913e70acf13/results/estimator_characterization.json)
 
-**论文结果**　论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。
+**文献依据**　论文在经典密度矩阵模拟器上比较各类记忆度量。赝模截断、有限采样和慢噪声都会影响迹距离回流。数据声明给出代码及运行记录 v0.2.0。
 
 **待检验的问题**　短时回流会被有限采样伪造。二维谱既受热库记忆也受电子耦合影响，需要测试交叉峰能否区分两种来源。
 
@@ -34,40 +33,21 @@ Iqbal Tomal · Physica Scripta · 2026-11-17 在线发表 · [出版摘要与作
 
 **对照与留出测试**　等待时间 t₂=0、10、20 fs 定峰窗，40、80 fs 留出。取 −i(GSB+SE−ESA) 重相位响应，t₁、t₃ 各从 0 到 110 fs，间隔 10 fs。以 1.505 eV 旋转，两轴各补零到 36 点，第一轴负号、第三轴正号做未归一变换后除 144。默认在各 εᵢ 最近格点周围取 3×3 窗，按能量网格面积求复积分。另由单独激发色素 1 的初态读色素 2 布居。
 
-### 可复核实验 · 固定模型输入齐备
+### 输入来源 · 替代
 
-**题设模型**　用同一峰窗对照无记忆模型与三档赝模截断，另测布居变化。
-
-```bash
-python -B starters/benchmarks F18 --check
-```
-
-| 核对量 | 公开值 | 绝对容差 |
-|---|---:|---:|
-| 末档2号位布居 | 0.116692668322374 | 2e-07 |
-| 末档第一谱窗积分 | 1.64483347876481e-05 | 1.6448e-10 |
-
-**下一项检验**　保持布居轨迹不变，沿两条频率轴分别平移谱窗。若交叉峰换号，检验其是否由主峰尾部主导。
-
-[环境与输入清单](../../../starters/benchmarks/README.md) · [提交独立复算或差异](../../../starters/benchmarks/REVIEW.md)
-
-以上容差只检验指定计算能否复现。公开值可用于回算，应用判断另按下文验收标准执行。
-
-### 原案例输入 · 替代
-
-下表说明既有资料的来源。新增参数与留出划分以上文为准。
+按上文约定冻结参数和留出划分。需要自行构建的输入，请一并提交生成步骤。
 
 | 项目 | 内容 | 出处 |
 |---|---|---|
 | 参数 | ε₁=1.55、ε₂=1.46、J=−0.01、Γ=0.05908、Ω=0.1 eV，ω₀=0，g=√(ΓΩ/2) | [原文](https://arxiv.org/html/2409.05548v1) |
 
-**原案例的限制**　原文二维非线性谱的逐点收敛数据未公开。
+**数据边界**　原文二维非线性谱的逐点收敛数据未公开。
 
 ## 什么算解
 
 ### 定量验收与资源门限
 
-以下阈值由题库提出。未达标也可提交，请给出误差来源以及能推翻或缩小原结论的证据。
+以下阈值由题库提出。未达标也可提交，请给出误差来源和可复核的证据。
 
 - **目标精度**　以同次参考谱最强对角峰积分模长归一，留出交叉峰复误差 ≤0.03。以重复采样估计记忆检验的假阳性率，95% 上界须 ≤0.05。
 - **物理与收敛检验**　保留重相位路径、旋转参考频率及 FFT 方向。检查赝模截断和脉冲时序，正性只用于物理密度，不施加给中间的光学算符。
@@ -83,81 +63,15 @@ python -B starters/benchmarks F18 --check
 
 按[统一评测说明](../../RESEARCH.md#评测约定)标明证据范围和未决项。
 
-## 现有参照
-
-[历史参照](REFERENCE.md) 记录先前的输入、计算或审计。新问题按本页的留出条件单独评测。
-
-### 原案例说明
-
-以下保留早期研究背景和当时的资料状态。新增问题的输入、证据与验收要求以上文为准。
-
-### F18｜非线性二维光谱：用多时响应区分耦合、记忆与人口转移
-
-<!-- VISUALS:START -->
-#### 可视化导读
-
-![F18 研究对象与机制：二维光谱：三段时间读出耦合](mechanism.svg)
-
-**图 1 · 二维光谱：三段时间读出耦合。** 响应阶数与分子应用证据分开。三阶R(t₃,t₂,t₁)、二维谱交叉峰、等待时间依赖、谱扩散。图形为依据本案文献重绘的概念关系，不表示实际原子坐标、实测曲线或数值比例。
-
-![F18 量子与经典分工及证据边界](workflow.svg)
-
-**图 2 · 计算与验证路径。** 量子候选电路实现多次光场作用、环境辅助演化与多时关联；经典端合并路径并生成频率谱。
-
-**证据边界**　没有实机完整分子二维谱或量子优势；模型交叉峰非唯一机理证据；耗散截断和路径数量影响成本。
-
-图解依据：[R1 · Simulating Non-Markovian Dynamics in Multidimensional Electronic Spectroscopy via Quantum Algorithm](https://arxiv.org/html/2409.05548v1)；[R2 · A unified framework for efficient quantum simulation of nonlinear spectroscopy](https://arxiv.org/html/2604.16164v1)；[R3 · Nonlinear Molecular Electronic Spectroscopy via MCTDH Quantum Dynamics: From Exact to Approximate Expressions](https://mukamel.ps.uci.edu/publications/pdfs/1040.pdf)；[R4 · Nonlinear Spectroscopy via Generalized Quantum Phase Estimation](https://quantum-journal.org/papers/q-2025-08-07-1822/)。解释性连线与图形布局由本库整理，未复制论文原图。
-
-[机制图 SVG](mechanism.svg) · [流程图 SVG](workflow.svg)
-<!-- VISUALS:END -->
-
-#### 应用决策：为什么人口曲线不够
-
-一条激发态人口曲线可能被多个不同模型拟合。二维电子谱通过改变脉冲之间的等待时间，同时观察激发频率和探测频率之间的联系，能够约束不同跃迁是否耦合、环境是否保留记忆，以及哪些信号路径参与。潜在价值是帮助选择有机光功能材料或色团聚集体的有效动力学模型，而不是仅把已知人口曲线重新画成光谱。现有证据仍以模型与算法为主，未证明量子设备改善实际材料筛选。
-
-#### 对象与实际量子规模
-
-Gallina等2024研究采用激子二聚体，将有限记忆环境嵌入截断赝模，并用碰撞模型实现剩余耗散。一个示例包含两个系统比特、两个赝模比特，以及响应测量和可重置碰撞辅助各一个，共六个比特。论文明确线路在经典高性能计算机的Qiskit Aer上运行，因为所需深度超出现阶段噪声承受范围。它展示的是同模型光谱算法验证，并非六比特实机的分子测量。[R1]
-
-#### 数学目标、工作流及可观察信号
-
-目标是三阶响应R(t₃,t₂,t₁)，对t₁和t₃作双傅里叶变换得到固定等待时间t₂下的二维谱。量子候选流程为初态准备、光场作用、环境演化、后续光场作用及辅助测量；经典端按偶极权重和符号合并不同响应路径。与只算吸收谱不同，漂白、受激发射和激发态吸收等贡献可能相互抵消。因此拟合单个峰高或只保留最强路径，未必保持正确的机理判断。
-
-#### 硬件前沿必须单独解释
-
-Xiong等2026预印本用广义参数移位将高阶响应写为有限泵浦强度下的测量组合，在IBM设备的十二比特XXZ子链演示四阶和五阶响应。文中同时展示原始数据与经验指数包络修正后的结果；二者不能混淆。其直接/共同模式耦合的二维光谱模型讨论，为交叉峰归因提供另一个例子，但不等于在硬件上完成了R1的耗散分子二聚体谱。两篇工作的最佳指标不能拼接成一个已实现的系统。[R2]
-
-#### 强经典参照与容错路线
-
-Segatta等以芘的亮态到暗态非绝热过程为对象，通过MCTDH计算线性和非线性响应，并比较更便宜的近似。它说明成熟经典量子动力学能够处理有结构的振电Hamiltonian，不能把完整Hilbert空间维数当作唯一经典成本。[R3] Loaiza等2025年提出广义相位估计非线性谱算法，属于另一种资源条件下的方法路线；其复杂度结论不能直接替代近期设备的采样和校准账单。[R4]
-
-#### 证据边界与最容易误判之处
-
-建议将交叉峰视为对候选模型的约束，不能单凭它断言能量已经在两个色团间转移。共同环境也可能建立相关；有限脉冲宽度、频谱覆盖和响应路径干涉还会改变峰形。环境谱密度及赝模截断是物理输入，不能靠多加shots弥补。误差缓解如使用拟合包络，应在预留时间点或独立数据上验证，避免把待证明的振荡形状带入校正。
-
-#### 建议可复现试点与输入
-
-建议从公开二聚体模型开始，固定站点能、耦合、偶极方向、环境谱密度、温度、赝模截断、脉冲近似、三段时间网格及傅里叶窗。第一步以直接主方程或合适的HEOM给出参考；第二步重建无噪声线路并检查路径求和；第三步扫描赝模层级和时间步；第四步引入有限shots，输出多等待时间谱图与置信区间。若以后替换成具体分子，需重新建立电子结构、振动及溶剂输入闭包。
-
-#### 验收应以辨识能力为中心
-
-建议预注册两个可区分的候选模型，例如直接耦合与共同环境耦合，在相同谱分辨率、信号强度和采样预算下比较。验收包括线性谱一致性、完整二维谱距离、峰位与交叉峰符号、等待时间的相关衰减以及截断收敛；不能仅比较颜色图目测相近。要求模型差异大于数值和采样误差，再谈实验参数反演。上述试点未在本次调研运行。
-
-#### 停止条件、资源与下一步
-
-若路径数量和三维时间网格使采样成本超过强经典方法，或经验校正改变了交叉峰归因，应停止升级。资源必须计入辅助重置、所有响应路径、泵浦移位、谱网格和后处理，不能只报单条线路深度。下一步应优先找出哪一类多色团、多模或非高斯环境确实使经典响应计算困难，再评估量子路线；当前适合建设谱学接口和误差基准，不宜承诺生产加速。
-
-#### 区分模型可辨识与参数可辨识
-
-建议先用合成数据测试反演是否唯一：改变直接耦合、环境记忆时间或非均匀展宽，可能产生相近的二维图像。若多个参数组同时满足谱图误差，应保留多解并设计额外等待时间或偏振条件，而不是强行输出一个最优参数。实验比较还应固定脉冲频谱覆盖与探测窗口，否则缺失的交叉峰可能只是仪器未激发相应跃迁。对于量子资源规划，应优先验证哪些观测点真正能排除候选机制，再决定是否需要完整频率网格。局部谱点节省成本的同时必须说明丢失的信息，不能把少数响应值的演示写成整个二维谱已可高效求得。
-
-#### 原始来源与访问深度
-
-- **[R1]** [Simulating Non-Markovian Dynamics in Multidimensional Electronic Spectroscopy via Quantum Algorithm](https://arxiv.org/html/2409.05548v1)，2024；预印本；访问：`full_text`。支持：激子二聚体、赝模碰撞模型、6比特寄存器与Qiskit Aer模拟；JCTC20,10588–10601。 DOI：[10.1021/acs.jctc.4c01204](https://doi.org/10.1021/acs.jctc.4c01204)。
-- **[R2]** [A unified framework for efficient quantum simulation of nonlinear spectroscopy](https://arxiv.org/html/2604.16164v1)，2026；预印本；访问：`full_text`。支持：IBM12比特XXZ四/五阶响应、经验包络后处理；直接/间接耦合二维谱模型示范需与硬件部分区分。 DOI：[10.48550/arXiv.2604.16164](https://doi.org/10.48550/arXiv.2604.16164)。
-- **[R3]** [Nonlinear Molecular Electronic Spectroscopy via MCTDH Quantum Dynamics: From Exact to Approximate Expressions](https://mukamel.ps.uci.edu/publications/pdfs/1040.pdf)，2023；期刊论文；访问：`full_text`。支持：独立经典基线：芘S₂→S₁振电模型、MCTDH三阶响应与近似线形比较。 DOI：[10.1021/acs.jctc.2c01059](https://doi.org/10.1021/acs.jctc.2c01059)。
-- **[R4]** [Nonlinear Spectroscopy via Generalized Quantum Phase Estimation](https://quantum-journal.org/papers/q-2025-08-07-1822/)，2025；期刊论文；访问：`abstract`。支持：独立容错算法路线将相位估计推广到非线性响应，不能当作近端硬件效果。 DOI：[10.22331/q-2025-08-07-1822](https://doi.org/10.22331/q-2025-08-07-1822)。
-
 ## 如何提交
 
-按 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 把解法放在 `solutions/F18/<你的名字>-<短名>/`，格式见 [解法模板](../../../solutions/_template/SOLUTION.md)。被采纳的解法会按 [沉淀规则](../../../skills/README.md) 提炼为可复用的 skill。
+请独立计算经典基线与候选方法的结果。按题号和版本提交输入、代码、逐例数值、误差及资源记录。如使用了已发表数据，注明来源和用途。
+
+[解法模板](../../../solutions/_template/SOLUTION.md) · [提交规范](../../../CONTRIBUTING.md)
+
+## 延伸阅读
+
+- [Simulating Non-Markovian Dynamics in Multidimensional Electronic Spectroscopy via Quantum Algorithm](https://arxiv.org/html/2409.05548v1)
+- [A unified framework for efficient quantum simulation of nonlinear spectroscopy](https://arxiv.org/html/2604.16164v1)
+- [Nonlinear Molecular Electronic Spectroscopy via MCTDH Quantum Dynamics: From Exact to Approximate Expressions](https://mukamel.ps.uci.edu/publications/pdfs/1040.pdf)
+- [Nonlinear Spectroscopy via Generalized Quantum Phase Estimation](https://quantum-journal.org/papers/q-2025-08-07-1822/)

@@ -27,59 +27,22 @@
   },
   "research": {
     "application": "材料计算",
-    "challenge": {
-      "checks": [
-        {
-          "atol": 0.0,
-          "label": "迁移后提高的组合数",
-          "path": "AuCu_positive_of_15",
-          "value": 2
-        },
-        {
-          "atol": 0.0,
-          "label": "第一超胞命中数",
-          "path": "LiFePO4/0/hits_64_256_512_of_16/2",
-          "value": 7
-        },
-        {
-          "atol": 0.0,
-          "label": "第二超胞命中数",
-          "path": "LiFePO4/3/hits_64_256_512_of_16/2",
-          "value": 0
-        }
-      ],
+    "extension": {
       "data_source": {
         "label": "电池模型 · Jülich DATA",
         "url": "https://doi.org/10.26165/JUELICH-DATA/VEHDXR"
       },
-      "paper_control": "按作者稿表 II、III 的 32 原子 Au–Cu 数据，重算三种来源、五档层数相对固定角的成功率差。未重新运行 QAOA。",
-      "paper_level": "数据核算",
-      "protocol": "先核对金铜合金的参数迁移。电池模型使用相同温度表做守数交换退火，每个扇区 16 个种子，分别记录 64、256、512 次提议内的命中数。",
-      "result": "合金表格的 15 组对比中，迁移后仅 2 组提高。电池在每类占据数为 4 时，512 次提议的命中数从 7/16 降至 0/16。后者是经典搜索对照，无法据此判定量子算法的表现。",
+      "protocol": "据作者稿表 II、III 选一个 32 原子 Au–Cu 的迁移对照，再在电池模型中使用相同温度表作守数交换退火。每个扇区用 16 个独立种子，报告 64、256、512 次提议内的命中数和置信区间。",
       "title": "在一种超胞上有效的预算，换超胞还够吗？"
     },
     "gap": "在合金上成功的构型搜索迁移到电池时，要同时满足离子数与氧化还原电子数。过强的周期约束会排除低能态。",
-    "pilot": {
-      "checks": [
-        {
-          "atol": 2e-07,
-          "label": "首扇区总能/eV",
-          "path": "1x2x2/0/energy_eV_16FU",
-          "value": -4894.39413
-        },
-        {
-          "atol": 2e-07,
-          "label": "半填充首隙/meV·FU⁻¹",
-          "path": "1x4x1/1/gap_meV_per_FU",
-          "value": 8.35
-        }
-      ],
-      "coverage": "固定模型输入齐备",
-      "download": false,
-      "next": "只在第一种超胞选惩罚权重。转到第二种超胞后按可行样本数和总样本数分别计费，检查最优结构的命中排名会否反转。",
-      "origin": "公开数据",
-      "scope": "用公开 CC0 整数系数穷举两种超胞的六个扇区，逐项复核能量、简并度和首个不同能级。"
-    },
+    "inputs": [
+      {
+        "file": "M06-coefficients.json",
+        "label": "Jülich DATA 的两组整数系数，按 Li 位、电子位排序，单位 10⁻⁵ eV/16 FU。",
+        "sha256": "86dc31b6a0f36ecb77e18e0a7c5c5d8c377257e12cd0443316b37a551b175802"
+      }
+    ],
     "relation": "方法迁移",
     "setup": "用公开 CC0 系数，分别读取 1×2×2、1×4×1 两个超胞的 16 个 Li 位与 16 个 Fe 电子占据位。固定 NLi=Ne=4、8、12 的六个扇区，保留完整交叉项。",
     "source": "P18",
@@ -139,5 +102,5 @@
       "量子退火/QAOA"
     ]
   },
-  "version": 6
+  "version": 7
 }
