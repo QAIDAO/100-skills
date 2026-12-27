@@ -1,7 +1,7 @@
 """C07 入门：自由基对自旋化学连续反应通道与 3/5 量子比特读出方差对比。
 
 做四件事，仅依赖 numpy 与 scipy，约 4 秒在笔记本 CPU 上完成：
-1. 下载并校验 arXiv:2211.15427v1 官方 e-print 源包的 SHA-256，核验内含论文 TeX 源码；
+1. 读取本脚本中按 arXiv:2211.15427v1 固定的等复合率模型参数；
 2. 经典基线：构建 10 态（8 个三自旋自由基态 + S/T 两个反应产物架态）的 100×100 Liouvillian 超算符 L，
    用矩阵指数 expm(L·t) 精确传播，并与 8 维本征谱连续积分效应算符 Q_S(t), Q_T(t) 交叉核验全通道精度；
 3. 量子端：在同一总 Born 测量预算 B = (8n + 1) M（M=8192，冻结随机种子 2026104901/02/03）下对比三种开放量子读出：
@@ -20,7 +20,6 @@ import json
 import math
 import os
 import sys
-import tarfile
 import time
 from pathlib import Path
 
@@ -39,7 +38,7 @@ from scipy.linalg import expm, qr
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _common import check, fetch_inputs  # noqa: E402
+from _common import check  # noqa: E402
 
 SPIN_CONVENTIONS = ("Pauli", "half")
 HBAR_VALUES = (1.05457e-32, 1.054571817e-34)
@@ -145,11 +144,6 @@ def main() -> None:
     args = parser.parse_args()
 
     t_start = time.time()
-    tar_path = fetch_inputs(HERE)["C07-arxiv-2211.15427v1.tar.gz"]
-    with tarfile.open(tar_path, "r:gz") as tf:
-        names = tf.getnames()
-    assert any(n.endswith(".tex") for n in names), "arXiv 源包内未找到 TeX 源文件"
-
     eye8 = np.eye(8, dtype=np.complex128)
     eye10 = np.eye(10, dtype=np.complex128)
     budgets_m = (1024, 8192) if args.all else (8192,)
@@ -282,7 +276,8 @@ def main() -> None:
                                 if m_unit == 8192:
                                     group_seed_errors[(arm, si, hi)][seed].append(float(err_st))
 
-    assert variance_advantage_holds, "存在违反 3q 加权本征测量方差不等式的样本点"
+    if not variance_advantage_holds:
+        raise RuntimeError("存在违反 3q 加权本征测量方差不等式的样本点")
 
     results: dict[str, float | int] = {
         "full100_liouvillian_max_diff": max_full100_diff,

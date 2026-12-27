@@ -39,14 +39,12 @@ node release/tools/verify_showcase.mjs release/showcase/index.html "$OUT/showcas
 """
 
 [tasks.starters]
-description = "运行全部热身题 starter（quick 必需指标核验）"
-run = """
-set -eu
-for script in starters/*/run.py; do
-  echo "=== $script ==="
-  python -B "$script"
-done
-"""
+description = "离线核验 5 道历史热身的 quick 必需项，使用临时结果"
+run = "python -I -B starters/verify.py"
+
+[tasks.starters-sources]
+description = "单独联网下载并核验 5 份历史来源，不运行数值计算"
+run = "python -I -B starters/verify.py --sources"
 
 [tasks.tidy]
 description = "只读检查公开白名单目录内是否存在误提交超大文件、字节码或断链"

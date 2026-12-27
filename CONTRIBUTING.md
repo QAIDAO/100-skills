@@ -17,7 +17,7 @@
 
 ## 提交流程
 
-1. 在 [problems/INDEX.md](problems/INDEX.md)（或在线展示页 [qaidao.github.io/100-skills](https://qaidao.github.io/100-skills/)）按领域、8 类量子方法族或学科背景找到题目，阅读该题 `PROBLEM.md` 的「基准输入」「什么算解」和「现有参照」。第一次参与建议先看 [第一个 30 分钟](starters/FIRST-30-MIN.md)，最容易上手的贡献是 [独立复现一份示例解法](solutions/REPRODUCE.md)（可用 Issue 提交，无需 fork）；之后再走 [入门轨道](starters/README.md)：全部 5 道热身题（`B14`、`B16`、`B22`、`C07`、`F16`）都已提供笔记本 CPU 可直接运行的 starter。
+1. 从 [题库索引](problems/INDEX.md) 或 [在线展示页](https://qaidao.github.io/100-skills/) 选题，阅读 `PROBLEM.md` 的基准输入、留出条件和验收要求。研究题请独立计算，部分题目有[空白自检表](starters/RESEARCH.md)。第一次使用计算工具可先看[第一个 30 分钟](starters/FIRST-30-MIN.md)，离线运行[历史热身](starters/README.md)或[独立复现一份示例解法](solutions/REPRODUCE.md)。复现报告可以用 Issue 提交，无需 fork。
 2. 想先讨论思路或细化标准，开一个 issue 选「解法提案」或「题目讨论」模板；想做一个已经拆好范围、冻结验收判据的小任务，查看 [milestones/](milestones/README.md) 并用「认领任务」模板。
 3. 使用脚手架创建解法目录：
 
@@ -52,7 +52,7 @@
 外部 PR 会自动触发两类工作流：
 
 - **`check` 工作流（所有 PR 必跑，不执行提交者代码）**：只读校验题库生成物与双展示页同步、全仓 Markdown 相对链接、解法与 skill 元数据合规、DCO 签名及双展示页 Playwright 渲染检查。
-- **`starters` 工作流（触及 `starters/` 或 `solutions/` 时运行）**：在仅授予仓库内容读取权限的 CI 运行器中安装锁定的科学计算依赖，运行全部热身题 `starters/*/run.py` 以及带 `--check` 的解法脚本；对来自首次贡献者 fork 的 PR，按 GitHub Actions 默认安全策略需维护者审阅代码后点选 Approve and run 执行。
+- **`starters` 工作流**在热身、相关题面或输入、解法、任务入口及工作流变更时触发。安装固定版本依赖后，离线核验 5 个历史案例，单独运行带 `--check` 的解法。联网核源须手动选择。新版自检只使用合成数据测试判定逻辑，所有研究结果由参与者独立计算。CI 只授予仓库读取权限，首次贡献者 fork 的 PR 按 GitHub Actions 策略由维护者审批。
 
 ## 修订题目与更新展示页
 

@@ -300,6 +300,17 @@ def portability_cases(root: Path) -> None:
 
 def pilot_cases(root: Path) -> None:
     print("试点复现证据：")
+    # B16 的两份试点解法会导入热身程序。几何变化必须使旧证据失效。
+    with tempfile.TemporaryDirectory() as td:
+        copy_root = Path(td)
+        for folder in ("solutions/B16", "starters", "problems/biomedicine/B16"):
+            shutil.copytree(root / folder, copy_root / folder,
+                            ignore=shutil.ignore_patterns(".cache", "__pycache__", "results.json"))
+        geometry = copy_root / "starters" / "B16" / "geometries.json"
+        geometry.write_bytes(geometry.read_bytes() + b" ")
+        for key in (pilot.BUDGET, pilot.ADAPTIVE):
+            expect(f"{key} 复现证据绑定本地坐标",
+                   pilot.binding(copy_root, key, "abc1234") != pilot.binding(root, key, "abc1234"))
     for target, (script, reference, profile) in pilot.PILOTS.items():
         sol = root / "solutions" / target
         authors = json.loads((sol / "solution.json").read_text(encoding="utf-8"))["authors"]
@@ -379,6 +390,12 @@ def starter_cases(root: Path) -> None:
     expect("超差失败", not run({**quick, "E_VQE[5]": quick["E_VQE[5]"] + 1e-5}))
     expect("full 模式缺额外指标失败", not run(quick, "full"))
     expect("full 模式齐全通过", run(values, "full"))
+    expect("未知运行模式失败", not run(quick, "quik"))
+    tests = root / "starters" / "test_starters.py"
+    result = subprocess.run([sys.executable, "-I", "-B", str(tests)], capture_output=True, text=True)
+    if result.returncode:
+        print(result.stderr)
+    expect("离线输入、历史回归和研究题自检（仅合成数据）", result.returncode == 0)
 
 
 def build_cases(root: Path) -> None:

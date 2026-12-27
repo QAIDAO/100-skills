@@ -3,6 +3,13 @@
     "name": "F16-h3lsth.f",
     "description": "明尼苏达大学 POTLIB 官方公开 H3 Liu–Siegbahn–Truhlar–Horowitz (LSTH) 势能面 Fortran 77 源码（含精确三次样条节点与三体解析参数）",
     "url": "https://comp.chem.umn.edu/potlib/src/H3/h3lsth.f",
-    "sha256": "1b00dc54edeba4793b46e90d26633833088ae8363683cefb6f01687db48f0127"
+    "sha256": "1b00dc54edeba4793b46e90d26633833088ae8363683cefb6f01687db48f0127",
+    "mirror": {
+      "source": "PotLib 2023 v1, https://doi.org/10.17632/chxxhnnt4p.1",
+      "url": "https://data.mendeley.com/public-files/datasets/chxxhnnt4p/files/28c32a1e-86a4-4056-99a6-7222e17debbe/file_downloaded",
+      "member": "potlib/src/H3/h3lsth.f",
+      "deflate_range": [8627606, 8633266],
+      "compressed_sha256": "41f1c6cda409101b1f2019ccd74c55aadb900c1f84936de2622ae2717167551b"
+    }
   }
 ]

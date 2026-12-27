@@ -1,7 +1,7 @@
 """F16 入门：共线 H + H₂ 反应散射波包关联、15 比特受控 QFT–Strang 重叠读出与时间窗误差定位。
 
 做四件事，仅依赖 numpy 与 scipy（无需 Fortran 编译器），全部在笔记本 CPU 上完成：
-1. 下载并校验明尼苏达大学 POTLIB 官方公开 `h3lsth.f` 的 SHA-256，纯 Python 解析 BLOCK DATA 参数，
+1. 校验并读取随题提供的 POTLIB 样条与系数，
    经牛顿法求渐近零点 EZ 并在 128×128 键长网格向量化求值 LSTH H₃ 势能面；
 2. 求解渐近 H₂ 振动基态本征波函数，构造反应物通道 A 与产物通道 B 高斯波包；
 3. 经典基线：用 Chebyshev 多项式精确传播准备 Møller 态 r(τ), p(τ)，计算 t ∈ [-1200, 1200] au 复相关函数 C_τ(t)
@@ -42,13 +42,14 @@ from scipy.special import jv
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _common import check, fetch_inputs  # noqa: E402
+from _common import check, offline_model  # noqa: E402
 
 # 冻结 128×128 扩域共线散射模型参数（对应 f16-r133 / r134 / r135）
 GRID_N = 128
 AXIS_START_BOHR = 0.4
 GRID_SPACING_BOHR = 0.1875
-PROTON_MASS_AU = 1836.152673426
+MODEL = offline_model(HERE, "F16-lsth.json")
+PROTON_MASS_AU = MODEL["coordinate_convention"]["mass"]
 PACKET_R0_BOHR = 4.0
 PACKET_SIGMA_BOHR = 0.6
 PACKET_KA = -8.2
@@ -224,8 +225,24 @@ def evaluate_lsth_pes(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, parsed: di
     return elond + ens + eb1 + eb2 + eb4 - ez
 
 
-def build_scattering_model(lsth_path: Path) -> dict[str, np.ndarray | float]:
-    parsed = parse_lsth_fortran(lsth_path.read_text(encoding="utf-8"))
+def local_parameters() -> dict:
+    # 历史程序保留完整三体公式，严格共线时弯曲项为零。其余常数来自同一
+    # POTLIB BLOCK DATA，保留原运算顺序以便逐项回归，联网核源时核对全部数值。
+    bending = {
+        "FB1": 0.52, "FB2": 0.052, "FB3": 0.79,
+        "B1": 3.0231771503, "B2": -1.08935219,
+        "G1": 1.7732141742, "G2": -2.0979468223, "G3": -3.978850217,
+        "D1": 0.4908116374, "D2": -0.8718696387, "D3": 0.1612118092,
+        "D4": -0.1273731045, "XL1": -13.3599568553, "XL2": 0.9877930913,
+    }
+    return {
+        "scalars": {**MODEL["coefficients"], **bending},
+        "arrays": {k: np.asarray(v, dtype=np.float64) for k, v in MODEL["spline"].items()},
+    }
+
+
+def build_scattering_model() -> dict[str, np.ndarray | float]:
+    parsed = local_parameters()
     sc, ar = parsed["scalars"], parsed["arrays"]
     ez = prepot_ez(ar["RKW"], ar["EKW"], ar["WKW"])
 
@@ -401,8 +418,7 @@ def main() -> None:
     args = parser.parse_args()
 
     t_start = time.time()
-    lsth_path = fetch_inputs(HERE)["F16-h3lsth.f"]
-    model = build_scattering_model(lsth_path)
+    model = build_scattering_model()
     print(
         f"LSTH 势能面初始化完成：EZ = {model['ez_ha']:.12f} Ha，"
         f"128 点 H₂ 振动基态能 = {model['h2_ground_ha']:.8f} Ha"
@@ -448,7 +464,8 @@ def main() -> None:
             wc = init_psi.copy()
             ws = init_psi.copy()
             for op_key, sign in ((ch_op, s1), ("H", s2)):
-                assert tau % cheb_chunk_au == 0
+                if tau % cheb_chunk_au != 0:
+                    raise RuntimeError("准备时间与传播分段不一致")
                 for _ in range(tau // cheb_chunk_au):
                     wc, _ = chebyshev_chunk_step(wc, cheb_plans[(op_key, sign)])
                 for _ in range(tau * substeps_per_au):
@@ -469,7 +486,8 @@ def main() -> None:
             reg = reg0.copy()
             for chunk_start in range(0, T_MAX_AU, cheb_chunk_au):
                 wc, chunk_vals = chebyshev_chunk_step(wc, cheb_plans[("H", sign)], bra=prep_cheb["p"])
-                assert chunk_vals is not None
+                if chunk_vals is None:
+                    raise RuntimeError("分段传播未产生关联数据")
                 for m_step in range(1, cheb_chunk_au + 1):
                     step = chunk_start + m_step
                     reg = controlled_qft_strang_unit(reg, strang_plans[("H", sign)], substeps_per_au)

@@ -1,7 +1,7 @@
 """B22 入门：母体 BODIPY-1 光敏剂的双态 SS-ADAPT-VQE 与有限测量预算。
 
 做四件事，仅依赖 numpy、scipy、pyscf，全部在笔记本 CPU 上完成：
-1. 下载并校验 2019 JCTC 官方 Figshare SI PDF 的 SHA-256，读取经逐行核对的母体 BODIPY-1（21 原子）坐标；
+1. 核对题库和热身目录的母体 BODIPY-1（21 原子）坐标及 SHA-256；
 2. 经典基线：真空 RHF/cc-pVDZ（231 AO），在共享 canonical RHF 前沿轨道做 CAS(4e,4o) 精确单重态对角化，
    核验 ⟨S²⟩ = 0、S₀→S₁ 垂直激发能与跃迁偶极振子强度（加 --all 再算 CAS6/CAS8 检验活性空间偏移）；
 3. 量子端：8 自旋轨道 Jordan–Wigner 编码（Ms=0 扇区 36 维），从正交单重态参考态出发，
@@ -15,7 +15,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import itertools
 import json
 import os
@@ -34,7 +33,7 @@ from scipy.optimize import minimize
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _common import check, fetch_inputs  # noqa: E402
+from _common import check, question_input, verified_bytes  # noqa: E402
 
 HARTREE_TO_EV = 27.211386245988
 BODIPY1_XYZ_SHA256 = "a0fe9820e46647a114ec98ac7d9327f6de3859ce4fe9db8d775fdaedd9554039"
@@ -155,7 +154,8 @@ def run_casci_singlet(mf: scf.hf.RHF, mol: gto.Mole, n_orb: int) -> dict:
     dip_ints = np.einsum("pi,xpq,qj->xij", mo_act, mol.intor("int1e_r", comp=3), mo_act)
 
     s2_vals = [float(fci.spin_op.spin_square(ci, n_orb, (n_orb // 2, n_orb // 2))[0]) for ci in cas.ci]
-    assert all(abs(s2) < 1e-6 for s2 in s2_vals) and bool(np.all(cas.fcisolver.converged))
+    if not (all(abs(s2) < 1e-6 for s2 in s2_vals) and bool(np.all(cas.fcisolver.converged))):
+        raise RuntimeError("CASCI 未收敛或未得到单重态")
 
     energies = np.asarray(cas.e_tot, dtype=np.float64)
     tdm1 = fci.direct_spin1.trans_rdm1(cas.ci[0], cas.ci[1], n_orb, (n_orb // 2, n_orb // 2))
@@ -181,13 +181,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=HERE / "results.json", help="结果 JSON 输出路径")
     args = parser.parse_args()
 
-    si_pdf = fetch_inputs(HERE)["B22-figshare-SI.pdf"]
-    assert si_pdf.stat().st_size > 1_200_000
-
-    xyz_path = HERE / "bodipy1.xyz"
-    xyz_sha = hashlib.sha256(xyz_path.read_bytes()).hexdigest()
-    assert xyz_sha == BODIPY1_XYZ_SHA256, f"bodipy1.xyz 哈希不符：{xyz_sha}"
-    atom_spec = "\n".join(xyz_path.read_text(encoding="utf-8").splitlines()[2:])
+    xyz = verified_bytes(HERE / "bodipy1.xyz", BODIPY1_XYZ_SHA256)
+    if xyz != question_input(HERE, "bodipy1.xyz"):
+        raise ValueError("B22 题库与热身的母体几何不同")
+    atom_spec = "\n".join(xyz.decode("utf-8").splitlines()[2:])
 
     t_rhf = time.time()
     mol = gto.M(atom=atom_spec, basis="cc-pvdz", charge=0, spin=0, verbose=0, max_memory=4000)
@@ -195,7 +192,8 @@ def main() -> None:
     mf.max_cycle = 100
     mf.conv_tol = 1e-10
     mf.kernel()
-    assert mf.converged, "BODIPY-1 RHF/cc-pVDZ 未收敛"
+    if not mf.converged:
+        raise RuntimeError("BODIPY-1 RHF/cc-pVDZ 未收敛")
     print(f"RHF/cc-pVDZ（{mol.natm} 原子，{mol.nao_nr()} AO）：E_RHF = {mf.e_tot:.10f} Ha（{time.time() - t_rhf:.1f}s）")
 
     spaces = (4, 6, 8) if args.all else (4,)
@@ -240,7 +238,8 @@ def main() -> None:
     spin_sec = np.einsum("ij,ij->j", vec_sec, s2_sec @ vec_sec)
     singlet_idx = np.flatnonzero(np.abs(spin_sec) < 1e-6)[:2]
     ref_e = ev_sec[singlet_idx]
-    assert float(np.max(np.abs(ref_e + ecore - cas4["energies_ha"][:2]))) < 1e-8
+    if not (float(np.max(np.abs(ref_e + ecore - cas4["energies_ha"][:2]))) < 1e-8):
+        raise RuntimeError("CAS(4,4) 低能根与独立对角化不一致")
 
     pool = []
     for p, q in itertools.combinations(range(m), 2):
@@ -300,7 +299,8 @@ def main() -> None:
     _, _, y_opt = objective(angles)
     e_adapt = np.einsum("ij,ij->j", y_opt.conj(), h_sec @ y_opt).real
     s2_adapt = np.einsum("ij,ij->j", y_opt.conj(), s2_sec @ y_opt).real
-    assert float(np.max(np.abs(s2_adapt))) < 1e-6 and float(abs(np.vdot(y_opt[:, 0], y_opt[:, 1]))) < 1e-10
+    if not (float(np.max(np.abs(s2_adapt))) < 1e-6 and float(abs(np.vdot(y_opt[:, 0], y_opt[:, 1]))) < 1e-10):
+        raise RuntimeError("变分态未通过单重态和正交性检查")
 
     mu_ops = [
         sum(cas4["dipoles"][axis, p, q] * spin_free_e(p, q) for p, q in itertools.product(range(m), repeat=2))

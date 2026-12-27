@@ -96,7 +96,7 @@ uv pip install -r starters/requirements.txt
 python -B starters/B16/run.py
 ```
 
-几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题，首次使用 mise 须先在仓库根目录执行 `mise trust`）。之后：
+安装依赖后可离线热身。`mise run starters` 在临时目录复核 5 个历史案例的 35 项指标。参加新版研究题，请使用[自己的数据与空白自检表](starters/RESEARCH.md)，另行核对科学证据。
 
 1. 从 starter 的「下一步」或 [milestones/](milestones/README.md) 的 `ready` 小任务卡中挑一个方向，或任选一道开放题阅读 `PROBLEM.md`；
 2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名> --author "署名"` 建好解法目录（自动映射受控量子方法族并预填公开输入信息），按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
@@ -120,8 +120,8 @@ python -B starters/B16/run.py
 mise run build       # 从公开源重新生成 PROBLEM.md、INDEX.md、stats.json、promo 与 showcase
 mise run check       # 只读校验全部生成物同步、解法/skill 合规与工具链自测
 mise run verify-web  # Playwright 多视口与亮/暗主题渲染检查
-mise run starters    # 运行全部 5 道热身题 starter
-
+mise run starters    # 离线复核 5 个历史案例
+mise run starters-sources  # 可选，单独联网核验原始文件
 ```
 
 首屏预览图 `release/promo/preview.png` 与 `release/showcase/preview.png` 在视觉版式变化后重新截取，再运行 `build_showcase.py --out release/showcase` 更新 `manifest.json` 哈希。
