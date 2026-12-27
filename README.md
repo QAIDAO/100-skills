@@ -2,6 +2,8 @@
 
 以真实科学问题为牵引、以可复核计算实验为核心。100 道开放题都要求给出可复查的数值、经典对照、误差和成本。可以提交解法，也欢迎用反例指出某种算法在哪些条件下失效。经非作者独立复现并采纳的解法会逐步沉淀为可复用的 skills。
 
+**v0.3.0** · [版本变化](CHANGELOG.md#v030) · 100 道开放题 / 97 道研究题 / 20 道随题输入 / 5 道离线历史热身。
+
 **[从新论文选题](problems/RESEARCH.md)** · [材料计算](problems/RESEARCH.md#材料计算) · [生物医药](problems/RESEARCH.md#生物医药) · [论文与题号](problems/RESEARCH.md#论文与题号) · [选做题](problems/RESEARCH.md#选做题) · [全部 100 题](problems/INDEX.md)
 
 本期选取 2026-08-25 至 2026-12-25 正式在线发表的 48 篇论文，形成 97 道研究题。其中 10 道在同类模型或数据上继续追问，87 道把方法迁移到新问题。题面区分论文已报告的结果、题库提出的检验和仍缺的证据。按应用分为材料计算 59 题、生物医药 38 题，保留原有四个目录和题号。
@@ -96,7 +98,7 @@ uv pip install -r starters/requirements.txt
 python -B starters/B16/run.py
 ```
 
-几十秒内即可自动下载公开输入、核验 SHA-256 哈希，并逐项复现参照数字（也可运行 `mise run starters` 跑完全部 5 道热身题，首次使用 mise 须先在仓库根目录执行 `mise trust`）。之后：
+安装依赖后可离线热身。`mise run starters` 在临时目录复核 5 个历史案例的 35 项指标。参加新版研究题，请使用[自己的数据与空白自检表](starters/RESEARCH.md)，另行核对科学证据。
 
 1. 从 starter 的「下一步」或 [milestones/](milestones/README.md) 的 `ready` 小任务卡中挑一个方向，或任选一道开放题阅读 `PROBLEM.md`；
 2. 用 `python3 -I release/tools/new_solution.py <题号> <你的名字>-<短名> --author "署名"` 建好解法目录（自动映射受控量子方法族并预填公开输入信息），按 [CONTRIBUTING.md](CONTRIBUTING.md) 填写；
@@ -120,8 +122,8 @@ python -B starters/B16/run.py
 mise run build       # 从公开源重新生成 PROBLEM.md、INDEX.md、stats.json、promo 与 showcase
 mise run check       # 只读校验全部生成物同步、解法/skill 合规与工具链自测
 mise run verify-web  # Playwright 多视口与亮/暗主题渲染检查
-mise run starters    # 运行全部 5 道热身题 starter
-
+mise run starters    # 离线复核 5 个历史案例
+mise run starters-sources  # 可选，单独联网核验原始文件
 ```
 
 首屏预览图 `release/promo/preview.png` 与 `release/showcase/preview.png` 在视觉版式变化后重新截取，再运行 `build_showcase.py --out release/showcase` 更新 `manifest.json` 哈希。

@@ -1,7 +1,7 @@
 """B14 入门：四位点光合激子网络的高温 NMR 噪声轨迹、Strang 门层与两比特全局短线路合成。
 
 做四件事，仅依赖 numpy 与 scipy，全部在笔记本 CPU 上完成：
-1. 下载并校验 Wang et al. (npj Quantum Inf. 2018) 官方公开补充材料 PDF 的 SHA-256；
+1. 校验并读取随题提供的 Wang et al. (npj Quantum Inf. 2018) 模型输入；
 2. 用全周期 FFT 精确生成 500 条轨迹的 J=5000 谐波 Drude–Lorentz 余弦中点噪声（dt=10 μs 与 5 μs）；
 3. 经典基线：每步精确对角化 4×4 瞬时哈密顿量 H + diag(δε(t_k)) 做中点幺正传播，检验时间步细化差；
 4. 量子端：（a）两比特二阶 Strang 门层模拟（静态 KAK 门层 + 半步 RZ/CX 相位噪声层）；
@@ -37,28 +37,25 @@ from scipy.linalg import expm
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _common import check, fetch_inputs  # noqa: E402
+from _common import check, offline_model  # noqa: E402
 
 # 冻结物理参数（Wang et al., npj Quantum Inf. 2018 SI Eq. S97/S98/S105–S107）
-H_2PI_KHZ = (
-    (650.0, 6.304, 0.8059, 0.237),
-    (6.304, 645.0, 6.595, 0.8059),
-    (0.8059, 6.595, 615.0, 6.304),
-    (0.237, 0.8059, 6.304, 610.0),
-)
+MODEL = offline_model(HERE, "B14-model.json")
+H_2PI_KHZ = MODEL["system"]["H"]
+NOISE = MODEL["noise"]
 MODELS = ("literal_rank2", "independent_rank3")
 DT_S = (1e-5, 5e-6)
 TRAJECTORIES = 500
-HARMONICS = 5000
+HARMONICS = NOISE["modes"]
 TIME_FINAL_S = 0.012
 OUTPUT_SPACING_S = 0.0001
 NOISE_PERIOD_S = 0.2
-OMEGA0_RAD_S = 10.0 * np.pi
-LAMBDA_RAD_S = 20.0 * np.pi
-GAMMA_RAD_S = 90000.0 * np.pi
-HBAR_JS = 1.055e-34
-KB_JK = 1.381e-23
-T_EFFECTIVE_K = 5e-5
+OMEGA0_RAD_S = NOISE["omega0_over_pi"] * np.pi
+LAMBDA_RAD_S = NOISE["lambda_over_pi"] * np.pi
+GAMMA_RAD_S = NOISE["gamma_over_pi"] * np.pi
+HBAR_JS = NOISE["hbar_J_s"]
+KB_JK = NOISE["k_B_J_per_K"]
+T_EFFECTIVE_K = NOISE["temperature_K"]
 PHASE_SEED = 202610041421
 QUICK_SYNTHESIS_TRAJECTORIES = 16
 
@@ -348,9 +345,6 @@ def main() -> None:
     args = parser.parse_args()
 
     t_start = time.time()
-    si_pdf = fetch_inputs(HERE)["B14-npjqi2018-SI.pdf"]
-    assert si_pdf.stat().st_size > 800_000
-
     h_raw = np.asarray(H_2PI_KHZ, dtype=np.float64) * 2.0 * np.pi * 1000.0
     h_centered = h_raw - (np.trace(h_raw) / 4.0) * np.eye(4)
     beta_s = HBAR_JS / (KB_JK * T_EFFECTIVE_K)
@@ -362,7 +356,8 @@ def main() -> None:
         u_static = expm(-1j * h_centered * dt)
         gates, gphase = kak_decompose_u4(u_static)
         u_replay = apply_native(np.eye(4, dtype=np.complex128), gates, gphase).T
-        assert float(np.max(np.abs(u_replay - u_static))) < 1e-12
+        if not (float(np.max(np.abs(u_replay - u_static))) < 1e-12):
+            raise RuntimeError("KAK 重放与静态算符不一致")
         static_compiled.append((gates, gphase))
 
     classical_pop = np.empty((2, 2, TRAJECTORIES, 121, 4), dtype=np.float64)

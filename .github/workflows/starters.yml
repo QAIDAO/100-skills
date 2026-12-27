@@ -1,19 +1,36 @@
 name: starters
 
-# 入门轨道的 5 道热身题 starter 与带 --check 的可复现解法必须始终通过对照核验。
+# 历史热身、解法与可选的联网核源分别报告，研究题自检只用合成数据。
 on:
   pull_request:
     paths:
       - "starters/**"
+      - "problems/*/B14/**"
+      - "problems/*/B16/**"
+      - "problems/*/B22/**"
+      - "problems/*/C07/**"
+      - "problems/*/F16/**"
+      - "mise.toml"
       - "solutions/**"
       - ".github/workflows/starters.yml"
   push:
     branches: [main]
     paths:
       - "starters/**"
+      - "problems/*/B14/**"
+      - "problems/*/B16/**"
+      - "problems/*/B22/**"
+      - "problems/*/C07/**"
+      - "problems/*/F16/**"
+      - "mise.toml"
       - "solutions/**"
       - ".github/workflows/starters.yml"
   workflow_dispatch:
+    inputs:
+      sources:
+        description: "单独复查 5 份上游文件（需要外网）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +41,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,36 +53,33 @@ jobs:
       - name: 安装固定版本科学计算依赖（uv 缓存）
         run: uv pip install --system -r starters/requirements.txt
       - name: 记录环境
-        id: environment
         run: python -B -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
-      - name: 逐题运行全部热身题 starter（quick 模式必需指标验收）
+      - name: 检查热身判定逻辑和新版空表（合成数据）
+        run: python -I -B starters/test_starters.py
+      - name: 离线重跑历史 quick（不上传数值）
+        run: python -I -B starters/verify.py
+
+  solutions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          cache-dependency-glob: "starters/requirements.txt"
+      - name: 安装固定版本科学计算依赖（uv 缓存）
+        run: uv pip install --system -r starters/requirements.txt
+      - name: 记录环境
+        run: python -B -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
+      - name: 单独复核历史解法（部分依赖外网）
         run: |
-          set -euo pipefail
-          count=0
-          failed=()
-          for script in starters/*/run.py; do
-            problem=$(basename "$(dirname "$script")")
-            echo "::group::Starter $script"
-            if python -B "$script"; then
-              echo "${problem}：通过"
-            else
-              echo "::error file=$script::$problem 默认热身题失败（退出码 $?）"
-              failed+=("$problem")
-            fi
-            rm -f "$(dirname "$script")/results.json"
-            echo "::endgroup::"
-            count=$((count + 1))
-          done
-          echo "已完成 $count 个 starter 基准核验。"
-          if (( ${#failed[@]} )); then
-            echo "失败题号：${failed[*]}"
-            exit 1
-          fi
-      - name: 自动运行全部支持 --check 的解法快速复核脚本
-        # 解法有独立的输入和参照；热身题失败不应遮蔽其结果。
-        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
-        run: |
-          python -B - <<'PY'
+          python -I -B - <<'PY'
           import json, os, pathlib, subprocess, sys
           root = pathlib.Path(".").resolve()
           tmp = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp"))
@@ -83,10 +99,34 @@ jobs:
               if "--out" in src:
                   cmd += ["--out", str(tmp / f"{meta.parent.parent.name}-{meta.parent.name}.json")]
               print(f"::group::Solution check {meta.parent.parent.name}/{meta.parent.name}", flush=True)
-              rc = subprocess.run(cmd, cwd=root).returncode
+              rc = subprocess.run(cmd, cwd=root, stdout=subprocess.DEVNULL).returncode
               print("::endgroup::", flush=True)
               if rc != 0:
                   sys.exit(rc)
               checked += 1
+          if checked == 0:
+              sys.exit("未发现支持 --check 的历史解法")
           print(f"已完成 {checked} 份解法的 --check 快速复核。")
           PY
+
+  sources:
+    if: github.event_name == 'workflow_dispatch' && inputs.sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          cache-dependency-glob: "starters/requirements.txt"
+      - name: 安装固定版本科学计算依赖（uv 缓存）
+        run: uv pip install --system -r starters/requirements.txt
+      - name: 记录环境
+        run: python -B -c "import sys, numpy, scipy, pyscf; print(sys.version); print(numpy.__version__, scipy.__version__, pyscf.__version__)"
+      - name: 无缓存核对原始文件及输入转录
+        run: python -I -B starters/verify.py --sources

@@ -25,7 +25,7 @@ uv pip install -r starters/requirements.txt
 python -B starters/B16/run.py
 ```
 
-In under a minute, each starter downloads its pinned public input, verifies its SHA-256 hash, reproduces the reference numbers, and checks every required metric against `expected.json` (or run all 5 starters via `mise run starters`).
+After dependency installation, the five historical exercises run offline. Use `mise run starters` to check all 35 required metrics in temporary directories. For current research questions, calculate your own baselines and estimates. The [optional local checks](starters/RESEARCH.md) use blank templates and only test the conditions documented there.
 
 ### Reporting a reproduction
 
@@ -73,7 +73,7 @@ Code may live inside your solution's `code/` directory (files ≤ 5 MB; adding a
 Pull Requests run two workflow tiers:
 
 - **`check` workflow (runs on all PRs without executing untrusted submission code)**: read-only verification of problem/page synchronization, repository-wide Markdown relative links, submission/skill schema compliance, DCO sign-off, and multi-viewport Playwright checks for both web pages.
-- **`starters` workflow (runs when `starters/` or `solutions/` change)**: executes all `starters/*/run.py` benchmarks and solution scripts supporting `--check` on a CI runner with read-only repository permissions with cached `uv` dependencies (first-time fork PRs require maintainer approval under standard GitHub Actions security policy).
+- **`starters` workflow** runs when an exercise, related problem or input, solution, task entry or workflow changes. A read-only runner checks historical exercises offline after installation. A separate job tests solution scripts with `--check`. Live source verification is opt-in. Tests for the new research checks use synthetic data only. First-time fork PRs may need maintainer approval.
 
 ## Editing Problems & Rebuilding Pages
 

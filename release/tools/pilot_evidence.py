@@ -38,7 +38,8 @@ def binding(root: Path, pilot: str, commit: str) -> dict:
              directory / "data" / f"{reference}.json", Path("starters/requirements.txt"),
              Path("starters") / problem / "inputs.json"]
     if pilot != C07:
-        files.extend([Path("starters/B16/run.py"), Path("starters/_common.py")])
+        files.extend([Path("starters/B16/run.py"), Path("starters/_common.py"),
+                      Path("starters/B16/geometries.json"), Path("problems/biomedicine/B16/inputs/sources.json")])
     if pilot == ADAPTIVE:
         files.append(Path("solutions") / BUDGET / "code/shot_budget.py")
     # Include dependencies, but never review.json or REVIEW.md. Shallow CI only needs file contents.

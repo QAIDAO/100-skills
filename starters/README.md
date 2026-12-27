@@ -1,6 +1,6 @@
 # 入门轨道
 
-本目录的五份早期热身教程用于练习工具。参加[本期研究题](../problems/RESEARCH.md)时请按题面独立计算经典基线、候选结果与不确定度。
+**先选目的。** 查看本机能否重现早期教学案例，用下方热身程序。参加[本期研究题](../problems/RESEARCH.md)，请独立计算经典基线、候选结果与不确定度。可直接使用[新版空表与本地自检](RESEARCH.md)，无需跑旧例。
 
 先看 [第一个 30 分钟](FIRST-30-MIN.md)。同一道 C07 可以只交热身、继续完整复现或 [报告故障](https://github.com/QAIDAO/100-skills/issues/new?template=reproduction.yml)。无需 fork。无账号可用 [离线模板](REPORT.md)。下文也提供 B16 化学例子。
 
@@ -22,27 +22,38 @@ uv pip install -r starters/requirements.txt
 
 不用 uv 时，`python3.12 -m venv .venv` 加 `pip install -r starters/requirements.txt` 也可以。依赖只有 numpy、scipy、pyscf，版本已固定；不同平台的浮点运算仍可能有差异，请以各指标的验收容差为准。Windows 用户若装 pyscf 失败，可以用 WSL。
 
-## 2. 复现一道题
+## 2. 离线复现历史热身
+
+在完整仓库内装好依赖后，无需下载论文附件。单题会打印逐项对照，默认写入该目录的 `results.json`。五题都支持 `--out` 指定其他输出路径。
 
 ```bash
-python starters/B16/run.py
+python -B starters/B16/run.py
 ```
 
-脚本会下载该题的公开输入（固定版本，校验 SHA-256，缓存到 `starters/.cache/`），跑完经典基线和量子方法，最后逐项对照现有参照：
+一次检查全部热身，使用临时目录，不读取或覆盖个人结果。命令与 `mise run starters` 相同。
 
-```text
-对照现有参照（quick 模式）：
-  ✓ E_CAS2[H2O] = -76.04512813（参照 -76.04512813，容差 1e-06 Ha）
-  ...
-  ·  E_CAS2[6]：跳过（加 --all 运行）
-全部必需指标落在容差内：你已经复现了现有参照。
+```bash
+python -I -B starters/verify.py
 ```
 
-默认的 `quick` 模式必须算出该题的核心指标；任何一项缺失、不是有限数或超出容差都会失败，退出码为 1。标 `·` 的是加 `--all`（`full` 模式）才算的扩展项；`B14`、`B22`、`C07`、`F16` 还支持 `--out <path>` 自定义结果 JSON 输出路径。全部必需项打 `✓`，说明你的环境和参照一致，可以开始做自己的东西了。有 `✗` 时先核对依赖版本；还对不上，请开 issue 并贴出输出。
+默认 `quick` 共 35 项。必需项缺失、值无效、超差或计算异常都会报告失败。标为跳过的扩展项只有在 `--all` 模式才必需。全套 `--all` 共 49 项，B16 的大体系可能需要数小时。两种模式都只复核历史教学案例。
+
+### 单独核对上游
+
+下列命令任选其一。原始来源地址与 SHA-256 在各题的 `inputs.json` 中。联网模式使用临时目录，不复用缓存，等价于 `mise run starters-sources`。离线核源需要已保存的原始文件。
+
+```bash
+python -I -B starters/verify.py --sources
+python -I -B starters/verify.py --source-dir starters/.cache
+```
+
+核源会检查文件哈希、两个 PDF 的文件头、C07 论文包中的 TeX 文件、B16 的五份坐标与 F16 的模型参数。不会执行下载的脚本。PDF 核验不判断转录的物理公式是否正确。来源超时与哈希变化都会单独报告，请保留错误并检查原件。
+
+若主源无法访问，B14 会尝试[作者团队的附件](https://nori-physics.org/wp-content/uploads/npjQI_4_52_22_OCt_2018_SM.pdf)，F16 会从 [PotLib 2023 v1](https://data.mendeley.com/datasets/chxxhnnt4p/1) 读取指定文件的压缩片段并校验后解压。主源和备份须匹配同一个原件摘要。收到的文件若校验失败，程序直接报错，不切换来源。
 
 ## 3. 往前走一小步
 
-每个 starter 的 README 末尾都有「下一步」，列出几个半天到几天能做完的方向，例如加入测量噪声、换一种线路、扩大活性空间、加密时间步或引入吸收边界；也可以在 [小任务板](../milestones/README.md) 挑一张标为 `ready` 的任务卡。挑一个做，结果不论好坏都可以提交：负结果同样被接受。
+每份热身说明末尾的「下一步」列出过渡到本期研究题的关键条件。提交研究工作前，先阅读当前题面，独立确定基线和留出方案。也可以在[小任务板](../milestones/README.md)挑一张标为 `ready` 的任务卡。负结果和复现故障都值得报告。
 
 ## 4. 提交
 
@@ -64,16 +75,11 @@ python3 -I release/tools/new_solution.py B16 alice-shot-budget --author "王小�
 | [C07 自由基对自旋化学](../problems/extensions/C07/PROBLEM.md) | 凝聚态与动力学 | [starters/C07](C07/README.md)：100 维连续反应通道与 3/5 比特读出方差对比 | 约 2 秒 |
 | [F16 H＋H₂ 反应散射](../problems/model-dynamics/F16/PROBLEM.md) | 凝聚态与动力学 | [starters/F16](F16/README.md)：LSTH 势能面波包关联与 15 比特受控 QFT–Strang 重叠 | 约 30 秒 |
 
-## 写一个新的 starter
+## 增加自检
 
-除 5 道热身题外，许多拥有公开输入（`reference_input.kind = "public"`）的进阶或前沿题（例如公开 `FCIDUMP` 或公开 Pauli 哈密顿量的体系）同样欢迎贡献可运行 starter。先用「认领任务」issue 模板认领（规则见 [CONTRIBUTING.md](../CONTRIBUTING.md#认领任务)），避免撞车。一个 starter 包含：
+为本期研究题新增工具时，先界定机器能验证的条件。在 [自检程序](research.py) 中绑定题号与版本，生成只有实验条件的空表，说明单位、留出集、计分口径和人工复核项。用合成数据验证阈值两侧和缺失输入，运行 `python -I -B starters/test_starters.py`。不向题包添加预计算结果或答案表。
 
-- `inputs.json`：公开输入的名字、说明、固定版本的下载地址和 SHA-256（大压缩包单文件提取可选配 `bytes_range: [start, end]`）；
-- `run.py`：用 `_common.fetch_inputs` 下载并校验这些输入，跑通题面列出的一种经典基线和一个最小的量子方法，结果写进 `results.json`，最后调用 `_common.check` 对照参照；
-- `expected.json`：从该题 `REFERENCE.md` 摘出的参照数字和容差，每个数字都要能在 `REFERENCE.md` 里找到；用 `profiles` 标明它在哪种运行模式下必须出现（默认模式 `quick`，慢开关 `full`），`_common.check` 会把当前模式的必需项缺失当作失败；
-- `README.md`：这道题在问什么、脚本做了什么、怎么读输出，以及三到五个「下一步」。
-
-要求：只用 `requirements.txt` 里的依赖（确需新依赖请在 PR 里说明）；默认运行在笔记本上几分钟内结束，慢的部分放在参数开关后面；不把第三方大体积原始数据直接堆入仓库。合并后在该题 `problem.json` 的 `track.starter` 里登记 starter（path、runtime、reproduces），并升 `version`、重新生成题库。
+五个历史热身的 `expected.json` 仅供旧案例回归。修改输入或实现时保留对照来源，验证离线运行与失败路径，并单独记录任何参照变化。
 
 ## 难度分级
 

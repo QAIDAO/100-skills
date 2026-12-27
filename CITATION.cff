@@ -2,6 +2,7 @@ cff-version: 1.2.0
 title: "100-skills: Open Research Problems in Quantum and Scientific Computing"
 message: "If you use the problems, reference runs, starters, or solutions from 100-skills in your research, please cite this repository."
 type: dataset
+version: "0.3.0"
 authors:
   - name: "QAIDAO (Yangtze Delta Quantum & AI Research)"
 repository-code: "https://github.com/QAIDAO/100-skills"
